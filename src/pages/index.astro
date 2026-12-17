@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import alpariData from '../data/alpari.json';
+import { SITE } from '../data/site';
+
+const statusLabel = (status: string) => {
+  if (status === 'active') return 'فعال';
+  if (status === 'discontinued') return 'متوقف‌شده (قدیمی)';
+  return status;
+};
+---
+
+<BaseLayout title={SITE.defaultTitle} description={SITE.defaultDescription}>
+  <article>
+    <header>
+      <h1>{SITE.name}</h1>
+      <p>
+        این پایگاه دانش مستقل فارسی برای بررسی دقیق شرایط معاملاتی، حساب‌ها، هزینه‌های واقعی طلا و فارکس و روش‌های واریز و برداشت معامله‌گران ایرانی در بروکر آلپاری طراحی شده است.
+      </p>
+      <p>
+        وضعیت راستی‌آزمایی داده‌ها: <strong>{alpariData.meta.verificationStatus}</strong> (آخرین بررسی ثبت‌شده:{' '}
+        <time datetime={alpariData.meta.lastVerified}>{alpariData.meta.lastVerified}</time>)
+      </p>
+    </header>
+
+    <section aria-labelledby="accounts-heading">
+      <h2 id="accounts-heading">خلاصه حساب‌های آلپاری (منبع واحد داده)</h2>
+      <p>
+        تمامی مشخصات زیر مستقیماً از فایل مرجع <code>src/data/alpari.json</code> خوانده می‌شود. مقادیر دارای برچسب <code>TODO_VERIFY</code> پیش از انتشار نهایی فاز دوم به‌صورت مستقیم راستی‌آزمایی خواهند شد.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">نوع حساب</th>
+            <th scope="col">وضعیت</th>
+            <th scope="col">حداقل واریز (USD)</th>
+            <th scope="col">اسپرد از</th>
+            <th scope="col">کمیسیون</th>
+            <th scope="col">حداکثر لوریج</th>
+            <th scope="col">پلتفرم</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            alpariData.accounts.map((account) => (
+              <tr>
+                <td>
+                  <strong>{account.nameFa}</strong> ({account.name})
+                </td>
+                <td>{statusLabel(account.status)}</td>
+                <td>{account.minDepositUsd}</td>
+                <td>{account.spreadFrom}</td>
+                <td>{account.commission}</td>
+                <td>{account.maxLeverage}</td>
+                <td>{account.platforms.join('، ')}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="cta-heading">
+      <h2 id="cta-heading">مسیر متمرکز ثبت‌نام</h2>
+      <p>
+        تمامی لینک‌های خروجی کارگزاری فقط از طریق مسیر داخلی <code>/go/[slug]</code> و با شناسه ردیابی جایگاه هدایت می‌شوند.
+      </p>
+      <p>
+        <AffiliateLink slug="signup" placement="home-starter" />
+      </p>
+    </section>
+  </article>
+</BaseLayout>

@@ -1,0 +1,92 @@
+---
+import affiliateData from '../../data/affiliate.json';
+import { SITE } from '../../data/site';
+
+export function getStaticPaths() {
+  return Object.entries(affiliateData.links).map(([slug, entry]) => ({
+    params: { slug },
+    props: { slug, entry },
+  }));
+}
+
+interface Props {
+  slug: string;
+  entry: (typeof affiliateData.links)[keyof typeof affiliateData.links];
+}
+
+const { slug, entry } = Astro.props;
+const isConfigured = /^https?:\/\//i.test(entry.targetUrl);
+const subIdParam = affiliateData.meta.subIdParam;
+---
+
+<!doctype html>
+<html lang={SITE.lang} dir={SITE.dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{entry.labelFa} | {SITE.shortName}</title>
+    {isConfigured && <meta http-equiv="refresh" content={`0;url=${entry.targetUrl}`} />}
+  </head>
+  <body>
+    <main>
+      <h1>{entry.labelFa}</h1>
+      {
+        isConfigured ? (
+          <div>
+            <p>در حال انتقال به صفحه مقصد... لطفاً چند لحظه صبر کنید.</p>
+            <p>
+              <a id="redirect-fallback" href={entry.targetUrl} rel="nofollow sponsored noopener">
+                در صورت عدم انتقال خودکار، اینجا کلیک کنید
+              </a>
+            </p>
+          </div>
+        ) : (
+          <div>
+            <p>
+              مسیر ارجاع داخلی <code>/go/{slug}</code> فعال است، اما لینک مقصد هنوز در{' '}
+              <code>src/data/affiliate.json</code> تنظیم نشده است.
+            </p>
+            <p>
+              <a href="/">بازگشت به صفحه اصلی</a>
+            </p>
+          </div>
+        )
+      }
+      <footer>
+        <p>{SITE.disclaimer}</p>
+      </footer>
+    </main>
+
+    {
+      isConfigured && (
+        <script
+          is:inline
+          define:vars={{
+            targetUrl: entry.targetUrl,
+            defaultSubId: entry.defaultSubId,
+            subIdParam,
+          }}
+        >
+          (function () {
+            try {
+              var params = new URLSearchParams(window.location.search);
+              var rawSrc = params.get('src') || '';
+              var safeSrc = rawSrc.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 48);
+              var finalSubId = safeSrc ? defaultSubId + '_' + safeSrc : defaultSubId;
+              var dest = new URL(targetUrl);
+              dest.searchParams.set(subIdParam, finalSubId);
+              var linkEl = document.getElementById('redirect-fallback');
+              if (linkEl) {
+                linkEl.setAttribute('href', dest.toString());
+              }
+              window.location.replace(dest.toString());
+            } catch (_err) {
+              window.location.replace(targetUrl);
+            }
+          })();
+        </script>
+      )
+    }
+  </body>
+</html>

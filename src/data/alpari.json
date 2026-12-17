@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "brokerName": "Alpari",
+    "brokerNameFa": "آلپاری",
+    "lastVerified": "2026-12-17",
+    "verificationStatus": "TODO_VERIFY",
+    "notes": "Single Source of Truth for Alpari account specifications. Replace TODO_VERIFY values only after direct verification against live broker contract specifications."
+  },
+  "accounts": [
+    {
+      "id": "standard-mt4",
+      "name": "Standard MT4",
+      "nameFa": "استاندارد MT4",
+      "status": "active",
+      "minDepositUsd": "TODO_VERIFY",
+      "spreadFrom": "TODO_VERIFY",
+      "commission": "TODO_VERIFY",
+      "maxLeverage": "TODO_VERIFY",
+      "platforms": ["MT4"],
+      "islamicAvailable": "TODO_VERIFY",
+      "affiliateSlug": "standard",
+      "notesFa": "حساب پایه برای شروع معامله در پلتفرم MT4؛ مقادیر دقیق اسپرد و حداقل واریز نیازمند راستی‌آزمایی است."
+    },
+    {
+      "id": "standard-mt5",
+      "name": "Standard MT5",
+      "nameFa": "استاندارد MT5",
+      "status": "active",
+      "minDepositUsd": "TODO_VERIFY",
+      "spreadFrom": "TODO_VERIFY",
+      "commission": "TODO_VERIFY",
+      "maxLeverage": "TODO_VERIFY",
+      "platforms": ["MT5"],
+      "islamicAvailable": "TODO_VERIFY",
+      "affiliateSlug": "standard",
+      "notesFa": "نسخه MT5 حساب استاندارد؛ مقادیر دقیق اسپرد و شرایط معامله نیازمند راستی‌آزمایی است."
+    },
+    {
+      "id": "ecn-mt4",
+      "name": "ECN MT4",
+      "nameFa": "حساب ECN MT4",
+      "status": "active",
+      "minDepositUsd": "TODO_VERIFY",
+      "spreadFrom": "TODO_VERIFY",
+      "commission": "TODO_VERIFY",
+      "maxLeverage": "TODO_VERIFY",
+      "platforms": ["MT4"],
+      "islamicAvailable": "TODO_VERIFY",
+      "affiliateSlug": "ecn",
+      "notesFa": "حساب با اجرای بازار و اسپرد شناور پایین‌تر برای معاملات فعال؛ مقادیر اسپرد و کمیسیون نیازمند راستی‌آزمایی است."
+    },
+    {
+      "id": "pro-ecn-mt4-mt5",
+      "name": "Pro ECN MT4/MT5",
+      "nameFa": "حساب Pro ECN (MT4 / MT5)",
+      "status": "active",
+      "minDepositUsd": "TODO_VERIFY",
+      "spreadFrom": "TODO_VERIFY",
+      "commission": "TODO_VERIFY",
+      "maxLeverage": "TODO_VERIFY",
+      "platforms": ["MT4", "MT5"],
+      "islamicAvailable": "TODO_VERIFY",
+      "affiliateSlug": "pro-ecn",
+      "notesFa": "حساب حرفه‌ای ECN با دسترسی در هر دو پلتفرم MT4 و MT5؛ حداقل واریز و کمیسیون نیازمند راستی‌آزمایی است."
+    },
+    {
+      "id": "nano-mt4",
+      "name": "Nano MT4 (Legacy)",
+      "nameFa": "نانو MT4 (متوقف‌شده)",
+      "status": "discontinued",
+      "minDepositUsd": "N/A (Discontinued)",
+      "spreadFrom": "N/A (Discontinued)",
+      "commission": "N/A (Discontinued)",
+      "maxLeverage": "N/A (Discontinued)",
+      "platforms": ["MT4"],
+      "islamicAvailable": false,
+      "affiliateSlug": "signup",
+      "notesFa": "حساب قدیمی Nano MT4 دیگر برای افتتاح حساب جدید عرضه نمی‌شود و متوقف شده است."
+    }
+  ]
+}

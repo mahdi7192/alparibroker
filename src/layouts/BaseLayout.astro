@@ -1,0 +1,108 @@
+---
+import '../styles/global.css';
+import SEOHead from '../components/SEOHead.astro';
+import JsonLd from '../components/JsonLd.astro';
+import type {
+  ArticleSchemaInput,
+  BreadcrumbItem,
+  FaqSchemaItem,
+  HowToSchemaInput,
+  SoftwareAppSchemaInput,
+} from '../components/JsonLd.astro';
+import { SITE, normalizeCanonicalUrl } from '../data/site';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+  noindex?: boolean;
+  nofollow?: boolean;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  ogImageAlt?: string;
+  pubDate?: Date | string;
+  updatedDate?: Date | string;
+  breadcrumbs?: BreadcrumbItem[];
+  article?: ArticleSchemaInput;
+  faqs?: FaqSchemaItem[];
+  howTo?: HowToSchemaInput;
+  softwareApp?: SoftwareAppSchemaInput;
+}
+
+const {
+  title = SITE.defaultTitle,
+  description = SITE.defaultDescription,
+  canonical,
+  noindex = false,
+  nofollow = false,
+  ogType = SITE.defaultOg.type,
+  ogImage = SITE.defaultOg.image,
+  ogImageAlt = SITE.defaultOg.imageAlt,
+  pubDate,
+  updatedDate,
+  breadcrumbs,
+  article,
+  faqs,
+  howTo,
+  softwareApp,
+} = Astro.props;
+
+const canonicalUrl = canonical ?? normalizeCanonicalUrl(Astro.url.pathname, Astro.site);
+const currentYear = new Date().getUTCFullYear();
+---
+
+<!doctype html>
+<html lang={SITE.lang} dir={SITE.dir}>
+  <head>
+    <SEOHead
+      title={title}
+      description={description}
+      canonical={canonicalUrl}
+      noindex={noindex}
+      nofollow={nofollow}
+      ogType={ogType}
+      ogImage={ogImage}
+      ogImageAlt={ogImageAlt}
+      pubDate={pubDate}
+      updatedDate={updatedDate}
+    />
+    {
+      !noindex && (
+        <JsonLd
+          canonical={canonicalUrl}
+          breadcrumbs={breadcrumbs}
+          article={article}
+          faqs={faqs}
+          howTo={howTo}
+          softwareApp={softwareApp}
+        />
+      )
+    }
+    <slot name="head" />
+  </head>
+  <body>
+    <header>
+      <a href="/">{SITE.name}</a>
+      <nav aria-label="ناوبری اصلی">
+        <ul>
+          {
+            SITE.navigation.map((item) => (
+              <li>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <footer>
+      <p>{SITE.disclaimer}</p>
+      <p>© {currentYear} {SITE.shortName} — منبع مستقل آموزشی و تحلیلی</p>
+    </footer>
+  </body>
+</html>

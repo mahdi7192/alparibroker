@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title={`صفحه پیدا نشد (۴۰۴) | ${SITE.shortName}`}
+  description="صفحه مورد نظر شما در راهنمای مستقل بروکر آلپاری پیدا نشد یا منتقل شده است."
+  noindex={true}
+  nofollow={true}
+>
+  <section>
+    <h1>صفحه مورد نظر پیدا نشد (۴۰۴)</h1>
+    <p>
+      نشانی واردشده وجود ندارد یا جابه‌جا شده است. می‌توانید به صفحه اصلی بازگردید و راهنمای مورد نیاز خود را دنبال کنید.
+    </p>
+    <p>
+      <a href="/">بازگشت به صفحه اصلی</a>
+    </p>
+  </section>
+</BaseLayout>

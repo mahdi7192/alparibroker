@@ -1,0 +1,26 @@
+---
+import affiliateData from '../data/affiliate.json';
+
+export type AffiliateSlug = keyof typeof affiliateData.links;
+
+export interface Props {
+  slug: AffiliateSlug;
+  placement: string;
+  class?: string;
+  ariaLabel?: string;
+}
+
+const { slug, placement, class: className, ariaLabel } = Astro.props;
+const entry = affiliateData.links[slug];
+const href = `/go/${slug}?src=${encodeURIComponent(placement)}`;
+---
+
+<a
+  href={href}
+  rel="nofollow sponsored noopener"
+  target="_blank"
+  class={className}
+  aria-label={ariaLabel}
+>
+  <slot>{entry.labelFa}</slot>
+</a>

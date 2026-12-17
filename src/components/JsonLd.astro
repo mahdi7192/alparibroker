@@ -1,0 +1,168 @@
+---
+import { SITE, normalizeCanonicalUrl } from '../data/site';
+
+export interface BreadcrumbItem {
+  name: string;
+  item: string;
+}
+
+export interface ArticleSchemaInput {
+  headline: string;
+  description: string;
+  datePublished: Date | string;
+  dateModified?: Date | string;
+  url?: string;
+  image?: string;
+}
+
+export interface FaqSchemaItem {
+  question: string;
+  answer: string;
+}
+
+export interface HowToSchemaInput {
+  name: string;
+  description?: string;
+  steps: Array<{ name: string; text: string }>;
+}
+
+export interface SoftwareAppSchemaInput {
+  name: string;
+  description: string;
+  url?: string;
+  applicationCategory?: string;
+  operatingSystem?: string;
+}
+
+export interface Props {
+  canonical?: string;
+  breadcrumbs?: BreadcrumbItem[];
+  article?: ArticleSchemaInput;
+  faqs?: FaqSchemaItem[];
+  howTo?: HowToSchemaInput;
+  softwareApp?: SoftwareAppSchemaInput;
+  extraNodes?: Array<Record<string, unknown>>;
+}
+
+const { canonical, breadcrumbs, article, faqs, howTo, softwareApp, extraNodes = [] } = Astro.props;
+
+const pageUrl = canonical ?? normalizeCanonicalUrl(Astro.url.pathname, Astro.site);
+const origin = new URL(pageUrl).origin;
+const websiteId = `${origin}/#website`;
+const orgId = `${origin}/#organization`;
+
+const toIso = (val?: Date | string) => {
+  if (!val) return undefined;
+  return val instanceof Date ? val.toISOString() : new Date(val).toISOString();
+};
+
+const graph: Array<Record<string, unknown>> = [
+  {
+    '@type': 'Organization',
+    '@id': orgId,
+    name: SITE.name,
+    url: origin,
+  },
+  {
+    '@type': 'WebSite',
+    '@id': websiteId,
+    url: origin,
+    name: SITE.name,
+    inLanguage: SITE.hreflang,
+    publisher: { '@id': orgId },
+  },
+];
+
+if (breadcrumbs && breadcrumbs.length > 0) {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    '@id': `${pageUrl}#breadcrumb`,
+    itemListElement: breadcrumbs.map((crumb, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: crumb.name,
+      item: crumb.item.startsWith('http') ? crumb.item : normalizeCanonicalUrl(crumb.item, origin),
+    })),
+  });
+}
+
+if (article) {
+  const articleUrl = article.url ? normalizeCanonicalUrl(article.url, origin) : pageUrl;
+  graph.push({
+    '@type': 'Article',
+    '@id': `${articleUrl}#article`,
+    headline: article.headline,
+    description: article.description,
+    datePublished: toIso(article.datePublished),
+    dateModified: toIso(article.dateModified ?? article.datePublished),
+    inLanguage: SITE.hreflang,
+    mainEntityOfPage: articleUrl,
+    author: { '@id': orgId },
+    publisher: { '@id': orgId },
+    ...(article.image ? { image: new URL(article.image, origin).toString() } : {}),
+  });
+}
+
+if (faqs && faqs.length > 0) {
+  graph.push({
+    '@type': 'FAQPage',
+    '@id': `${pageUrl}#faq`,
+    inLanguage: SITE.hreflang,
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  });
+}
+
+if (howTo && howTo.steps.length > 0) {
+  graph.push({
+    '@type': 'HowTo',
+    '@id': `${pageUrl}#howto`,
+    name: howTo.name,
+    ...(howTo.description ? { description: howTo.description } : {}),
+    inLanguage: SITE.hreflang,
+    step: howTo.steps.map((step, index) => ({
+      '@type': 'HowToStep',
+      position: index + 1,
+      name: step.name,
+      text: step.text,
+    })),
+  });
+}
+
+if (softwareApp) {
+  graph.push({
+    '@type': 'SoftwareApplication',
+    '@id': `${pageUrl}#tool`,
+    name: softwareApp.name,
+    description: softwareApp.description,
+    url: softwareApp.url ? normalizeCanonicalUrl(softwareApp.url, origin) : pageUrl,
+    applicationCategory: softwareApp.applicationCategory ?? 'FinanceApplication',
+    operatingSystem: softwareApp.operatingSystem ?? 'Web',
+    inLanguage: SITE.hreflang,
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+  });
+}
+
+for (const node of extraNodes) {
+  graph.push(node);
+}
+
+const payload = {
+  '@context': 'https://schema.org',
+  '@graph': graph,
+};
+
+const jsonLd = JSON.stringify(payload).replace(/</g, '\\u003c');
+---
+
+<script type="application/ld+json" is:inline set:html={jsonLd}></script>
