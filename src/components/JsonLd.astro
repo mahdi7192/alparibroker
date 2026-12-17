@@ -6,6 +6,12 @@ export interface BreadcrumbItem {
   item: string;
 }
 
+export interface SourceCitationInput {
+  title: string;
+  url: string;
+  tier: string;
+}
+
 export interface ArticleSchemaInput {
   headline: string;
   description: string;
@@ -13,6 +19,7 @@ export interface ArticleSchemaInput {
   dateModified?: Date | string;
   url?: string;
   image?: string;
+  sources?: SourceCitationInput[];
 }
 
 export interface FaqSchemaItem {
@@ -34,8 +41,12 @@ export interface SoftwareAppSchemaInput {
   operatingSystem?: string;
 }
 
+export type PageSchemaType = 'WebPage' | 'AboutPage' | 'ContactPage';
+
 export interface Props {
   canonical?: string;
+  pageType?: PageSchemaType;
+  pageName?: string;
   breadcrumbs?: BreadcrumbItem[];
   article?: ArticleSchemaInput;
   faqs?: FaqSchemaItem[];
@@ -44,12 +55,28 @@ export interface Props {
   extraNodes?: Array<Record<string, unknown>>;
 }
 
-const { canonical, breadcrumbs, article, faqs, howTo, softwareApp, extraNodes = [] } = Astro.props;
+const {
+  canonical,
+  pageType,
+  pageName,
+  breadcrumbs,
+  article,
+  faqs,
+  howTo,
+  softwareApp,
+  extraNodes = [],
+} = Astro.props;
 
 const pageUrl = canonical ?? normalizeCanonicalUrl(Astro.url.pathname, Astro.site);
 const origin = new URL(pageUrl).origin;
 const websiteId = `${origin}/#website`;
 const orgId = `${origin}/#organization`;
+
+const PRIMARY_SOURCE_TIERS = new Set([
+  'regulatory-registry',
+  'official-legal-en',
+  'official-site-fa',
+]);
 
 const toIso = (val?: Date | string) => {
   if (!val) return undefined;
@@ -62,6 +89,24 @@ const graph: Array<Record<string, unknown>> = [
     '@id': orgId,
     name: SITE.name,
     url: origin,
+    description: SITE.editorialDescription,
+    publishingPrinciples: `${origin}/editorial-policy`,
+    correctionsPolicy: `${origin}/editorial-policy#corrections`,
+    ethicsPolicy: `${origin}/affiliate-disclosure`,
+    knowsAbout: [
+      'Alpari Broker',
+      'Forex Trading Costs',
+      'ECN Accounts',
+      'MetaTrader 4',
+      'MetaTrader 5',
+    ],
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'editorial',
+      url: `${origin}/contact`,
+      availableLanguage: ['fa', 'en'],
+      ...(SITE.contact.status !== 'TODO_CONFIGURE' ? { email: SITE.contact.email } : {}),
+    },
   },
   {
     '@type': 'WebSite',
@@ -72,6 +117,18 @@ const graph: Array<Record<string, unknown>> = [
     publisher: { '@id': orgId },
   },
 ];
+
+if (pageType) {
+  graph.push({
+    '@type': pageType,
+    '@id': `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: pageName ?? SITE.name,
+    inLanguage: SITE.hreflang,
+    isPartOf: { '@id': websiteId },
+    mainEntity: { '@id': orgId },
+  });
+}
 
 if (breadcrumbs && breadcrumbs.length > 0) {
   graph.push({
@@ -88,6 +145,11 @@ if (breadcrumbs && breadcrumbs.length > 0) {
 
 if (article) {
   const articleUrl = article.url ? normalizeCanonicalUrl(article.url, origin) : pageUrl;
+  const articleSources = article.sources ?? [];
+  const primaryBasedOnUrls = articleSources
+    .filter((source) => PRIMARY_SOURCE_TIERS.has(source.tier))
+    .map((source) => source.url);
+
   graph.push({
     '@type': 'Article',
     '@id': `${articleUrl}#article`,
@@ -99,6 +161,17 @@ if (article) {
     mainEntityOfPage: articleUrl,
     author: { '@id': orgId },
     publisher: { '@id': orgId },
+    publishingPrinciples: `${origin}/editorial-policy`,
+    ...(articleSources.length > 0
+      ? {
+          citation: articleSources.map((source) => ({
+            '@type': 'CreativeWork',
+            name: source.title,
+            url: source.url,
+          })),
+        }
+      : {}),
+    ...(primaryBasedOnUrls.length > 0 ? { isBasedOn: primaryBasedOnUrls } : {}),
     ...(article.image ? { image: new URL(article.image, origin).toString() } : {}),
   });
 }

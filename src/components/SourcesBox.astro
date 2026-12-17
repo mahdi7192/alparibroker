@@ -1,0 +1,117 @@
+---
+import { SITE } from '../data/site';
+
+export interface SourceBoxItem {
+  title: string;
+  url: string;
+  tier: string;
+  publishedDate?: Date | string;
+  verifiedDate: Date | string;
+  note?: string;
+}
+
+export interface Props {
+  sources: SourceBoxItem[];
+  lastVerified: Date | string;
+  aiAssisted?: boolean;
+  discrepancyNotes?: string[];
+}
+
+const { sources, lastVerified, aiAssisted = true, discrepancyNotes = [] } = Astro.props;
+
+const TIER_LABELS: Record<string, string> = {
+  'regulatory-registry': 'ثبت رسمی رگولاتوری',
+  'official-legal-en': 'اسناد رسمی انگلیسی آلپاری',
+  'official-site-fa': 'وب‌سایت و راهنمای رسمی فارسی',
+  'official-channel': 'اطلاعیه رسمی کانال آلپاری',
+  'platform-docs': 'مستندات فنی پلتفرم',
+  'payment-rail': 'مستندات درگاه پرداخت',
+};
+
+const formatIsoDate = (value: Date | string): string => {
+  if (value instanceof Date) {
+    return value.toISOString().slice(0, 10);
+  }
+  const trimmed = value.trim();
+  if (/^\d{4}-\d{2}-\d{2}/.test(trimmed)) {
+    return trimmed.slice(0, 10);
+  }
+  return new Date(trimmed).toISOString().slice(0, 10);
+};
+
+const lastVerifiedIso = formatIsoDate(lastVerified);
+---
+
+<section aria-labelledby="sources-transparency-heading">
+  <h2 id="sources-transparency-heading">منابع، روش راستی‌آزمایی و شفافیت تحریریه</h2>
+  <p>
+    تدوین: <a href="/editorial-policy">{SITE.editorialDeskName}</a> | آخرین راستی‌آزمایی مشخصات:{' '}
+    <time datetime={lastVerifiedIso}>{lastVerifiedIso}</time>
+  </p>
+
+  {
+    sources.length > 0 && (
+      <div>
+        <h3>منابع رسمی و رجیستری‌های مرجع</h3>
+        <ul>
+          {sources.map((source) => {
+            const tierLabel = TIER_LABELS[source.tier] ?? source.tier;
+            const verifiedIso = formatIsoDate(source.verifiedDate);
+            const publishedIso = source.publishedDate
+              ? formatIsoDate(source.publishedDate)
+              : undefined;
+            return (
+              <li>
+                <span>[{tierLabel}]</span>{' '}
+                <a href={source.url} rel="noopener noreferrer" target="_blank">
+                  {source.title}
+                </a>
+                {publishedIso && (
+                  <span>
+                    {' '}
+                    — تاریخ انتشار منبع: <time datetime={publishedIso}>{publishedIso}</time>
+                  </span>
+                )}
+                <span>
+                  {' '}
+                  (بررسی‌شده در <time datetime={verifiedIso}>{verifiedIso}</time>)
+                </span>
+                {source.note && <p>{source.note}</p>}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    )
+  }
+
+  {
+    discrepancyNotes.length > 0 && (
+      <div>
+        <h3>تناقض‌های مشاهده‌شده در مستندات رسمی</h3>
+        <ul>
+          {discrepancyNotes.map((note) => (
+            <li>{note}</li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+
+  {
+    aiAssisted ? (
+      <p>{SITE.editorialTransparencyShort}</p>
+    ) : (
+      <p>
+        تمامی ارقام و شرایط معاملاتی این راهنما منحصراً از پایگاه داده ساختاریافته سایت، مستندات رسمی
+        بروکر و رجیستری‌های عمومی بالا گردآوری و راستی‌آزمایی شده است (بدون ادعای تست عملی روی حساب
+        لایو). پیش از واریز وجه حتماً مشخصات نهایی را در کابین رسمی آلپاری بررسی کنید.
+      </p>
+    )
+  }
+
+  <p>
+    <a href="/editorial-policy">خط‌مشی تحریریه و راستی‌آزمایی</a> |{' '}
+    <a href="/contact#report-error">گزارش خطای اطلاعاتی</a>
+  </p>
+</section>

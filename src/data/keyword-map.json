@@ -1,0 +1,718 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "updatedAt": "2026-12-17",
+    "notes": "Machine-readable anti-cannibalization registry for all 42 planned and live routes. Validated by scripts/seo-audit.mjs."
+  },
+  "routes": [
+    {
+      "route": "/",
+      "type": "hub",
+      "cluster": "site-wide",
+      "intent": "commercial",
+      "primaryKeyword": "بروکر آلپاری",
+      "secondaryKeywords": [
+        "سایت آلپاری برای ایرانیان",
+        "بررسی بروکر آلپاری",
+        "راهنمای کامل آلپاری"
+      ],
+      "excludes": [
+        "اعتبار و رگوله آلپاری",
+        "ثبت‌نام در آلپاری",
+        "انواع حساب آلپاری"
+      ],
+      "status": "live"
+    },
+    {
+      "route": "/guides",
+      "type": "hub",
+      "cluster": "site-wide",
+      "intent": "informational",
+      "primaryKeyword": "راهنمای بروکر آلپاری",
+      "secondaryKeywords": [
+        "آموزش کامل آلپاری",
+        "مقالات آموزشی آلپاری"
+      ],
+      "excludes": [
+        "بروکر آلپاری",
+        "ثبت‌نام در آلپاری",
+        "انواع حساب آلپاری"
+      ],
+      "status": "planned"
+    },
+    {
+      "route": "/comparisons",
+      "type": "hub",
+      "cluster": "comparisons",
+      "intent": "commercial",
+      "primaryKeyword": "مقایسه بروکر آلپاری با سایر بروکرها",
+      "secondaryKeywords": [
+        "جایگزین بروکر آلپاری",
+        "آلپاری یا بروکرهای دیگر"
+      ],
+      "excludes": [
+        "بهترین بروکر فارکس برای ایرانیان",
+        "مقایسه آلپاری و آمارکتس",
+        "مقایسه آلپاری و لایت فایننس"
+      ],
+      "status": "planned"
+    },
+    {
+      "route": "/tools",
+      "type": "hub",
+      "cluster": "site-wide",
+      "intent": "tool",
+      "primaryKeyword": "ابزارها و ماشین‌حساب‌های آلپاری",
+      "secondaryKeywords": [
+        "ماشین‌حساب فارکس آلپاری",
+        "ابزار محاسبه هزینه‌های آلپاری"
+      ],
+      "excludes": [
+        "ماشین‌حساب اسپرد و کمیسیون آلپاری",
+        "ماشین‌حساب پیپ و مارجین آلپاری",
+        "محاسبه‌گر کش‌بک آلپاری"
+      ],
+      "status": "planned"
+    },
+    {
+      "route": "/guides/alpari-accounts",
+      "type": "guides",
+      "cluster": "accounts",
+      "intent": "commercial",
+      "primaryKeyword": "انواع حساب آلپاری",
+      "secondaryKeywords": [
+        "حساب‌های معاملاتی آلپاری",
+        "بهترین حساب آلپاری",
+        "جدول مقایسه حساب‌های آلپاری"
+      ],
+      "excludes": [
+        "مقایسه حساب استاندارد و ECN آلپاری",
+        "تفاوت حساب ECN و Pro ECN آلپاری",
+        "ابزار انتخاب بهترین حساب آلپاری"
+      ],
+      "status": "planned"
+    },
+    {
+      "route": "/guides/alpari-standard-account",
+      "type": "guides",
+      "cluster": "accounts",
+      "intent": "commercial",
+      "primaryKeyword": "حساب استاندارد آلپاری",
+      "secondaryKeywords": [
+        "حساب Standard MT4 آلپاری",
+        "حساب Standard MT5 آلپاری",
+        "شرایط حساب استاندارد آلپاری"
+      ],
+      "excludes": [
+        "مقایسه حساب استاندارد و ECN آلپاری",
+        "انواع حساب آلپاری"
+      ],
+      "status": "planned"
+    },
+    {
+      "route": "/guides/alpari-ecn-account",
+      "type": "guides",
+      "cluster": "accounts",
+      "intent": "commercial",
+      "primaryKeyword": "حساب ECN آلپاری",
+      "secondaryKeywords": [
+        "حساب ای‌سی‌ان متاتریدر ۴ آلپاری",
+        "شرایط حساب ECN آلپاری",
+        "اجرای بازار در آلپاری"
+      ],
+      "excludes": [
+        "اسپرد و کمیسیون آلپاری",
+        "تفاوت حساب ECN و Pro ECN آلپاری",
+        "مقایسه حساب استاندارد و ECN آلپاری"
+      ],
+      "status": "planned"
+    },
+    {
+      "route": "/guides/alpari-pro-ecn-account",
+      "type": "guides",
+      "cluster": "accounts",
+      "intent": "commercial",
+      "primaryKeyword": "حساب Pro ECN آلپاری",
+      "secondaryKeywords": [
+        "حساب پرو ای‌سی‌ان آلپاری",
+        "حساب Pro ECN MT5 آلپاری",
+        "کمیسیون Pro ECN آلپاری"
+      ],
+      "excludes": [
+        "تفاوت حساب ECN و Pro ECN آلپاری",
+        "اسپرد طلا در آلپاری",
+        "ماشین‌حساب اسپرد و کمیسیون آلپاری"
+      ],
+      "status": "planned"
+    },
+    {
+      "route": "/guides/alpari-micro-account",
+      "type": "guides",
+      "cluster": "accounts",
+      "intent": "commercial",
+      "primaryKeyword": "حساب میکرو آلپاری",
+      "secondaryKeywords": [
+        "حساب Micro MT4 آلپاری",
+        "حساب سنتی آلپاری",
+        "حساب با سرمایه کم در آلپاری"
+      ],
+      "excludes": [
+        "حساب نانو آلپاری",
+        "حداقل واریز آلپاری"
+      ],
+      "status": "planned"
+    },
+    {
+      "route": "/guides/alpari-nano-account",
+      "type": "guides",
+      "cluster": "accounts",
+      "intent": "informational",
+      "primaryKeyword": "حساب نانو آلپاری",
+      "secondaryKeywords": [
+        "حذف حساب نانو آلپاری",
+        "جایگزین حساب نانو آلپاری",
+        "توقف Nano MT4"
+      ],
+      "excludes": [
+        "حساب میکرو آلپاری",
+        "حداقل واریز آلپاری"
+      ],
+      "status": "planned"
+    },
+    {
+      "route": "/guides/alpari-demo-account",
+      "type": "guides",
+      "cluster": "accounts",
+      "intent": "transactional",
+      "primaryKeyword": "حساب دمو آلپاری",
+      "secondaryKeywords": [
+        "افتتاح حساب آزمایشی آلپاری",
+        "حساب مجازی آلپاری",
+        "تست استراتژی در آلپاری"
+      ],
+      "excludes": [
+        "ثبت‌نام در آلپاری",
+        "انواع حساب آلپاری"
+      ],
+      "status": "planned"
+    },
+    {
+      "route": "/guides/alpari-swap-free-account",
+      "type": "guides",
+      "cluster": "accounts",
+      "intent": "informational",
+      "primaryKeyword": "حساب اسلامی آلپاری",
+      "secondaryKeywords": [
+        "حساب سواپ‌فری آلپاری",
+        "فعال‌سازی حساب بدون سواپ آلپاری",
+        "شرایط Swap-Free آلپاری"
+      ],
+      "excludes": [
+        "سواپ آلپاری",
+        "حکم شرعی فارکس"
+      ],
+      "status": "planned"
+    },
+    {
+      "route": "/guides/alpari-leverage-stop-out",
+      "type": "guides",
+      "cluster": "accounts",
+      "intent": "informational",
+      "primaryKeyword": "لوریج آلپاری",
+      "secondaryKeywords": [
+        "اهرم معاملاتی آلپاری",
+        "استاپ‌اوت و مارجین‌کال آلپاری",
+        "تغییر لوریج در آلپاری"
+      ],
+      "excludes": [
+        "ماشین‌حساب پیپ و مارجین آلپاری"
+      ],
+      "status": "planned"
+    },
+    {
+      "route": "/guides/alpari-spreads-commissions",
+      "type": "guides",
+      "cluster": "costs",
+      "intent": "commercial",
+      "primaryKeyword": "اسپرد و کمیسیون آلپاری",
+      "secondaryKeywords": [
+        "اسپرد جفت‌ارزها در آلپاری",
+        "کمترین اسپرد آلپاری",
+        "هزینه معاملات در آلپاری"
+      ],
+      "excludes": [
+        "اسپرد طلا در آلپاری",
+        "ماشین‌حساب اسپرد و کمیسیون آلپاری"
+      ],
+      "status": "planned"
+    },
+    {
+      "route": "/guides/alpari-gold-xauusd-spread",
+      "type": "guides",
+      "cluster": "costs",
+      "intent": "commercial",
+      "primaryKeyword": "اسپرد طلا در آلپاری",
+      "secondaryKeywords": [
+        "نماد طلا در آلپاری",
+        "کمیسیون XAUUSD در آلپاری",
+        "بهترین حساب آلپاری برای ترید طلا"
+      ],
+      "excludes": [
+        "اسپرد و کمیسیون آلپاری",
+        "ماشین‌حساب اسپرد و کمیسیون آلپاری"
+      ],
+      "status": "planned"
+    },
+    {
+      "route": "/guides/alpari-swap-overnight-fees",
+      "type": "guides",
+      "cluster": "costs",
+      "intent": "informational",
+      "primaryKeyword": "سواپ آلپاری",
+      "secondaryKeywords": [
+        "بهره شبانه آلپاری",
+        "محاسبه سواپ در متاتریدر آلپاری",
+        "سواپ سه‌برابر چهارشنبه آلپاری"
+      ],
+      "excludes": [
+        "حساب اسلامی آلپاری"
+      ],
+      "status": "planned"
+    },
+    {
+      "route": "/guides/alpari-regulation-credibility",
+      "type": "guides",
+      "cluster": "signup-deposit",
+      "intent": "informational",
+      "primaryKeyword": "اعتبار و رگوله آلپاری",
+      "secondaryKeywords": [
+        "آیا آلپاری کلاهبرداری است",
+        "رگوله MISA موالی آلپاری",
+        "آیا آلپاری به ایرانیان خدمات می‌دهد",
+        "کشورهای ممنوعه و ریسک تحریم آلپاری"
+      ],
+      "excludes": [
+        "بروکر آلپاری",
+        "ثبت‌نام در آلپاری"
+      ],
+      "status": "planned"
+    },
+    {
+      "route": "/guides/alpari-registration",
+      "type": "guides",
+      "cluster": "signup-deposit",
+      "intent": "transactional",
+      "primaryKeyword": "ثبت‌نام در آلپاری",
+      "secondaryKeywords": [
+        "افتتاح حساب در بروکر آلپاری",
+        "ساخت حساب آلپاری برای ایرانیان",
+        "آموزش ثبت‌نام آلپاری"
+      ],
+      "excludes": [
+        "احراز هویت آلپاری",
+        "ورود به کابین شخصی آلپاری",
+        "آدرس جدید و ورود به آلپاری با نت‌ملی"
+      ],
+      "status": "planned"
+    },
+    {
+      "route": "/guides/alpari-kyc-verification",
+      "type": "guides",
+      "cluster": "signup-deposit",
+      "intent": "transactional",
+      "primaryKeyword": "احراز هویت آلپاری",
+      "secondaryKeywords": [
+        "مدارک احراز هویت آلپاری برای ایرانیان",
+        "تأیید آدرس در آلپاری",
+        "رفع خطای احراز هویت آلپاری"
+      ],
+      "excludes": [
+        "ثبت‌نام در آلپاری",
+        "ورود به کابین شخصی آلپاری"
+      ],
+      "status": "planned"
+    },
+    {
+      "route": "/guides/alpari-deposit-withdrawal",
+      "type": "guides",
+      "cluster": "signup-deposit",
+      "intent": "transactional",
+      "primaryKeyword": "واریز و برداشت آلپاری",
+      "secondaryKeywords": [
+        "حداقل واریز آلپاری",
+        "کارمزد و زمان برداشت از آلپاری",
+        "روش‌های شارژ حساب آلپاری"
+      ],
+      "excludes": [
+        "شارژ حساب آلپاری با تتر",
+        "واریز و برداشت ریالی آلپاری"
+      ],
+      "status": "planned"
+    },
+    {
+      "route": "/guides/alpari-usdt-deposit",
+      "type": "guides",
+      "cluster": "signup-deposit",
+      "intent": "transactional",
+      "primaryKeyword": "شارژ حساب آلپاری با تتر",
+      "secondaryKeywords": [
+        "واریز و برداشت USDT آلپاری",
+        "انتقال تتر TRC20 به آلپاری",
+        "برداشت تتر از آلپاری"
+      ],
+      "excludes": [
+        "واریز و برداشت آلپاری",
+        "واریز و برداشت ریالی آلپاری"
+      ],
+      "status": "planned"
+    },
+    {
+      "route": "/guides/alpari-topchange-rial",
+      "type": "guides",
+      "cluster": "signup-deposit",
+      "intent": "transactional",
+      "primaryKeyword": "واریز و برداشت ریالی آلپاری",
+      "secondaryKeywords": [
+        "شارژ آلپاری با تاپ‌چنج",
+        "انتقال پول از TopChange به آلپاری",
+        "برداشت ریالی آلپاری"
+      ],
+      "excludes": [
+        "واریز و برداشت آلپاری",
+        "شارژ حساب آلپاری با تتر"
+      ],
+      "status": "planned"
+    },
+    {
+      "route": "/guides/alpari-net-melli-access",
+      "type": "guides",
+      "cluster": "access-platforms",
+      "intent": "informational",
+      "primaryKeyword": "آدرس جدید و ورود به آلپاری با نت‌ملی",
+      "secondaryKeywords": [
+        "ورود به آلپاری بدون فیلترشکن",
+        "سایت جدید آلپاری",
+        "دامنه رسمی فارسی آلپاری"
+      ],
+      "excludes": [
+        "ورود به کابین شخصی آلپاری",
+        "ثبت‌نام در آلپاری"
+      ],
+      "status": "planned"
+    },
+    {
+      "route": "/guides/alpari-cabinet-login",
+      "type": "guides",
+      "cluster": "access-platforms",
+      "intent": "transactional",
+      "primaryKeyword": "ورود به کابین شخصی آلپاری",
+      "secondaryKeywords": [
+        "شماره کابین آلپاری",
+        "ورود دومرحله‌ای آلپاری",
+        "بازیابی رمز کابین آلپاری"
+      ],
+      "excludes": [
+        "ثبت‌نام در آلپاری",
+        "آدرس جدید و ورود به آلپاری با نت‌ملی"
+      ],
+      "status": "planned"
+    },
+    {
+      "route": "/guides/alpari-metatrader-setup",
+      "type": "guides",
+      "cluster": "access-platforms",
+      "intent": "transactional",
+      "primaryKeyword": "اتصال آلپاری به متاتریدر",
+      "secondaryKeywords": [
+        "دانلود متاتریدر ۴ و ۵ آلپاری",
+        "آدرس سرورهای آلپاری",
+        "رفع خطای No Connection آلپاری"
+      ],
+      "excludes": [
+        "ورود به کابین شخصی آلپاری",
+        "ثبت‌نام در آلپاری"
+      ],
+      "status": "planned"
+    },
+    {
+      "route": "/guides/alpari-persian-support",
+      "type": "guides",
+      "cluster": "access-platforms",
+      "intent": "informational",
+      "primaryKeyword": "پشتیبانی فارسی آلپاری",
+      "secondaryKeywords": [
+        "تلگرام رسمی آلپاری",
+        "چت آنلاین آلپاری",
+        "راه‌های تماس با بروکر آلپاری"
+      ],
+      "excludes": [
+        "تماس با ما و گزارش خطا"
+      ],
+      "status": "planned"
+    },
+    {
+      "route": "/guides/alpari-cashback-rebate",
+      "type": "guides",
+      "cluster": "cashback",
+      "intent": "commercial",
+      "primaryKeyword": "کش‌بک و ریبیت آلپاری",
+      "secondaryKeywords": [
+        "دریافت ریبیت در آلپاری",
+        "تخفیف اسپرد آلپاری",
+        "شرایط کش‌بک حساب‌های آلپاری"
+      ],
+      "excludes": [
+        "کد معرف آلپاری",
+        "برنامه وفاداری Alpari Rewards",
+        "محاسبه‌گر کش‌بک آلپاری"
+      ],
+      "status": "planned"
+    },
+    {
+      "route": "/guides/alpari-referral-code",
+      "type": "guides",
+      "cluster": "cashback",
+      "intent": "informational",
+      "primaryKeyword": "کد معرف آلپاری",
+      "secondaryKeywords": [
+        "تغییر کد معرف آلپاری",
+        "تغییر IB آلپاری",
+        "شرایط تغییر شریک در آلپاری"
+      ],
+      "excludes": [
+        "کش‌بک و ریبیت آلپاری",
+        "شفافیت مالی و همکاری در فروش"
+      ],
+      "status": "planned"
+    },
+    {
+      "route": "/guides/alpari-rewards-bonus",
+      "type": "guides",
+      "cluster": "cashback",
+      "intent": "informational",
+      "primaryKeyword": "برنامه وفاداری Alpari Rewards",
+      "secondaryKeywords": [
+        "بونوس آلپاری",
+        "امتیاز Tier و Reward آلپاری",
+        "طرح‌های تشویقی آلپاری"
+      ],
+      "excludes": [
+        "کش‌بک و ریبیت آلپاری",
+        "کد معرف آلپاری"
+      ],
+      "status": "planned"
+    },
+    {
+      "route": "/comparisons/standard-vs-ecn",
+      "type": "comparisons",
+      "cluster": "comparisons",
+      "intent": "commercial",
+      "primaryKeyword": "مقایسه حساب استاندارد و ECN آلپاری",
+      "secondaryKeywords": [
+        "تفاوت حساب Standard و ECN آلپاری",
+        "حساب استاندارد یا ECN آلپاری"
+      ],
+      "excludes": [
+        "انواع حساب آلپاری",
+        "حساب استاندارد آلپاری",
+        "حساب ECN آلپاری",
+        "تفاوت حساب ECN و Pro ECN آلپاری"
+      ],
+      "status": "planned"
+    },
+    {
+      "route": "/comparisons/ecn-vs-pro-ecn",
+      "type": "comparisons",
+      "cluster": "comparisons",
+      "intent": "commercial",
+      "primaryKeyword": "تفاوت حساب ECN و Pro ECN آلپاری",
+      "secondaryKeywords": [
+        "مقایسه ECN و Pro ECN آلپاری",
+        "کدام حساب ECN آلپاری بهتر است"
+      ],
+      "excludes": [
+        "حساب ECN آلپاری",
+        "حساب Pro ECN آلپاری",
+        "مقایسه حساب استاندارد و ECN آلپاری"
+      ],
+      "status": "planned"
+    },
+    {
+      "route": "/comparisons/alpari-vs-amarkets",
+      "type": "comparisons",
+      "cluster": "comparisons",
+      "intent": "commercial",
+      "primaryKeyword": "مقایسه آلپاری و آمارکتس",
+      "secondaryKeywords": [
+        "آلپاری یا آمارکتس",
+        "تفاوت اسپرد آلپاری و AMarkets"
+      ],
+      "excludes": [
+        "مقایسه بروکر آلپاری با سایر بروکرها",
+        "بهترین بروکر فارکس برای ایرانیان"
+      ],
+      "status": "planned"
+    },
+    {
+      "route": "/comparisons/alpari-vs-litefinance",
+      "type": "comparisons",
+      "cluster": "comparisons",
+      "intent": "commercial",
+      "primaryKeyword": "مقایسه آلپاری و لایت فایننس",
+      "secondaryKeywords": [
+        "مقایسه آلپاری و لایت فارکس",
+        "آلپاری یا LiteFinance"
+      ],
+      "excludes": [
+        "مقایسه بروکر آلپاری با سایر بروکرها",
+        "بهترین بروکر فارکس برای ایرانیان"
+      ],
+      "status": "planned"
+    },
+    {
+      "route": "/comparisons/alpari-vs-roboforex",
+      "type": "comparisons",
+      "cluster": "comparisons",
+      "intent": "commercial",
+      "primaryKeyword": "مقایسه آلپاری و روبوفارکس",
+      "secondaryKeywords": [
+        "آلپاری یا RoboForex",
+        "جایگزین روبوفارکس برای ایرانیان"
+      ],
+      "excludes": [
+        "مقایسه بروکر آلپاری با سایر بروکرها",
+        "بهترین بروکر فارکس برای ایرانیان"
+      ],
+      "status": "planned"
+    },
+    {
+      "route": "/tools/spread-commission-calculator",
+      "type": "tools",
+      "cluster": "costs",
+      "intent": "tool",
+      "primaryKeyword": "ماشین‌حساب اسپرد و کمیسیون آلپاری",
+      "secondaryKeywords": [
+        "محاسبه هزینه معامله در آلپاری",
+        "محاسبه‌گر اسپرد طلا آلپاری",
+        "محاسبه آنلاین کمیسیون آلپاری"
+      ],
+      "excludes": [
+        "اسپرد و کمیسیون آلپاری",
+        "اسپرد طلا در آلپاری",
+        "کمیسیون Pro ECN آلپاری"
+      ],
+      "status": "planned"
+    },
+    {
+      "route": "/tools/account-selector",
+      "type": "tools",
+      "cluster": "accounts",
+      "intent": "tool",
+      "primaryKeyword": "ابزار انتخاب بهترین حساب آلپاری",
+      "secondaryKeywords": [
+        "تست انتخاب حساب آلپاری",
+        "کدام حساب آلپاری مناسب من است"
+      ],
+      "excludes": [
+        "انواع حساب آلپاری",
+        "مقایسه حساب استاندارد و ECN آلپاری"
+      ],
+      "status": "planned"
+    },
+    {
+      "route": "/tools/pip-margin-calculator",
+      "type": "tools",
+      "cluster": "costs",
+      "intent": "tool",
+      "primaryKeyword": "ماشین‌حساب پیپ و مارجین آلپاری",
+      "secondaryKeywords": [
+        "محاسبه ارزش پیپ آلپاری",
+        "محاسبه لات و مارجین آلپاری",
+        "ماشین‌حساب لوریج آلپاری"
+      ],
+      "excludes": [
+        "لوریج آلپاری"
+      ],
+      "status": "planned"
+    },
+    {
+      "route": "/tools/cashback-estimator",
+      "type": "tools",
+      "cluster": "cashback",
+      "intent": "tool",
+      "primaryKeyword": "محاسبه‌گر کش‌بک آلپاری",
+      "secondaryKeywords": [
+        "محاسبه ریبیت ماهانه آلپاری",
+        "تخمین بازگشت اسپرد آلپاری"
+      ],
+      "excludes": [
+        "کش‌بک و ریبیت آلپاری",
+        "کد معرف آلپاری"
+      ],
+      "status": "planned"
+    },
+    {
+      "route": "/about",
+      "type": "trust",
+      "cluster": "site-wide",
+      "intent": "informational",
+      "primaryKeyword": "درباره راهنمای مستقل آلپاری",
+      "secondaryKeywords": [
+        "درباره ما",
+        "هویت مستقل وب‌سایت"
+      ],
+      "excludes": [
+        "بروکر آلپاری",
+        "اعتبار و رگوله آلپاری"
+      ],
+      "status": "live"
+    },
+    {
+      "route": "/editorial-policy",
+      "type": "trust",
+      "cluster": "site-wide",
+      "intent": "informational",
+      "primaryKeyword": "خط‌مشی تحریریه و راستی‌آزمایی",
+      "secondaryKeywords": [
+        "روش بررسی داده‌های آلپاری",
+        "سیاست اصلاح خطا و هوش مصنوعی"
+      ],
+      "excludes": [
+        "بروکر آلپاری",
+        "اعتبار و رگوله آلپاری"
+      ],
+      "status": "live"
+    },
+    {
+      "route": "/affiliate-disclosure",
+      "type": "trust",
+      "cluster": "site-wide",
+      "intent": "informational",
+      "primaryKeyword": "شفافیت مالی و همکاری در فروش",
+      "secondaryKeywords": [
+        "افشای لینک‌های همکاری در فروش",
+        "هشدار ریسک معاملات فارکس"
+      ],
+      "excludes": [
+        "کش‌بک و ریبیت آلپاری",
+        "کد معرف آلپاری"
+      ],
+      "status": "live"
+    },
+    {
+      "route": "/contact",
+      "type": "trust",
+      "cluster": "site-wide",
+      "intent": "informational",
+      "primaryKeyword": "تماس با ما و گزارش خطا",
+      "secondaryKeywords": [
+        "گزارش خطای مشخصات آلپاری",
+        "ارتباط با تحریریه سایت"
+      ],
+      "excludes": [
+        "پشتیبانی فارسی آلپاری"
+      ],
+      "status": "live"
+    }
+  ]
+}

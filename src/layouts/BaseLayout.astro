@@ -7,6 +7,7 @@ import type {
   BreadcrumbItem,
   FaqSchemaItem,
   HowToSchemaInput,
+  PageSchemaType,
   SoftwareAppSchemaInput,
 } from '../components/JsonLd.astro';
 import { SITE, normalizeCanonicalUrl } from '../data/site';
@@ -22,6 +23,7 @@ export interface Props {
   ogImageAlt?: string;
   pubDate?: Date | string;
   updatedDate?: Date | string;
+  pageType?: PageSchemaType;
   breadcrumbs?: BreadcrumbItem[];
   article?: ArticleSchemaInput;
   faqs?: FaqSchemaItem[];
@@ -40,6 +42,7 @@ const {
   ogImageAlt = SITE.defaultOg.imageAlt,
   pubDate,
   updatedDate,
+  pageType,
   breadcrumbs,
   article,
   faqs,
@@ -70,6 +73,8 @@ const currentYear = new Date().getUTCFullYear();
       !noindex && (
         <JsonLd
           canonical={canonicalUrl}
+          pageType={pageType}
+          pageName={title}
           breadcrumbs={breadcrumbs}
           article={article}
           faqs={faqs}
@@ -101,6 +106,17 @@ const currentYear = new Date().getUTCFullYear();
     </main>
 
     <footer>
+      <nav aria-label="لینک‌های اعتماد و شفافیت">
+        <ul>
+          {
+            SITE.trustNav.map((item) => (
+              <li>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
       <p>{SITE.disclaimer}</p>
       <p>© {currentYear} {SITE.shortName} — منبع مستقل آموزشی و تحلیلی</p>
     </footer>

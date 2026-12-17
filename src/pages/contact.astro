@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+
+const title = 'تماس با تحریریه و گزارش خطای اطلاعاتی';
+const description =
+  'راه‌های ارتباط با تیم تحریریه «راهنمای مستقل بروکر آلپاری» برای گزارش خطای اسپرد، تغییر شرایط حساب‌ها یا لینک‌های خراب (غیرمرتبط با پشتیبانی آلپاری).';
+const breadcrumbs = [
+  { name: 'صفحه اصلی', item: '/' },
+  { name: 'تماس با ما و گزارش خطا', item: '/contact' },
+];
+const isContactConfigured = SITE.contact.status !== 'TODO_CONFIGURE';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  pageType="ContactPage"
+  breadcrumbs={breadcrumbs}
+>
+  <article>
+    <nav aria-label="مسیر صفحه">
+      <ol>
+        <li><a href="/">صفحه اصلی</a></li>
+        <li aria-current="page">تماس با ما و گزارش خطا</li>
+      </ol>
+    </nav>
+
+    <header>
+      <h1>تماس با ما و گزارش خطای اطلاعاتی</h1>
+      <p>
+        این صفحه صرفاً برای ارتباط با <strong>{SITE.editorialDeskName}</strong> جهت گزارش خطاهای
+        اطلاعاتی، تغییرات جدید در شرایط کارگزاری یا مشکلات فنی این وب‌سایت است.
+      </p>
+    </header>
+
+    <aside aria-label="هشدار عدم ارتباط با پشتیبانی کارگزاری">
+      <h2>توجه مهم: این صفحه پشتیبانی رسمی بروکر آلپاری نیست</h2>
+      <p>
+        «{SITE.name}» یک مرجع مستقل آموزشی است و هیچ دسترسی به کابین شخصی، مدارک احراز هویت، واریز و
+        برداشت یا حساب معاملاتی شما در آلپاری ندارد. لطفاً هرگز رمز عبور، کد تأیید دومرحله‌ای، مدارک
+        هویتی یا رسیدهای بانکی خود را برای این وب‌سایت ارسال نکنید. برای پیگیری امور حساب معاملاتی،
+        تنها از طریق پشتیبانی رسمی در وب‌سایت اصلی کارگزاری اقدام کنید.
+      </p>
+    </aside>
+
+    <section id="report-error" aria-labelledby="report-error-heading">
+      <h2 id="report-error-heading">نحوه گزارش خطای اطلاعاتی یا تغییر شرایط حساب‌ها</h2>
+      <p>
+        اگر در جداول حساب‌ها، نرخ کمیسیون، حداقل واریز، روش‌های انتقال وجه یا لینک منابع رسمی مغایرتی
+        مشاهده کردید، لطفاً موارد زیر را در پیام خود ذکر کنید تا سریع‌تر بررسی و اصلاح شود:
+      </p>
+      <ul>
+        <li>نشانی دقیق صفحه در این وب‌سایت (URL)</li>
+        <li>مورد دارای مغایرت (مثلاً عدد اسپرد، کمیسیون، وضعیت حساب یا لینک خراب)</li>
+        <li>نشانی صفحه رسمی کارگزاری یا رجیستری عمومی که تغییر جدید در آن ثبت شده است</li>
+      </ul>
+      <p>
+        فرآیند بررسی و ثبت تاریخ راستی‌آزمایی جدید مطابق با{' '}
+        <a href="/editorial-policy#corrections">سیاست اصلاح خطاها در خط‌مشی تحریریه</a> انجام می‌شود.
+      </p>
+    </section>
+
+    <section aria-labelledby="editorial-channel-heading">
+      <h2 id="editorial-channel-heading">نشانی ارتباطی تحریریه</h2>
+      {
+        isContactConfigured ? (
+          <p>
+            ایمیل اختصاصی تحریریه:{' '}
+            <a href={`mailto:${SITE.contact.email}`}>{SITE.contact.email}</a>
+          </p>
+        ) : (
+          <div>
+            <p>
+              نشانی ایمیل برنامه‌ریزی‌شده تحریریه: <code>{SITE.contact.email}</code>
+            </p>
+            <p>
+              وضعیت راه‌اندازی صندوق ایمیل: <strong>{SITE.contact.status}</strong> — این نشانی پیش از
+              انتشار عمومی فاز دوم فعال‌سازی و متصل خواهد شد.
+            </p>
+          </div>
+        )
+      }
+    </section>
+  </article>
+</BaseLayout>

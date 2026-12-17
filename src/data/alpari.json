@@ -4,7 +4,96 @@
     "brokerNameFa": "آلپاری",
     "lastVerified": "2026-12-17",
     "verificationStatus": "TODO_VERIFY",
-    "notes": "Single Source of Truth for Alpari account specifications. Replace TODO_VERIFY values only after direct verification against live broker contract specifications."
+    "notes": "Single Source of Truth for Alpari account specifications, regulatory provenance, and official changelog. Replace TODO_VERIFY values only after direct verification against primary registries and live broker contract specifications.",
+    "methodology": {
+      "verificationModel": "official-sources-only",
+      "liveAccountTesting": false,
+      "conflictResolutionRule": "Tier 1 (Public Registries) > Tier 2 (Alpari EN Legal/Specs) > Tier 3 (Alpari FA Site) > Tier 4 (Verified Official Channels)"
+    }
+  },
+  "sources": {
+    "misa-register": {
+      "tier": "regulatory-registry",
+      "titleFa": "فهرست عمومی شرکت‌های کارگزاری مجاز رگولاتور MISA (موالی، کوموروس)",
+      "url": "https://mwaliregistrar.net/list_of_entities/authorised_brokerage_companies.html",
+      "language": "en",
+      "status": "TODO_VERIFY",
+      "lastChecked": "2026-12-17"
+    },
+    "fincomm-withdrawal": {
+      "tier": "regulatory-registry",
+      "titleFa": "اطلاعیه رسمی فایننشال کامیشن درباره لغو عضویت آلپاری (فوریه ۲۰۲۴)",
+      "url": "https://financialcommission.org/2024/02/06/financial-commission-announces-alpari-and-fxtm-membership-withdrawn/",
+      "language": "en",
+      "status": "verified",
+      "lastChecked": "2026-12-17"
+    },
+    "alpari-en-accounts": {
+      "tier": "official-legal-en",
+      "titleFa": "صفحه رسمی مقایسه حساب‌های معاملاتی وب‌سایت انگلیسی آلپاری",
+      "url": "https://alpari.com/en/trading-accounts/",
+      "language": "en",
+      "status": "verified",
+      "lastChecked": "2026-12-17"
+    },
+    "alpari-en-contract-specs": {
+      "tier": "official-legal-en",
+      "titleFa": "جدول مشخصات قراردادها (Contract Specifications) وب‌سایت انگلیسی آلپاری",
+      "url": "https://alpari.com/en/trading-terms/fees/contract-specifications/",
+      "language": "en",
+      "status": "verified",
+      "lastChecked": "2026-12-17"
+    },
+    "alpari-en-client-agreement": {
+      "tier": "official-legal-en",
+      "titleFa": "توافق‌نامه رسمی مشتریان (Client Agreement) وب‌سایت انگلیسی آلپاری",
+      "url": "https://alpari.com/en/documents/client-agreement/",
+      "language": "en",
+      "status": "verified",
+      "lastChecked": "2026-12-17"
+    },
+    "alpari-en-risk-disclosure": {
+      "tier": "official-legal-en",
+      "titleFa": "بیانیه رسمی افشای ریسک (Risk Disclosure) وب‌سایت انگلیسی آلپاری",
+      "url": "https://alpari.com/en/documents/risk-disclosure/",
+      "language": "en",
+      "status": "verified",
+      "lastChecked": "2026-12-17"
+    },
+    "alpari-fa-accounts": {
+      "tier": "official-site-fa",
+      "titleFa": "صفحه رسمی حساب‌های معاملاتی وب‌سایت فارسی آلپاری",
+      "url": "https://alpari.com/fa/trading-accounts/",
+      "language": "fa",
+      "status": "verified",
+      "lastChecked": "2026-12-17"
+    },
+    "alpari-tg-official": {
+      "tier": "official-channel",
+      "titleFa": "کانال رسمی تلگرام فارسی آلپاری (نیازمند تأیید مستقیم از فوتر alpari.com/fa)",
+      "url": "TODO_VERIFY",
+      "language": "fa",
+      "status": "TODO_VERIFY",
+      "lastChecked": "2026-12-17"
+    }
+  },
+  "regulation": {
+    "operatingEntity": "Parlance Trading Ltd",
+    "incorporationNumber": "HY00423015",
+    "regulator": "Mwali International Services Authority (MISA)",
+    "licenseNumber": "T2023236",
+    "jurisdictionTier": "offshore-non-tier1",
+    "registryEntityDiscrepancy": {
+      "status": "TODO_VERIFY",
+      "noteFa": "در فهرست عمومی MISA مجوز T2023236 به نام Alpari (Comoros) Ltd ثبت شده اما در فوتر و افشای ریسک وب‌سایت انگلیسی آلپاری نام Parlance Trading Ltd درج شده است؛ نیازمند بررسی مستقیم وضعیت به‌روز رجیستری است."
+    },
+    "financialCommission": {
+      "status": "withdrawn",
+      "effectiveDate": "2024-02-06",
+      "compensationFundActive": false,
+      "sourceRef": "fincomm-withdrawal",
+      "noteFa": "بر اساس اطلاعیه رسمی فایننشال کامیشن در تاریخ ۶ فوریه ۲۰۲۴، عضویت آلپاری لغو شده و پوشش جبران خسارت ۲۰ هزار یورویی دیگر برقرار نیست."
+    }
   },
   "accounts": [
     {
@@ -14,11 +103,16 @@
       "status": "active",
       "minDepositUsd": "TODO_VERIFY",
       "spreadFrom": "TODO_VERIFY",
+      "spreadBasis": "published-minimum-floating",
       "commission": "TODO_VERIFY",
       "maxLeverage": "TODO_VERIFY",
+      "marginCall": "TODO_VERIFY",
+      "stopOut": "TODO_VERIFY",
       "platforms": ["MT4"],
       "islamicAvailable": "TODO_VERIFY",
+      "rewardsEligible": "TODO_VERIFY",
       "affiliateSlug": "standard",
+      "sourceRefs": ["alpari-en-accounts", "alpari-en-contract-specs", "alpari-fa-accounts"],
       "notesFa": "حساب پایه برای شروع معامله در پلتفرم MT4؛ مقادیر دقیق اسپرد و حداقل واریز نیازمند راستی‌آزمایی است."
     },
     {
@@ -28,11 +122,16 @@
       "status": "active",
       "minDepositUsd": "TODO_VERIFY",
       "spreadFrom": "TODO_VERIFY",
+      "spreadBasis": "published-minimum-floating",
       "commission": "TODO_VERIFY",
       "maxLeverage": "TODO_VERIFY",
+      "marginCall": "TODO_VERIFY",
+      "stopOut": "TODO_VERIFY",
       "platforms": ["MT5"],
       "islamicAvailable": "TODO_VERIFY",
+      "rewardsEligible": "TODO_VERIFY",
       "affiliateSlug": "standard",
+      "sourceRefs": ["alpari-en-accounts", "alpari-en-contract-specs", "alpari-fa-accounts"],
       "notesFa": "نسخه MT5 حساب استاندارد؛ مقادیر دقیق اسپرد و شرایط معامله نیازمند راستی‌آزمایی است."
     },
     {
@@ -42,11 +141,16 @@
       "status": "active",
       "minDepositUsd": "TODO_VERIFY",
       "spreadFrom": "TODO_VERIFY",
+      "spreadBasis": "published-minimum-floating",
       "commission": "TODO_VERIFY",
       "maxLeverage": "TODO_VERIFY",
+      "marginCall": "TODO_VERIFY",
+      "stopOut": "TODO_VERIFY",
       "platforms": ["MT4"],
       "islamicAvailable": "TODO_VERIFY",
+      "rewardsEligible": "TODO_VERIFY",
       "affiliateSlug": "ecn",
+      "sourceRefs": ["alpari-en-accounts", "alpari-en-contract-specs", "alpari-fa-accounts"],
       "notesFa": "حساب با اجرای بازار و اسپرد شناور پایین‌تر برای معاملات فعال؛ مقادیر اسپرد و کمیسیون نیازمند راستی‌آزمایی است."
     },
     {
@@ -56,12 +160,39 @@
       "status": "active",
       "minDepositUsd": "TODO_VERIFY",
       "spreadFrom": "TODO_VERIFY",
+      "spreadBasis": "published-minimum-floating",
       "commission": "TODO_VERIFY",
       "maxLeverage": "TODO_VERIFY",
+      "marginCall": "TODO_VERIFY",
+      "stopOut": "TODO_VERIFY",
       "platforms": ["MT4", "MT5"],
       "islamicAvailable": "TODO_VERIFY",
+      "rewardsEligible": "TODO_VERIFY",
       "affiliateSlug": "pro-ecn",
+      "sourceRefs": ["alpari-en-accounts", "alpari-en-contract-specs", "alpari-fa-accounts"],
       "notesFa": "حساب حرفه‌ای ECN با دسترسی در هر دو پلتفرم MT4 و MT5؛ حداقل واریز و کمیسیون نیازمند راستی‌آزمایی است."
+    },
+    {
+      "id": "micro-mt4",
+      "name": "Micro MT4",
+      "nameFa": "میکرو MT4 (حساب سنتی)",
+      "status": "active",
+      "minDepositUsd": "TODO_VERIFY",
+      "spreadFrom": "TODO_VERIFY",
+      "spreadBasis": "published-minimum-floating",
+      "commission": "TODO_VERIFY",
+      "maxLeverage": "TODO_VERIFY",
+      "marginCall": "TODO_VERIFY",
+      "stopOut": "TODO_VERIFY",
+      "platforms": ["MT4"],
+      "islamicAvailable": "TODO_VERIFY",
+      "rewardsEligible": "TODO_VERIFY",
+      "affiliateSlug": "signup",
+      "sourceRefs": ["alpari-en-accounts", "alpari-en-contract-specs", "alpari-fa-accounts"],
+      "notesFa": "حساب سنتی (مبتنی بر سنت) برای شروع معامله با سرمایه کمتر در پلتفرم MT4؛ مقادیر دقیق حداقل واریز، اسپرد و لوریج نیازمند راستی‌آزمایی مستقیم است.",
+      "discrepancyNotesFa": [
+        "در صفحه رسمی انگلیسی حساب‌های آلپاری، جدول مقایسه حداقل اسپرد حساب Micro را ۱.۲ پیپ و کارت معرفی آن را ۱.۵ پیپ درج کرده است؛ مقدار دقیق پیش از نهایی‌سازی از Contract Specifications راستی‌آزمایی می‌شود."
+      ]
     },
     {
       "id": "nano-mt4",
@@ -70,12 +201,40 @@
       "status": "discontinued",
       "minDepositUsd": "N/A (Discontinued)",
       "spreadFrom": "N/A (Discontinued)",
+      "spreadBasis": "N/A",
       "commission": "N/A (Discontinued)",
       "maxLeverage": "N/A (Discontinued)",
+      "marginCall": "N/A (Discontinued)",
+      "stopOut": "N/A (Discontinued)",
       "platforms": ["MT4"],
       "islamicAvailable": false,
+      "rewardsEligible": false,
       "affiliateSlug": "signup",
+      "sourceRefs": ["alpari-en-accounts", "alpari-fa-accounts"],
       "notesFa": "حساب قدیمی Nano MT4 دیگر برای افتتاح حساب جدید عرضه نمی‌شود و متوقف شده است."
+    }
+  ],
+  "changelog": [
+    {
+      "id": "fincomm-withdrawal",
+      "date": "2024-02-06",
+      "category": "regulation",
+      "summaryFa": "لغو رسمی عضویت بروکر آلپاری در فایننشال کامیشن (The Financial Commission) و پایان پوشش صندوق جبران خسارت ۲۰ هزار یورویی.",
+      "sourceRef": "fincomm-withdrawal"
+    },
+    {
+      "id": "nano-mt4-discontinued",
+      "date": "TODO_VERIFY",
+      "category": "accounts",
+      "summaryFa": "توقف ارائه حساب قدیمی Nano MT4 برای افتتاح حساب جدید؛ تاریخ دقیق اعلام رسمی نیازمند راستی‌آزمایی از آرشیو مستندات آلپاری است.",
+      "sourceRef": "alpari-en-accounts"
+    },
+    {
+      "id": "micro-mt4-active",
+      "date": "TODO_VERIFY",
+      "category": "accounts",
+      "summaryFa": "عرضه حساب سنتی Micro MT4 در فهرست حساب‌های فعال وب‌سایت رسمی آلپاری؛ تاریخ دقیق عرضه و مشخصات عددی نهایی نیازمند راستی‌آزمایی مستقیم است.",
+      "sourceRef": "alpari-en-accounts"
     }
   ]
 }
