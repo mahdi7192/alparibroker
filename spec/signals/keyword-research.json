@@ -1,11 +1,1723 @@
 {
   "meta": {
-    "version": "1.0.0",
-    "status": "unverified-seed",
-    "lastUpdated": null,
-    "notes": "Stores real SERP-validated keyword research, competitor gaps, difficulty, priority scores, and newly discovered candidates outside src/data/keyword-map.json."
+    "version": "1.1.0",
+    "status": "serp-validated",
+    "lastUpdated": "2026-12-18",
+    "auditedQueriesCount": 45,
+    "notes": "Live Dec 18, 2026 Persian Google SERP validation across all 42 blueprint routes, Top-12 competitor forensic audit, 12 phase-3 candidates, and 4 out-of-scope policy rejections."
   },
-  "validatedRoutes": [],
-  "candidates": [],
-  "competitorDomains": []
+  "scoringModel": {
+    "formula": "round((commercialValue * serpDemand * infoGainPotential * clusterCompletion) / verificationBlockerRisk, 2)",
+    "scale": "1 to 5 integer per factor",
+    "factors": {
+      "commercialValue": "1=utility/low conversion, 5=high pre-signup / deposit / account-selection intent",
+      "serpDemand": "1=low/niche search volume, 5=core high-volume head or pillar query in Persian SERP",
+      "infoGainPotential": "1=commodity SERP, 5=severe competitor errors or missing interactive tools",
+      "clusterCompletion": "1=isolated spoke, 5=foundational hub/pillar or critical internal-link bridge",
+      "verificationBlockerRisk": "1=fully verified or static trust, 5=high dependence on unverified/volatile specs (higher reduces score)"
+    }
+  },
+  "validatedRoutes": [
+    {
+      "route": "/",
+      "cluster": "site-wide",
+      "type": "hub",
+      "intent": "commercial",
+      "status": "live",
+      "primaryKeyword": "بروکر آلپاری",
+      "serpDifficulty": "very-high",
+      "serpFeatures": [
+        "official-alpari",
+        "google-play-app",
+        "wikipedia-fa",
+        "mega-directory-reviews"
+      ],
+      "topCompetitorUrls": [
+        "https://iranbroker.net/broker/alpari/",
+        "https://iranalpari.com/",
+        "https://alpariforex.org/fa/"
+      ],
+      "scores": {
+        "commercialValue": 5,
+        "serpDemand": 5,
+        "infoGainPotential": 5,
+        "clusterCompletion": 5,
+        "verificationBlockerRisk": 2
+      },
+      "priorityScore": 312.5,
+      "recommendedWave": "live",
+      "infoGainAngleFa": "خلاصه شفاف وضعیت رگوله، لغو فایننشال کامیشن (۲۰۲۴)، جدول حساب‌ها از SSOT و ناوبری مستقیم به ماشین‌حساب‌های بدون جاوااسکریپت."
+    },
+    {
+      "route": "/guides/alpari-accounts",
+      "cluster": "accounts",
+      "type": "guides",
+      "intent": "commercial",
+      "status": "planned",
+      "primaryKeyword": "انواع حساب آلپاری",
+      "serpDifficulty": "high",
+      "serpFeatures": [
+        "long-form-guides",
+        "comparison-tables",
+        "faq-rich-results",
+        "official-alpari"
+      ],
+      "topCompetitorUrls": [
+        "https://iranbroker.net/alpari-accounts/",
+        "https://parsiforex.com/alpari-account-types/",
+        "https://khanesarmaye.com/alpari-accounts/",
+        "https://soodup.com/broker/alpari/types-accounts"
+      ],
+      "scores": {
+        "commercialValue": 5,
+        "serpDemand": 5,
+        "infoGainPotential": 5,
+        "clusterCompletion": 5,
+        "verificationBlockerRisk": 2
+      },
+      "priorityScore": 312.5,
+      "recommendedWave": "wave1",
+      "infoGainAngleFa": "شکار خطای رقبایی که هنوز Nano را فعال یا حساب سنتی را غایب می‌دانند، تفکیک Micro فعال از Nano و حسابرسی تناقض اسپردهای EN/FA."
+    },
+    {
+      "route": "/guides/alpari-regulation-credibility",
+      "cluster": "signup-deposit",
+      "type": "guides",
+      "intent": "informational",
+      "status": "planned",
+      "primaryKeyword": "اعتبار و رگوله آلپاری",
+      "serpDifficulty": "high",
+      "serpFeatures": [
+        "aggregator-trust-scores",
+        "video-youtube",
+        "video-aparat",
+        "user-reviews"
+      ],
+      "topCompetitorUrls": [
+        "https://iranbroker.net/broker/alpari/",
+        "https://iranrebate.com/broker/alpari/",
+        "https://chortkee.com/brokers/alpari/",
+        "https://nazarkade.com/%D8%A8%D8%B1%D9%88%DA%A9%D8%B1-%D8%A2%D9%84%D9%BE%D8%A7%D8%B1%DB%8C-%DA%86%D9%82%D8%AF%D8%B1-%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D8%B9%D8%AA%D9%85%D8%A7%D8%AF-%D8%A7%D8%B3%D8%AA%D8%9F-%D8%A8%D8%B1%D8%B1"
+      ],
+      "scores": {
+        "commercialValue": 5,
+        "serpDemand": 5,
+        "infoGainPotential": 5,
+        "clusterCompletion": 5,
+        "verificationBlockerRisk": 2
+      },
+      "priorityScore": 312.5,
+      "recommendedWave": "wave1",
+      "infoGainAngleFa": "اثبات لغو عضویت Financial Commission در ۶ فوریه ۲۰۲۴ (در برابر ادعای دروغ بیمه سپرده رقبا)، استعلام MISA و تبیین جدایی از Exinity به Parlance Trading Ltd."
+    },
+    {
+      "route": "/guides/alpari-gold-xauusd-spread",
+      "cluster": "costs",
+      "type": "guides",
+      "intent": "commercial",
+      "status": "planned",
+      "primaryKeyword": "اسپرد طلا در آلپاری",
+      "serpDifficulty": "medium",
+      "serpFeatures": [
+        "broker-spec-tables",
+        "gold-platforms-overlap",
+        "official-metals-page"
+      ],
+      "topCompetitorUrls": [
+        "https://tradingfinder.net/brokers/alpari/gold-symbol/",
+        "https://tradersho.com/blog/alpari-spread/",
+        "https://iranbroker.net/gold-symbol-in-alpari/",
+        "https://alpariforexfa.org/fa/markets/metals/"
+      ],
+      "scores": {
+        "commercialValue": 5,
+        "serpDemand": 5,
+        "infoGainPotential": 5,
+        "clusterCompletion": 4,
+        "verificationBlockerRisk": 2
+      },
+      "priorityScore": 250,
+      "recommendedWave": "wave1",
+      "infoGainAngleFa": "اصلاح خطاهای فاحش رقبای صفحه اول (کمیسیون معکوس TradingFinder و جدول خالی TraderSho)، محاسبه دقیق کمیسیون فلزات ($18/M) و اثر افزایش ۲۰٪ کش‌بک طلا."
+    },
+    {
+      "route": "/tools/spread-commission-calculator",
+      "cluster": "costs",
+      "type": "tools",
+      "intent": "tool",
+      "status": "planned",
+      "primaryKeyword": "ماشین‌حساب اسپرد و کمیسیون آلپاری",
+      "serpDifficulty": "medium",
+      "serpFeatures": [
+        "generic-calculators",
+        "text-only-guides",
+        "video-aparat"
+      ],
+      "topCompetitorUrls": [
+        "https://iranbroker.net/calculator/",
+        "https://fxnx.com/fa/tools/spread-cost-calculator-forex-broker-comparison",
+        "https://parsiforex.com/alpari-spread/",
+        "https://fxmaxi.com/alpari-calculator/"
+      ],
+      "scores": {
+        "commercialValue": 5,
+        "serpDemand": 4,
+        "infoGainPotential": 5,
+        "clusterCompletion": 5,
+        "verificationBlockerRisk": 2
+      },
+      "priorityScore": 250,
+      "recommendedWave": "wave1",
+      "infoGainAngleFa": "تنها ماشین‌حساب اختصاصی هزینه کل آلپاری (اسپرد + کمیسیون متغیر هر دارایی در Pro ECN در برابر Standard و ECN) با جاوااسکریپت حداقلی."
+    },
+    {
+      "route": "/guides/alpari-spreads-commissions",
+      "cluster": "costs",
+      "type": "guides",
+      "intent": "commercial",
+      "status": "planned",
+      "primaryKeyword": "اسپرد و کمیسیون آلپاری",
+      "serpDifficulty": "high",
+      "serpFeatures": [
+        "official-fees-page",
+        "comparison-tables",
+        "video-aparat"
+      ],
+      "topCompetitorUrls": [
+        "https://alpariforexfa.org/fa/trading-terms/fees/",
+        "https://tradersho.com/blog/alpari-spread/",
+        "https://iranrebate.com/broker/alpari/spread-and-commission/",
+        "https://khanesarmaye.com/alpari-spread/"
+      ],
+      "scores": {
+        "commercialValue": 5,
+        "serpDemand": 5,
+        "infoGainPotential": 5,
+        "clusterCompletion": 5,
+        "verificationBlockerRisk": 3
+      },
+      "priorityScore": 208.33,
+      "recommendedWave": "wave1",
+      "infoGainAngleFa": "حل تناقض اعداد تبلیغاتی صفحه اصلی در برابر Contract Specifications و ارائه جدول هزینه یک لات تمام دسته‌های دارایی."
+    },
+    {
+      "route": "/guides/alpari-deposit-withdrawal",
+      "cluster": "signup-deposit",
+      "type": "guides",
+      "intent": "transactional",
+      "status": "planned",
+      "primaryKeyword": "واریز و برداشت آلپاری",
+      "serpDifficulty": "high",
+      "serpFeatures": [
+        "official-deposit-page",
+        "step-by-step-guides",
+        "video-aparat",
+        "payment-intermediaries"
+      ],
+      "topCompetitorUrls": [
+        "https://alpariforexfa.org/fa/trading-terms/deposit-withdrawals/",
+        "https://khanesarmaye.com/alpari-deposit-and-withdrawal/",
+        "https://iranbroker.net/deposit-to-alpari/",
+        "https://iranrebate.com/broker/alpari/deposit-withdrawal-training/"
+      ],
+      "scores": {
+        "commercialValue": 5,
+        "serpDemand": 5,
+        "infoGainPotential": 4,
+        "clusterCompletion": 5,
+        "verificationBlockerRisk": 3
+      },
+      "priorityScore": 166.67,
+      "recommendedWave": "wave1",
+      "infoGainAngleFa": "ادغام جدول حداقل واریز همه حساب‌ها، حذف روش‌های منسوخ مثل وب‌مانی، و هشدار مستقیم ریسک واریز از صرافی ایرانی."
+    },
+    {
+      "route": "/guides/alpari-registration",
+      "cluster": "signup-deposit",
+      "type": "guides",
+      "intent": "transactional",
+      "status": "planned",
+      "primaryKeyword": "ثبت‌نام در آلپاری",
+      "serpDifficulty": "very-high",
+      "serpFeatures": [
+        "official-signup",
+        "video-aparat",
+        "advertorial-tgju",
+        "mega-directories"
+      ],
+      "topCompetitorUrls": [
+        "https://iranbroker.net/broker/alpari/",
+        "https://iranalpari.com/registration/",
+        "https://alpariforexfa.org/fa/help/trading-accounts/managing-trading-account/creating-a-live-trading-account/",
+        "https://trade.alpari.com/signup"
+      ],
+      "scores": {
+        "commercialValue": 5,
+        "serpDemand": 5,
+        "infoGainPotential": 4,
+        "clusterCompletion": 4,
+        "verificationBlockerRisk": 3
+      },
+      "priorityScore": 133.33,
+      "recommendedWave": "wave1",
+      "infoGainAngleFa": "آموزش منطبق بر کابین جدید ۲۰۲۵–۲۰۲۶ (جایگزینی راهنماهای قدیمی MyAlpari) و تاکید بر کد امنیتی ۵ رقمی برداشت و تطابق نام با KYC."
+    },
+    {
+      "route": "/guides/alpari-net-melli-access",
+      "cluster": "access-platforms",
+      "type": "guides",
+      "intent": "informational",
+      "status": "planned",
+      "primaryKeyword": "آدرس جدید و ورود به آلپاری با نت‌ملی",
+      "serpDifficulty": "medium",
+      "serpFeatures": [
+        "news-updates",
+        "anti-phishing-guides",
+        "video-aparat"
+      ],
+      "topCompetitorUrls": [
+        "https://iranrebate.com/broker/alpari/signup-trade-with-national-internet/",
+        "https://iranbroker.net/news/easy-access-to-alpari-no-filters/",
+        "https://parsiforex.com/alpari-official-website/",
+        "https://soodup.com/broker/alpari/alpari-training/disconnected-alpari"
+      ],
+      "scores": {
+        "commercialValue": 4,
+        "serpDemand": 5,
+        "infoGainPotential": 5,
+        "clusterCompletion": 4,
+        "verificationBlockerRisk": 3
+      },
+      "priorityScore": 133.33,
+      "recommendedWave": "wave1",
+      "infoGainAngleFa": "چک‌لیست تشخیص دامنه رسمی از فیشینگ (تطبیق گواهی SSL و Parlance Trading Ltd) و تفکیک دسترسی سایت از سرورهای اتصال متاتریدر."
+    },
+    {
+      "route": "/comparisons/standard-vs-ecn",
+      "cluster": "comparisons",
+      "type": "comparisons",
+      "intent": "commercial",
+      "status": "planned",
+      "primaryKeyword": "مقایسه حساب استاندارد و ECN آلپاری",
+      "serpDifficulty": "medium",
+      "serpFeatures": [
+        "comparison-tables",
+        "video-aparat",
+        "generic-ecn-explainers"
+      ],
+      "topCompetitorUrls": [
+        "https://fxmaxi.com/alpari-ecn-standard-compare/",
+        "https://bourse90.com/ecn-std-alpari/",
+        "https://iranrebate.com/article/difference-ecn-and-standard/",
+        "https://alpariforex.org/fa/help/trading-accounts/account-types-and-conditions/what-is-the-difference-between-standard-ecn-and-pro-ecn-accounts/"
+      ],
+      "scores": {
+        "commercialValue": 5,
+        "serpDemand": 4,
+        "infoGainPotential": 5,
+        "clusterCompletion": 4,
+        "verificationBlockerRisk": 3
+      },
+      "priorityScore": 133.33,
+      "recommendedWave": "wave1",
+      "infoGainAngleFa": "رفع خطای رایج رقبایی که می‌گویند ECN کمیسیون دارد، و تحلیل اثر تفاوت استاپ‌اوت ۲۰٪ در برابر ۵۰٪ بر مدیریت سرمایه."
+    },
+    {
+      "route": "/tools/account-selector",
+      "cluster": "accounts",
+      "type": "tools",
+      "intent": "tool",
+      "status": "planned",
+      "primaryKeyword": "ابزار انتخاب بهترین حساب آلپاری",
+      "serpDifficulty": "low",
+      "serpFeatures": [
+        "text-guides-only",
+        "no-interactive-selector"
+      ],
+      "topCompetitorUrls": [
+        "https://parsiforex.com/alpari-account-types/",
+        "https://soodup.com/broker/alpari/types-accounts",
+        "https://khanesarmaye.com/alpari-accounts/"
+      ],
+      "scores": {
+        "commercialValue": 5,
+        "serpDemand": 3,
+        "infoGainPotential": 5,
+        "clusterCompletion": 5,
+        "verificationBlockerRisk": 3
+      },
+      "priorityScore": 125,
+      "recommendedWave": "wave2",
+      "infoGainAngleFa": "ویزارد تصمیم‌گیری بر اساس سرمایه ($30/$100/$300/$500)، پلتفرم MT4/MT5، معامله سهام CFD و حجم ترید؛ رقیب تعاملی مستقیم ندارد."
+    },
+    {
+      "route": "/comparisons/ecn-vs-pro-ecn",
+      "cluster": "comparisons",
+      "type": "comparisons",
+      "intent": "commercial",
+      "status": "planned",
+      "primaryKeyword": "تفاوت حساب ECN و Pro ECN آلپاری",
+      "serpDifficulty": "medium",
+      "serpFeatures": [
+        "official-help-article",
+        "comparison-tables"
+      ],
+      "topCompetitorUrls": [
+        "https://alpariforex.org/fa/help/trading-accounts/account-types-and-conditions/what-is-the-difference-between-standard-ecn-and-pro-ecn-accounts/",
+        "https://safebroker.org/blog/alpari-pro-ecn",
+        "https://iranrebate.com/academy/learn-forex/what-is-ecn-account/",
+        "https://parsiforex.com/alpari-account-types/"
+      ],
+      "scores": {
+        "commercialValue": 5,
+        "serpDemand": 4,
+        "infoGainPotential": 4,
+        "clusterCompletion": 4,
+        "verificationBlockerRisk": 3
+      },
+      "priorityScore": 106.67,
+      "recommendedWave": "wave2",
+      "infoGainAngleFa": "فرمول سر‌به‌سر عددی بین اسپرد صفر + کمیسیون رفت‌وبرگشت در Pro ECN در برابر ECN بدون کمیسیون برای جفت‌ارزها و طلا."
+    },
+    {
+      "route": "/guides/alpari-micro-account",
+      "cluster": "accounts",
+      "type": "guides",
+      "intent": "commercial",
+      "status": "planned",
+      "primaryKeyword": "حساب میکرو آلپاری",
+      "serpDifficulty": "medium",
+      "serpFeatures": [
+        "official-micro-page",
+        "news-relaunch",
+        "video-youtube"
+      ],
+      "topCompetitorUrls": [
+        "https://alpariforexfa.org/fa/trading-accounts/micro/",
+        "https://iranbroker.net/news/micro-account-return-alpari-new-features/",
+        "https://soodup.com/broker/cent-account"
+      ],
+      "scores": {
+        "commercialValue": 4,
+        "serpDemand": 4,
+        "infoGainPotential": 5,
+        "clusterCompletion": 4,
+        "verificationBlockerRisk": 3
+      },
+      "priorityScore": 106.67,
+      "recommendedWave": "wave2",
+      "infoGainAngleFa": "رفع سردرگمی حساب سنتی پس از حذف Nano و تشریح دقیق موجودی سنتی، اسپرد ۱.۲ در برابر ۱.۵ پیپ و نبود امتیاز Rewards."
+    },
+    {
+      "route": "/guides/alpari-pro-ecn-account",
+      "cluster": "accounts",
+      "type": "guides",
+      "intent": "commercial",
+      "status": "planned",
+      "primaryKeyword": "حساب Pro ECN آلپاری",
+      "serpDifficulty": "medium",
+      "serpFeatures": [
+        "official-help-article",
+        "commission-tables",
+        "video-aparat"
+      ],
+      "topCompetitorUrls": [
+        "https://alpariforexfa.org/fa/help/trading-accounts/account-types-and-conditions/pro-ecn-account-overview/",
+        "https://safebroker.org/blog/alpari-pro-ecn",
+        "https://parsiforex.com/alpari-account-types/"
+      ],
+      "scores": {
+        "commercialValue": 5,
+        "serpDemand": 4,
+        "infoGainPotential": 4,
+        "clusterCompletion": 4,
+        "verificationBlockerRisk": 3
+      },
+      "priorityScore": 106.67,
+      "recommendedWave": "wave2",
+      "infoGainAngleFa": "ماتریس کامل کمیسیون تمام ۸ کلاس دارایی Pro ECN و توضیح دسترسی اختصاصی به CFD سهام و ETF فقط روی MT5."
+    },
+    {
+      "route": "/guides/alpari-ecn-account",
+      "cluster": "accounts",
+      "type": "guides",
+      "intent": "commercial",
+      "status": "planned",
+      "primaryKeyword": "حساب ECN آلپاری",
+      "serpDifficulty": "medium",
+      "serpFeatures": [
+        "account-guides",
+        "spec-tables"
+      ],
+      "topCompetitorUrls": [
+        "https://safebroker.org/blog/ecn-alpari",
+        "https://soodup.com/broker/alpari/accounts-terms/ecn-account",
+        "https://iranrebate.com/academy/learn-forex/what-is-ecn-account/"
+      ],
+      "scores": {
+        "commercialValue": 5,
+        "serpDemand": 4,
+        "infoGainPotential": 4,
+        "clusterCompletion": 4,
+        "verificationBlockerRisk": 3
+      },
+      "priorityScore": 106.67,
+      "recommendedWave": "wave2",
+      "infoGainAngleFa": "روشن‌سازی مدل منحصربه‌فرد ECN بدون کمیسیون آلپاری (رفع خطای رقبا)، محدودیت به پلتفرم MT4 و ریسک استاپ‌اوت ۵۰٪."
+    },
+    {
+      "route": "/guides/alpari-standard-account",
+      "cluster": "accounts",
+      "type": "guides",
+      "intent": "commercial",
+      "status": "planned",
+      "primaryKeyword": "حساب استاندارد آلپاری",
+      "serpDifficulty": "medium",
+      "serpFeatures": [
+        "account-guides",
+        "mt4-mt5-comparison"
+      ],
+      "topCompetitorUrls": [
+        "https://tradingfinder.net/brokers/alpari/standard-account/",
+        "https://bourse90.com/ecn-std-alpari/",
+        "https://parsiforex.com/alpari-account-types/"
+      ],
+      "scores": {
+        "commercialValue": 4,
+        "serpDemand": 4,
+        "infoGainPotential": 4,
+        "clusterCompletion": 4,
+        "verificationBlockerRisk": 3
+      },
+      "priorityScore": 85.33,
+      "recommendedWave": "wave2",
+      "infoGainAngleFa": "اصلاح عدد قدیمی حداقل واریز ۵۰ دلاری MT4 به ۱۰۰ دلار و مقایسه عملی Standard MT4 و MT5 همراه با امتیاز Rewards."
+    },
+    {
+      "route": "/guides/alpari-nano-account",
+      "cluster": "accounts",
+      "type": "guides",
+      "intent": "informational",
+      "status": "planned",
+      "primaryKeyword": "حساب نانو آلپاری",
+      "serpDifficulty": "low",
+      "serpFeatures": [
+        "discontinuation-news",
+        "outdated-guides"
+      ],
+      "topCompetitorUrls": [
+        "https://brokerino.net/alpari-nano-account/",
+        "https://soodup.com/broker/alpari/accounts-terms/nano-account",
+        "https://iranbroker.net/news/alpari-nano-accounts-will-be-closed/"
+      ],
+      "scores": {
+        "commercialValue": 3,
+        "serpDemand": 4,
+        "infoGainPotential": 5,
+        "clusterCompletion": 4,
+        "verificationBlockerRisk": 3
+      },
+      "priorityScore": 80,
+      "recommendedWave": "wave2",
+      "infoGainAngleFa": "تایید توقف قطعی Nano MT4 در اوایل ۲۰۲۴ و هدایت جست‌وجوهای قدیمی تریدرهای کم‌سرمایه به Micro MT4 فعال."
+    },
+    {
+      "route": "/guides/alpari-usdt-deposit",
+      "cluster": "signup-deposit",
+      "type": "guides",
+      "intent": "transactional",
+      "status": "planned",
+      "primaryKeyword": "شارژ حساب آلپاری با تتر",
+      "serpDifficulty": "medium",
+      "serpFeatures": [
+        "step-by-step-guides",
+        "crypto-exchange-tutorials",
+        "video-aparat"
+      ],
+      "topCompetitorUrls": [
+        "https://iranbroker.net/complete-tutorial-on-charging-alpari-account/",
+        "https://tradingfinder.net/brokers/alpari/tether-erc20-deposit/",
+        "https://iranbroker.net/news/important-alpari-notice-on-crypto-deposits/"
+      ],
+      "scores": {
+        "commercialValue": 5,
+        "serpDemand": 4,
+        "infoGainPotential": 4,
+        "clusterCompletion": 3,
+        "verificationBlockerRisk": 3
+      },
+      "priorityScore": 80,
+      "recommendedWave": "wave2",
+      "infoGainAngleFa": "پروتکل امن انتقال USDT روی شبکه‌های پشتیبانی‌شده (TRC20/BEP20/TON/SOL...) همراه با هشدار رسمی جلوگیری از بلوکه‌شدن واریز از صرافی ایرانی."
+    },
+    {
+      "route": "/guides/alpari-topchange-rial",
+      "cluster": "signup-deposit",
+      "type": "guides",
+      "intent": "transactional",
+      "status": "planned",
+      "primaryKeyword": "واریز و برداشت ریالی آلپاری",
+      "serpDifficulty": "medium",
+      "serpFeatures": [
+        "step-by-step-guides",
+        "video-youtube",
+        "video-aparat"
+      ],
+      "topCompetitorUrls": [
+        "https://khanesarmaye.com/alpari-deposit-and-withdrawal/",
+        "https://iranrebate.com/broker/alpari/deposit-and-withdrawal-topchange/",
+        "https://kodambroker.com/broker/alpari/what-is-alpari-topchange/"
+      ],
+      "scores": {
+        "commercialValue": 5,
+        "serpDemand": 4,
+        "infoGainPotential": 4,
+        "clusterCompletion": 3,
+        "verificationBlockerRisk": 3
+      },
+      "priorityScore": 80,
+      "recommendedWave": "wave2",
+      "infoGainAngleFa": "پوشش کامل واریز/برداشت ریالی با TopChange، قانون تطابق نام، و تحلیل پایداری درگاه پس از اختلال‌های مه و ژوئن ۲۰۲۶."
+    },
+    {
+      "route": "/guides/alpari-kyc-verification",
+      "cluster": "signup-deposit",
+      "type": "guides",
+      "intent": "transactional",
+      "status": "planned",
+      "primaryKeyword": "احراز هویت آلپاری",
+      "serpDifficulty": "medium",
+      "serpFeatures": [
+        "step-by-step-guides",
+        "community-threads"
+      ],
+      "topCompetitorUrls": [
+        "https://iranbroker.net/authentication-training-at-alpari/",
+        "https://iranrebate.com/broker/alpari/kyc/",
+        "https://tradingfinder.net/brokers/alpari/verification/"
+      ],
+      "scores": {
+        "commercialValue": 4,
+        "serpDemand": 4,
+        "infoGainPotential": 4,
+        "clusterCompletion": 3,
+        "verificationBlockerRisk": 3
+      },
+      "priorityScore": 64,
+      "recommendedWave": "wave2",
+      "infoGainAngleFa": "راهنمای مدارک تاییدشده ایرانیان، فرآیند Sumsub و چک‌لیست عکسبرداری برای جلوگیری از رد خودکار مدرک."
+    },
+    {
+      "route": "/guides/alpari-metatrader-setup",
+      "cluster": "access-platforms",
+      "type": "guides",
+      "intent": "transactional",
+      "status": "planned",
+      "primaryKeyword": "اتصال آلپاری به متاتریدر",
+      "serpDifficulty": "medium",
+      "serpFeatures": [
+        "official-platform-page",
+        "step-by-step-guides",
+        "video-youtube"
+      ],
+      "topCompetitorUrls": [
+        "https://iranbroker.net/connecting-alpari-account-to-metatrader/",
+        "https://khanesarmaye.com/metatrader-4-on-alpari-broker/",
+        "https://alpariforexfa.org/fa/trading-platforms/mt5/",
+        "https://soodup.com/broker/alpari/metatrader4"
+      ],
+      "scores": {
+        "commercialValue": 4,
+        "serpDemand": 5,
+        "infoGainPotential": 4,
+        "clusterCompletion": 3,
+        "verificationBlockerRisk": 4
+      },
+      "priorityScore": 60,
+      "recommendedWave": "wave2",
+      "infoGainAngleFa": "ادغام دانلود رسمی، جدول سرورهای تاییدشده (و سرورهای Asia برای نت‌ملی) و عیب‌یابی خطای No Connection / Invalid Account در یک صفحه."
+    },
+    {
+      "route": "/guides/alpari-cashback-rebate",
+      "cluster": "cashback",
+      "type": "guides",
+      "intent": "commercial",
+      "status": "planned",
+      "primaryKeyword": "کش‌بک و ریبیت آلپاری",
+      "serpDifficulty": "high",
+      "serpFeatures": [
+        "ib-landing-pages",
+        "rebate-calculators"
+      ],
+      "topCompetitorUrls": [
+        "https://iranrebate.com/cashback/alpari/",
+        "https://parsiforex.com/alpari-rebate/",
+        "https://safebroker.org/blog/alpari-rebate",
+        "https://tradingfinder.net/brokers/alpari/rebate/"
+      ],
+      "scores": {
+        "commercialValue": 5,
+        "serpDemand": 4,
+        "infoGainPotential": 4,
+        "clusterCompletion": 3,
+        "verificationBlockerRisk": 4
+      },
+      "priorityScore": 60,
+      "recommendedWave": "wave2",
+      "infoGainAngleFa": "توضیح بی‌طرفانه تفاوت ریبیت IB با برنامه وفاداری مستقیم بروکر (رفع خلط رایج در سایت‌های رقیب) و تله‌های تغییر کد معرف."
+    },
+    {
+      "route": "/comparisons/alpari-vs-amarkets",
+      "cluster": "comparisons",
+      "type": "comparisons",
+      "intent": "commercial",
+      "status": "planned",
+      "primaryKeyword": "مقایسه آلپاری و آمارکتس",
+      "serpDifficulty": "high",
+      "serpFeatures": [
+        "comparison-tables",
+        "video-aparat",
+        "scorecards"
+      ],
+      "topCompetitorUrls": [
+        "https://iranbroker.net/alpari-vs-amarkets/",
+        "https://khanesarmaye.com/alpari-and-amarkets-broker-comparison/",
+        "https://kodambroker.com/blog/comparison-of-alpari-and-amarkts/",
+        "https://asanbroker.com/compare/alpari-vs-amarkets"
+      ],
+      "scores": {
+        "commercialValue": 5,
+        "serpDemand": 4,
+        "infoGainPotential": 4,
+        "clusterCompletion": 3,
+        "verificationBlockerRisk": 4
+      },
+      "priorityScore": 60,
+      "recommendedWave": "wave2",
+      "infoGainAngleFa": "مقایسه بدون تعصب مالی روی تفاوت کلیدی پوشش Financial Commission (فعال در آمارکتس در برابر لغو در آلپاری) و مقایسه هزینه واقعی طلا و EURUSD."
+    },
+    {
+      "route": "/guides/alpari-swap-free-account",
+      "cluster": "accounts",
+      "type": "guides",
+      "intent": "informational",
+      "status": "planned",
+      "primaryKeyword": "حساب اسلامی آلپاری",
+      "serpDifficulty": "medium",
+      "serpFeatures": [
+        "how-to-guides",
+        "exemption-tables"
+      ],
+      "topCompetitorUrls": [
+        "https://tradersho.com/blog/alpari-islamic-account/",
+        "https://parsiforex.com/alpari-islamic-account/",
+        "https://iranrebate.com/broker/alpari/islamic-account/",
+        "https://soodup.com/broker/alpari/accounts-terms/swapfree"
+      ],
+      "scores": {
+        "commercialValue": 4,
+        "serpDemand": 4,
+        "infoGainPotential": 4,
+        "clusterCompletion": 3,
+        "verificationBlockerRisk": 4
+      },
+      "priorityScore": 48,
+      "recommendedWave": "wave3",
+      "infoGainAngleFa": "تفکیک سطح Normal و Enhanced (از سطح Gold در Rewards) و جدول دقیق دوره معافیت و کارمزد روزانه پس از پایان مهلت بدون حاشیه‌های فقهی."
+    },
+    {
+      "route": "/guides/alpari-rewards-bonus",
+      "cluster": "cashback",
+      "type": "guides",
+      "intent": "informational",
+      "status": "planned",
+      "primaryKeyword": "برنامه وفاداری Alpari Rewards",
+      "serpDifficulty": "medium",
+      "serpFeatures": [
+        "official-rewards-page",
+        "nov-2026-news",
+        "loyalty-guides"
+      ],
+      "topCompetitorUrls": [
+        "https://alpariforexfa.org/fa/alpari-rewards/",
+        "https://tradersho.com/blog/alpari-loyalty/",
+        "https://iranbroker.net/news/alpari-reward-points-calculation-update/",
+        "https://iranbroker.net/news/alpari-gold-cashback-increase/"
+      ],
+      "scores": {
+        "commercialValue": 4,
+        "serpDemand": 4,
+        "infoGainPotential": 4,
+        "clusterCompletion": 3,
+        "verificationBlockerRisk": 4
+      },
+      "priorityScore": 48,
+      "recommendedWave": "wave3",
+      "infoGainAngleFa": "تحلیل فرمول جدید نوامبر ۲۰۲۶ بر پایه ارزش دلاری معاملات، ۷ سطح وفاداری، شمول/عدم شمول حساب Micro و بونوس واریز."
+    },
+    {
+      "route": "/tools/cashback-estimator",
+      "cluster": "cashback",
+      "type": "tools",
+      "intent": "tool",
+      "status": "planned",
+      "primaryKeyword": "محاسبه‌گر کش‌بک آلپاری",
+      "serpDifficulty": "low",
+      "serpFeatures": [
+        "generic-rebate-pages"
+      ],
+      "topCompetitorUrls": [
+        "https://iranrebate.com/cashback/alpari/",
+        "https://tradingfinder.net/brokers/alpari/rebate/",
+        "https://parsiforex.com/alpari-rebate/"
+      ],
+      "scores": {
+        "commercialValue": 4,
+        "serpDemand": 3,
+        "infoGainPotential": 4,
+        "clusterCompletion": 4,
+        "verificationBlockerRisk": 4
+      },
+      "priorityScore": 48,
+      "recommendedWave": "wave3",
+      "infoGainAngleFa": "تخمین‌گر شفاف بازگشت هزینه از هر دو مسیر (IB و Alpari Rewards) بر حسب حجم لات ماهانه بدون وعده تخفیف‌های غیرواقعی."
+    },
+    {
+      "route": "/comparisons/alpari-vs-litefinance",
+      "cluster": "comparisons",
+      "type": "comparisons",
+      "intent": "commercial",
+      "status": "planned",
+      "primaryKeyword": "مقایسه آلپاری و لایت فایننس",
+      "serpDifficulty": "high",
+      "serpFeatures": [
+        "comparison-tables",
+        "video-aparat"
+      ],
+      "topCompetitorUrls": [
+        "https://iranbroker.net/alpari-vs-litefinance/",
+        "https://irtrader.net/alpari-liteforex/",
+        "https://iranrebate.com/article/forex/alpari-vs-litefinance/",
+        "https://khanesarmaye.com/comparison-of-alpari-and-liteforex/"
+      ],
+      "scores": {
+        "commercialValue": 4,
+        "serpDemand": 4,
+        "infoGainPotential": 4,
+        "clusterCompletion": 3,
+        "verificationBlockerRisk": 4
+      },
+      "priorityScore": 48,
+      "recommendedWave": "wave3",
+      "infoGainAngleFa": "مقایسه متقارن روی حساب سنتی ($30 Micro در برابر Cent لایت‌فایننس)، ساختار کارمزد ECN و دسترسی ایرانیان."
+    },
+    {
+      "route": "/guides/alpari-cabinet-login",
+      "cluster": "access-platforms",
+      "type": "guides",
+      "intent": "transactional",
+      "status": "planned",
+      "primaryKeyword": "ورود به کابین شخصی آلپاری",
+      "serpDifficulty": "medium",
+      "serpFeatures": [
+        "step-by-step-guides",
+        "video-aparat",
+        "news-guides"
+      ],
+      "topCompetitorUrls": [
+        "https://parsiforex.com/alpari-personal-client-area/",
+        "https://iranbroker.net/alpari-cabin-number/",
+        "https://iranrebate.com/broker/alpari/personal-cabin-number/",
+        "https://iranalpari.com/login/"
+      ],
+      "scores": {
+        "commercialValue": 3,
+        "serpDemand": 5,
+        "infoGainPotential": 3,
+        "clusterCompletion": 3,
+        "verificationBlockerRisk": 3
+      },
+      "priorityScore": 45,
+      "recommendedWave": "wave3",
+      "infoGainAngleFa": "آموزش ورود با ایمیل در داشبورد جدید، تفکیک شماره کابین از شماره حساب متاتریدر و بازیابی رمز بدون تداخل با صفحه نت‌ملی."
+    },
+    {
+      "route": "/guides/alpari-leverage-stop-out",
+      "cluster": "accounts",
+      "type": "guides",
+      "intent": "informational",
+      "status": "planned",
+      "primaryKeyword": "لوریج آلپاری",
+      "serpDifficulty": "medium",
+      "serpFeatures": [
+        "official-help-page",
+        "margin-explainers"
+      ],
+      "topCompetitorUrls": [
+        "https://alpariforexfa.org/fa/trading-terms/leverage-margin/",
+        "https://tradersho.com/blog/alpari-stop-out/",
+        "https://safebroker.org/blog/alpari-call-margin",
+        "https://alpari.com/en/help/trading-accounts/account-types-and-conditions/What-is-stop-out-and-margin-call/"
+      ],
+      "scores": {
+        "commercialValue": 3,
+        "serpDemand": 4,
+        "infoGainPotential": 4,
+        "clusterCompletion": 3,
+        "verificationBlockerRisk": 4
+      },
+      "priorityScore": 36,
+      "recommendedWave": "wave3",
+      "infoGainAngleFa": "تبیین لوریج شناور بر اساس ارزش اسمی پوزیشن (Notional Value Tiers) و رفع تناقض لوریج `1:1000`، `1:3000` و `1:5000`."
+    },
+    {
+      "route": "/guides/alpari-referral-code",
+      "cluster": "cashback",
+      "type": "guides",
+      "intent": "informational",
+      "status": "planned",
+      "primaryKeyword": "کد معرف آلپاری",
+      "serpDifficulty": "medium",
+      "serpFeatures": [
+        "ib-tutorials",
+        "video-youtube"
+      ],
+      "topCompetitorUrls": [
+        "https://soodup.com/broker/alpari/alpari-training/referral-code",
+        "https://chartiran.com/alpari-identifier-code/",
+        "https://ifxhome.com/alpari-change-ib/",
+        "https://copytrade.biz/alpari-ib-referral-code/"
+      ],
+      "scores": {
+        "commercialValue": 4,
+        "serpDemand": 3,
+        "infoGainPotential": 4,
+        "clusterCompletion": 3,
+        "verificationBlockerRisk": 4
+      },
+      "priorityScore": 36,
+      "recommendedWave": "wave3",
+      "infoGainAngleFa": "بررسی بی‌طرفانه قواعد تغییر شریک/IB در ساختار جدید Parlance Trading Ltd بدون تبلیغ یک کد IB خاص."
+    },
+    {
+      "route": "/tools/pip-margin-calculator",
+      "cluster": "costs",
+      "type": "tools",
+      "intent": "tool",
+      "status": "planned",
+      "primaryKeyword": "ماشین‌حساب پیپ و مارجین آلپاری",
+      "serpDifficulty": "high",
+      "serpFeatures": [
+        "official-margin-page",
+        "generic-calculators",
+        "video-aparat"
+      ],
+      "topCompetitorUrls": [
+        "https://alpariforexfa.org/fa/trading-terms/leverage-margin/calculating-margin-requirements/",
+        "https://cheragh.com/forex-calculator",
+        "https://iranbroker.com/tools/leverage-calculator",
+        "https://iranrebate.com/forex-calculator/leverage/"
+      ],
+      "scores": {
+        "commercialValue": 3,
+        "serpDemand": 4,
+        "infoGainPotential": 4,
+        "clusterCompletion": 3,
+        "verificationBlockerRisk": 4
+      },
+      "priorityScore": 36,
+      "recommendedWave": "wave3",
+      "infoGainAngleFa": "محاسبه‌گر سریع ارزش پیپ، مارجین و نقطه استاپ‌اوت (۲۰٪ در برابر ۵۰٪) با لحاظ‌کردن پله‌های لوریج آلپاری."
+    },
+    {
+      "route": "/guides/alpari-persian-support",
+      "cluster": "access-platforms",
+      "type": "guides",
+      "intent": "informational",
+      "status": "planned",
+      "primaryKeyword": "پشتیبانی فارسی آلپاری",
+      "serpDifficulty": "medium",
+      "serpFeatures": [
+        "telegram-channel",
+        "ib-support-hijacks"
+      ],
+      "topCompetitorUrls": [
+        "https://t.me/s/alparipersiansupport",
+        "https://soodup.com/broker/alpari/support",
+        "https://copytrade.biz/alpari-forex-support/"
+      ],
+      "scores": {
+        "commercialValue": 3,
+        "serpDemand": 4,
+        "infoGainPotential": 3,
+        "clusterCompletion": 3,
+        "verificationBlockerRisk": 3
+      },
+      "priorityScore": 36,
+      "recommendedWave": "wave3",
+      "infoGainAngleFa": "مرزگذاری روشن بین پشتیبانی رسمی تاییدشده در `alpari.com/fa/` و تلگرام IBهای واسط برای جلوگیری از کلاهبرداری."
+    },
+    {
+      "route": "/guides/alpari-demo-account",
+      "cluster": "accounts",
+      "type": "guides",
+      "intent": "transactional",
+      "status": "planned",
+      "primaryKeyword": "حساب دمو آلپاری",
+      "serpDifficulty": "high",
+      "serpFeatures": [
+        "official-demo-page",
+        "video-youtube",
+        "video-aparat"
+      ],
+      "topCompetitorUrls": [
+        "https://alpariforexfa.org/fa/help/trading-accounts/managing-trading-account/creating-a-practice-trading-account/",
+        "https://alpariforex.org/fa/trading-accounts/demo-account/",
+        "https://soodup.com/broker/alpari/accounts-terms/demo-account",
+        "https://iranbroker.net/how-to-open-a-demo-account-on-alpari/"
+      ],
+      "scores": {
+        "commercialValue": 3,
+        "serpDemand": 4,
+        "infoGainPotential": 3,
+        "clusterCompletion": 3,
+        "verificationBlockerRisk": 4
+      },
+      "priorityScore": 27,
+      "recommendedWave": "wave3",
+      "infoGainAngleFa": "تایید قوانین انقضای واقعی حساب دمو و روش تست تفاوت اسپرد ECN در برابر Standard پیش از واریز پول واقعی."
+    },
+    {
+      "route": "/guides/alpari-swap-overnight-fees",
+      "cluster": "costs",
+      "type": "guides",
+      "intent": "informational",
+      "status": "planned",
+      "primaryKeyword": "سواپ آلپاری",
+      "serpDifficulty": "medium",
+      "serpFeatures": [
+        "official-swap-docs",
+        "educational-articles"
+      ],
+      "topCompetitorUrls": [
+        "https://alpariforexfa.org/fa/help/markets-and-trading/trading-education/what-is-swap-and-how-is-it-calculated/",
+        "https://alpariforexfa.org/fa/help/markets-and-trading/trading-education/what-is-swap/",
+        "https://fxnx.com/fa/blog/%D8%B3%D9%88%D8%A7%D9%BE-%D8%B3%D9%87-%D8%A8%D8%B1%D8%A7%D8%A8%D8%B1-%DA%86%D9%87%D8%A7%D8%B1%D8%B4%D9%86%D8%A8%D9%87-%DA%86%D8%B1%D8%A7-%DB%8C%DA%A9-%D8%B4%D8%A8-%D9%87%D8%B2%DB%8C%D9%86%D9%87-%D8%B3%D9%87-%D8%B1%D9%88%D8%B2-%D8%B3%D9%88%D8%A7%D9%BE-%D8%AF%D8%A7%D8%B1%D8%AF"
+      ],
+      "scores": {
+        "commercialValue": 3,
+        "serpDemand": 3,
+        "infoGainPotential": 3,
+        "clusterCompletion": 3,
+        "verificationBlockerRisk": 3
+      },
+      "priorityScore": 27,
+      "recommendedWave": "wave3",
+      "infoGainAngleFa": "تشریح فرمول رسمی محاسبه سواپ فارکس، طلا و کریپتو از مستندات آلپاری و زمان‌بندی رول‌اور سه‌برابر چهارشنبه به وقت ایران."
+    },
+    {
+      "route": "/comparisons/alpari-vs-roboforex",
+      "cluster": "comparisons",
+      "type": "comparisons",
+      "intent": "commercial",
+      "status": "planned",
+      "primaryKeyword": "مقایسه آلپاری و روبوفارکس",
+      "serpDifficulty": "low",
+      "serpFeatures": [
+        "outdated-articles",
+        "exit-notices"
+      ],
+      "topCompetitorUrls": [
+        "https://fxmaxi.com/alpari-vs-roboforex/",
+        "https://iranbroker.net/broker/roboforex/",
+        "https://www.boursenews.ir/fa/news/255987/%D8%A2%D9%84%D9%BE%D8%A7%D8%B1%DB%8C-%DB%8C%D8%A7-%D8%B1%D9%88%D8%A8%D9%88%D9%81%D8%A7%D8%B1%DA%A9%D8%B3-%D8%A8%D9%87%D8%AA%D8%B1%DB%8C%D9%86-%D8%A8%D8%B1%D9%88%DA%A9%D8%B1-%D9%81%D8%A7%D8%B1%DA%A9%D8%B3-%DA%A9%D8%AF%D8%A7%D9%85-%D8%A7%D8%B3%D8%AA"
+      ],
+      "scores": {
+        "commercialValue": 3,
+        "serpDemand": 2,
+        "infoGainPotential": 4,
+        "clusterCompletion": 3,
+        "verificationBlockerRisk": 3
+      },
+      "priorityScore": 24,
+      "recommendedWave": "wave3",
+      "infoGainAngleFa": "تغییر موضع استراتژیک به «جایگزین روبوفارکس برای ایرانیان» با تصریح صادقانه به توقف خدمات روبوفارکس به ایران از ۱۴۰۱."
+    },
+    {
+      "route": "/guides",
+      "cluster": "site-wide",
+      "type": "hub",
+      "intent": "informational",
+      "status": "planned",
+      "primaryKeyword": "راهنمای بروکر آلپاری",
+      "serpDifficulty": "medium",
+      "serpFeatures": [
+        "directory-hubs"
+      ],
+      "topCompetitorUrls": [
+        "https://iranalpari.com/",
+        "https://iranbroker.net/broker/alpari/"
+      ],
+      "scores": {
+        "commercialValue": 3,
+        "serpDemand": 3,
+        "infoGainPotential": 2,
+        "clusterCompletion": 4,
+        "verificationBlockerRisk": 3
+      },
+      "priorityScore": 24,
+      "recommendedWave": "wave3",
+      "infoGainAngleFa": "دایرکتوری ساختاریافته بر پایه ۶ کلاستر موضوعی برای توزیع اعتبار لینک داخلی پس از انتشار اسپوک‌های موج ۱ و ۲."
+    },
+    {
+      "route": "/comparisons",
+      "cluster": "comparisons",
+      "type": "hub",
+      "intent": "commercial",
+      "status": "planned",
+      "primaryKeyword": "مقایسه بروکر آلپاری با سایر بروکرها",
+      "serpDifficulty": "medium",
+      "serpFeatures": [
+        "comparison-matrices"
+      ],
+      "topCompetitorUrls": [
+        "https://iranbroker.net/alpari-vs-amarkets/",
+        "https://parsiforex.com/comparison-forex-brokers/"
+      ],
+      "scores": {
+        "commercialValue": 4,
+        "serpDemand": 3,
+        "infoGainPotential": 2,
+        "clusterCompletion": 4,
+        "verificationBlockerRisk": 4
+      },
+      "priorityScore": 24,
+      "recommendedWave": "wave3",
+      "infoGainAngleFa": "ماتریس یکپارچه دوئل حساب‌ها و رقبا با تمرکز اختصاصی آلپاری‌محور بدون ورود به لیست‌های اسپم «بهترین بروکر»."
+    },
+    {
+      "route": "/tools",
+      "cluster": "site-wide",
+      "type": "hub",
+      "intent": "tool",
+      "status": "planned",
+      "primaryKeyword": "ابزارها و ماشین‌حساب‌های آلپاری",
+      "serpDifficulty": "medium",
+      "serpFeatures": [
+        "tool-directories"
+      ],
+      "topCompetitorUrls": [
+        "https://iranbroker.net/calculator/",
+        "https://cheragh.com/forex-calculator"
+      ],
+      "scores": {
+        "commercialValue": 4,
+        "serpDemand": 2,
+        "infoGainPotential": 3,
+        "clusterCompletion": 4,
+        "verificationBlockerRisk": 4
+      },
+      "priorityScore": 24,
+      "recommendedWave": "wave3",
+      "infoGainAngleFa": "صفحه جامع معرفی ۴ ماشین‌حساب اختصاصی آلپاری پس از آماده شدن ابزارهای موج ۱ تا ۳."
+    },
+    {
+      "route": "/about",
+      "cluster": "site-wide",
+      "type": "trust",
+      "intent": "informational",
+      "status": "live",
+      "primaryKeyword": "درباره راهنمای مستقل آلپاری",
+      "serpDifficulty": "low",
+      "serpFeatures": [
+        "ymyl-trust-page"
+      ],
+      "topCompetitorUrls": [
+        "https://iranalpari.com/",
+        "https://parsiforex.com/comparison-forex-brokers/"
+      ],
+      "scores": {
+        "commercialValue": 3,
+        "serpDemand": 1,
+        "infoGainPotential": 4,
+        "clusterCompletion": 4,
+        "verificationBlockerRisk": 1
+      },
+      "priorityScore": 48,
+      "recommendedWave": "live",
+      "infoGainAngleFa": "شفاف‌سازی ماموریت آموزشی مستقل و عدم وابستگی به بروکر آلپاری یا برندهای بیرونی در ساختار YMYL."
+    },
+    {
+      "route": "/editorial-policy",
+      "cluster": "site-wide",
+      "type": "trust",
+      "intent": "informational",
+      "status": "live",
+      "primaryKeyword": "خط‌مشی تحریریه و راستی‌آزمایی",
+      "serpDifficulty": "low",
+      "serpFeatures": [
+        "ymyl-trust-page"
+      ],
+      "topCompetitorUrls": [
+        "https://iranrebate.com/broker/alpari/",
+        "https://tradingfinder.net/brokers/alpari/gold-symbol/"
+      ],
+      "scores": {
+        "commercialValue": 4,
+        "serpDemand": 1,
+        "infoGainPotential": 5,
+        "clusterCompletion": 4,
+        "verificationBlockerRisk": 1
+      },
+      "priorityScore": 80,
+      "recommendedWave": "live",
+      "infoGainAngleFa": "مستندسازی سلسله‌مراتب ۶سطحی منابع رسمی، مدل official-sources-only و شفافیت نقش هوش مصنوعی."
+    },
+    {
+      "route": "/affiliate-disclosure",
+      "cluster": "site-wide",
+      "type": "trust",
+      "intent": "informational",
+      "status": "live",
+      "primaryKeyword": "شفافیت مالی و همکاری در فروش",
+      "serpDifficulty": "low",
+      "serpFeatures": [
+        "ymyl-trust-page"
+      ],
+      "topCompetitorUrls": [
+        "https://iranalpari.com/",
+        "https://parsiforex.com/alpari-account-types/"
+      ],
+      "scores": {
+        "commercialValue": 4,
+        "serpDemand": 1,
+        "infoGainPotential": 4,
+        "clusterCompletion": 4,
+        "verificationBlockerRisk": 1
+      },
+      "priorityScore": 64,
+      "recommendedWave": "live",
+      "infoGainAngleFa": "افشای کامل ساختار `/go/*`، نبود هزینه اضافه برای معامله‌گر و هشدار ریسک اهرم."
+    },
+    {
+      "route": "/contact",
+      "cluster": "site-wide",
+      "type": "trust",
+      "intent": "informational",
+      "status": "live",
+      "primaryKeyword": "تماس با ما و گزارش خطا",
+      "serpDifficulty": "low",
+      "serpFeatures": [
+        "ymyl-trust-page"
+      ],
+      "topCompetitorUrls": [
+        "https://soodup.com/broker/alpari/support",
+        "https://t.me/s/alparipersiansupport"
+      ],
+      "scores": {
+        "commercialValue": 3,
+        "serpDemand": 1,
+        "infoGainPotential": 3,
+        "clusterCompletion": 4,
+        "verificationBlockerRisk": 1
+      },
+      "priorityScore": 36,
+      "recommendedWave": "live",
+      "infoGainAngleFa": "مسیر گزارش خطای عددی تحریریه (#report-error) با مرزبندی شفاف از پشتیبانی رسمی بروکر."
+    }
+  ],
+  "candidates": [
+    {
+      "suggestedRoute": "/guides/alpari-mobile-app",
+      "cluster": "access-platforms",
+      "type": "guides",
+      "intent": "transactional",
+      "primaryKeyword": "اپلیکیشن آلپاری",
+      "secondaryKeywords": [
+        "دانلود برنامه Alpari",
+        "تفاوت اپلیکیشن آلپاری و متاتریدر",
+        "وضعیت Alpari Invest"
+      ],
+      "serpDifficulty": "medium",
+      "targetPhase": "phase-3",
+      "verificationGate": "تایید لینک رسمی اپلیکیشن جدید Com.Exinity.Alpari از alpari.com",
+      "evidenceUrls": [
+        "https://play.google.com/store/apps/details?id=com.exinity.alpari&hl=fa",
+        "https://alpari.com/en/trading-platforms/trading-app/",
+        "https://iranrebate.com/broker/alpari/application-download/"
+      ],
+      "rationaleFa": "نتیجه اول گوگل برای «بروکر آلپاری» اپلیکیشن Google Play است و کاربران درباره تفاوت اپلیکیشن جدید با برنامه قدیمی Alpari Invest سردرگم‌اند."
+    },
+    {
+      "suggestedRoute": "/guides/alpari-trading-hours",
+      "cluster": "costs",
+      "type": "guides",
+      "intent": "informational",
+      "primaryKeyword": "ساعت کاری بروکر آلپاری",
+      "secondaryKeywords": [
+        "ساعت بروکر آلپاری به وقت ایران",
+        "ساعت سرور آلپاری و تغییر تابستانی",
+        "تعطیلات بازار آلپاری"
+      ],
+      "serpDifficulty": "low-medium",
+      "targetPhase": "phase-3",
+      "verificationGate": "تطبیق با صفحه رسمی Trading Schedule و تایم‌زون سرور MT4/MT5",
+      "evidenceUrls": [
+        "https://alpariforexfa.org/fa/trading-schedule/",
+        "https://parsiforex.com/alpari-trading-hours/",
+        "https://khanesarmaye.com/alpari-broker-watch/"
+      ],
+      "rationaleFa": "پس از حذف تغییر ساعت رسمی ایران، تبدیل ساعت سرور آلپاری به ساعت تهران و ساعت کسر سواپ کوئری دائمی و پرتقاضا است."
+    },
+    {
+      "suggestedRoute": "/guides/alpari-indices-us30-nas100",
+      "cluster": "costs",
+      "type": "guides",
+      "intent": "commercial",
+      "primaryKeyword": "نماد داوجونز و نزدک در آلپاری",
+      "secondaryKeywords": [
+        "نماد US30 در آلپاری",
+        "نماد NAS100 در آلپاری",
+        "اسپرد و کمیسیون شاخص‌ها در آلپاری"
+      ],
+      "serpDifficulty": "low-medium",
+      "targetPhase": "phase-3",
+      "verificationGate": "تایید اندازه قرارداد و کمیسیون $25/M شاخص‌ها از Contract Specifications",
+      "evidenceUrls": [
+        "https://iranbroker.net/dow-jones-symbol-at-alpari-broker/",
+        "https://iranbroker.net/nasdaq-symbol-on-alpari/",
+        "https://soodup.com/broker/alpari/dowjones"
+      ],
+      "rationaleFa": "در کنار طلا، تریدرهای ایرانی بیشترین تقاضا را برای نام دقیق نماد داوجونز (US30 vs WSt30_m) و نزدک دارند."
+    },
+    {
+      "suggestedRoute": "/guides/alpari-delete-account",
+      "cluster": "signup-deposit",
+      "type": "guides",
+      "intent": "informational",
+      "primaryKeyword": "حذف حساب آلپاری",
+      "secondaryKeywords": [
+        "بستن اکانت آلپاری",
+        "حذف کابین شخصی آلپاری",
+        "غیرفعال شدن خودکار حساب آلپاری"
+      ],
+      "serpDifficulty": "low-medium",
+      "targetPhase": "phase-3",
+      "verificationGate": "تایید قانون ۶ ماه عدم فعالیت و ایمیل درخواست حذف از Client Agreement",
+      "evidenceUrls": [
+        "https://kodambroker.com/broker/alpari/deleting-alpari-account/",
+        "https://iranrebate.com/broker/alpari/delete-account/",
+        "https://cheragh.com/learn/delete-alpari-account"
+      ],
+      "rationaleFa": "بسیاری از کاربران به‌دلیل فراموشی کد معرف یا تغییر حساب می‌خواهند اکانت قبلی را ببندند؛ راهنمای دقیق حذف ریل، دمو و بایگانی مفید است."
+    },
+    {
+      "suggestedRoute": "/guides/alpari-tradingview",
+      "cluster": "access-platforms",
+      "type": "guides",
+      "intent": "informational",
+      "primaryKeyword": "اتصال آلپاری به تریدینگ ویو",
+      "secondaryKeywords": [
+        "بروکر آلپاری در تریدینگ ویو",
+        "چارت‌های TradingView در آلپاری"
+      ],
+      "serpDifficulty": "low",
+      "targetPhase": "phase-3",
+      "verificationGate": "تایید وضعیت فعلی اتصال مستقیم ترید از داخل TradingView در مقایسه با Advanced Charts",
+      "evidenceUrls": [
+        "https://alpariforexfa.org/fa/tradingview/",
+        "https://soodup.com/broker/alpari/alpari-in-tradingview",
+        "https://kodambroker.com/broker/alpari/connecting-alpari-to-tradingview/"
+      ],
+      "rationaleFa": "رقبا این کوئری را با وعده‌های گمراه‌کننده اشغال کرده‌اند، در حالی که آلپاری صرفاً چارت مبتنی بر TradingView دارد نه اتصال مستقیم اجرا."
+    },
+    {
+      "suggestedRoute": "/guides/alpari-pamm-status",
+      "cluster": "accounts",
+      "type": "guides",
+      "intent": "informational",
+      "primaryKeyword": "حساب پم آلپاری",
+      "secondaryKeywords": [
+        "وضعیت PAMM آلپاری",
+        "کپی ترید آلپاری",
+        "ریسک حساب PAMM آلپاری"
+      ],
+      "serpDifficulty": "medium",
+      "targetPhase": "phase-3",
+      "verificationGate": "TODO_VERIFY قطعی فعال بودن یا غیرفعال بودن سرویس PAMM در Parlance Trading Ltd",
+      "evidenceUrls": [
+        "https://tradersho.com/blog/alpari-pamm/",
+        "https://iranrebate.com/broker/alpari/opening-pamm-account/",
+        "https://brokerino.net/alpari-copy-trading/"
+      ],
+      "rationaleFa": "تناقض بین منابع («غیرفعال» در ایران‌بروکر در برابر «فعال» در تریدرشور/ایران‌ریبیت)؛ انتشار فقط با تمرکز فنی و ریسک بدون معرفی مدیر حساب."
+    },
+    {
+      "suggestedRoute": "/guides/alpari-prop-voltfunded",
+      "cluster": "accounts",
+      "type": "guides",
+      "intent": "commercial",
+      "primaryKeyword": "پراپ آلپاری ولت فاندد",
+      "secondaryKeywords": [
+        "آیا آلپاری پراپ دارد",
+        "بررسی VoltFunded برای ایرانیان"
+      ],
+      "serpDifficulty": "medium",
+      "targetPhase": "phase-3",
+      "verificationGate": "TODO_VERIFY رابطه حقوقی VoltFunded با Parlance Trading Ltd و لیست کشورهای ممنوعه",
+      "evidenceUrls": [
+        "https://iranbroker.net/prop/voltfunded/",
+        "https://tradersho.com/blog/alpari-prop-trading/",
+        "https://soodup.com/broker/alpari/alpari-prop-trading"
+      ],
+      "rationaleFa": "ترند نوظهور ۲۰۲۵–۲۰۲۶؛ کاربران مرتب می‌پرسند آیا آلپاری پراپ دارد و آیا ولت فاندد به ایرانیان سرویس می‌دهد."
+    },
+    {
+      "suggestedRoute": "/comparisons/alpari-vs-wm-markets",
+      "cluster": "comparisons",
+      "type": "comparisons",
+      "intent": "commercial",
+      "primaryKeyword": "مقایسه آلپاری و دبلیو ام مارکتس",
+      "secondaryKeywords": [
+        "مقایسه آلپاری و ویندزور",
+        "آلپاری یا WM Markets"
+      ],
+      "serpDifficulty": "medium",
+      "targetPhase": "phase-3",
+      "verificationGate": "بررسی رسمی شرایط و رگوله MISA در WM Markets Ltd پیش از نگارش",
+      "evidenceUrls": [
+        "https://iranbroker.net/comparison-alpari-and-wmmarkets/",
+        "https://irtrader.net/alpari-wmmarkets/",
+        "https://safebroker.org/blog/alpari-vs-wmmarkets"
+      ],
+      "rationaleFa": "قبلاً در نقشه فاز ۳ پیش‌بینی شده و با تغییر نام ویندزور به WM Markets تقاضای ثابتی دارد."
+    },
+    {
+      "suggestedRoute": "/comparisons/alpari-vs-errante",
+      "cluster": "comparisons",
+      "type": "comparisons",
+      "intent": "commercial",
+      "primaryKeyword": "مقایسه آلپاری و ارانته",
+      "secondaryKeywords": [
+        "آلپاری یا ارانته",
+        "اسپرد آلپاری و Errante"
+      ],
+      "serpDifficulty": "medium",
+      "targetPhase": "phase-3",
+      "verificationGate": "بررسی رسمی شرایط حساب‌های Errante برای کاربران ایرانی",
+      "evidenceUrls": [
+        "https://iranbroker.net/alpari-vs-errante/",
+        "https://iranrebate.com/article/forex/alpari-vs-errante/",
+        "https://irtrader.net/alpari-errante/"
+      ],
+      "rationaleFa": "قبلاً در نقشه فاز ۳ پیش‌بینی شده و رقیب مستقیم آلپاری در اسپرد طلا و واریز ریالی است."
+    },
+    {
+      "suggestedRoute": "/comparisons/alpari-vs-xchief",
+      "cluster": "comparisons",
+      "type": "comparisons",
+      "intent": "commercial",
+      "primaryKeyword": "مقایسه آلپاری و ایکس چیف",
+      "secondaryKeywords": [
+        "آلپاری یا XChief",
+        "حساب سنتی آلپاری و ایکس چیف"
+      ],
+      "serpDifficulty": "low-medium",
+      "targetPhase": "phase-3",
+      "verificationGate": "بررسی رسمی شرایط حساب Cent و Direct بروکر xChief",
+      "evidenceUrls": [
+        "https://chortkee.com/alpari-vs-xchief/",
+        "https://hashtsad.com/comparison-alpari-xchief-amarkets/",
+        "https://parsiforex.com/comparison-forex-brokers/"
+      ],
+      "rationaleFa": "در رتبه‌بندی‌های جدید ۱۴۰۵ (مانند پارسی فارکس)، ایکس چیف به‌عنوان رقیب اصلی آلپاری در واریز کم و حساب سنت معرفی می‌شود."
+    },
+    {
+      "suggestedRoute": "/comparisons/alpari-vs-trendo",
+      "cluster": "comparisons",
+      "type": "comparisons",
+      "intent": "commercial",
+      "primaryKeyword": "مقایسه آلپاری و ترندو",
+      "secondaryKeywords": [
+        "آلپاری یا Trendo",
+        "تفاوت اسپرد ترندو و آلپاری"
+      ],
+      "serpDifficulty": "low",
+      "targetPhase": "phase-3",
+      "verificationGate": "بررسی رسمی رگوله FSC موریس و ساختار پلتفرم اختصاصی Trendo",
+      "evidenceUrls": [
+        "https://sanjeshbroker.com/blog/trendo-alpari-eplanet-comparison",
+        "https://chortkee.com/brokers/trendo/",
+        "https://asanbroker.com/compare/alpari-vs-trendo"
+      ],
+      "rationaleFa": "تقاضای روبه‌رشد در بین معامله‌گران خرد ایرانی که بین متاتریدر آلپاری و پلتفرم اختصاصی/اسپرد تبلیغاتی ترندو مرددند."
+    },
+    {
+      "suggestedRoute": "/comparisons/alpari-vs-opofinance",
+      "cluster": "comparisons",
+      "type": "comparisons",
+      "intent": "commercial",
+      "primaryKeyword": "مقایسه آلپاری و اوپوفایننس",
+      "secondaryKeywords": [
+        "آلپاری یا Opofinance",
+        "کپی ترید اوپوفایننس در برابر آلپاری"
+      ],
+      "serpDifficulty": "low",
+      "targetPhase": "phase-3",
+      "verificationGate": "بررسی رسمی شرایط Opofinance (پشتیبانی از cTrader و دسترسی نت‌ملی)",
+      "evidenceUrls": [
+        "https://utobrokers.com/alpari-vs-opofinance/",
+        "https://asanbroker.com/compare/alpari-vs-opofinance",
+        "https://parsiforex.com/comparison-forex-brokers/"
+      ],
+      "rationaleFa": "رقابت در مقایسه زیرساخت (MT4/MT5 آلپاری در برابر cTrader و Social Trade اوپوفایننس) با سختی پایین در SERP."
+    }
+  ],
+  "competitorDomains": [
+    {
+      "domain": "iranbroker.net",
+      "tier": "A",
+      "archetype": "mega-directory",
+      "strongClusters": [
+        "signup-deposit",
+        "accounts",
+        "costs",
+        "comparisons"
+      ],
+      "hasCalculators": true,
+      "verifiedWeaknessesFa": "برچسب نادرست بیمه سپرده (پس از خروج فایننشال کامیشن)، ادعای نداشتن حساب سنتی با وجود بازگشت Micro، سه حداقل واریز متناقض در یک مقاله، استاپ‌اوت ۶۰٪ منقضی و لوریج ۱:۵۰۰۰.",
+      "sampledUrls": [
+        "https://iranbroker.net/broker/alpari/",
+        "https://iranbroker.net/alpari-accounts/",
+        "https://iranbroker.net/gold-symbol-in-alpari/",
+        "https://iranbroker.net/alpari-vs-amarkets/"
+      ],
+      "lastAudited": "2026-12-18"
+    },
+    {
+      "domain": "iranrebate.com",
+      "tier": "A",
+      "archetype": "rebate-portal",
+      "strongClusters": [
+        "cashback",
+        "access-platforms",
+        "signup-deposit",
+        "comparisons"
+      ],
+      "hasCalculators": true,
+      "verifiedWeaknessesFa": "عدم اشاره صریح به لغو عضویت Financial Commission، درج داده اشتباه در فیلد نوع اجرا در جدول Pro ECN، ویدیوی خراب و درج Visa بدون هشدار تحریم ایران.",
+      "sampledUrls": [
+        "https://iranrebate.com/broker/alpari/",
+        "https://iranrebate.com/cashback/alpari/",
+        "https://iranrebate.com/broker/alpari/signup-trade-with-national-internet/"
+      ],
+      "lastAudited": "2026-12-18"
+    },
+    {
+      "domain": "khanesarmaye.com",
+      "tier": "A",
+      "archetype": "financial-media",
+      "strongClusters": [
+        "accounts",
+        "costs",
+        "comparisons",
+        "access-platforms"
+      ],
+      "hasCalculators": false,
+      "verifiedWeaknessesFa": "ادعای نامحدودبودن دمو، نبود ابزار محاسبه اختصاصی آلپاری و نشت تگ پیش‌نویس متنی در صفحات هم‌خانواده.",
+      "sampledUrls": [
+        "https://khanesarmaye.com/alpari-accounts/",
+        "https://khanesarmaye.com/alpari-spread/",
+        "https://khanesarmaye.com/alpari-and-amarkets-broker-comparison/"
+      ],
+      "lastAudited": "2026-12-18"
+    },
+    {
+      "domain": "tradingfinder.net",
+      "tier": "A",
+      "archetype": "tools-aggregator",
+      "strongClusters": [
+        "costs",
+        "accounts",
+        "cashback",
+        "signup-deposit"
+      ],
+      "hasCalculators": true,
+      "verifiedWeaknessesFa": "معکوس نوشتن کامل کمیسیون طلا (ECN: $4 و Pro ECN: $0)، حداقل واریز منقضی ۵۰ دلار و تناقض ۰.۰۱ در برابر ۰.۱ لات در صفحه طلا.",
+      "sampledUrls": [
+        "https://tradingfinder.net/brokers/alpari/gold-symbol/",
+        "https://tradingfinder.net/brokers/alpari/account-type/",
+        "https://tradingfinder.net/brokers/alpari/rebate/"
+      ],
+      "lastAudited": "2026-12-18"
+    },
+    {
+      "domain": "parsiforex.com",
+      "tier": "B",
+      "archetype": "broker-comparison-portal",
+      "strongClusters": [
+        "accounts",
+        "costs",
+        "comparisons",
+        "access-platforms"
+      ],
+      "hasCalculators": true,
+      "verifiedWeaknessesFa": "ادعای نادرست عضویت آلپاری در Financial Commission در صفحه اصلی مقایسه (۲۰۲۶-۱۲-۱۶) و فهرست‌کردن حساب حذف‌شده نانو در جدول ۲۸ بروکر.",
+      "sampledUrls": [
+        "https://parsiforex.com/alpari-account-types/",
+        "https://parsiforex.com/comparison-forex-brokers/",
+        "https://parsiforex.com/alpari-spread/"
+      ],
+      "lastAudited": "2026-12-18"
+    },
+    {
+      "domain": "soodup.com",
+      "tier": "B",
+      "archetype": "ib-funnel",
+      "strongClusters": [
+        "accounts",
+        "access-platforms",
+        "cashback"
+      ],
+      "hasCalculators": false,
+      "verifiedWeaknessesFa": "درج «کارمزد عدم فعالیت: ندارد» در همه جدول‌ها، تبلیغ تهاجمی کانال سیگنال VIP و مشاوره تلفنی که بی‌طرفی را خدشه‌دار می‌کند.",
+      "sampledUrls": [
+        "https://soodup.com/broker/alpari/types-accounts",
+        "https://soodup.com/broker/alpari/alpari-training/spread",
+        "https://soodup.com/broker/alpari/support"
+      ],
+      "lastAudited": "2026-12-18"
+    },
+    {
+      "domain": "tradersho.com",
+      "tier": "B",
+      "archetype": "editorial-portal",
+      "strongClusters": [
+        "costs",
+        "accounts",
+        "cashback"
+      ],
+      "hasCalculators": false,
+      "verifiedWeaknessesFa": "جدول اسپرد طلا با ۴ ردیف «تایید نشده» و باقی ماندن یادداشت داخلی نویسنده («آقای کامران») در بدنه مقاله منتشرشده.",
+      "sampledUrls": [
+        "https://tradersho.com/blog/alpari-spread/",
+        "https://tradersho.com/blog/alpari-account-types/",
+        "https://tradersho.com/blog/alpari-loyalty/"
+      ],
+      "lastAudited": "2026-12-18"
+    },
+    {
+      "domain": "iranalpari.com",
+      "tier": "C",
+      "archetype": "single-broker-competitor",
+      "strongClusters": [
+        "site-wide",
+        "signup-deposit",
+        "access-platforms"
+      ],
+      "hasCalculators": false,
+      "verifiedWeaknessesFa": "عدم افشای لغو Financial Commission، عرضه سرویس شارژ تتر با کارمزد ۱.۵٪ و بخش سیگنال/کپی‌ترید، و نبود کامل ماشین‌حساب و مقایسه با سایر بروکرها.",
+      "sampledUrls": [
+        "https://iranalpari.com/",
+        "https://iranalpari.com/registration/",
+        "https://iranalpari.com/login/"
+      ],
+      "lastAudited": "2026-12-18"
+    },
+    {
+      "domain": "safebroker.org",
+      "tier": "B",
+      "archetype": "broker-portal",
+      "strongClusters": [
+        "accounts",
+        "cashback",
+        "signup-deposit"
+      ],
+      "hasCalculators": false,
+      "verifiedWeaknessesFa": "کمیسیون غلط ۱.۵ دلار برای حساب ECN بدون کمیسیون، واحد منسوخ ALP در ریبیت و درج WebMoney/Neteller.",
+      "sampledUrls": [
+        "https://safebroker.org/blog/ecn-alpari",
+        "https://safebroker.org/blog/alpari-pro-ecn",
+        "https://safebroker.org/blog/alpari-rebate"
+      ],
+      "lastAudited": "2026-12-18"
+    },
+    {
+      "domain": "kodambroker.com",
+      "tier": "B",
+      "archetype": "broker-directory",
+      "strongClusters": [
+        "accounts",
+        "signup-deposit",
+        "comparisons"
+      ],
+      "hasCalculators": true,
+      "verifiedWeaknessesFa": "ادامه معرفی حساب متوقف‌شده Nano در مقاله انواع حساب و نبود ماشین‌حساب اختصاصی هزینه آلپاری.",
+      "sampledUrls": [
+        "https://kodambroker.com/broker/alpari/alpari-account-types/",
+        "https://kodambroker.com/broker/alpari/deleting-alpari-account/",
+        "https://kodambroker.com/blog/comparison-of-alpari-and-amarkts/"
+      ],
+      "lastAudited": "2026-12-18"
+    },
+    {
+      "domain": "alpariforexfa.org",
+      "tier": "D",
+      "archetype": "official-broker-fa",
+      "strongClusters": [
+        "accounts",
+        "costs",
+        "cashback",
+        "signup-deposit"
+      ],
+      "hasCalculators": true,
+      "verifiedWeaknessesFa": "تضاد عددی بین جدول مقایسه (۱.۲ / ۰.۸) و کارت معرفی حساب‌ها (۱.۵ / ۰.۳ / ۰.۱)، و نبود تحلیل نقطه سر‌به‌سر ECN و Pro ECN.",
+      "sampledUrls": [
+        "https://alpariforexfa.org/fa/trading-accounts/micro/",
+        "https://alpariforexfa.org/fa/trading-terms/fees/",
+        "https://alpariforexfa.org/fa/alpari-rewards/"
+      ],
+      "lastAudited": "2026-12-18"
+    },
+    {
+      "domain": "aparat.com",
+      "tier": "D",
+      "archetype": "video-serp",
+      "strongClusters": [
+        "signup-deposit",
+        "access-platforms",
+        "costs"
+      ],
+      "hasCalculators": false,
+      "verifiedWeaknessesFa": "ویدیوهای قدیمی مبتنی بر پنل منسوخ با لینک‌های رفرال در توضیحات و بدون جدول داده‌های قابل جست‌وجو.",
+      "sampledUrls": [
+        "https://www.aparat.com/v/qdwel09",
+        "https://www.aparat.com/v/mex3nl0",
+        "https://www.aparat.com/v/x771wh4"
+      ],
+      "lastAudited": "2026-12-18"
+    }
+  ],
+  "outOfScopeRejected": [
+    {
+      "query": "واریز از نوبیتکس یا والکس به آلپاری",
+      "reasonFa": "ممنوعیت مطلق آموزش صرافی‌های رمزارزی ایرانی و خریدوفروش تتر در صرافی داخلی.",
+      "policyRef": "docs/project-overview.md §3"
+    },
+    {
+      "query": "بهترین بروکر فارکس برای ایرانیان",
+      "reasonFa": "خروج از تمرکز آلپاری‌محور `/comparisons` و رقابت بدون بازده با مگادایرکتوری‌ها.",
+      "policyRef": "docs/keyword-map.md §4.8"
+    },
+    {
+      "query": "کانال سیگنال فارکس آلپاری و مدیریت سرمایه تضمینی",
+      "reasonFa": "ممنوعیت مطلق تبلیغ کانال سیگنال، اکانت‌منیجمنت و وعده سود تضمینی.",
+      "policyRef": "docs/project-overview.md §3"
+    },
+    {
+      "query": "حکم شرعی فارکس و حلال یا حرام بودن معاملات",
+      "reasonFa": "ممنوعیت مقالات فقهی/شرعی عمومی؛ فقط پوشش قواعد فنی حساب اسلامی Swap-Free آلپاری مجاز است.",
+      "policyRef": "docs/project-overview.md §3"
+    }
+  ]
 }

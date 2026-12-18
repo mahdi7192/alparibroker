@@ -1,0 +1,43 @@
+{
+  "id": "content-keyword-discovery-seed",
+  "track": "content",
+  "changeType": "keyword-discovery",
+  "stage": "archived",
+  "priority": 1,
+  "projectStageAtCreation": "greenfield",
+  "route": null,
+  "title": "اعتبارسنجی کیوورد ریسرچ واقعی و اولویت‌بندی موج‌های نقشه ۴۲ مسیر",
+  "dependsOnFacts": [],
+  "blockers": [],
+  "humanGate": "auto-after-maker-checker",
+  "verification": {
+    "automatedPassed": true,
+    "independentVerifierPassed": true,
+    "verifierSummary": "Layer 1 gates (check, build, seo:audit, spec:validate) exited 0; independent Maker-Checker subagent confirmed Checks 1-5 PASS after all Persian editorial and difficulty-label fixes."
+  },
+  "createdAt": "2026-12-18",
+  "updatedAt": "2026-12-18",
+  "history": [
+    {
+      "stage": "discovered",
+      "date": "2026-12-18",
+      "note": "Seeded initial keyword discovery packet to validate the 42-route blueprint against live Persian SERP."
+    },
+    {
+      "stage": "researched",
+      "date": "2026-12-18",
+      "note": "Completed live Dec 2026 Persian SERP validation across 42 routes, Top-12 competitor forensic audit, and 2024–2026 Iran trends log."
+    },
+    {
+      "stage": "verifying",
+      "date": "2026-12-18",
+      "note": "Passed Layer 1 automated gates and Layer 2 independent Maker-Checker audit."
+    },
+    {
+      "stage": "archived",
+      "date": "2026-12-18",
+      "note": "Archived and synced to spec/truth/"
+    }
+  ],
+  "archivedAt": "2026-12-18"
+}
