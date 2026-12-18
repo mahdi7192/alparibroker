@@ -1,0 +1,27 @@
+{
+  "id": "tech-design-system-phase1",
+  "track": "tech",
+  "changeType": "tech-design",
+  "stage": "proposed",
+  "priority": 2,
+  "projectStageAtCreation": "greenfield",
+  "route": null,
+  "title": "طراحی سیستم بصری فاز ۱ (DESIGN.md)، فونت فارسی و قالب‌های پایه",
+  "dependsOnFacts": [],
+  "blockers": [],
+  "humanGate": "required-before-implementing",
+  "verification": {
+    "automatedPassed": false,
+    "independentVerifierPassed": false,
+    "verifierSummary": ""
+  },
+  "createdAt": "2026-12-18",
+  "updatedAt": "2026-12-18",
+  "history": [
+    {
+      "stage": "proposed",
+      "date": "2026-12-18",
+      "note": "Seeded Phase 1 UX research, DESIGN.md specification, and template readiness change packet."
+    }
+  ]
+}

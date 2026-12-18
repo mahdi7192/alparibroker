@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "updatedAt": "2026-12-18",
+    "notes": "Tracks active internal links and pending inbound links waiting for planned routes to go live."
+  },
+  "activeLinks": [
+    {
+      "from": "/",
+      "to": "/about",
+      "anchor": "درباره ما",
+      "placement": "footer"
+    },
+    {
+      "from": "/",
+      "to": "/editorial-policy",
+      "anchor": "خط‌مشی تحریریه و راستی‌آزمایی",
+      "placement": "footer"
+    },
+    {
+      "from": "/",
+      "to": "/affiliate-disclosure",
+      "anchor": "شفافیت مالی و همکاری در فروش",
+      "placement": "footer"
+    },
+    {
+      "from": "/",
+      "to": "/contact",
+      "anchor": "تماس با ما و گزارش خطا",
+      "placement": "footer"
+    }
+  ],
+  "pendingLinks": []
+}

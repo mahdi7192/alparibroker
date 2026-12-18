@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "status": "offline",
+    "windowDays": 28,
+    "ingestedAt": null,
+    "source": null
+  },
+  "pages": [],
+  "queries": [],
+  "alerts": {
+    "strikingDistance": [],
+    "ctrDrops": [],
+    "cannibalization": [],
+    "decay": [],
+    "contentGaps": []
+  }
+}

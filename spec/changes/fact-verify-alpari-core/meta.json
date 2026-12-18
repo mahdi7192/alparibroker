@@ -1,0 +1,32 @@
+{
+  "id": "fact-verify-alpari-core",
+  "track": "content",
+  "changeType": "fact-sync",
+  "stage": "discovered",
+  "priority": 1,
+  "projectStageAtCreation": "greenfield",
+  "route": null,
+  "title": "راستی‌آزمایی مستقیم داده‌های alpari.json و رفع TODO_VERIFYها از منابع رسمی",
+  "dependsOnFacts": [
+    "regulation.*",
+    "accounts.*",
+    "sources.*",
+    "changelog.*"
+  ],
+  "blockers": [],
+  "humanGate": "escalate-only-if-blocked",
+  "verification": {
+    "automatedPassed": false,
+    "independentVerifierPassed": false,
+    "verifierSummary": ""
+  },
+  "createdAt": "2026-12-18",
+  "updatedAt": "2026-12-18",
+  "history": [
+    {
+      "stage": "discovered",
+      "date": "2026-12-18",
+      "note": "Seeded core SSOT verification packet to resolve all TODO_VERIFY markers in src/data/alpari.json."
+    }
+  ]
+}

@@ -12,6 +12,10 @@ Run all commands from the repository root using `pnpm`:
 - `pnpm build` — Build static output into `dist/` (HTML, `sitemap-index.xml`, `llms.txt`)
 - `pnpm preview` — Preview the production `dist/` output locally
 - `pnpm run seo:audit` — Validate built HTML against SEO, RTL, JSON-LD, and affiliate leak rules
+- `pnpm run spec:status` — Inspect live Spec-Ops dashboard (routes, `TODO_VERIFY` blockers, active changes)
+- `pnpm run spec:next` — Get stage-aware prioritized next actions across `tech` and `content`
+- `pnpm run spec:validate` — Validate `spec/` state, signals, and Change Packet stage gates
+- `pnpm run spec:archive` — Finalize verified Change Packets into `spec/truth/` and `spec/archive/`
 
 ## Hard Guardrails
 
@@ -55,16 +59,41 @@ Read only the specific docs needed for your current task before editing code or 
   Read `./docs/content-strategy.md`.
 - **Project phases, milestones & current backlog:**
   Read `./docs/roadmap.md`.
+- **Unified Spec-Ops workflow, SEO content pipeline, Maker-Checker verification & GSC signals:**
+  Read `./docs/spec-workflow.md`.
+
+## Chat-First Spec-Ops Protocol (Zero-CLI User Experience)
+
+The project owner interacts **exclusively through natural Persian chat** — never ask the user to run terminal/CLI commands (`pnpm run spec:*`, `pnpm build`, etc.) or paste raw CLI jargon as next steps. Agents MUST inspect state, manage Change Packets, run all `spec:*` scripts, and execute verification automatically behind the scenes.
+
+### Natural-Language Chat Routing
+
+| User Intent in Chat (Examples) | Behind-the-Scenes Agent Actions | Skill to Load |
+| :--- | :--- | :--- |
+| **وضعیت چیه / کجای کاریم** | Run `pnpm run spec:status` + read `spec/state.json` -> report stage, live/planned count, active work, `TODO_VERIFY` count, and blockers in plain Persian | `spec-orchestrator` |
+| **گام بعدی چیه / کار بعدی رو انجام بده / برو جلو** | Run `pnpm run spec:status` + `pnpm run spec:next` -> execute (or propose if human-gated) the #1 prioritized item automatically | `spec-orchestrator` |
+| **کیوورد ریسرچ کن / موضوعات رو بررسی کن** | Run/advance `keyword-discovery` Change Packet using live SERP search, Top-5 competitor gap analysis, and trends (`spec/signals/`) | `seo-content-pipeline` |
+| **دیتای آلپاری رو چک کن / TODO_VERIFYها رو حل کن / تغییر جدید بروکر** | Run `fact-sync` / `verify-only` against Tier 1–4 official sources, log `evidence.md`, update `src/data/alpari.json`, and flag dependent pages | `seo-content-pipeline` |
+| **مقاله X رو بنویس / مقاله Y رو آپدیت کن / دو صفحه رو ادغام کن** | Create/advance `new-article`, `refresh`, or `consolidate` Change Packet (`spec:new` -> `spec:advance` -> `spec:archive`) with SERP Top-5 analysis, stage-aware Brownfield checks (`greenfield` vs `growth`/`mature`), Asset Manifest, MDX (`draft: true` -> `false`), and internal link delta | `seo-content-pipeline` |
+| **دیزاین فاز ۱ / صفحه ابزار / کار فنی یا پرفورمنس** | Create/advance `tech` or `hybrid` (`tool-page`) Change Packet respecting `DESIGN.md` lock, zero-JS budget, and `CLS = 0` | `tech-spec-delivery` |
+| **دیتای سرچ کنسول رو بررسی کن** | Ingest CSV/JSON/Google Sheet via `pnpm run spec:ingest-gsc`, convert alerts (`cannibalization`, `decay`, `strikingDistance`, `ctrDrops`, `contentGaps`) into prioritized actions | `seo-content-pipeline` |
+
+### Autopilot + Maker-Checker vs. Human Escalation Boundary
+
+- **Zero manual domain/SEO verification burden:** Because the owner does not manually verify Forex or technical SEO details, agents MUST run the 3-layer verification flow (`.agents/skills/maker-checker-verify/SKILL.md`: deterministic build/audit gates + independent fresh-context subagent checker against Tier 1–4 URLs) before flipping `draft: false` or archiving.
+- **Pause and ask the user ONLY when:**
+  1. Visual/UX design approval is needed (e.g., Phase 1 `DESIGN.md` palette/typography/layout choices).
+  2. Owner-only secrets, referral links (`src/data/affiliate.json`), contact email (`src/data/site.ts`), live domain, or GSC credentials are required.
+  3. Automated research hits a hard access block (CAPTCHA, Cloudflare challenge, or unresolvable legal source conflict).
+  4. The request requires a major strategic or scope change.
+- **Chat Response Standard:** Always reply in concise, plain Persian with an executive summary: what was completed, direct clickable links to primary sources verified, verification status, and clear plain-language next options (never raw CLI commands).
 
 ## Workflow Protocol
 
 Follow this loop on every task:
 
-1. **Plan:** Identify exact files, routes, schemas, and data sources affected.
-2. **Load Context:** Read only the relevant files in `./docs/` or `./DESIGN.md`.
-3. **Implement:** Make minimal, typed edits aligned with all Hard Guardrails above.
-4. **Verify:** Run the full verification sequence and inspect output:
-   ```bash
-   pnpm check && pnpm build && pnpm run seo:audit
-   ```
-5. **Report:** Summarize modified files, exact command results, and any remaining `TODO` markers.
+1. **Orient:** Inspect live state (`pnpm run spec:status`) and the active Change Packet in `spec/changes/` (creating one via `pnpm run spec:new` if none exists).
+2. **Load Context:** Load only the relevant `./docs/*`, `./DESIGN.md`, and `.agents/skills/*/SKILL.md` playbooks needed for the task.
+3. **Implement:** Make minimal, typed edits aligned with `spec/` stage gates and all Hard Guardrails above.
+4. **Verify:** Run `pnpm check && pnpm build && pnpm run seo:audit && pnpm run spec:validate` plus `.agents/skills/maker-checker-verify/SKILL.md` (independent subagent verification when facts, content, or specs change).
+5. **Report & Sync:** Archive completed packets via `pnpm run spec:archive`, then summarize results in plain Persian with modified file links, verified primary sources, and clear chat next steps.

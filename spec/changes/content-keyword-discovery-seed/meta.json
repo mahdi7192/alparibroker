@@ -1,0 +1,27 @@
+{
+  "id": "content-keyword-discovery-seed",
+  "track": "content",
+  "changeType": "keyword-discovery",
+  "stage": "discovered",
+  "priority": 1,
+  "projectStageAtCreation": "greenfield",
+  "route": null,
+  "title": "اعتبارسنجی کیوورد ریسرچ واقعی و اولویت‌بندی موج‌های نقشه ۴۲ مسیر",
+  "dependsOnFacts": [],
+  "blockers": [],
+  "humanGate": "auto-after-maker-checker",
+  "verification": {
+    "automatedPassed": false,
+    "independentVerifierPassed": false,
+    "verifierSummary": ""
+  },
+  "createdAt": "2026-12-18",
+  "updatedAt": "2026-12-18",
+  "history": [
+    {
+      "stage": "discovered",
+      "date": "2026-12-18",
+      "note": "Seeded initial keyword discovery packet to validate the 42-route blueprint against live Persian SERP."
+    }
+  ]
+}

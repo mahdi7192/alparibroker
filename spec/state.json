@@ -1,0 +1,90 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-12-18",
+  "projectStage": "greenfield",
+  "stageThresholds": {
+    "growthMinLiveContent": 10,
+    "matureMinLiveContent": 40
+  },
+  "activePhase": "Phase 0.75 -> Phase 1 & Pre-Phase-2 Prep",
+  "gsc": {
+    "mode": "offline",
+    "lastIngested": null,
+    "snapshotPath": "spec/signals/gsc-latest.json"
+  },
+  "verification": {
+    "makerCheckerRequired": true,
+    "humanGates": {
+      "techDesign": "required",
+      "techInfra": "auto-after-verify",
+      "contentBrief": "auto-after-maker-checker",
+      "contentPublish": "auto-after-verify-and-audit",
+      "secretsAndDomain": "required",
+      "escalations": "required"
+    },
+    "verifySlaDays": {
+      "volatile": 30,
+      "commercial": 90,
+      "evergreen": 180
+    },
+    "volatileRoutes": [
+      "/guides/alpari-net-melli-access",
+      "/guides/alpari-deposit-withdrawal",
+      "/guides/alpari-usdt-deposit",
+      "/guides/alpari-topchange-rial",
+      "/guides/alpari-persian-support",
+      "/guides/alpari-regulation-credibility"
+    ]
+  },
+  "waves": {
+    "notes": "Initial wave order from seed blueprint; Wave 1–3 priorities will be refined after content-keyword-discovery-seed completes live Persian SERP validation.",
+    "wave0": [
+      "fact-verify-alpari-core",
+      "content-keyword-discovery-seed",
+      "tech-design-system-phase1"
+    ],
+    "wave1": [
+      "/guides/alpari-accounts",
+      "/guides/alpari-regulation-credibility",
+      "/guides/alpari-registration",
+      "/guides/alpari-deposit-withdrawal",
+      "/guides/alpari-spreads-commissions",
+      "/guides/alpari-gold-xauusd-spread",
+      "/tools/spread-commission-calculator"
+    ],
+    "wave2": [
+      "/guides/alpari-standard-account",
+      "/guides/alpari-ecn-account",
+      "/guides/alpari-pro-ecn-account",
+      "/guides/alpari-micro-account",
+      "/guides/alpari-nano-account",
+      "/guides/alpari-kyc-verification",
+      "/guides/alpari-usdt-deposit",
+      "/guides/alpari-topchange-rial",
+      "/guides/alpari-net-melli-access",
+      "/guides/alpari-metatrader-setup",
+      "/comparisons/standard-vs-ecn",
+      "/comparisons/ecn-vs-pro-ecn",
+      "/tools/account-selector"
+    ],
+    "wave3": [
+      "/guides/alpari-demo-account",
+      "/guides/alpari-swap-free-account",
+      "/guides/alpari-leverage-stop-out",
+      "/guides/alpari-swap-overnight-fees",
+      "/guides/alpari-cabinet-login",
+      "/guides/alpari-persian-support",
+      "/guides/alpari-cashback-rebate",
+      "/guides/alpari-referral-code",
+      "/guides/alpari-rewards-bonus",
+      "/comparisons/alpari-vs-amarkets",
+      "/comparisons/alpari-vs-litefinance",
+      "/comparisons/alpari-vs-roboforex",
+      "/tools/pip-margin-calculator",
+      "/tools/cashback-estimator",
+      "/guides",
+      "/comparisons",
+      "/tools"
+    ]
+  }
+}

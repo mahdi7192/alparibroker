@@ -15,6 +15,12 @@
 - [x] Build Organizational Editorial Desk Trust Architecture (`JsonLd.astro` policies + `citation`/`isBasedOn`, `llms.txt.ts` provenance, semantic `<SourcesBox />` & `<AffiliateDisclosure />`, and 4 zero-JS Trust Pages: `/about`, `/editorial-policy`, `/affiliate-disclosure`, `/contact`).
 - [x] Upgrade `scripts/seo-audit.mjs` with YMYL Trust/Disclaimer/Citation-Parity checks, negated-safe fake-test banlist regexes, and Anti-Cannibalization Gates 1–5 against `src/data/keyword-map.json`.
 
+## Phase 0.75: Unified Spec-Ops Operating System (Completed)
+- [x] Establish OpenSpec-inspired `spec/` operating layer (`spec/state.json`, `spec/truth/`, `spec/signals/`, `spec/changes/`, `spec/archive/`) unifying `tech`, `content`, and `hybrid` tracks across `greenfield`, `growth`, and `mature` project stages.
+- [x] Build zero-dependency CLI (`scripts/spec-ops.mjs` via `pnpm run spec:status`, `spec:next`, `spec:new`, `spec:advance`, `spec:validate`, `spec:archive`, `spec:ingest-gsc`) with stage-gated validation, internal link ledger (`link-graph.json`), and Search Console alert buckets.
+- [x] Add 4 progressive-disclosure workspace skills under `.agents/skills/` (`spec-orchestrator`, `seo-content-pipeline`, `maker-checker-verify`, `tech-spec-delivery`) and workflow docs (`docs/spec-workflow.md`) enforcing live SERP competitor analysis and 2-agent Maker-Checker verification.
+- [x] Seed the initial 3 Wave-0 Change Packets (`content-keyword-discovery-seed`, `fact-verify-alpari-core`, `tech-design-system-phase1`).
+
 ## Phase 1: UX Research & Visual Design System (`DESIGN.md`)
 - [ ] Research top Persian fintech/broker UX benchmarks, mobile RTL reading ergonomics, and above-the-fold conversion patterns.
 - [ ] Select and configure Persian variable web fonts (e.g., `Vazirmatn` / tabular numbers) with zero-CLS preloading and fallback metrics.

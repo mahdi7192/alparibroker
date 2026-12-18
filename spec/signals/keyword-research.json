@@ -1,0 +1,11 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "status": "unverified-seed",
+    "lastUpdated": null,
+    "notes": "Stores real SERP-validated keyword research, competitor gaps, difficulty, priority scores, and newly discovered candidates outside src/data/keyword-map.json."
+  },
+  "validatedRoutes": [],
+  "candidates": [],
+  "competitorDomains": []
+}
