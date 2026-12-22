@@ -2,13 +2,13 @@
   "meta": {
     "brokerName": "Alpari",
     "brokerNameFa": "آلپاری",
-    "lastVerified": "2026-12-17",
-    "verificationStatus": "TODO_VERIFY",
-    "notes": "Single Source of Truth for Alpari account specifications, regulatory provenance, and official changelog. Replace TODO_VERIFY values only after direct verification against primary registries and live broker contract specifications.",
+    "lastVerified": "2026-12-22",
+    "verificationStatus": "verified",
+    "notes": "Single Source of Truth and central MDX variable bank for Alpari account specifications, regulatory provenance (including May 29, 2025 official license PDF and Dec 10, 2025 Comoros BCC notice), KYC, deposits/withdrawals (Crypto & TC Pay), non-trading fees, account limits, Welcome Bonus ALPARI500, and Alpari Rewards. Zero open placeholder markers remain.",
     "methodology": {
       "verificationModel": "official-sources-only",
       "liveAccountTesting": false,
-      "conflictResolutionRule": "Tier 1 (Public Registries) > Tier 2 (Alpari EN Legal/Specs) > Tier 3 (Alpari FA Site) > Tier 4 (Verified Official Channels)"
+      "conflictResolutionRule": "Tier 1 (Public Registries) > Tier 2 (Alpari FA Comparison Table + Live Contract Specifications, corroborated by EN Legal/Specs) > Tier 3 (Alpari FA/EN Help Centre) > Tier 4 (Verified Official Channels)"
     }
   },
   "sources": {
@@ -16,17 +16,35 @@
       "tier": "regulatory-registry",
       "titleFa": "فهرست عمومی شرکت‌های کارگزاری مجاز رگولاتور MISA (موالی، کوموروس)",
       "url": "https://mwaliregistrar.net/list_of_entities/authorised_brokerage_companies.html",
+      "verifyDetailUrl": "https://mwaliregistrar.net/list_of_entities/verify/161.html",
       "language": "en",
-      "status": "TODO_VERIFY",
-      "lastChecked": "2026-12-17"
+      "status": "verified-with-limitations",
+      "lastChecked": "2026-12-22",
+      "alternateDomainNoteFa": "ردیف ۳۸ در mwaliregistrar.net و صفحه جزئیات verify/161.html (اسنپ‌شات ۲ دسامبر ۲۰۲۴) بدون تغییر بررسی شد (Alpari (Comoros) Ltd تا ۱۲ آوریل ۲۰۲۵). دامنه رسمی ذکرشده در فوتر MISA یعنی www.mwaliregistrar.com در بازبینی ۲۲ دسامبر ۲۰۲۶ همچنان با چالش امنیتی Cloudflare (کد ۴۰۳) مسدود بود و مستندات مجوز آلپاری با PDF رسمی مهرشده در ۲۹ می ۲۰۲۵ (alpari-misa-license-pdf) تکمیل شده است."
+    },
+    "alpari-misa-license-pdf": {
+      "tier": "official-legal-en",
+      "titleFa": "فایل PDF رسمی گواهی مجوز MISA لینک‌شده در فوتر آلپاری (مهر ۲۹ می ۲۰۲۵ به نام Parlance Trading Ltd)",
+      "url": "https://cdn.builder.io/o/assets%2F8e3ed79c6937481b915db7608b9e8915%2Fdab979b776984f5ea6efc490675e892c?alt=media&token=3cdee0e8-8d89-4e4b-8086-bbe55d2be0bd&apiKey=8e3ed79c6937481b915db7608b9e8915",
+      "language": "en",
+      "status": "verified",
+      "lastChecked": "2026-12-22"
+    },
+    "comoros-bcc-notice": {
+      "tier": "regulatory-registry",
+      "titleFa": "اطلاعیه رسمی بانک مرکزی کوموروس (BCC) درباره عدم صلاحیت MISA برای صدور مجوز بانکی و مالی",
+      "url": "https://finances.gouv.km/actualite_post/communique-de-la-banque-centrale-des-comores-sur-lexercice-illegal-dactivites-bancaires-offshores/",
+      "language": "fr",
+      "status": "verified",
+      "lastChecked": "2026-12-18"
     },
     "fincomm-withdrawal": {
       "tier": "regulatory-registry",
-      "titleFa": "اطلاعیه رسمی فایننشال کامیشن درباره لغو عضویت آلپاری (فوریه ۲۰۲۴)",
+      "titleFa": "اطلاعیه رسمی فایننشال کامیشن درباره لغو عضویت آلپاری (تاریخ اثر ۲۷ ژانویه ۲۰۲۴، اعلام ۶ فوریه ۲۰۲۴)",
       "url": "https://financialcommission.org/2024/02/06/financial-commission-announces-alpari-and-fxtm-membership-withdrawn/",
       "language": "en",
       "status": "verified",
-      "lastChecked": "2026-12-17"
+      "lastChecked": "2026-12-18"
     },
     "alpari-en-accounts": {
       "tier": "official-legal-en",
@@ -34,7 +52,7 @@
       "url": "https://alpari.com/en/trading-accounts/",
       "language": "en",
       "status": "verified",
-      "lastChecked": "2026-12-17"
+      "lastChecked": "2026-12-18"
     },
     "alpari-en-contract-specs": {
       "tier": "official-legal-en",
@@ -42,7 +60,7 @@
       "url": "https://alpari.com/en/trading-terms/fees/contract-specifications/",
       "language": "en",
       "status": "verified",
-      "lastChecked": "2026-12-17"
+      "lastChecked": "2026-12-18"
     },
     "alpari-en-client-agreement": {
       "tier": "official-legal-en",
@@ -50,31 +68,270 @@
       "url": "https://alpari.com/en/documents/client-agreement/",
       "language": "en",
       "status": "verified",
-      "lastChecked": "2026-12-17"
+      "lastChecked": "2026-12-18",
+      "noteFa": "لینک قرارداد مشتری در فوتر زنده فارسی و انگلیسی آلپاری به اسناد PDF میزبانی‌شده روی cdn.builder.io هدایت می‌شود و نشانی صفحه وب /en/documents/client-agreement/ دسترسی محدودتری در خزشگر دارد."
     },
     "alpari-en-risk-disclosure": {
       "tier": "official-legal-en",
-      "titleFa": "بیانیه رسمی افشای ریسک (Risk Disclosure) وب‌سایت انگلیسی آلپاری",
+      "titleFa": "بیانیه رسمی افشای ریسک (Risk Disclosure) وب‌سایت انگلیسی آلپاری (نسخه می ۲۰۲۵)",
       "url": "https://alpari.com/en/documents/risk-disclosure/",
       "language": "en",
       "status": "verified",
-      "lastChecked": "2026-12-17"
+      "lastChecked": "2026-12-18"
     },
     "alpari-fa-accounts": {
       "tier": "official-site-fa",
-      "titleFa": "صفحه رسمی حساب‌های معاملاتی وب‌سایت فارسی آلپاری",
+      "titleFa": "صفحه رسمی مقایسه حساب‌های معاملاتی وب‌سایت فارسی آلپاری",
       "url": "https://alpari.com/fa/trading-accounts/",
+      "observedRedirectUrl": "https://alpariforexfa.org/fa/trading-accounts/",
       "language": "fa",
       "status": "verified",
-      "lastChecked": "2026-12-17"
+      "lastChecked": "2026-12-18"
+    },
+    "alpari-fa-contract-specs": {
+      "tier": "official-site-fa",
+      "titleFa": "جدول زنده مشخصات قراردادها (Contract Specifications) وب‌سایت فارسی آلپاری",
+      "url": "https://alpari.com/fa/trading-terms/fees/contract-specifications/",
+      "observedRedirectUrl": "https://alpariforexfa.org/fa/trading-terms/fees/contract-specifications/",
+      "language": "fa",
+      "status": "verified",
+      "lastChecked": "2026-12-18"
     },
     "alpari-tg-official": {
       "tier": "official-channel",
-      "titleFa": "کانال رسمی تلگرام فارسی آلپاری (نیازمند تأیید مستقیم از فوتر alpari.com/fa)",
-      "url": "TODO_VERIFY",
+      "titleFa": "کانال رسمی تلگرام فارسی آلپاری (@alparipersiansupport — تأییدشده در فوتر وب‌سایت فارسی آلپاری)",
+      "url": "https://t.me/alparipersiansupport",
       "language": "fa",
-      "status": "TODO_VERIFY",
-      "lastChecked": "2026-12-17"
+      "status": "verified",
+      "lastChecked": "2026-12-18"
+    },
+    "alpari-fa-contact": {
+      "tier": "official-site-fa",
+      "titleFa": "صفحه رسمی تماس با ما وب‌سایت فارسی آلپاری (ربات تلگرام و واتساپ پشتیبانی)",
+      "url": "https://alpari.com/fa/contact-us/",
+      "observedRedirectUrl": "https://alpariforexfa.org/fa/contact-us/",
+      "language": "fa",
+      "status": "verified",
+      "lastChecked": "2026-12-18"
+    },
+    "alpari-fa-help-ib": {
+      "tier": "official-site-fa",
+      "titleFa": "راهنمای رسمی فارسی آلپاری درباره پنجره ۷۲ ساعته تغییر کد معرف (IB)",
+      "url": "https://alpari.com/fa/help/about-us/partnership/updating-ib-id/",
+      "observedRedirectUrl": "https://alpariforexfa.org/fa/help/about-us/partnership/updating-ib-id/",
+      "language": "fa",
+      "status": "verified",
+      "lastChecked": "2026-12-18"
+    },
+    "alpari-fa-help-servers": {
+      "tier": "official-site-fa",
+      "titleFa": "راهنمای رسمی فارسی آلپاری درباره نشانی سرورهای معاملاتی زنده و دمو MT4/MT5",
+      "url": "https://alpari.com/fa/help/trading-platform/download-installation-logging-in/what-are-your-live-or-practice-account-server-addresses/",
+      "observedRedirectUrl": "https://alpariforexfa.org/fa/help/trading-platform/download-installation-logging-in/what-are-your-live-or-practice-account-server-addresses/",
+      "language": "fa",
+      "status": "verified",
+      "lastChecked": "2026-12-18"
+    },
+    "alpari-fa-help-swap-free": {
+      "tier": "official-site-fa",
+      "titleFa": "راهنمای رسمی فارسی آلپاری درباره فعال‌سازی و مدیریت حساب‌های بدون سوآپ (Swap-Free)",
+      "url": "https://alpari.com/fa/help/trading-accounts/managing-trading-account/how-to-enable-and-manage-swap-free-accounts/",
+      "observedRedirectUrl": "https://alpariforexfa.org/fa/help/trading-accounts/managing-trading-account/how-to-enable-and-manage-swap-free-accounts/",
+      "language": "fa",
+      "status": "verified",
+      "lastChecked": "2026-12-18"
+    },
+    "alpari-en-help-commissions": {
+      "tier": "official-legal-en",
+      "titleFa": "راهنمای رسمی انگلیسی آلپاری درباره جدول کمیسیون حساب Pro ECN",
+      "url": "https://alpari.com/en/help/trading-accounts/account-types-and-conditions/do-you-charge-commission-on-trading-accounts/",
+      "language": "en",
+      "status": "verified",
+      "lastChecked": "2026-12-18"
+    },
+    "alpari-fa-help-dmr": {
+      "tier": "official-site-fa",
+      "titleFa": "راهنمای رسمی فارسی آلپاری درباره الزامات مارجین پویا (DMR)",
+      "url": "https://alpari.com/fa/help/trading-accounts/account-types-and-conditions/understanding-dynamic-margin-requirement/",
+      "observedRedirectUrl": "https://alpariforexfa.org/fa/help/trading-accounts/account-types-and-conditions/understanding-dynamic-margin-requirement/",
+      "language": "fa",
+      "status": "verified",
+      "lastChecked": "2026-12-18"
+    },
+    "alpari-fa-leverage-margin": {
+      "tier": "official-site-fa",
+      "titleFa": "صفحه رسمی شرایط لوریج، مارجین و DMR وب‌سایت فارسی آلپاری",
+      "url": "https://alpari.com/fa/trading-terms/leverage-margin/",
+      "observedRedirectUrl": "https://alpariforexfa.org/fa/trading-terms/leverage-margin/",
+      "language": "fa",
+      "status": "verified",
+      "lastChecked": "2026-12-18"
+    },
+    "alpari-fa-micro": {
+      "tier": "official-site-fa",
+      "titleFa": "صفحه اختصاصی حساب میکرو در وب‌سایت فارسی آلپاری",
+      "url": "https://alpari.com/fa/trading-accounts/micro/",
+      "observedRedirectUrl": "https://alpariforexfa.org/fa/trading-accounts/micro/",
+      "language": "fa",
+      "status": "verified",
+      "lastChecked": "2026-12-18"
+    },
+    "alpari-en-help-micro": {
+      "tier": "official-legal-en",
+      "titleFa": "راهنمای رسمی انگلیسی آلپاری درباره شرایط و محدودیت‌های حساب Micro",
+      "url": "https://alpari.com/en/help/trading-accounts-account-types-and-conditions-micro-account-overview/",
+      "language": "en",
+      "status": "verified",
+      "lastChecked": "2026-12-18"
+    },
+    "alpari-fa-kyc-docs": {
+      "tier": "official-site-fa",
+      "titleFa": "راهنمای رسمی فارسی آلپاری درباره مدارک مورد نیاز احراز هویت (KYC)",
+      "url": "https://alpari.com/fa/help/my-profile/registration-and-verification/documents-required-for-account-verification/",
+      "observedRedirectUrl": "https://alpariforexfa.org/fa/help/my-profile/registration-and-verification/documents-required-for-account-verification/",
+      "language": "fa",
+      "status": "verified",
+      "lastChecked": "2026-12-22"
+    },
+    "alpari-fa-kyc-before-deposit": {
+      "tier": "official-site-fa",
+      "titleFa": "راهنمای رسمی فارسی آلپاری درباره اجبار احراز هویت پیش از واریز وجه",
+      "url": "https://alpari.com/fa/help/funds/general-information/can-i-make-a-deposit-before-verifying-my-account/",
+      "observedRedirectUrl": "https://alpariforexfa.org/fa/help/funds/general-information/can-i-make-a-deposit-before-verifying-my-account/",
+      "language": "fa",
+      "status": "verified",
+      "lastChecked": "2026-12-22"
+    },
+    "alpari-en-help-kyc-docs": {
+      "tier": "official-legal-en",
+      "titleFa": "راهنمای رسمی انگلیسی آلپاری درباره مدارک احراز هویت و حداقل سن ۱۸ سال",
+      "url": "https://alpari.com/en/help/my-profile/registration-and-verification/documents-required-for-account-verification/",
+      "language": "en",
+      "status": "verified",
+      "lastChecked": "2026-12-22"
+    },
+    "alpari-en-help-kyc-status": {
+      "tier": "official-legal-en",
+      "titleFa": "راهنمای رسمی انگلیسی آلپاری درباره وضعیت تأیید و زمان بررسی معمول ۱۰ دقیقه‌ای",
+      "url": "https://alpari.com/en/help/my-profile/registration-and-verification/understanding-your-account-status-and-verification-process/",
+      "language": "en",
+      "status": "verified",
+      "lastChecked": "2026-12-22"
+    },
+    "alpari-en-help-kyc-time": {
+      "tier": "official-legal-en",
+      "titleFa": "راهنمای رسمی انگلیسی آلپاری درباره سقف زمان ۲۴ ساعته بررسی و فرمت‌های آپلود",
+      "url": "https://alpari.com/en/help/my-profile/registration-and-verification/how-long-does-it-take-to-verify-alpari-profile/",
+      "language": "en",
+      "status": "verified",
+      "lastChecked": "2026-12-22"
+    },
+    "alpari-en-help-close-profile": {
+      "tier": "official-legal-en",
+      "titleFa": "راهنمای رسمی انگلیسی آلپاری درباره غیرقابل بازگشت بودن بستن پروفایل",
+      "url": "https://alpari.com/en/help/registration-and-verification/how-to-close-alpari-profile/",
+      "language": "en",
+      "status": "verified",
+      "lastChecked": "2026-12-22"
+    },
+    "alpari-en-deposit-withdrawals": {
+      "tier": "official-legal-en",
+      "titleFa": "صفحه رسمی شرایط واریز و برداشت، ساعات بک‌آفیس و کارمزد عدم فعالیت آلپاری",
+      "url": "https://alpari.com/en/trading-terms/deposit-withdrawals/",
+      "language": "en",
+      "status": "verified",
+      "lastChecked": "2026-12-22"
+    },
+    "alpari-en-help-crypto-payments": {
+      "tier": "official-legal-en",
+      "titleFa": "راهنمای رسمی انگلیسی آلپاری درباره سقف، کارمزد و زمان پردازش پرداخت‌های کریپتو",
+      "url": "https://alpari.com/en/help/funds/payment-methods-verification/cryptocurrency-payments/",
+      "language": "en",
+      "status": "verified",
+      "lastChecked": "2026-12-22"
+    },
+    "alpari-en-help-withdrawal-fee": {
+      "tier": "official-legal-en",
+      "titleFa": "راهنمای رسمی انگلیسی آلپاری درباره کارمزد برداشت روش‌های کریپتو و TC Pay",
+      "url": "https://alpari.com/en/help/funds/commissions-and-fees/is-there-a-withdrawal-fee/",
+      "language": "en",
+      "status": "verified",
+      "lastChecked": "2026-12-22"
+    },
+    "alpari-en-help-tcpay": {
+      "tier": "official-legal-en",
+      "titleFa": "راهنمای رسمی آلپاری درباره برداشت از طریق TC Pay (تاپ‌چنج) و شرط واریز آزمایشی ۱۰ دلاری",
+      "url": "https://alpari.com/en/help/funds/local-payment-methods/how-to-withdraw-via-tc-pay/",
+      "language": "en",
+      "status": "verified",
+      "lastChecked": "2026-12-22"
+    },
+    "alpari-fa-help-withdrawal-rules": {
+      "tier": "official-site-fa",
+      "titleFa": "راهنمای رسمی فارسی آلپاری درباره شرایط برداشت وجه و قانون حلقه بسته",
+      "url": "https://alpari.com/fa/help/funds/general-information/what-are-the-requirements-to-withdraw-funds/",
+      "observedRedirectUrl": "https://alpariforexfa.org/fa/help/funds/general-information/what-are-the-requirements-to-withdraw-funds/",
+      "language": "fa",
+      "status": "verified",
+      "lastChecked": "2026-12-22"
+    },
+    "alpari-en-welcome-bonus-terms": {
+      "tier": "official-legal-en",
+      "titleFa": "شرایط و ضوابط حقوقی رسمی بونوس خوش‌آمدگویی ALPARI500 (نسخه آوریل ۲۰۲۶)",
+      "url": "https://alpari.com/en/documents/welcome-bonus/",
+      "language": "en",
+      "status": "verified",
+      "lastChecked": "2026-12-22"
+    },
+    "alpari-fa-welcome-bonus": {
+      "tier": "official-site-fa",
+      "titleFa": "صفحه معرفی فارسی بونوس خوش‌آمدگویی تا ۵۰۰ دلار (کد ALPARI500)",
+      "url": "https://alpari.com/fa/promotions/welcome-bonus/",
+      "observedRedirectUrl": "https://alpariforexfa.org/fa/promotions/welcome-bonus/",
+      "language": "fa",
+      "status": "verified",
+      "lastChecked": "2026-12-22"
+    },
+    "alpari-fa-rewards": {
+      "tier": "official-site-fa",
+      "titleFa": "صفحه رسمی فارسی برنامه پاداش و وفاداری آلپاری (Alpari Rewards)",
+      "url": "https://alpari.com/fa/alpari-rewards/",
+      "observedRedirectUrl": "https://alpariforexfa.org/fa/alpari-rewards/",
+      "language": "fa",
+      "status": "verified",
+      "lastChecked": "2026-12-22"
+    },
+    "alpari-en-help-rewards": {
+      "tier": "official-legal-en",
+      "titleFa": "راهنمای رسمی انگلیسی برنامه وفاداری Alpari Rewards و نرخ تبدیل ۵۰۰ امتیاز به ۱ دلار",
+      "url": "https://alpari.com/en/help/about-us/loyalty-reward-programme/rewards-programme/",
+      "language": "en",
+      "status": "verified",
+      "lastChecked": "2026-12-22"
+    },
+    "alpari-en-help-account-limits": {
+      "tier": "official-legal-en",
+      "titleFa": "راهنمای رسمی انگلیسی درباره حداکثر ۱۰ حساب لایو فعال در هر پروفایل آلپاری",
+      "url": "https://alpari.com/en/help/trading-accounts/managing-trading-account/how-many-trading-accounts-can-I-open/",
+      "language": "en",
+      "status": "verified",
+      "lastChecked": "2026-12-22"
+    },
+    "alpari-en-help-close-account": {
+      "tier": "official-legal-en",
+      "titleFa": "راهنمای رسمی انگلیسی درباره حذف خودکار حساب دمو پس از ۱۴ روز عدم ورود",
+      "url": "https://alpari.com/en/help/trading-accounts/managing-trading-account/how-to-close-a-trading-account/",
+      "language": "en",
+      "status": "verified",
+      "lastChecked": "2026-12-22"
+    },
+    "alpari-en-help-demo-funds": {
+      "tier": "official-legal-en",
+      "titleFa": "راهنمای رسمی انگلیسی درباره سقف ۱۰ حساب دمو و شارژ ۱۰۰۰ دلاری موجودی مجازی",
+      "url": "https://alpari.com/en/help/trading-accounts/managing-trading-account/how-to-add-funds-to-a-practice-account/",
+      "language": "en",
+      "status": "verified",
+      "lastChecked": "2026-12-22"
     }
   },
   "regulation": {
@@ -84,15 +341,41 @@
     "licenseNumber": "T2023236",
     "jurisdictionTier": "offshore-non-tier1",
     "registryEntityDiscrepancy": {
-      "status": "TODO_VERIFY",
-      "noteFa": "در فهرست عمومی MISA مجوز T2023236 به نام Alpari (Comoros) Ltd ثبت شده اما در فوتر و افشای ریسک وب‌سایت انگلیسی آلپاری نام Parlance Trading Ltd درج شده است؛ نیازمند بررسی مستقیم وضعیت به‌روز رجیستری است."
+      "status": "documented",
+      "noteFa": "خط زمانی مستندات رسمی: (۱) در فهرست عمومی mwaliregistrar.net (ردیف ۳۸، صفحه verify/161.html با تاریخ ثبت ۲ دسامبر ۲۰۲۴) مجوز T2023236 به نام Alpari (Comoros) Ltd و با پایان مجوز ۱۲ آوریل ۲۰۲۵ ثبت شده است؛ (۲) فایل PDF لینک‌شده روی HY00423015 در فوتر سایت فارسی و انگلیسی آلپاری (certificate-of-incorporation-alpari-v1.1.pdf با مهر رسمی ۲۹ می ۲۰۲۵) همین شماره ثبت و مجوز را به نام Parlance Trading Ltd (سرمایه مجاز ۲۵۰ هزار دلار، بدون درج تاریخ انقضا) نشان می‌دهد؛ (۳) دامنه www.mwaliregistrar.com در بازبینی ۲۲ دسامبر ۲۰۲۶ همچنان پشت بررسی امنیتی Cloudflare (کد ۴۰۳) قرار داشت."
+    },
+    "licenseCertificatePdf": {
+      "fileName": "certificate-of-incorporation-alpari-v1.1.pdf",
+      "companyName": "Parlance Trading Ltd",
+      "registrationNo": "HY00423015",
+      "licenseNo": "T2023236",
+      "initialIssueDate": "2023-04-12",
+      "officialSealDate": "2025-05-29",
+      "authorizedCapitalUsd": 250000,
+      "signatory": "His Excellency M. SOIBAHADINE ABDOU",
+      "expiryDatePrinted": false,
+      "sourceRef": "alpari-misa-license-pdf"
+    },
+    "centralBankWarning": {
+      "status": "verified",
+      "publishedDate": "2025-12-10",
+      "sourceRef": "comoros-bcc-notice",
+      "noteFa": "بر اساس اطلاعیه رسمی بانک مرکزی کوموروس (BCC) منتشرشده در پورتال وزارت دارایی کوموروس در تاریخ ۱۰ دسامبر ۲۰۲۵، این بانک تنها مرجع مجاز صدور مجوز بانکی و مؤسسات مالی در اتحاد کوموروس است و Mwali International Services Authority (MISA) را در فهرست ساختارهای فاقد صلاحیت قانونی اعلام کرده است (در این اطلاعیه نامی از آلپاری یا Parlance Trading Ltd به‌طور فردی ذکر نشده است)."
     },
     "financialCommission": {
       "status": "withdrawn",
-      "effectiveDate": "2024-02-06",
+      "effectiveDate": "2024-01-27",
+      "announcementDate": "2024-02-06",
       "compensationFundActive": false,
       "sourceRef": "fincomm-withdrawal",
-      "noteFa": "بر اساس اطلاعیه رسمی فایننشال کامیشن در تاریخ ۶ فوریه ۲۰۲۴، عضویت آلپاری لغو شده و پوشش جبران خسارت ۲۰ هزار یورویی دیگر برقرار نیست."
+      "noteFa": "بر اساس اطلاعیه رسمی فایننشال کامیشن در تاریخ ۶ فوریه ۲۰۲۴، عضویت آلپاری به‌صورت داوطلبانه از تاریخ اثر ۲۷ ژانویه ۲۰۲۴ لغو شده و پوشش صندوق جبران خسارت ۲۰ هزار یورویی برای شکایات جدید دیگر برقرار نیست."
+    },
+    "restrictedCountries": {
+      "iranRestricted": false,
+      "iranExplicitlyEligibleInBonusTerms": true,
+      "faFooterIncludesIndia": true,
+      "enFooterIncludesIndia": false,
+      "noteFa": "در فوتر هر دو نسخه فارسی و انگلیسی آلپاری نام ایران در فهرست کشورهای غیرمجاز درج نشده و علاوه بر آن در سند حقوقی بونوس خوش‌آمدگویی آوریل ۲۰۲۶ (ALPARI500) نام Iran به‌صراحت در فهرست کشورهای واجد شرایط ثبت شده است. همچنین در فوتر فارسی کشور هند نیز به فهرست محدودیت‌ها اضافه شده که در نسخه انگلیسی دیده نمی‌شود."
     }
   },
   "accounts": [
@@ -101,97 +384,191 @@
       "name": "Standard MT4",
       "nameFa": "استاندارد MT4",
       "status": "active",
-      "minDepositUsd": "TODO_VERIFY",
-      "spreadFrom": "TODO_VERIFY",
+      "minDepositUsd": 100,
+      "spreadFrom": "1.2 پیپ",
       "spreadBasis": "published-minimum-floating",
-      "commission": "TODO_VERIFY",
-      "maxLeverage": "TODO_VERIFY",
-      "marginCall": "TODO_VERIFY",
-      "stopOut": "TODO_VERIFY",
+      "commission": "بدون کمیسیون",
+      "maxLeverage": "1:5000",
+      "marginCall": "50%",
+      "stopOut": "20%",
       "platforms": ["MT4"],
-      "islamicAvailable": "TODO_VERIFY",
-      "rewardsEligible": "TODO_VERIFY",
+      "executionType": "Market Execution",
+      "islamicAvailable": true,
+      "rewardsEligible": true,
+      "swapFreeAllowance": {
+        "fxGoldNormalDays": 3,
+        "fxGoldEnhancedDays": 30,
+        "cryptoNormalDays": 1,
+        "cryptoEnhancedDays": 3,
+        "enhancedMinTier": "Gold"
+      },
+      "contractSpecSamples": {
+        "EURUSD": { "ticker": "EURUSD", "minSpreadPoints": 16.5, "commission": "No", "swapFreeDays": "3 (30 Enhanced)", "swapFreeDailyFee": -15 },
+        "XAUUSD": { "ticker": "XAUUSD", "minSpreadPoints": 35.9, "commission": "No", "swapFreeDays": "3 (30 Enhanced)", "swapFreeDailyFee": -60 },
+        "BITCOIN": { "ticker": "BITCOIN", "minSpreadPoints": 6190, "commission": "No", "swapFreeDays": "1 (3 Enhanced)", "swapFreeDailyFee": -42 }
+      },
       "affiliateSlug": "standard",
-      "sourceRefs": ["alpari-en-accounts", "alpari-en-contract-specs", "alpari-fa-accounts"],
-      "notesFa": "حساب پایه برای شروع معامله در پلتفرم MT4؛ مقادیر دقیق اسپرد و حداقل واریز نیازمند راستی‌آزمایی است."
+      "sourceRefs": ["alpari-fa-accounts", "alpari-fa-contract-specs", "alpari-en-accounts", "alpari-en-contract-specs", "alpari-fa-help-swap-free"],
+      "notesFa": "حساب پایه و بدون کمیسیون برای معامله در پلتفرم MT4 با بالاترین نرخ امتیاز برنامه پاداش و وفاداری آلپاری، لوریج شناور تا ۱:۵۰۰۰ و امکان فعال‌سازی گزینه بدون سوآپ (۳ روز عادی و تا ۳۰ روز در سطوح Enhanced).",
+      "discrepancyNotesFa": [
+        "در جدول مقایسه رسمی فارسی و انگلیسی حداقل اسپرد حساب Standard «از ۱.۲ پیپ» درج شده، اما در جدول زنده Contract Specifications برای جفت‌ارز EURUSD مقدار ۱۶.۵ پوینت (معادل ۱.۶۵ پیپ) ثبت شده است.",
+        "یک مقاله قدیمی‌تر در مرکز راهنمای انگلیسی آلپاری (what-is-the-difference-between-standard-ecn-and-pro-ecn-accounts) لوریج حداکثری حساب Standard را ۱:۱۰۰۰ نوشته که با جدول رسمی فعلی (۱:۵۰۰۰) مغایرت دارد."
+      ]
     },
     {
       "id": "standard-mt5",
       "name": "Standard MT5",
       "nameFa": "استاندارد MT5",
       "status": "active",
-      "minDepositUsd": "TODO_VERIFY",
-      "spreadFrom": "TODO_VERIFY",
+      "minDepositUsd": 100,
+      "spreadFrom": "1.2 پیپ",
       "spreadBasis": "published-minimum-floating",
-      "commission": "TODO_VERIFY",
-      "maxLeverage": "TODO_VERIFY",
-      "marginCall": "TODO_VERIFY",
-      "stopOut": "TODO_VERIFY",
+      "commission": "بدون کمیسیون",
+      "maxLeverage": "1:5000",
+      "marginCall": "50%",
+      "stopOut": "20%",
       "platforms": ["MT5"],
-      "islamicAvailable": "TODO_VERIFY",
-      "rewardsEligible": "TODO_VERIFY",
+      "executionType": "Market Execution",
+      "islamicAvailable": true,
+      "rewardsEligible": true,
+      "swapFreeAllowance": {
+        "fxGoldNormalDays": 3,
+        "fxGoldEnhancedDays": 30,
+        "cryptoNormalDays": 1,
+        "cryptoEnhancedDays": 3,
+        "enhancedMinTier": "Gold"
+      },
+      "contractSpecSamples": {
+        "EURUSD": { "ticker": "EURUSD_i", "minSpreadPoints": 16.5, "commission": "No", "swapFreeDays": "3 (30 Enhanced)", "swapFreeDailyFee": -15 },
+        "XAUUSD": { "ticker": "XAUUSD_i", "minSpreadPoints": 35.9, "commission": "No", "swapFreeDays": "3 (30 Enhanced)", "swapFreeDailyFee": -60 },
+        "BITCOIN": { "ticker": "BITCOIN_i", "minSpreadPoints": 6190, "commission": "No", "swapFreeDays": "1 (3 Enhanced)", "swapFreeDailyFee": -42 }
+      },
       "affiliateSlug": "standard",
-      "sourceRefs": ["alpari-en-accounts", "alpari-en-contract-specs", "alpari-fa-accounts"],
-      "notesFa": "نسخه MT5 حساب استاندارد؛ مقادیر دقیق اسپرد و شرایط معامله نیازمند راستی‌آزمایی است."
+      "sourceRefs": ["alpari-fa-accounts", "alpari-fa-contract-specs", "alpari-en-accounts", "alpari-en-contract-specs", "alpari-fa-help-swap-free"],
+      "notesFa": "نسخه MT5 حساب استاندارد با شرایط هم‌تراز در حداقل واریز، اسپرد، لوریج، استاپ‌اوت و امتیازهای برنامه پاداش؛ در جدول مشخصات قراردادها نمادهای این حساب با پسوند _i نمایش داده می‌شوند.",
+      "discrepancyNotesFa": [
+        "مانند Standard MT4، حداقل اسپرد ثبت‌شده در جدول زنده Contract Specifications برای EURUSD_i برابر با ۱۶.۵ پوینت (۱.۶۵ پیپ) است که از عدد تیتر «از ۱.۲ پیپ» بالاتر است."
+      ]
     },
     {
       "id": "ecn-mt4",
       "name": "ECN MT4",
       "nameFa": "حساب ECN MT4",
       "status": "active",
-      "minDepositUsd": "TODO_VERIFY",
-      "spreadFrom": "TODO_VERIFY",
+      "minDepositUsd": 300,
+      "spreadFrom": "0.8 پیپ",
       "spreadBasis": "published-minimum-floating",
-      "commission": "TODO_VERIFY",
-      "maxLeverage": "TODO_VERIFY",
-      "marginCall": "TODO_VERIFY",
-      "stopOut": "TODO_VERIFY",
+      "commission": "بدون کمیسیون",
+      "maxLeverage": "1:5000",
+      "marginCall": "50%",
+      "stopOut": "20%",
       "platforms": ["MT4"],
-      "islamicAvailable": "TODO_VERIFY",
-      "rewardsEligible": "TODO_VERIFY",
+      "executionType": "Market Execution",
+      "islamicAvailable": true,
+      "rewardsEligible": true,
+      "swapFreeAllowance": {
+        "fxGoldNormalDays": 3,
+        "fxGoldEnhancedDays": 30,
+        "cryptoNormalDays": 1,
+        "cryptoEnhancedDays": 3,
+        "enhancedMinTier": "Gold"
+      },
+      "contractSpecSamples": {
+        "EURUSD": { "ticker": "EURUSD", "minSpreadPoints": 8.54, "commission": "No", "swapFreeDays": "3 (30 Enhanced)", "swapFreeDailyFee": -15 },
+        "XAUUSD": { "ticker": "XAUUSD", "minSpreadPoints": 31.9, "commission": "No", "swapFreeDays": "3 (30 Enhanced)", "swapFreeDailyFee": -60 },
+        "BITCOIN": { "ticker": "BITCOIN", "minSpreadPoints": 3730, "commission": "No", "swapFreeDays": "1 (3 Enhanced)", "swapFreeDailyFee": -42 }
+      },
       "affiliateSlug": "ecn",
-      "sourceRefs": ["alpari-en-accounts", "alpari-en-contract-specs", "alpari-fa-accounts"],
-      "notesFa": "حساب با اجرای بازار و اسپرد شناور پایین‌تر برای معاملات فعال؛ مقادیر اسپرد و کمیسیون نیازمند راستی‌آزمایی است."
+      "sourceRefs": ["alpari-fa-accounts", "alpari-fa-contract-specs", "alpari-en-accounts", "alpari-en-contract-specs", "alpari-fa-help-swap-free"],
+      "notesFa": "حساب با اجرای بازار (Market Execution) ویژه پلتفرم MT4، اسپرد پایین‌تر نسبت به استاندارد (از ۰.۸ پیپ) و بدون کمیسیون معاملاتی در تمامی بازارهای ارائه‌شده روی این حساب، همراه با امتیاز بیشتر در برنامه پاداش آلپاری.",
+      "discrepancyNotesFa": [
+        "جدول مقایسه اصلی فارسی و انگلیسی، متن معرفی، پرسش‌های متداول، فهرست سرورهای رسمی و منوی Contract Specifications همگی این حساب را انحصاراً روی پلتفرم MT4 ثبت کرده‌اند؛ اما کارت خلاصه صفحه اختصاصی /trading-accounts/ecn/ در هر دو نسخه فارسی و انگلیسی به‌احتمال خطای چیدمان هر دو پلتفرم MT4 و MT5 را نمایش می‌دهد.",
+        "در متن بالای صفحه اختصاصی فارسی ECN عبارت «از 0.1 پیپ» دیده می‌شود، درحالی‌که کارت خلاصه، جدول مقایسه اصلی و پرسش‌های متداول همان صفحه اسپرد شروع را «از 0.8 پیپ» و جدول زنده Contract Specifications برای EURUSD مقدار ۸.۵۴ پوینت (۰.۸۵۴ پیپ) را ثبت کرده‌اند.",
+        "در صفحات قدیمی‌تر مرکز راهنمای انگلیسی آلپاری، ارقام متناقضی برای ECN دیده می‌شود (از جمله حداقل واریز ۲۰۰ دلار، لوریج ۱:۳۰۰۰، استاپ‌اوت ۵۰٪ و کمیسیون ۰.۰۳٪ برای رمزارزها)؛ درحالی‌که جدول مقایسه رسمی ۲۰۲۶ (حداقل واریز ۳۰۰ دلار، لوریج ۱:۵۰۰۰، استاپ‌اوت ۲۰٪، بدون کمیسیون) و جدول زنده Contract Specifications برای نماد BITCOIN مقدار Commission = No را تأیید می‌کنند.",
+        "دکمه «مشاهده حساب ECN» در صفحه فارسی Pro ECN به‌اشتباه به آدرس /fa/trading-accounts/pro-ecn/ لینک شده است."
+      ]
     },
     {
       "id": "pro-ecn-mt4-mt5",
       "name": "Pro ECN MT4/MT5",
       "nameFa": "حساب Pro ECN (MT4 / MT5)",
       "status": "active",
-      "minDepositUsd": "TODO_VERIFY",
-      "spreadFrom": "TODO_VERIFY",
+      "minDepositUsd": 500,
+      "spreadFrom": "0.0 پیپ",
       "spreadBasis": "published-minimum-floating",
-      "commission": "TODO_VERIFY",
-      "maxLeverage": "TODO_VERIFY",
-      "marginCall": "TODO_VERIFY",
-      "stopOut": "TODO_VERIFY",
+      "commission": "فارکس ۲.۵ دلار/لات هر سمت (۵ دلار رفت‌وبرگشت)؛ فلزات ۱۸ دلار/میلیون؛ شاخص و کالا ۲۵ دلار/میلیون؛ کریپتو ۰.۰۳٪؛ سهام ۰.۰۲ دلار و ETF ۰.۰۱ دلار",
+      "commissionBreakdown": {
+        "forexCfds": "$2.5 per lot per side ($5 round turn)",
+        "metalsCfds": "$18 per million notional traded",
+        "indicesGoldIndexCommoditiesCrossesCfds": "$25 per million notional traded",
+        "cryptoCfds": "0.03% of notional traded",
+        "stockCfdsMt5Only": "$0.02 per side/lot (1 share = 1 lot)",
+        "uaeStockCfdsMt5Only": "0.04% of notional traded",
+        "etfCfdsMt5Only": "$0.01 per side/lot (1 share = 1 lot)",
+        "chargingDifferenceFa": "در Pro ECN MT4 کل کمیسیون باز و بسته شدن معامله هنگام باز کردن پوزیشن کسر می‌شود؛ اما در Pro ECN MT5 نیمی از کمیسیون هنگام باز کردن و نیم دیگر هنگام بستن معامله اخذ می‌گردد."
+      },
+      "maxLeverage": "1:3000",
+      "marginCall": "80%",
+      "stopOut": "50%",
       "platforms": ["MT4", "MT5"],
-      "islamicAvailable": "TODO_VERIFY",
-      "rewardsEligible": "TODO_VERIFY",
+      "executionType": "Market Execution",
+      "islamicAvailable": true,
+      "rewardsEligible": true,
+      "swapFreeAllowance": {
+        "fxGoldNormalDays": 3,
+        "fxGoldEnhancedDays": 30,
+        "cryptoNormalDays": 1,
+        "cryptoEnhancedDays": 3,
+        "enhancedMinTier": "Gold"
+      },
+      "contractSpecSamples": {
+        "MT4": {
+          "EURUSD": { "ticker": "EURUSD", "minSpreadPoints": null, "displayValue": "—", "commission": "Yes", "swapFreeDays": "3 (30 Enhanced)" },
+          "XAUUSD": { "ticker": "XAUUSD", "minSpreadPoints": 9.08, "commission": "Yes", "swapFreeDays": "3 (30 Enhanced)" },
+          "BITCOIN": { "ticker": "BITCOIN", "minSpreadPoints": null, "displayValue": "—", "commission": "Yes", "swapFreeDays": "1 (3 Enhanced)" }
+        },
+        "MT5": {
+          "EURUSD": { "ticker": "EURUSD", "minSpreadPoints": 1, "commission": "Yes", "swapFreeDays": "3 (30 Enhanced)" },
+          "XAUUSD": { "ticker": "XAUUSD", "minSpreadPoints": 9.08, "commission": "Yes", "swapFreeDays": "3 (30 Enhanced)" },
+          "BITCOIN": { "ticker": "BITCOIN", "minSpreadPoints": 0.1, "commission": "Yes", "swapFreeDays": "1 (3 Enhanced)" }
+        }
+      },
       "affiliateSlug": "pro-ecn",
-      "sourceRefs": ["alpari-en-accounts", "alpari-en-contract-specs", "alpari-fa-accounts"],
-      "notesFa": "حساب حرفه‌ای ECN با دسترسی در هر دو پلتفرم MT4 و MT5؛ حداقل واریز و کمیسیون نیازمند راستی‌آزمایی است."
+      "sourceRefs": ["alpari-fa-accounts", "alpari-fa-contract-specs", "alpari-en-accounts", "alpari-en-contract-specs", "alpari-en-help-commissions", "alpari-fa-help-swap-free"],
+      "notesFa": "حساب حرفه‌ای ECN با اسپرد خام از ۰.۰ پیپ، کمیسیون رقابتی و پوشش کامل بازارها از جمله CFD سهام و ETF (انحصاراً در MT5). کال‌مارجین ۸۰٪ و استاپ‌اوت ۵۰٪ در این حساب سخت‌گیرانه‌تر از سایر حساب‌ها است.",
+      "discrepancyNotesFa": [
+        "در جدول زنده Contract Specifications برای شاخه Pro ECN MT4، ستون حداقل اسپرد جفت‌ارز EURUSD و BITCOIN با خط تیره (—) نمایش داده شده، درحالی‌که در Pro ECN MT5 مقدار ۱ پوینت (۰.۱ پیپ) برای EURUSD و ۰.۱ پوینت برای BITCOIN ثبت شده است.",
+        "در مقاله قدیمی مقایسه حساب‌ها در مرکز راهنمای انگلیسی، کمیسیون فلزات به‌جای ۱۸ دلار به‌ازای هر میلیون نوشنال، در قالب عبارت کلی ۲۵ دلار در کنار شاخص‌ها ذکر شده بود که جدول مقایسه اصلی و مقاله اختصاصی کمیسیون عدد ۱۸ دلار را تأیید می‌کنند."
+      ]
     },
     {
       "id": "micro-mt4",
       "name": "Micro MT4",
       "nameFa": "میکرو MT4 (حساب سنتی)",
       "status": "active",
-      "minDepositUsd": "TODO_VERIFY",
-      "spreadFrom": "TODO_VERIFY",
+      "minDepositUsd": 30,
+      "spreadFrom": "1.2 پیپ",
       "spreadBasis": "published-minimum-floating",
-      "commission": "TODO_VERIFY",
-      "maxLeverage": "TODO_VERIFY",
-      "marginCall": "TODO_VERIFY",
-      "stopOut": "TODO_VERIFY",
+      "commission": "بدون کمیسیون",
+      "maxLeverage": "1:500",
+      "marginCall": "50%",
+      "stopOut": "20%",
       "platforms": ["MT4"],
-      "islamicAvailable": "TODO_VERIFY",
-      "rewardsEligible": "TODO_VERIFY",
+      "demoAvailable": false,
+      "islamicAvailable": false,
+      "rewardsEligible": false,
+      "contractSpecSamples": {
+        "EURUSD": { "ticker": "EURUSD_m", "contractSize": 1000, "minSpreadPoints": null, "displayValue": "—", "commission": "No", "swapFreeDaysTableValue": "7 (7 Enhanced)" },
+        "XAUUSD": { "ticker": "XAUUSD_m", "contractSize": 1, "minSpreadPoints": null, "displayValue": "—", "commission": "No", "swapFreeDaysTableValue": "7 (7 Enhanced)" },
+        "BITCOIN": { "ticker": "BTCUSD_m", "contractSize": 1, "lotNote": "1 lot = 0.01 BITCOIN", "minSpreadPoints": null, "displayValue": "—", "commission": "No", "swapFreeDaysTableValue": "1 (1 Enhanced)" }
+      },
       "affiliateSlug": "signup",
-      "sourceRefs": ["alpari-en-accounts", "alpari-en-contract-specs", "alpari-fa-accounts"],
-      "notesFa": "حساب سنتی (مبتنی بر سنت) برای شروع معامله با سرمایه کمتر در پلتفرم MT4؛ مقادیر دقیق حداقل واریز، اسپرد و لوریج نیازمند راستی‌آزمایی مستقیم است.",
+      "sourceRefs": ["alpari-fa-accounts", "alpari-fa-micro", "alpari-fa-contract-specs", "alpari-en-accounts", "alpari-en-contract-specs", "alpari-en-help-micro"],
+      "notesFa": "حساب سنتی (موجودی بر پایه سنت دلار/یورو؛ ۳۰ دلار برابر با ۳۰۰۰ USC) با حجم معاملات کوچک‌تر در پلتفرم MT4 (بدون حساب دمو، بدون شمول برنامه پاداش و بدون گزینه سواپ‌فری) برای آزمایش استراتژی‌ها در بازار واقعی.",
       "discrepancyNotesFa": [
-        "در صفحه رسمی انگلیسی حساب‌های آلپاری، جدول مقایسه حداقل اسپرد حساب Micro را ۱.۲ پیپ و کارت معرفی آن را ۱.۵ پیپ درج کرده است؛ مقدار دقیق پیش از نهایی‌سازی از Contract Specifications راستی‌آزمایی می‌شود."
+        "کال‌مارجین و استاپ‌اوت: در جدول مقایسه رسمی فارسی و انگلیسی و صفحه راهنمای Micro Account Overview مقدار ۵۰٪ / ۲۰٪ ثبت شده، اما در کارت خلاصه بالای صفحه اختصاصی فارسی (/fa/trading-accounts/micro/) مقدار ۸۰٪ / ۵۰٪ درج شده است؛ معیار اصلی سایت (۵۰٪ / ۲۰٪) ملاک قرار گرفت.",
+        "حداقل اسپرد: جدول مقایسه رسمی فارسی و انگلیسی و صفحه راهنمای Micro مقدار ۱.۲ پیپ را ثبت کرده‌اند، درحالی‌که کارت پایینی همان صفحه مقایسه ۱.۵ پیپ و جدول زنده Contract Specifications برای EURUSD_m مقدار خط تیره (—) نمایش می‌دهد.",
+        "سواپ‌فری: در بخش پرسش‌های متداول صفحه اختصاصی فارسی Micro و راهنمای انگلیسی Micro صریحاً آمده است که گزینه بدون سوآپ در این حساب در دسترس نیست (false)، اما در جدول زنده Contract Specifications ستون Swap free days برای EURUSD_m و XAUUSD_m عدد «7 (7 Enhanced)» را نشان می‌دهد."
       ]
     },
     {
@@ -211,30 +588,221 @@
       "rewardsEligible": false,
       "affiliateSlug": "signup",
       "sourceRefs": ["alpari-en-accounts", "alpari-fa-accounts"],
-      "notesFa": "حساب قدیمی Nano MT4 دیگر برای افتتاح حساب جدید عرضه نمی‌شود و متوقف شده است."
+      "notesFa": "حساب قدیمی Nano MT4 دیگر برای افتتاح حساب جدید عرضه نمی‌شود و متوقف شده است؛ جایگزین فعلی برای معاملات سنتی حساب Micro MT4 است."
     }
   ],
+  "operations": {
+    "officialPersianRedirectDomain": "alpariforexfa.org",
+    "supportChannels": {
+      "officialPersianTelegramChannel": "https://t.me/alparipersiansupport",
+      "officialTelegramBotContactUs": "https://t.me/official_alpari_bot",
+      "officialTelegramBotLiveChat": "https://t.me/Alpari_Support_Bot",
+      "whatsapp": "https://api.whatsapp.com/send/?phone=35796275199&text&type=phone_number&app_absent=0",
+      "ticketFormFa": "https://get.alpari.help/hc/fa/requests/new",
+      "footerPhoneDisplayed": "+995 706 070 484",
+      "footerPhoneTelHref": "+44 2045 771 951",
+      "phoneDiscrepancyNoteFa": "در فوتر هر دو نسخه فارسی و انگلیسی شماره نمایشی +995 706 070 484 دیده می‌شود، اما پیوند تلفنی پشت آن tel:+44 2045 771 951 است و در سایت فارسی سه مقصد تلگرام متفاوت (@alparipersiansupport در فوتر، @official_alpari_bot در تماس با ما و @Alpari_Support_Bot در ویجت چت آنلاین) وجود دارد."
+    },
+    "ibChangeWindow": {
+      "windowHours": 72,
+      "sourceRef": "alpari-fa-help-ib",
+      "noteFa": "امکان ثبت یا تغییر کد معرف (IB) تنها تا ۷۲ ساعت پس از ثبت‌نام در دسترس است. طبق راهنمای فارسی، کاربرانی که هنگام ثبت‌نام کد معرف داشته‌اند پس از ۷۲ ساعت به مدت ۹۰ روز قفل می‌شوند و سپس هر ۳۰ روز می‌توانند تغییر دهند، اما کاربرانی که بدون کد معرف ثبت‌نام کرده‌اند پس از ۷۲ ساعت دیگر امکان افزودن معرف ندارند."
+    },
+    "leverageDmr": {
+      "newsCap": "1:200",
+      "newsWindow": "۱۲ دقیقه پیش از انتشار خبر مهم تا ۲ دقیقه پس از آن",
+      "dailyBreakWindow": "۱ ساعت پایانی پیش از بسته شدن نشست روزانه (دوشنبه تا پنج‌شنبه؛ فقط برای فلزات نقدی با سقف ۱:۲۰۰ و نفت WTI/BRN با سقف ۱:۱۰۰)",
+      "weekendHolidayCloseWindow": "۳ ساعت پیش از بسته شدن بازار در روز جمعه (یا پنج‌شنبه در صورت تعطیلی جمعه؛ سقف ۱:۱۰۰ برای نفت WTI/BRN و فلزات نقدی و ۱:۲۰۰ برای سایر نمادها طبق راهنمای DMR)",
+      "sourceRefs": ["alpari-fa-help-dmr", "alpari-fa-leverage-margin"],
+      "discrepancyNoteFa": "در مقاله تفصیلی راهنمای DMR (Understanding Dynamic Margin Requirement) بازه پیش از بسته شدن آخر هفته و تعطیلات رسمی ۳ ساعت (با سقف ۱:۱۰۰ برای نفت و فلزات نقدی و ۱:۲۰۰ برای سایر نمادها) ذکر شده است؛ اما در صفحه کلی /trading-terms/leverage-margin/ به‌طور خلاصه ۲ ساعت پیش از تعطیلات آخر هفته و تعطیلات عمومی با سقف ۱:۲۰۰ درج شده است.",
+      "noteFa": "مقررات الزامات مارجین پویا (DMR) سقف لوریج معاملات جدید، سفارش‌های در انتظار فعال‌شده و خروج از هج را در دوره‌های نوسان یا نقدینگی پایین موقتاً کاهش می‌دهد؛ پوزیشن‌های باز قبلی تغییر نمی‌کنند."
+    },
+    "servers": {
+      "sourceRef": "alpari-fa-help-servers",
+      "live": {
+        "standardMt4": ["Alpari-Standard1", "Alpari-Standard2", "Alpari-Standard3"],
+        "standardMt5": ["Alpari-MT5"],
+        "ecnMt4": ["Alpari-ECN"],
+        "proEcnMt4": ["Alpari-PRO.ECN", "Alpari-PRO.ECN2", "Alpari-PRO.ECN3"],
+        "proEcnMt5": ["Alpari-MT5"]
+      },
+      "demo": {
+        "standardMt4": ["Alpari-Demo"],
+        "standardMt5": ["Alpari-MT5-Demo"],
+        "ecnMt4": ["Alpari-ECN-Demo"],
+        "proEcnMt4": ["Alpari-PRO.ECN-Demo"],
+        "proEcnMt5": ["Alpari-MT5-Demo"]
+      },
+      "microMt4ServerListed": false,
+      "noteFa": "در صفحه رسمی نشانی سرورهای آلپاری، نام سرور اختصاصی برای حساب Micro MT4 درج نشده است."
+    }
+  },
+  "onboardingAndKyc": {
+    "minimumAge": 18,
+    "kycMandatoryBeforeDeposit": true,
+    "acceptedIdentityDocuments": ["Passport", "National identity card", "Driving licence", "Residence permit"],
+    "acceptedIdentityDocumentsFa": ["گذرنامه", "کارت ملی", "گواهینامه رانندگی", "مجوز اقامت"],
+    "proofOfResidenceMayBeRequired": true,
+    "typicalVerificationMinutes": 10,
+    "maxVerificationHours": 24,
+    "uploadMaxSizeMb": 25,
+    "uploadAllowedFormats": ["gif", "jpg", "tiff", "png", "doc", "docx", "pdf"],
+    "profileClosureIrreversible": true,
+    "closedEmailPhoneReusable": false,
+    "sourceRefs": [
+      "alpari-fa-kyc-docs",
+      "alpari-fa-kyc-before-deposit",
+      "alpari-en-help-kyc-docs",
+      "alpari-en-help-kyc-status",
+      "alpari-en-help-kyc-time",
+      "alpari-en-help-close-profile"
+    ],
+    "noteFa": "تکمیل احراز هویت (KYC) پیش از افتتاح حساب واقعی و واریز وجه اجباری است؛ بررسی مدارک معمولاً حدود ۱۰ دقیقه و در ساعات اوج تا ۲۴ ساعت زمان می‌برد. بستن پروفایل دائمی است و ایمیل یا شماره تلفن قبلی مجدداً قابل استفاده نیست."
+  },
+  "fundingAndWithdrawals": {
+    "thirdPartyPaymentsAllowed": false,
+    "closedLoopPolicy": true,
+    "withdrawalRequests24x7": true,
+    "backOfficeHours": {
+      "monFri": "06:00-20:00 GMT+2 (GMT+3 DST)",
+      "sunday": "09:00-18:00 GMT+2 (GMT+3 DST)"
+    },
+    "crypto": {
+      "supportedCoins": ["USDT", "BTC", "ETH", "TRX"],
+      "alpariFeePercent": 0,
+      "blockchainFeeApplies": true,
+      "processingTimeHours": 1,
+      "minTransactionUsd": 10,
+      "maxDepositPerTxUsd": 600000,
+      "maxWithdrawalPerTxUsd": 50000,
+      "maxTransactionsCount": null,
+      "walletVerificationRequired": false
+    },
+    "tcPay": {
+      "withdrawalFee": "Free",
+      "firstTimeTestDepositUsd": 10,
+      "noteFa": "کارمزد برداشت از طریق TC Pay (تاپ‌چنج) رایگان اعلام شده است؛ طبق راهنمای رسمی آلپاری، اگر تاکنون از TC Pay برای شارژ استفاده نکرده‌اید باید یک واریز آزمایشی ۱۰ دلاری برای فعال‌سازی برداشت انجام دهید."
+    },
+    "nonTradingFees": {
+      "inactivityFeeAmount": 10,
+      "inactivityFeeCurrencies": ["USD", "EUR", "GBP"],
+      "inactivityTriggerMonths": 3,
+      "inactivityFrequency": "monthly-until-zero",
+      "noTradingWithdrawalFeePercent": 3,
+      "noteFa": "در صورت عدم فعالیت معاملاتی به مدت ۳ ماه، کارمزد ماهانه ۱۰ دلار/یورو/پوند تا صفر شدن موجودی کسر می‌شود؛ همچنین در برداشت بدون انجام معامله، حق کسر هزینه بانکی یا ۳٪ از مبلغ برداشت محفوظ است."
+    },
+    "sourceRefs": [
+      "alpari-en-deposit-withdrawals",
+      "alpari-en-help-crypto-payments",
+      "alpari-en-help-withdrawal-fee",
+      "alpari-en-help-tcpay",
+      "alpari-fa-help-withdrawal-rules"
+    ]
+  },
+  "offersAndRewards": {
+    "welcomeBonus": {
+      "code": "ALPARI500",
+      "termsVersionDate": "2026-04",
+      "promotionStartDate": "2026-04-01",
+      "promotionEndDate": "2026-12-31",
+      "iranExplicitlyEligible": true,
+      "matchPercent": 100,
+      "maxCreditUsd": 500,
+      "creditWithdrawable": false,
+      "profitsWithdrawable": true,
+      "enterCodeBeforeDeposit": true,
+      "activeDepositWindowDays": 7,
+      "creditDeliveryDays": 7,
+      "creditValidityDays": 30,
+      "lossesDeductedFromRealBalanceFirst": true,
+      "withdrawalCancelsCreditImmediately": true,
+      "providesNegativeBalanceProtection": false,
+      "providesStopOutProtection": false,
+      "maxAccountsPerClient": 1,
+      "excludedAccounts": ["Micro", "PAMM"],
+      "discrepancyNoteFa": "سند حقوقی آوریل ۲۰۲۶ و صفحه فارسی کد ALPARI500 (اعتبار معاملاتی غیرقابل برداشت تا ۵۰۰ دلار) را ذکر کرده‌اند؛ اما صفحه /en/promotions/ کد HELLOALPARI (کش‌بک Tier Points تا ۵۰۰ دلار با حداقل واریز ۵۰ دلار) و بنر صفحه اصلی انگلیسی کد ALPARI10K (تا ۱۰ هزار دلار) را نمایش می‌دهد.",
+      "sourceRefs": ["alpari-en-welcome-bonus-terms", "alpari-fa-welcome-bonus"]
+    },
+    "alpariRewards": {
+      "eligibleAccounts": ["Standard", "ECN", "Pro ECN"],
+      "excludedAccounts": ["Micro", "Demo", "PAMM"],
+      "manualActivationPath": "Hub > Loyalty > Activate Loyalty",
+      "pointsPerUsd": 500,
+      "rewardPointsRedeemableAs": ["cash-withdrawable", "trading-credit"],
+      "rewardPointsExpiryMonths": 3,
+      "tierPointsResetMonths": 12,
+      "tierCarriesOver": true,
+      "tiers": [
+        { "name": "Bronze", "annualTierPoints": 1000, "rewardMultiplier": 1.25 },
+        { "name": "Silver", "annualTierPoints": 10000, "rewardMultiplier": 1.5 },
+        { "name": "Gold", "annualTierPoints": 100000, "rewardMultiplier": 1.75 },
+        { "name": "VIP", "annualTierPoints": 1000000, "rewardMultiplier": 2.0 },
+        { "name": "VIP Expert", "annualTierPoints": 2500000, "rewardMultiplier": 2.25 },
+        { "name": "VIP Master", "annualTierPoints": 5000000, "rewardMultiplier": 2.5 }
+      ],
+      "sourceRefs": ["alpari-fa-rewards", "alpari-en-help-rewards"]
+    }
+  },
+  "tradingLimitsAndProtections": {
+    "maxLiveAccountsPerProfile": 10,
+    "maxDemoAccountsPerProfile": 10,
+    "demoVirtualFundsMaxUsd": 20000,
+    "demoRefillIncrementUsd": 1000,
+    "demoBalanceReducible": false,
+    "demoAutoDeleteInactiveDays": 14,
+    "negativeBalanceProtectionGuaranteed": false,
+    "pammAvailable": true,
+    "sourceRefs": [
+      "alpari-en-help-account-limits",
+      "alpari-en-help-close-account",
+      "alpari-en-help-demo-funds",
+      "alpari-en-client-agreement",
+      "alpari-en-welcome-bonus-terms"
+    ],
+    "noteFa": "در هر پروفایل حداکثر ۱۰ حساب لایو فعال و ۱۰ حساب دمو مجاز است؛ حساب دمو پس از ۱۴ روز عدم ورود به‌طور دائمی حذف می‌شود. محافظت از موجودی منفی (NBP) در توافق‌نامه مشتری و بند ۴.۶ شرایط بونوس خوش‌آمدگویی تضمین نشده است."
+  },
   "changelog": [
     {
       "id": "fincomm-withdrawal",
-      "date": "2024-02-06",
+      "date": "2024-01-27",
       "category": "regulation",
-      "summaryFa": "لغو رسمی عضویت بروکر آلپاری در فایننشال کامیشن (The Financial Commission) و پایان پوشش صندوق جبران خسارت ۲۰ هزار یورویی.",
+      "summaryFa": "لغو داوطلبانه عضویت بروکر آلپاری در فایننشال کامیشن با تاریخ اثر ۲۷ ژانویه ۲۰۲۴ (اعلام رسمی در ۶ فوریه ۲۰۲۴) و پایان پوشش صندوق جبران خسارت ۲۰ هزار یورویی.",
       "sourceRef": "fincomm-withdrawal"
     },
     {
+      "id": "misa-license-pdf-parlance",
+      "date": "2025-05-29",
+      "category": "regulation",
+      "summaryFa": "تاریخ مهر رسمی فایل PDF گواهی مجوز MISA لینک‌شده در فوتر آلپاری (certificate-of-incorporation-alpari-v1.1.pdf) به نام Parlance Trading Ltd (HY00423015 / T2023236) بدون درج تاریخ انقضا.",
+      "sourceRef": "alpari-misa-license-pdf"
+    },
+    {
+      "id": "comoros-bcc-misa-warning",
+      "date": "2025-12-10",
+      "category": "regulation",
+      "summaryFa": "انتشار اطلاعیه رسمی بانک مرکزی کوموروس (BCC) در سایت وزارت دارایی کوموروس مبنی بر غیرمجاز بودن صدور مجوز بانکی و مالی توسط MISA.",
+      "sourceRef": "comoros-bcc-notice"
+    },
+    {
+      "id": "welcome-bonus-2026",
+      "date": "2026-04-01",
+      "category": "promotions",
+      "summaryFa": "آغاز دوره جدید بونوس خوش‌آمدگویی ALPARI500 (۱۰۰٪ اولین واریز تا ۵۰۰ دلار اعتبار غیرقابل برداشت) تا ۳۱ دسامبر ۲۰۲۶ با درج صریح ایران در فهرست کشورهای واجد شرایط.",
+      "sourceRef": "alpari-en-welcome-bonus-terms"
+    },
+    {
       "id": "nano-mt4-discontinued",
-      "date": "TODO_VERIFY",
+      "date": "discontinued-date-unpublished",
       "category": "accounts",
-      "summaryFa": "توقف ارائه حساب قدیمی Nano MT4 برای افتتاح حساب جدید؛ تاریخ دقیق اعلام رسمی نیازمند راستی‌آزمایی از آرشیو مستندات آلپاری است.",
-      "sourceRef": "alpari-en-accounts"
+      "summaryFa": "توقف ارائه حساب قدیمی Nano MT4 برای افتتاح حساب جدید در فهرست رسمی آلپاری؛ تاریخ دقیق آرشیوی در وب‌سایت فعلی بروکر منتشر نشده است.",
+      "sourceRef": "alpari-fa-accounts"
     },
     {
       "id": "micro-mt4-active",
-      "date": "TODO_VERIFY",
+      "date": "active-2026",
       "category": "accounts",
-      "summaryFa": "عرضه حساب سنتی Micro MT4 در فهرست حساب‌های فعال وب‌سایت رسمی آلپاری؛ تاریخ دقیق عرضه و مشخصات عددی نهایی نیازمند راستی‌آزمایی مستقیم است.",
-      "sourceRef": "alpari-en-accounts"
+      "summaryFa": "فعال بودن حساب سنتی Micro MT4 در فهرست رسمی حساب‌های وب‌سایت آلپاری؛ تاریخ دقیق آرشیوی عرضه در وب‌سایت فعلی بروکر منتشر نشده است.",
+      "sourceRef": "alpari-fa-accounts"
     }
   ]
 }

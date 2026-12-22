@@ -11,8 +11,17 @@ const statusLabel = (status: string) => {
   return status;
 };
 
-const { regulation, sources } = alpariData;
+const {
+  regulation,
+  sources,
+  onboardingAndKyc,
+  fundingAndWithdrawals,
+  offersAndRewards,
+  tradingLimitsAndProtections,
+} = alpariData;
 const misaSource = sources['misa-register'];
+const misaPdfSource = sources['alpari-misa-license-pdf'];
+const bccSource = sources['comoros-bcc-notice'];
 const fincommSource = sources['fincomm-withdrawal'];
 ---
 
@@ -37,7 +46,7 @@ const fincommSource = sources['fincomm-withdrawal'];
     <section aria-labelledby="accounts-heading">
       <h2 id="accounts-heading">خلاصه حساب‌های آلپاری (منبع واحد داده)</h2>
       <p>
-        تمامی مشخصات زیر مستقیماً از فایل مرجع <code>src/data/alpari.json</code> خوانده می‌شود. مقادیر دارای برچسب <code>TODO_VERIFY</code> پیش از انتشار نهایی فاز دوم به‌صورت مستقیم راستی‌آزمایی خواهند شد.
+        تمامی مشخصات زیر مستقیماً از فایل مرجع <code>src/data/alpari.json</code> خوانده می‌شود و بر اساس جدول مقایسه رسمی وب‌سایت فارسی آلپاری، جدول زنده <code>Contract Specifications</code> و اسناد حقوقی/راهنمای رسمی بروکر راستی‌آزمایی شده است.
       </p>
       <table>
         <thead>
@@ -71,10 +80,46 @@ const fincommSource = sources['fincomm-withdrawal'];
       </table>
     </section>
 
+    <section aria-labelledby="iran-trader-essentials-heading">
+      <h2 id="iran-trader-essentials-heading">
+        شرایط کلیدی ثبت‌نام، واریز و برداشت، محدودیت‌ها و بونوس برای کاربران ایرانی
+      </h2>
+      <dl>
+        <dt>احراز هویت (KYC) و شروع کار</dt>
+        <dd>
+          حداقل سن {onboardingAndKyc.minimumAge} سال؛ احراز هویت پیش از افتتاح حساب واقعی و واریز وجه اجباری است. مدارک پذیرفته‌شده: {onboardingAndKyc.acceptedIdentityDocumentsFa.join('، ')}. زمان بررسی معمول حدود {onboardingAndKyc.typicalVerificationMinutes} دقیقه (حداکثر {onboardingAndKyc.maxVerificationHours} ساعت)؛ سقف حجم فایل {onboardingAndKyc.uploadMaxSizeMb} مگابایت.
+        </dd>
+        <dt>واریز و برداشت کریپتو (USDT / BTC / ETH / TRX)</dt>
+        <dd>
+          کارمزد آلپاری {fundingAndWithdrawals.crypto.alpariFeePercent}٪ (کارمزد شبکه بلاک‌چین بر عهده کاربر)، پردازش حدود {fundingAndWithdrawals.crypto.processingTimeHours} ساعت، حداقل هر تراکنش {fundingAndWithdrawals.crypto.minTransactionUsd} دلار، سقف واریز هر تراکنش {fundingAndWithdrawals.crypto.maxDepositPerTxUsd.toLocaleString('en-US')} دلار و سقف برداشت {fundingAndWithdrawals.crypto.maxWithdrawalPerTxUsd.toLocaleString('en-US')} دلار (بدون نیاز به احراز کیف پول کریپتو پس از تأیید پروفایل).
+        </dd>
+        <dt>برداشت از طریق TC Pay (تاپ‌چنج) و قانون حلقه بسته</dt>
+        <dd>
+          {fundingAndWithdrawals.tcPay.noteFa} پرداخت شخص ثالث مجاز نیست و بازگشت اصل مبلغ از همان روش واریز اولیه (قانون حلقه بسته) الزامی است.
+        </dd>
+        <dt>کارمزدهای غیرمعاملاتی</dt>
+        <dd>
+          {fundingAndWithdrawals.nonTradingFees.noteFa}
+        </dd>
+        <dt>بونوس خوش‌آمدگویی ({offersAndRewards.welcomeBonus.code})</dt>
+        <dd>
+          {offersAndRewards.welcomeBonus.matchPercent}٪ اولین واریز تا سقف {offersAndRewards.welcomeBonus.maxCreditUsd} دلار به‌صورت اعتبار معاملاتی غیرقابل برداشت (اعتبار {offersAndRewards.welcomeBonus.creditValidityDays} روزه؛ ایران صریحاً در فهرست کشورهای واجد شرایط سند رسمی آوریل ۲۰۲۶ درج شده است؛ هرگونه برداشت در این دوره اعتبار را حذف می‌کند و حساب Micro مشمول نیست).
+        </dd>
+        <dt>برنامه وفاداری و کش‌بک (Alpari Rewards)</dt>
+        <dd>
+          فعال روی حساب‌های {offersAndRewards.alpariRewards.eligibleAccounts.join('، ')} (میکرو، دمو و PAMM غیرمشمول). نرخ تبدیل نقدی: هر {offersAndRewards.alpariRewards.pointsPerUsd} امتیاز پاداش برابر ۱ دلار (قابل برداشت)؛ انقضای امتیازهای پاداش {offersAndRewards.alpariRewards.rewardPointsExpiryMonths} ماه.
+        </dd>
+        <dt>سقف حساب‌ها و محافظت از موجودی منفی</dt>
+        <dd>
+          {tradingLimitsAndProtections.noteFa}
+        </dd>
+      </dl>
+    </section>
+
     <section aria-labelledby="regulation-heading">
       <h2 id="regulation-heading">وضعیت رگولاتوری و شفافیت (منابع عمومی)</h2>
       <dl>
-        <dt>نهاد حقوقی ارائه‌دهنده (طبق وب‌سایت انگلیسی آلپاری)</dt>
+        <dt>نهاد حقوقی ارائه‌دهنده (طبق وب‌سایت رسمی آلپاری)</dt>
         <dd>
           {regulation.operatingEntity} (شماره ثبت: <code>{regulation.incorporationNumber}</code>)
         </dd>
@@ -84,6 +129,7 @@ const fincommSource = sources['fincomm-withdrawal'];
         </dd>
       </dl>
       <p>{regulation.registryEntityDiscrepancy.noteFa}</p>
+      <p>{regulation.centralBankWarning.noteFa}</p>
       <p>{regulation.financialCommission.noteFa}</p>
       <ul>
         <li>
@@ -93,10 +139,28 @@ const fincommSource = sources['fincomm-withdrawal'];
           (وضعیت منبع: <code>{misaSource.status}</code>)
         </li>
         <li>
+          <a href={misaPdfSource.url} rel="noopener noreferrer" target="_blank">
+            {misaPdfSource.titleFa}
+          </a>{' '}
+          (تاریخ مهر سند:{' '}
+          <time datetime={regulation.licenseCertificatePdf.officialSealDate}>
+            {regulation.licenseCertificatePdf.officialSealDate}
+          </time>
+          )
+        </li>
+        <li>
+          <a href={bccSource.url} rel="noopener noreferrer" target="_blank">
+            {bccSource.titleFa}
+          </a>{' '}
+          (تاریخ انتشار:{' '}
+          <time datetime={regulation.centralBankWarning.publishedDate}>{regulation.centralBankWarning.publishedDate}</time>)
+        </li>
+        <li>
           <a href={fincommSource.url} rel="noopener noreferrer" target="_blank">
             {fincommSource.titleFa}
           </a>{' '}
-          (تاریخ اثر: <time datetime={regulation.financialCommission.effectiveDate}>{regulation.financialCommission.effectiveDate}</time>)
+          (تاریخ اثر: <time datetime={regulation.financialCommission.effectiveDate}>{regulation.financialCommission.effectiveDate}</time> | اعلام رسمی:{' '}
+          <time datetime={regulation.financialCommission.announcementDate}>{regulation.financialCommission.announcementDate}</time>)
         </li>
       </ul>
     </section>

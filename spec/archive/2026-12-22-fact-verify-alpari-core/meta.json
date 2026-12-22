@@ -1,0 +1,62 @@
+{
+  "id": "fact-verify-alpari-core",
+  "track": "content",
+  "changeType": "fact-sync",
+  "stage": "archived",
+  "priority": 1,
+  "projectStageAtCreation": "greenfield",
+  "route": null,
+  "title": "راستی‌آزمایی مستقیم داده‌های alpari.json و رفع TODO_VERIFYها از منابع رسمی",
+  "dependsOnFacts": [
+    "regulation.*",
+    "accounts.*",
+    "sources.*",
+    "onboardingAndKyc.*",
+    "fundingAndWithdrawals.*",
+    "offersAndRewards.*",
+    "tradingLimitsAndProtections.*",
+    "changelog.*"
+  ],
+  "blockers": [],
+  "humanGate": "escalate-only-if-blocked",
+  "verification": {
+    "automatedPassed": true,
+    "independentVerifierPassed": true,
+    "verifierSummary": "Round 2 (2026-12-22) passed Layer 1 machine gates (astro check 0 errors/0 warnings, astro build, seo-audit, spec:validate, spec:status exit 0) with alpari.json TODO_VERIFY=0 and 38 verified Tier 1-4 official sources (0 broken sourceRef/sourceRefs). Layer 2 independent Maker-Checker verifier caught a double-counted /comparisons route in spec/truth/clusters/index.md (fixed to 42 total), requested ZWNJ/ALPARI10K/date-label precision fixes (applied), and returned VERDICT: PASS."
+  },
+  "createdAt": "2026-12-18",
+  "updatedAt": "2026-12-22",
+  "history": [
+    {
+      "stage": "discovered",
+      "date": "2026-12-18",
+      "note": "Seeded core SSOT verification packet to resolve all TODO_VERIFY markers in src/data/alpari.json."
+    },
+    {
+      "stage": "verified",
+      "date": "2026-12-18",
+      "note": "Completed official FA/EN, Contract Specifications, Help Centre, FinComm, BCC, and MISA (.net) verification; 2 user-held items documented"
+    },
+    {
+      "stage": "applying",
+      "date": "2026-12-18",
+      "note": "Synced 44 verified fields into src/data/alpari.json and updated dependent live pages & truth specs"
+    },
+    {
+      "stage": "verifying",
+      "date": "2026-12-18",
+      "note": "Passed Layer 1 & Layer 2 Maker-Checker for 44/48 facts; holding at verifying for 2 owner-paused checks (mwaliregistrar.com & Telegram dates)"
+    },
+    {
+      "stage": "verifying",
+      "date": "2026-12-22",
+      "note": "Completed MISA PDF (2025-05-29) & practical Iranian trader sections (KYC, funding, ALPARI500/Rewards, limits/NBP), cleared all blockers, reduced TODO_VERIFY to 0, fixed clusters/index.md count, and passed Round 2 Layer 1 + Layer 2 Maker-Checker (VERDICT: PASS)."
+    },
+    {
+      "stage": "archived",
+      "date": "2026-12-22",
+      "note": "Archived and synced to spec/truth/"
+    }
+  ],
+  "archivedAt": "2026-12-22"
+}
