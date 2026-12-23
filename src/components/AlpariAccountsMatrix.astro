@@ -1,0 +1,314 @@
+---
+import alpariData from '../data/alpari.json';
+
+export interface Props {
+  view?: 'overview' | 'cost-specs';
+}
+
+const { view = 'overview' } = Astro.props;
+
+const statusLabel = (status: string): string => {
+  if (status === 'active') return 'فعال';
+  if (status === 'discontinued') return 'متوقف‌شده';
+  return status;
+};
+
+interface SpecSample {
+  ticker: string;
+  contractSize?: number;
+  minSpreadPoints: number | null;
+  displayValue?: string;
+  commission: string;
+}
+
+type CostCell =
+  | { kind: 'dollar'; amount: number }
+  | { kind: 'base-commission'; amount: number }
+  | { kind: 'micro-cent'; contractSize: number }
+  | { kind: 'none' };
+
+interface CostRow {
+  labelFa: string;
+  subLabel: string;
+  subLabelLtr?: boolean;
+  eurusd: string;
+  xauusd: string;
+  bitcoin: string;
+  commissionShort: string;
+  eurusdMinCost: CostCell;
+}
+
+const formatPoints = (sample?: SpecSample): string => {
+  if (!sample) return '—';
+  if (typeof sample.minSpreadPoints === 'number') {
+    return `${sample.minSpreadPoints} پوینت`;
+  }
+  return sample.displayValue ?? '—';
+};
+
+const computeEurusdCost = (sample?: SpecSample, roundTurnCommissionUsd = 0): CostCell => {
+  if (!sample || typeof sample.minSpreadPoints !== 'number') {
+    return roundTurnCommissionUsd > 0
+      ? { kind: 'base-commission', amount: roundTurnCommissionUsd }
+      : { kind: 'none' };
+  }
+  const spreadUsd = sample.minSpreadPoints; // 1 standard lot EURUSD: 1 point (5th decimal) = $1
+  return { kind: 'dollar', amount: spreadUsd + roundTurnCommissionUsd };
+};
+
+const byId = new Map(alpariData.accounts.map((acc) => [acc.id, acc]));
+
+const stdMt4 = byId.get('standard-mt4');
+const stdMt5 = byId.get('standard-mt5');
+const ecnMt4 = byId.get('ecn-mt4');
+const proEcn = byId.get('pro-ecn-mt4-mt5');
+const microMt4 = byId.get('micro-mt4');
+
+const stdMt4Specs = stdMt4?.contractSpecSamples as Record<string, SpecSample> | undefined;
+const stdMt5Specs = stdMt5?.contractSpecSamples as Record<string, SpecSample> | undefined;
+const ecnSpecs = ecnMt4?.contractSpecSamples as Record<string, SpecSample> | undefined;
+const microSpecs = microMt4?.contractSpecSamples as Record<string, SpecSample> | undefined;
+const proSpecs = proEcn?.contractSpecSamples as
+  | { MT4: Record<string, SpecSample>; MT5: Record<string, SpecSample> }
+  | undefined;
+
+const proForexCommissionRaw = proEcn?.commissionBreakdown?.forexCfds ?? '';
+const proMetalsCommissionRaw = proEcn?.commissionBreakdown?.metalsCfds ?? '';
+const proRoundTurnMatch = /\$(\d+(?:\.\d+)?)\s*round turn/i.exec(proForexCommissionRaw);
+const proFxRoundTurnUsd = proRoundTurnMatch ? Number.parseFloat(proRoundTurnMatch[1]) : 5;
+const proMetalsMatch = /\$(\d+(?:\.\d+)?)/i.exec(proMetalsCommissionRaw);
+const proMetalsPerMillionUsd = proMetalsMatch ? proMetalsMatch[1] : '18';
+const proCommissionCompact = `فارکس ${proFxRoundTurnUsd} دلار/لات · فلزات ${proMetalsPerMillionUsd} دلار/میلیون`;
+
+const costRows: CostRow[] = [
+  {
+    labelFa: microMt4?.nameFa ?? 'میکرو MT4',
+    subLabel: `${microSpecs?.EURUSD?.ticker ?? 'EURUSD_m'} / ${microSpecs?.XAUUSD?.ticker ?? 'XAUUSD_m'}`,
+    subLabelLtr: true,
+    eurusd: formatPoints(microSpecs?.EURUSD),
+    xauusd: formatPoints(microSpecs?.XAUUSD),
+    bitcoin: formatPoints(microSpecs?.BITCOIN),
+    commissionShort: microMt4?.commission ?? 'بدون کمیسیون',
+    eurusdMinCost: {
+      kind: 'micro-cent',
+      contractSize: microSpecs?.EURUSD?.contractSize ?? 1000,
+    },
+  },
+  {
+    labelFa: stdMt4?.nameFa ?? 'استاندارد MT4',
+    subLabel: `${stdMt4Specs?.EURUSD?.ticker ?? 'EURUSD'} / ${stdMt4Specs?.XAUUSD?.ticker ?? 'XAUUSD'}`,
+    subLabelLtr: true,
+    eurusd: formatPoints(stdMt4Specs?.EURUSD),
+    xauusd: formatPoints(stdMt4Specs?.XAUUSD),
+    bitcoin: formatPoints(stdMt4Specs?.BITCOIN),
+    commissionShort: stdMt4?.commission ?? 'بدون کمیسیون',
+    eurusdMinCost: computeEurusdCost(stdMt4Specs?.EURUSD, 0),
+  },
+  {
+    labelFa: stdMt5?.nameFa ?? 'استاندارد MT5',
+    subLabel: `${stdMt5Specs?.EURUSD?.ticker ?? 'EURUSD_i'} / ${stdMt5Specs?.XAUUSD?.ticker ?? 'XAUUSD_i'}`,
+    subLabelLtr: true,
+    eurusd: formatPoints(stdMt5Specs?.EURUSD),
+    xauusd: formatPoints(stdMt5Specs?.XAUUSD),
+    bitcoin: formatPoints(stdMt5Specs?.BITCOIN),
+    commissionShort: stdMt5?.commission ?? 'بدون کمیسیون',
+    eurusdMinCost: computeEurusdCost(stdMt5Specs?.EURUSD, 0),
+  },
+  {
+    labelFa: ecnMt4?.nameFa ?? 'ECN MT4',
+    subLabel: `${ecnSpecs?.EURUSD?.ticker ?? 'EURUSD'} / ${ecnSpecs?.XAUUSD?.ticker ?? 'XAUUSD'}`,
+    subLabelLtr: true,
+    eurusd: formatPoints(ecnSpecs?.EURUSD),
+    xauusd: formatPoints(ecnSpecs?.XAUUSD),
+    bitcoin: formatPoints(ecnSpecs?.BITCOIN),
+    commissionShort: ecnMt4?.commission ?? 'بدون کمیسیون',
+    eurusdMinCost: computeEurusdCost(ecnSpecs?.EURUSD, 0),
+  },
+  {
+    labelFa: 'Pro ECN (MT4)',
+    subLabel: 'کسر یکجای کمیسیون هنگام باز شدن',
+    eurusd: formatPoints(proSpecs?.MT4?.EURUSD),
+    xauusd: formatPoints(proSpecs?.MT4?.XAUUSD),
+    bitcoin: formatPoints(proSpecs?.MT4?.BITCOIN),
+    commissionShort: proCommissionCompact,
+    eurusdMinCost: computeEurusdCost(proSpecs?.MT4?.EURUSD, proFxRoundTurnUsd),
+  },
+  {
+    labelFa: 'Pro ECN (MT5)',
+    subLabel: 'کسر ۵۰٪ باز شدن + ۵۰٪ بسته شدن',
+    eurusd: formatPoints(proSpecs?.MT5?.EURUSD),
+    xauusd: formatPoints(proSpecs?.MT5?.XAUUSD),
+    bitcoin: formatPoints(proSpecs?.MT5?.BITCOIN),
+    commissionShort: proCommissionCompact,
+    eurusdMinCost: computeEurusdCost(proSpecs?.MT5?.EURUSD, proFxRoundTurnUsd),
+  },
+];
+---
+
+{view === 'overview' ? (
+  <figure class="not-prose my-8">
+    <div class="overflow-hidden rounded-2xl border border-hairline bg-surface">
+      <div class="table-scroll">
+        <table class="data-table min-w-[56rem]">
+          <thead>
+            <tr>
+              <th scope="col">نوع حساب</th>
+              <th scope="col">وضعیت</th>
+              <th scope="col">حداقل واریز</th>
+              <th scope="col">اسپرد اعلامی</th>
+              <th scope="col">کمیسیون</th>
+              <th scope="col">لوریج</th>
+              <th scope="col">کال‌مارجین / استاپ‌اوت</th>
+              <th scope="col">پلتفرم</th>
+              <th scope="col">سواپ‌فری / پاداش</th>
+            </tr>
+          </thead>
+          <tbody class="text-sm">
+            {alpariData.accounts.map((account) => {
+              const isDiscontinued = account.status === 'discontinued';
+              const shortCommission =
+                account.id === 'pro-ecn-mt4-mt5'
+                  ? `دارد (${proCommissionCompact})`
+                  : account.commission;
+              return (
+                <tr class={isDiscontinued ? 'row-discontinued' : ''}>
+                  <td class="whitespace-nowrap">
+                    <strong class="block font-bold text-ink">{account.nameFa}</strong>
+                    <span class="ltr-isolate text-xs text-ink-muted">{account.name}</span>
+                  </td>
+                  <td class="whitespace-nowrap">
+                    <span
+                      class:list={[
+                        'inline-flex rounded-full px-2.5 py-0.5 text-xs font-bold',
+                        isDiscontinued
+                          ? 'bg-warning-soft text-warning'
+                          : 'bg-verified-soft text-verified',
+                      ]}
+                    >
+                      {statusLabel(account.status)}
+                    </span>
+                  </td>
+                  <td class="num-tabular whitespace-nowrap font-bold text-ink">
+                    {typeof account.minDepositUsd === 'number' ? (
+                      <span class="ltr-isolate">${account.minDepositUsd}</span>
+                    ) : (
+                      <span class="text-xs font-medium text-ink-muted">متوقف‌شده</span>
+                    )}
+                  </td>
+                  <td class="num-tabular whitespace-nowrap">
+                    {isDiscontinued ? <span class="text-xs text-ink-muted">—</span> : account.spreadFrom}
+                  </td>
+                  <td class="max-w-[14rem] text-xs leading-6">
+                    {isDiscontinued ? <span class="text-ink-muted">—</span> : shortCommission}
+                  </td>
+                  <td class="num-tabular whitespace-nowrap">
+                    {isDiscontinued ? (
+                      <span class="text-xs text-ink-muted">—</span>
+                    ) : (
+                      <span class="ltr-isolate">{account.maxLeverage}</span>
+                    )}
+                  </td>
+                  <td class="num-tabular whitespace-nowrap">
+                    {isDiscontinued ? (
+                      <span class="text-xs text-ink-muted">—</span>
+                    ) : (
+                      <span>
+                        <span class="ltr-isolate">{account.marginCall}</span> /{' '}
+                        <span class="ltr-isolate">{account.stopOut}</span>
+                      </span>
+                    )}
+                  </td>
+                  <td class="whitespace-nowrap">
+                    <span class="ltr-isolate text-xs font-medium">{account.platforms.join(' / ')}</span>
+                  </td>
+                  <td class="whitespace-nowrap text-xs">
+                    {isDiscontinued ? (
+                      <span class="text-ink-muted">—</span>
+                    ) : (
+                      <div class="space-y-1">
+                        <span
+                          class:list={[
+                            'inline-block rounded-full px-2 py-0.5 font-bold',
+                            account.islamicAvailable
+                              ? 'bg-verified-soft text-verified'
+                              : 'bg-caution-soft text-caution',
+                          ]}
+                        >
+                          {account.islamicAvailable ? 'سواپ‌فری: دارد' : 'سواپ‌فری: ندارد'}
+                        </span>
+                        <span class="block text-[0.72rem] text-ink-muted">
+                          پاداش: {account.rewardsEligible ? 'مشمول' : 'غیرمشمول'}
+                        </span>
+                      </div>
+                    )}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <figcaption class="mt-3 text-xs leading-6 text-ink-muted">
+      منبع واحد داده: <code class="ltr-isolate rounded border border-hairline bg-surface-alt px-1.5 py-0.5 text-[0.72rem]">src/data/alpari.json</code> (آخرین راستی‌آزمایی رسمی:{' '}
+      <time datetime={alpariData.meta.lastVerified} class="ltr-isolate num-tabular font-bold text-ink">
+        {alpariData.meta.lastVerified}
+      </time>
+      ). اسپردها شناور هستند و لوریج حداکثری تابع مقررات <span class="ltr-isolate">DMR</span> است.
+    </figcaption>
+  </figure>
+) : (
+  <figure class="not-prose my-8">
+    <div class="overflow-hidden rounded-2xl border border-hairline bg-surface">
+      <div class="table-scroll">
+        <table class="data-table min-w-[46rem]">
+          <thead>
+            <tr>
+              <th scope="col">حساب و پلتفرم</th>
+              <th scope="col">حداقل اسپرد <span class="ltr-isolate">EURUSD</span></th>
+              <th scope="col">حداقل اسپرد <span class="ltr-isolate">XAUUSD</span></th>
+              <th scope="col">حداقل اسپرد <span class="ltr-isolate">BITCOIN</span></th>
+              <th scope="col">کمیسیون ثبت‌شده</th>
+              <th scope="col">کف هزینه ۱ لات <span class="ltr-isolate">EURUSD</span></th>
+            </tr>
+          </thead>
+          <tbody class="text-sm">
+            {costRows.map((row) => (
+              <tr>
+                <td class="whitespace-nowrap">
+                  <strong class="block font-bold text-ink">{row.labelFa}</strong>
+                  <span class:list={['text-xs text-ink-muted', row.subLabelLtr && 'ltr-isolate']}>
+                    {row.subLabel}
+                  </span>
+                </td>
+                <td class="num-tabular whitespace-nowrap">{row.eurusd}</td>
+                <td class="num-tabular whitespace-nowrap">{row.xauusd}</td>
+                <td class="num-tabular whitespace-nowrap">{row.bitcoin}</td>
+                <td class="text-xs leading-6">{row.commissionShort}</td>
+                <td class="num-tabular whitespace-nowrap font-bold text-ink">
+                  {row.eurusdMinCost.kind === 'dollar' ? (
+                    <span class="ltr-isolate">${row.eurusdMinCost.amount.toFixed(2)}</span>
+                  ) : row.eurusdMinCost.kind === 'base-commission' ? (
+                    <span class="text-xs font-medium text-ink">
+                      از <span class="ltr-isolate font-bold">${row.eurusdMinCost.amount.toFixed(2)}</span> (کمیسیون پایه)
+                    </span>
+                  ) : row.eurusdMinCost.kind === 'micro-cent' ? (
+                    <span class="text-xs font-medium text-ink-muted">
+                      حساب سنتی (واحد <span class="ltr-isolate">{row.eurusdMinCost.contractSize}</span>)
+                    </span>
+                  ) : (
+                    <span class="text-xs font-medium text-ink-muted">ثبت نشده (—)</span>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <figcaption class="mt-3 text-xs leading-6 text-ink-muted">
+      مقادیر پوینت برگرفته از جدول زنده <span class="ltr-isolate">Contract Specifications</span> آلپاری در تاریخ{' '}
+      <span class="ltr-isolate num-tabular font-bold text-ink">{alpariData.meta.lastVerified}</span> است (در نرخ‌گذاری ۵ رقمی <span class="ltr-isolate">EURUSD</span> هر ۱۰ پوینت برابر ۱ پیپ و معادل ۱۰ دلار در ۱ لات استاندارد است). ارقام ستون آخر صرفاً کف هزینه محاسباتی بدون احتساب اسلیپیج یا واید شدن اسپرد خبری هستند.
+    </figcaption>
+  </figure>
+)}

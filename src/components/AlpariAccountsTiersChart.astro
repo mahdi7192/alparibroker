@@ -1,0 +1,212 @@
+---
+import alpariData from '../data/alpari.json';
+
+interface TierItem {
+  id: string;
+  labelFa: string;
+  platformsLabel: string;
+  minDepositUsd: number;
+  spreadFrom: string;
+  maxLeverage: string;
+  marginCall: string;
+  stopOut: string;
+  stopOutPct: number;
+  islamicAvailable: boolean;
+  rewardsEligible: boolean;
+  roleFa: string;
+}
+
+const byId = new Map(alpariData.accounts.map((acc) => [acc.id, acc]));
+
+const micro = byId.get('micro-mt4');
+const stdMt4 = byId.get('standard-mt4');
+const stdMt5 = byId.get('standard-mt5');
+const ecn = byId.get('ecn-mt4');
+const proEcn = byId.get('pro-ecn-mt4-mt5');
+const nano = byId.get('nano-mt4');
+
+const parsePercent = (val?: string): number => {
+  const num = Number.parseFloat(String(val ?? '0').replace('%', ''));
+  return Number.isFinite(num) ? num : 0;
+};
+
+const toDepositNum = (val: unknown): number => (typeof val === 'number' ? val : 0);
+
+const tiers: TierItem[] = [
+  {
+    id: 'micro',
+    labelFa: micro?.nameFa ?? 'میکرو MT4',
+    platformsLabel: (micro?.platforms ?? ['MT4']).join(' / '),
+    minDepositUsd: toDepositNum(micro?.minDepositUsd),
+    spreadFrom: micro?.spreadFrom ?? '',
+    maxLeverage: micro?.maxLeverage ?? '',
+    marginCall: micro?.marginCall ?? '',
+    stopOut: micro?.stopOut ?? '',
+    stopOutPct: parsePercent(micro?.stopOut),
+    islamicAvailable: Boolean(micro?.islamicAvailable),
+    rewardsEligible: Boolean(micro?.rewardsEligible),
+    roleFa: 'حساب سنتی برای تمرین با سرمایه کم (بدون دمو، سواپ‌فری و پاداش)',
+  },
+  {
+    id: 'standard',
+    labelFa: 'استاندارد (MT4 و MT5)',
+    platformsLabel: [...(stdMt4?.platforms ?? []), ...(stdMt5?.platforms ?? [])].join(' / '),
+    minDepositUsd: toDepositNum(stdMt4?.minDepositUsd),
+    spreadFrom: stdMt4?.spreadFrom ?? '',
+    maxLeverage: stdMt4?.maxLeverage ?? '',
+    marginCall: stdMt4?.marginCall ?? '',
+    stopOut: stdMt4?.stopOut ?? '',
+    stopOutPct: parsePercent(stdMt4?.stopOut),
+    islamicAvailable: Boolean(stdMt4?.islamicAvailable),
+    rewardsEligible: Boolean(stdMt4?.rewardsEligible),
+    roleFa: 'حساب پایه بدون کمیسیون با بالاترین نرخ امتیاز برنامه وفاداری',
+  },
+  {
+    id: 'ecn',
+    labelFa: ecn?.nameFa ?? 'حساب ECN MT4',
+    platformsLabel: (ecn?.platforms ?? ['MT4']).join(' / '),
+    minDepositUsd: toDepositNum(ecn?.minDepositUsd),
+    spreadFrom: ecn?.spreadFrom ?? '',
+    maxLeverage: ecn?.maxLeverage ?? '',
+    marginCall: ecn?.marginCall ?? '',
+    stopOut: ecn?.stopOut ?? '',
+    stopOutPct: parsePercent(ecn?.stopOut),
+    islamicAvailable: Boolean(ecn?.islamicAvailable),
+    rewardsEligible: Boolean(ecn?.rewardsEligible),
+    roleFa: 'اسپرد پایین‌تر از استاندارد، بدون کمیسیون، انحصاراً روی MT4',
+  },
+  {
+    id: 'pro-ecn',
+    labelFa: proEcn?.nameFa ?? 'حساب Pro ECN',
+    platformsLabel: (proEcn?.platforms ?? ['MT4', 'MT5']).join(' / '),
+    minDepositUsd: toDepositNum(proEcn?.minDepositUsd),
+    spreadFrom: proEcn?.spreadFrom ?? '',
+    maxLeverage: proEcn?.maxLeverage ?? '',
+    marginCall: proEcn?.marginCall ?? '',
+    stopOut: proEcn?.stopOut ?? '',
+    stopOutPct: parsePercent(proEcn?.stopOut),
+    islamicAvailable: Boolean(proEcn?.islamicAvailable),
+    rewardsEligible: Boolean(proEcn?.rewardsEligible),
+    roleFa: 'اسپرد خام + کمیسیون تفکیکی (سهام/ETF در MT5) با استاپ‌اوت سخت‌گیرانه‌تر',
+  },
+];
+
+const maxDeposit = Math.max(...tiers.map((t) => t.minDepositUsd), 1);
+---
+
+<figure
+  class="not-prose my-8 rounded-2xl border border-hairline bg-surface p-5 sm:p-6"
+  aria-labelledby="tiers-spectrum-title"
+>
+  <div class="mb-5 flex flex-wrap items-baseline justify-between gap-2 border-b border-hairline pb-4">
+    <div>
+      <p class="m-0 text-xs font-bold text-violet">نمودار مقایسه‌ای رده‌بندی حساب‌های فعال</p>
+      <h3 id="tiers-spectrum-title" class="m-0 mt-1 text-base font-bold text-ink">
+        طیف حداقل واریز، سقف لوریج و جهش ریسک استاپ‌اوت در ۴ رده فعال آلپاری
+      </h3>
+    </div>
+    <span class="ltr-isolate num-tabular text-xs font-bold text-ink-muted">
+      SSOT: {alpariData.meta.lastVerified}
+    </span>
+  </div>
+
+  <div class="divide-y divide-hairline">
+    {tiers.map((tier, idx) => {
+      const depositBarWidth = Math.max(12, Math.round((tier.minDepositUsd / maxDeposit) * 200));
+      const stopOutBarWidth = Math.max(16, Math.round((tier.stopOutPct / 100) * 120));
+      const isStrictStopOut = tier.stopOutPct >= 50;
+      return (
+        <div class="grid grid-cols-1 gap-4 py-4 first:pt-0 sm:grid-cols-12 sm:items-center">
+          <div class="sm:col-span-5">
+            <div class="flex items-baseline gap-2">
+              <span class="num-tabular text-xs font-bold text-violet">0{idx + 1}</span>
+              <strong class="text-sm font-bold text-ink">{tier.labelFa}</strong>
+              <span class="ltr-isolate rounded border border-hairline bg-surface-alt px-1.5 py-0.5 text-[0.7rem] font-medium text-ink-muted">
+                {tier.platformsLabel}
+              </span>
+            </div>
+            <p class="m-0 mt-1 text-xs leading-6 text-ink-muted">{tier.roleFa}</p>
+          </div>
+
+          <div class="sm:col-span-4">
+            <div class="mb-1 flex items-center justify-between text-xs">
+              <span class="text-ink-muted">حداقل واریز</span>
+              <span class="ltr-isolate num-tabular font-bold text-ink">${tier.minDepositUsd}</span>
+            </div>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 200 10"
+              width="200"
+              height="10"
+              class="block h-2.5 w-full overflow-hidden rounded-full"
+              preserveAspectRatio="none"
+            >
+              <rect x="0" y="0" width="200" height="10" rx="5" fill="rgba(2, 9, 29, 0.1)" />
+              <rect
+                x={200 - depositBarWidth}
+                y="0"
+                width={depositBarWidth}
+                height="10"
+                rx="5"
+                fill={tier.id === 'pro-ecn' ? '#5D00AD' : '#02091D'}
+              />
+            </svg>
+            <div class="mt-1.5 flex items-center justify-between text-[0.72rem] text-ink-muted">
+              <span>اسپرد: <strong class="num-tabular text-ink">{tier.spreadFrom}</strong></span>
+              <span>لوریج: <strong class="ltr-isolate num-tabular text-ink">{tier.maxLeverage}</strong></span>
+            </div>
+          </div>
+
+          <div class="sm:col-span-3">
+            <div class="mb-1 flex items-center justify-between text-xs">
+              <span class="text-ink-muted">استاپ‌اوت</span>
+              <span
+                class:list={[
+                  'ltr-isolate num-tabular rounded-full px-2 py-0.5 text-[0.72rem] font-bold',
+                  isStrictStopOut ? 'bg-caution-soft text-caution' : 'bg-verified-soft text-verified',
+                ]}
+              >
+                {tier.stopOut}
+              </span>
+            </div>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 120 8"
+              width="120"
+              height="8"
+              class="block h-2 w-full overflow-hidden rounded-full"
+              preserveAspectRatio="none"
+            >
+              <rect x="0" y="0" width="120" height="8" rx="4" fill="rgba(2, 9, 29, 0.1)" />
+              <rect
+                x={120 - stopOutBarWidth}
+                y="0"
+                width={stopOutBarWidth}
+                height="8"
+                rx="4"
+                fill={isStrictStopOut ? '#AF3F00' : '#166534'}
+              />
+            </svg>
+            <p class="m-0 mt-1 text-[0.7rem] text-ink-muted">
+              کال‌مارجین: <span class="ltr-isolate num-tabular font-bold text-ink">{tier.marginCall}</span>
+            </p>
+          </div>
+        </div>
+      );
+    })}
+  </div>
+
+  {nano && (
+    <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-hairline pt-3.5 text-xs">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex rounded-full bg-warning-soft px-2.5 py-0.5 font-bold text-warning">
+          متوقف‌شده
+        </span>
+        <strong class="text-ink">{nano.nameFa}</strong>
+      </div>
+      <span class="text-ink-muted">
+        امکان افتتاح جدید ندارد؛ جایگزین سنتی فعلی: <strong class="ltr-isolate text-ink">{micro?.name ?? 'Micro MT4'}</strong>
+      </span>
+    </div>
+  )}
+</figure>
