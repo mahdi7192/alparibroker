@@ -1,21 +1,34 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../data/site';
+
+const title = 'صفحه پیدا نشد (۴۰۴) | ' + SITE.shortName;
+const description = 'صفحه مورد نظر شما در راهنمای مستقل بروکر آلپاری پیدا نشد یا منتقل شده است.';
 ---
 
 <BaseLayout
-  title={`صفحه پیدا نشد (۴۰۴) | ${SITE.shortName}`}
-  description="صفحه مورد نظر شما در راهنمای مستقل بروکر آلپاری پیدا نشد یا منتقل شده است."
+  title={title}
+  description={description}
   noindex={true}
   nofollow={true}
 >
-  <section>
-    <h1>صفحه مورد نظر پیدا نشد (۴۰۴)</h1>
-    <p>
-      نشانی واردشده وجود ندارد یا جابه‌جا شده است. می‌توانید به صفحه اصلی بازگردید و راهنمای مورد نیاز خود را دنبال کنید.
-    </p>
-    <p>
-      <a href="/">بازگشت به صفحه اصلی</a>
-    </p>
+  <section class="bg-canvas py-20 sm:py-28">
+    <div class="mx-auto max-w-[68ch] px-5 text-center sm:px-6">
+      <p class="ltr-isolate num-tabular m-0 mb-3 inline-flex rounded-full bg-violet-soft px-3.5 py-1 text-xs font-bold text-violet">
+        404
+      </p>
+      <h1 class="m-0 mb-4 text-[clamp(1.75rem,3vw,2.65rem)] font-bold leading-[1.3] text-ink">
+        صفحه مورد نظر پیدا نشد (۴۰۴)
+      </h1>
+      <p class="m-0 mb-8 text-base leading-[1.85] text-ink-muted">
+        نشانی واردشده وجود ندارد یا جابه‌جا شده است. می‌توانید به صفحه اصلی بازگردید و راهنمای مورد نیاز خود را دنبال کنید.
+      </p>
+      <a
+        href="/"
+        class="inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-bold text-ink-on-dark no-underline transition-colors hover:bg-primary-hover"
+      >
+        بازگشت به صفحه اصلی
+      </a>
+    </div>
   </section>
 </BaseLayout>

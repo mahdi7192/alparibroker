@@ -42,18 +42,36 @@ const formatIsoDate = (value: Date | string): string => {
 const lastVerifiedIso = formatIsoDate(lastVerified);
 ---
 
-<section aria-labelledby="sources-transparency-heading">
-  <h2 id="sources-transparency-heading">منابع، روش راستی‌آزمایی و شفافیت تحریریه</h2>
-  <p>
-    تدوین: <a href="/editorial-policy">{SITE.editorialDeskName}</a> | آخرین راستی‌آزمایی مشخصات:{' '}
-    <time datetime={lastVerifiedIso}>{lastVerifiedIso}</time>
+<section
+  aria-labelledby="sources-transparency-heading"
+  class="rounded-2xl border border-hairline bg-surface-alt px-5 py-6 text-sm leading-7 text-ink sm:px-7 sm:py-7"
+>
+  <div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-hairline pb-4">
+    <h2 id="sources-transparency-heading" class="m-0 text-base font-bold text-ink sm:text-lg">
+      منابع، روش راستی‌آزمایی و شفافیت تحریریه
+    </h2>
+    <p class="m-0 text-xs text-ink-muted">
+      آخرین راستی‌آزمایی مشخصات:{' '}
+      <time datetime={lastVerifiedIso} class="ltr-isolate num-tabular font-bold text-ink">
+        {lastVerifiedIso}
+      </time>
+    </p>
+  </div>
+
+  <p class="mt-3 mb-0 text-xs text-ink-muted sm:text-sm">
+    تدوین:{' '}
+    <a href="/editorial-policy" class="font-medium text-ink underline underline-offset-4 hover:text-violet">
+      {SITE.editorialDeskName}
+    </a>
   </p>
 
   {
     sources.length > 0 && (
-      <div>
-        <h3>منابع رسمی و رجیستری‌های مرجع</h3>
-        <ul>
+      <div class="mt-5">
+        <h3 class="m-0 mb-3 text-xs font-bold text-ink-muted sm:text-sm">
+          منابع رسمی و رجیستری‌های مرجع
+        </h3>
+        <ul class="m-0 list-none space-y-3 p-0">
           {sources.map((source) => {
             const tierLabel = TIER_LABELS[source.tier] ?? source.tier;
             const verifiedIso = formatIsoDate(source.verifiedDate);
@@ -61,22 +79,41 @@ const lastVerifiedIso = formatIsoDate(lastVerified);
               ? formatIsoDate(source.publishedDate)
               : undefined;
             return (
-              <li>
-                <span>[{tierLabel}]</span>{' '}
-                <a href={source.url} rel="noopener noreferrer" target="_blank">
-                  {source.title}
-                </a>
-                {publishedIso && (
-                  <span>
-                    {' '}
-                    — تاریخ انتشار منبع: <time datetime={publishedIso}>{publishedIso}</time>
+              <li class="rounded-xl border border-hairline bg-surface px-4 py-3 text-xs leading-6 sm:text-[0.8125rem]">
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <span class="inline-flex rounded-full bg-surface-alt px-2.5 py-0.5 text-[0.7rem] font-bold text-ink-muted border border-hairline">
+                    {tierLabel}
                   </span>
+                  <a
+                    href={source.url}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    class="font-bold text-ink underline decoration-hairline-strong underline-offset-4 transition-colors hover:text-violet hover:decoration-violet"
+                  >
+                    {source.title}
+                  </a>
+                </div>
+                <div class="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.75rem] text-ink-muted">
+                  {publishedIso && (
+                    <span>
+                      تاریخ انتشار منبع:{' '}
+                      <time datetime={publishedIso} class="ltr-isolate num-tabular">
+                        {publishedIso}
+                      </time>
+                    </span>
+                  )}
+                  <span>
+                    بررسی‌شده در{' '}
+                    <time datetime={verifiedIso} class="ltr-isolate num-tabular">
+                      {verifiedIso}
+                    </time>
+                  </span>
+                </div>
+                {source.note && (
+                  <p class="mt-2 mb-0 border-s-2 border-hairline-strong ps-3 text-[0.78rem] text-ink-muted">
+                    {source.note}
+                  </p>
                 )}
-                <span>
-                  {' '}
-                  (بررسی‌شده در <time datetime={verifiedIso}>{verifiedIso}</time>)
-                </span>
-                {source.note && <p>{source.note}</p>}
               </li>
             );
           })}
@@ -87,9 +124,11 @@ const lastVerifiedIso = formatIsoDate(lastVerified);
 
   {
     discrepancyNotes.length > 0 && (
-      <div>
-        <h3>تناقض‌های مشاهده‌شده در مستندات رسمی</h3>
-        <ul>
+      <div class="mt-5 rounded-xl border border-caution/20 bg-caution-soft px-4 py-3.5">
+        <h3 class="m-0 mb-2 text-xs font-bold text-caution sm:text-sm">
+          تناقض‌های مشاهده‌شده در مستندات رسمی
+        </h3>
+        <ul class="m-0 list-disc space-y-1.5 ps-5 text-xs leading-6 text-ink sm:text-[0.8125rem]">
           {discrepancyNotes.map((note) => (
             <li>{note}</li>
           ))}
@@ -98,20 +137,25 @@ const lastVerifiedIso = formatIsoDate(lastVerified);
     )
   }
 
-  {
-    aiAssisted ? (
-      <p>{SITE.editorialTransparencyShort}</p>
-    ) : (
-      <p>
-        تمامی ارقام و شرایط معاملاتی این راهنما منحصراً از پایگاه داده ساختاریافته سایت، مستندات رسمی
-        بروکر و رجیستری‌های عمومی بالا گردآوری و راستی‌آزمایی شده است (بدون ادعای تست عملی روی حساب
-        لایو). پیش از واریز وجه حتماً مشخصات نهایی را در کابین رسمی آلپاری بررسی کنید.
-      </p>
-    )
-  }
-
-  <p>
-    <a href="/editorial-policy">خط‌مشی تحریریه و راستی‌آزمایی</a> |{' '}
-    <a href="/contact#report-error">گزارش خطای اطلاعاتی</a>
-  </p>
+  <div class="mt-5 border-t border-hairline pt-4 text-xs leading-6 text-ink-muted sm:text-[0.8125rem]">
+    {
+      aiAssisted ? (
+        <p class="m-0">{SITE.editorialTransparencyShort}</p>
+      ) : (
+        <p class="m-0">
+          تمامی ارقام و شرایط معاملاتی این راهنما منحصراً از پایگاه داده ساختاریافته سایت، مستندات رسمی
+          بروکر و رجیستری‌های عمومی بالا گردآوری و راستی‌آزمایی شده است (بدون ادعای تست عملی روی حساب
+          لایو). پیش از واریز وجه حتماً مشخصات نهایی را در کابین رسمی آلپاری بررسی کنید.
+        </p>
+      )
+    }
+    <p class="mt-3 mb-0 flex flex-wrap items-center gap-x-4 gap-y-1">
+      <a href="/editorial-policy" class="font-bold text-ink underline underline-offset-4 hover:text-violet">
+        خط‌مشی تحریریه و راستی‌آزمایی
+      </a>
+      <a href="/contact#report-error" class="font-bold text-ink underline underline-offset-4 hover:text-violet">
+        گزارش خطای اطلاعاتی
+      </a>
+    </p>
+  </div>
 </section>

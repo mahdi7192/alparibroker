@@ -1,7 +1,198 @@
-/* Phase 0 base setup only. Do NOT add theme tokens, colors, or custom fonts until DESIGN.md is finalized. */
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-html {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+/* Self-hosted Samim (SIL OFL) — zero external CDN latency */
+@font-face {
+  font-family: "Samim";
+  src: url("/fonts/Samim-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Samim";
+  src: url("/fonts/Samim-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Samim";
+  src: url("/fonts/Samim-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Metric-adjusted system fallback for CLS = 0 during font swap */
+@font-face {
+  font-family: "Samim-Fallback";
+  src: local("Tahoma"), local("Arial"), local("Segoe UI");
+  size-adjust: 102%;
+  ascent-override: 96%;
+  descent-override: 32%;
+  line-gap-override: 0%;
+}
+
+@theme {
+  --font-sans: "Samim", "Samim-Fallback", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+
+  /* Core Surfaces & Ink (Deep Contrast + Alpari 2026 Harmony) */
+  --color-canvas: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #F8F8F9;
+  --color-dark: #02091D;
+  --color-dark-surface: #111827;
+
+  --color-ink: #02091D;
+  --color-ink-muted: #4B5563;
+  --color-ink-on-dark: #FFFFFF;
+  --color-muted-on-dark: #B8C2D6;
+
+  /* Primary & Restrained Semantic Accents (WCAG AA/AAA) */
+  --color-primary: #02091D;
+  --color-primary-hover: #1A2238;
+  --color-violet: #5D00AD;
+  --color-violet-soft: #F5EEFF;
+  --color-verified: #166534;
+  --color-verified-soft: #ECFDF5;
+  --color-caution: #AF3F00;
+  --color-caution-soft: #FFF4ED;
+  --color-warning: #B91C1C;
+  --color-warning-soft: #FEF2F2;
+  --color-neon-dot: #00FF27;
+
+  /* Hairlines & Containers */
+  --color-hairline: rgba(2, 9, 29, 0.08);
+  --color-hairline-strong: rgba(2, 9, 29, 0.15);
+  --color-hairline-dark: rgba(255, 255, 255, 0.12);
+
+  --container-reading: 52rem;
+  --container-wide: 75rem;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    line-height: 1.85;
+    font-size: 1rem;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-violet);
+    outline-offset: 2px;
+  }
+}
+
+/* BiDi & Tabular Numerals */
+.ltr-isolate {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+.num-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Band & Header Surfaces */
+.header-frosted {
+  background-color: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-block-end: 1px solid var(--color-hairline);
+}
+
+.band-dark-hero {
+  background:
+    radial-gradient(55% 75% at 15% 0%, rgba(124, 0, 255, 0.14), transparent 70%),
+    radial-gradient(45% 65% at 85% 10%, rgba(0, 255, 39, 0.06), transparent 65%),
+    var(--color-dark);
+  color: var(--color-ink-on-dark);
+}
+
+/* Stripe/Wise Borderless Data Table */
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: start;
+}
+
+.data-table th,
+.data-table td {
+  padding-block: 1rem;
+  padding-inline: 0.9rem;
+  border-block-end: 1px solid var(--color-hairline);
+  vertical-align: middle;
+}
+
+.data-table th {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-ink-muted);
+  border-block-end: 1px solid var(--color-hairline-strong);
+  padding-block: 0.75rem;
+}
+
+.data-table tbody tr:hover {
+  background-color: var(--color-surface-alt);
+}
+
+.data-table tr.row-discontinued td {
+  color: var(--color-ink-muted);
+  background-color: var(--color-surface-alt);
+}
+
+/* Zero-JS Native <details> Accordion */
+.faq-item {
+  border-block-end: 1px solid var(--color-hairline);
+  padding-block: 1rem;
+}
+
+.faq-item:first-of-type {
+  border-block-start: 1px solid var(--color-hairline);
+}
+
+.faq-item summary {
+  cursor: pointer;
+  font-weight: 700;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--color-ink-muted);
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+}
+
+.faq-item[open] summary {
+  margin-block-end: 0.65rem;
 }

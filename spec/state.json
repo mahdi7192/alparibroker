@@ -1,12 +1,12 @@
 {
   "version": "1.0.0",
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-23",
   "projectStage": "greenfield",
   "stageThresholds": {
     "growthMinLiveContent": 10,
     "matureMinLiveContent": 40
   },
-  "activePhase": "Phase 0.75 -> Phase 1 & Pre-Phase-2 Prep",
+  "activePhase": "Phase 1 Complete -> Phase 2 (Dynamic Routes & Wave 1 Content)",
   "gsc": {
     "mode": "offline",
     "lastIngested": null,

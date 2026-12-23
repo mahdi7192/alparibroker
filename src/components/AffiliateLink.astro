@@ -2,24 +2,46 @@
 import affiliateData from '../data/affiliate.json';
 
 export type AffiliateSlug = keyof typeof affiliateData.links;
+export type AffiliateVariant = 'primary' | 'secondary' | 'dark-primary' | 'inline';
 
 export interface Props {
   slug: AffiliateSlug;
   placement: string;
+  variant?: AffiliateVariant;
   class?: string;
   ariaLabel?: string;
 }
 
-const { slug, placement, class: className, ariaLabel } = Astro.props;
+const {
+  slug,
+  placement,
+  variant = 'inline',
+  class: className,
+  ariaLabel,
+} = Astro.props;
+
 const entry = affiliateData.links[slug];
 const href = `/go/${slug}?src=${encodeURIComponent(placement)}`;
+
+const VARIANT_CLASSES: Record<AffiliateVariant, string> = {
+  primary:
+    'inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold text-ink-on-dark no-underline transition-colors hover:bg-primary-hover focus-visible:outline-violet',
+  secondary:
+    'inline-flex items-center justify-center gap-2 rounded-full border border-hairline-strong bg-surface px-6 py-3 text-sm font-bold text-ink no-underline transition-colors hover:bg-surface-alt focus-visible:outline-violet',
+  'dark-primary':
+    'inline-flex items-center justify-center gap-2 rounded-full bg-ink-on-dark px-6 py-3 text-sm font-bold text-dark no-underline transition-colors hover:bg-surface-alt focus-visible:outline-neon-dot',
+  inline:
+    'font-medium text-violet underline underline-offset-4 transition-colors hover:text-ink',
+};
+
+const resolvedClasses = [VARIANT_CLASSES[variant], className].filter(Boolean).join(' ');
 ---
 
 <a
   href={href}
   rel="nofollow sponsored noopener"
   target="_blank"
-  class={className}
+  class={resolvedClasses}
   aria-label={ariaLabel}
 >
   <slot>{entry.labelFa}</slot>

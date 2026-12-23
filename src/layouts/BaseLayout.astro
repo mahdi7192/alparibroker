@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import BrandMark from '../components/BrandMark.astro';
 import SEOHead from '../components/SEOHead.astro';
 import JsonLd from '../components/JsonLd.astro';
 import type {
@@ -57,6 +58,21 @@ const currentYear = new Date().getUTCFullYear();
 <!doctype html>
 <html lang={SITE.lang} dir={SITE.dir}>
   <head>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/Samim-Regular.woff2"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/Samim-Bold.woff2"
+      crossorigin="anonymous"
+    />
     <SEOHead
       title={title}
       description={description}
@@ -85,40 +101,132 @@ const currentYear = new Date().getUTCFullYear();
     }
     <slot name="head" />
   </head>
-  <body>
-    <header>
-      <a href="/">{SITE.name}</a>
-      <nav aria-label="ناوبری اصلی">
-        <ul>
-          {
-            SITE.navigation.map((item) => (
-              <li>
-                <a href={item.href}>{item.label}</a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
+  <body class="bg-canvas text-ink min-h-screen flex flex-col">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-50 focus:rounded-full focus:bg-dark focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-ink-on-dark"
+    >
+      پرش به محتوای اصلی
+    </a>
+
+    <header class="header-frosted sticky top-0 z-40">
+      <div class="mx-auto flex max-w-[75rem] flex-wrap items-center justify-between gap-4 px-5 py-3.5 sm:px-6">
+        <a
+          href="/"
+          class="inline-flex items-center gap-2.5 text-sm font-bold text-ink no-underline transition-colors hover:text-violet sm:text-[0.95rem]"
+        >
+          <BrandMark size={34} />
+          <span class="flex flex-col leading-tight">
+            <span>{SITE.shortName}</span>
+            <span class="text-[0.7rem] font-normal text-ink-muted">مرجع مستقل آموزشی</span>
+          </span>
+        </a>
+
+        <nav aria-label="ناوبری اصلی" class="flex items-center">
+          <ul class="m-0 flex list-none flex-wrap items-center gap-1 p-0 sm:gap-2">
+            {
+              SITE.navigation.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    class="inline-flex rounded-full px-3.5 py-1.5 text-sm font-medium text-ink-muted no-underline transition-colors hover:bg-surface-alt hover:text-ink"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
     </header>
 
-    <main id="main-content">
+    <main id="main-content" class="flex-1 w-full">
       <slot />
     </main>
 
-    <footer>
-      <nav aria-label="لینک‌های اعتماد و شفافیت">
-        <ul>
-          {
-            SITE.trustNav.map((item) => (
-              <li>
-                <a href={item.href}>{item.label}</a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
-      <p>{SITE.disclaimer}</p>
-      <p>© {currentYear} {SITE.shortName} — منبع مستقل آموزشی و تحلیلی</p>
+    <footer class="border-t border-hairline bg-surface-alt text-ink">
+      <div class="mx-auto max-w-[75rem] px-5 py-12 sm:px-6 sm:py-14">
+        <div class="grid grid-cols-1 gap-10 border-b border-hairline pb-10 lg:grid-cols-12 lg:gap-8">
+          <div class="space-y-3 text-start lg:col-span-5">
+            <a
+              href="/"
+              class="inline-flex items-center gap-2.5 text-sm font-bold text-ink no-underline transition-colors hover:text-violet"
+            >
+              <BrandMark size={28} />
+              <span>{SITE.name}</span>
+            </a>
+            <p class="m-0 max-w-[44ch] text-sm leading-[1.85] text-ink-muted">
+              {SITE.editorialDescription}
+            </p>
+          </div>
+
+          <div class="space-y-3 text-start lg:col-span-3">
+            <p class="m-0 text-xs font-bold tracking-wide text-ink">بخش‌های اصلی</p>
+            <nav aria-label="بخش‌های اصلی فوتر">
+              <ul class="m-0 list-none space-y-2.5 p-0">
+                {
+                  SITE.navigation.map((item) => (
+                    <li>
+                      <a
+                        href={item.href}
+                        class="text-sm font-medium text-ink-muted no-underline transition-colors hover:text-ink"
+                      >
+                        {item.label}
+                      </a>
+                    </li>
+                  ))
+                }
+                <li>
+                  <a
+                    href="/#accounts-heading"
+                    class="text-sm font-medium text-ink-muted no-underline transition-colors hover:text-ink"
+                  >
+                    جدول حساب‌های آلپاری
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/#regulation-heading"
+                    class="text-sm font-medium text-ink-muted no-underline transition-colors hover:text-ink"
+                  >
+                    وضعیت رگولاتوری و شفافیت
+                  </a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+
+          <div class="space-y-3 text-start lg:col-span-4">
+            <p class="m-0 text-xs font-bold tracking-wide text-ink">اعتماد، شفافیت و تحریریه</p>
+            <nav aria-label="لینک‌های اعتماد و شفافیت">
+              <ul class="m-0 list-none space-y-2.5 p-0">
+                {
+                  SITE.trustNav.map((item) => (
+                    <li>
+                      <a
+                        href={item.href}
+                        class="text-sm font-medium text-ink-muted no-underline transition-colors hover:text-ink"
+                      >
+                        {item.label}
+                      </a>
+                    </li>
+                  ))
+                }
+              </ul>
+            </nav>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 items-baseline gap-4 pt-6 lg:grid-cols-12 lg:gap-8">
+          <p class="m-0 text-start text-xs leading-7 text-ink-muted sm:text-[0.8125rem] lg:col-span-9">
+            {SITE.disclaimer}
+          </p>
+          <p class="m-0 text-start text-xs text-ink-muted num-tabular lg:col-span-3 lg:text-end">
+            © {currentYear} {SITE.shortName} — منبع مستقل آموزشی
+          </p>
+        </div>
+      </div>
     </footer>
   </body>
 </html>

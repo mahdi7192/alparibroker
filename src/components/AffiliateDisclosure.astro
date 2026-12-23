@@ -2,9 +2,17 @@
 import { SITE } from '../data/site';
 ---
 
-<aside aria-label="شفافیت مالی">
-  <p>
+<aside
+  aria-label="شفافیت مالی"
+  class="rounded-xl border border-hairline border-s-4 border-s-violet bg-surface-alt px-4 py-3.5 text-sm leading-7 text-ink-muted"
+>
+  <p class="m-0">
     {SITE.affiliateDisclosureShort}{' '}
-    <a href="/affiliate-disclosure">جزئیات بیشتر</a>
+    <a
+      href="/affiliate-disclosure"
+      class="font-bold text-violet underline underline-offset-4 transition-colors hover:text-ink"
+    >
+      جزئیات بیشتر
+    </a>
   </p>
 </aside>

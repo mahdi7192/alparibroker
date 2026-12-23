@@ -17,78 +17,149 @@ const breadcrumbs = [
   pageType="WebPage"
   breadcrumbs={breadcrumbs}
 >
-  <article>
-    <nav aria-label="مسیر صفحه">
-      <ol>
-        <li><a href="/">صفحه اصلی</a></li>
-        <li aria-current="page">شفافیت مالی و همکاری در فروش</li>
-      </ol>
-    </nav>
-
-    <header>
-      <h1>شفافیت مالی و افشای لینک‌های همکاری در فروش</h1>
-      <p>
-        شفافیت در نحوه تأمین هزینه نگهداری «{SITE.name}» بخش جدایی‌ناپذیر از اعتماد خوانندگان است. این
-        صفحه نحوه عملکرد لینک‌های همکاری در فروش، مرز استقلال تحریریه و هشدار ریسک معاملات مالی را
-        به‌طور شفاف بیان می‌کند.
-      </p>
+  <article class="w-full">
+    <header class="band-dark-hero border-b border-hairline-dark">
+      <div class="mx-auto max-w-[75rem] px-5 py-12 sm:px-6 sm:py-16">
+        <nav aria-label="مسیر صفحه" class="mb-5">
+          <ol class="m-0 flex list-none flex-wrap items-center gap-2 p-0 text-xs text-muted-on-dark sm:text-[0.8125rem]">
+            <li>
+              <a href="/" class="text-muted-on-dark no-underline transition-colors hover:text-ink-on-dark hover:underline">
+                صفحه اصلی
+              </a>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" class="text-ink-on-dark">شفافیت مالی و همکاری در فروش</li>
+          </ol>
+        </nav>
+        <div class="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-12">
+          <div class="space-y-4 lg:col-span-8">
+            <h1 class="m-0 text-[clamp(1.75rem,3vw,2.65rem)] font-bold leading-[1.3] text-ink-on-dark">
+              شفافیت مالی و افشای لینک‌های همکاری در فروش
+            </h1>
+            <p class="m-0 max-w-[66ch] text-base leading-[1.85] text-muted-on-dark">
+              شفافیت در نحوه تأمین هزینه نگهداری «{SITE.name}» بخش جدایی‌ناپذیر از اعتماد خوانندگان است. این
+              صفحه نحوه عملکرد لینک‌های همکاری در فروش، مرز استقلال تحریریه و هشدار ریسک معاملات مالی را
+              به‌طور شفاف بیان می‌کند.
+            </p>
+          </div>
+          <dl class="m-0 divide-y divide-hairline-dark border-t border-hairline-dark pt-4 text-xs lg:col-span-4 lg:border-t-0 lg:border-s lg:ps-8 lg:pt-0 sm:text-[0.8125rem]">
+            <div class="flex items-center justify-between gap-4 py-2.5 first:pt-0">
+              <dt class="text-muted-on-dark">مسیر خروجی</dt>
+              <dd class="ltr-isolate m-0 font-bold text-ink-on-dark">/go/[slug]</dd>
+            </div>
+            <div class="flex items-center justify-between gap-4 py-2.5">
+              <dt class="text-muted-on-dark">هزینه اضافه برای کاربر</dt>
+              <dd class="m-0 font-bold text-ink-on-dark">صفر (بدون تغییر اسپرد)</dd>
+            </div>
+            <div class="flex items-center justify-between gap-4 py-2.5 last:pb-0">
+              <dt class="text-muted-on-dark">صفت استاندارد لینک</dt>
+              <dd class="ltr-isolate m-0 font-bold text-ink-on-dark">nofollow sponsored</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
     </header>
 
-    <section aria-labelledby="affiliate-mechanism-heading">
-      <h2 id="affiliate-mechanism-heading">لینک‌های همکاری در فروش (<code>/go/</code>) چگونه کار می‌کنند؟</h2>
-      <p>
-        برخی لینک‌های خروجی به سمت کارگزاری در این وب‌سایت از مسیر متمرکز داخلی{' '}
-        <code>/go/[slug]</code> عبور می‌کنند و دارای صفت استاندارد{' '}
-        <code>rel="nofollow sponsored noopener"</code> هستند. در صورتی که از طریق این لینک‌ها در
-        کارگزاری ثبت‌نام و معامله کنید، ممکن است کارمزدی از محل همکاری در فروش (IB / Affiliate) به
-        این وب‌سایت تعلق بگیرد.
-      </p>
-      <ul>
-        <li>
-          استفاده از این لینک‌ها <strong>هیچ هزینه اضافه‌ای</strong> برای شما ایجاد نمی‌کند و اسپرد یا
-          کمیسیون حساب شما را افزایش نمی‌دهد.
-        </li>
-        <li>
-          لینک‌های بخش «منابع و راستی‌آزمایی» که به مستندات رسمی کارگزاری یا رجیستری‌های رگولاتوری
-          اشاره دارند هرگز لینک همکاری در فروش نیستند و به‌صورت مستقیم به نشانی منبع اصلی پیوند داده
-          می‌شوند.
-        </li>
-      </ul>
-    </section>
+    <div class="bg-canvas py-12 sm:py-16">
+      <div class="mx-auto grid max-w-[75rem] grid-cols-1 gap-10 px-5 sm:px-6 lg:grid-cols-12 lg:gap-12">
+        <div class="min-w-0 space-y-12 lg:col-span-8">
+          <section aria-labelledby="affiliate-mechanism-heading" class="space-y-4">
+            <p class="num-tabular m-0 text-xs font-bold text-violet">01 / سازوکار لینک‌ها</p>
+            <h2 id="affiliate-mechanism-heading" class="m-0 text-[clamp(1.4rem,2vw+0.7rem,2.05rem)] font-bold leading-[1.35] text-ink">
+              لینک‌های همکاری در فروش (<code class="ltr-isolate text-[0.85em] text-violet">/go/</code>) چگونه کار می‌کنند؟
+            </h2>
+            <p class="m-0 leading-[1.9] text-ink-muted">
+              برخی لینک‌های خروجی به سمت کارگزاری در این وب‌سایت از مسیر متمرکز داخلی{' '}
+              <code class="ltr-isolate text-xs font-bold text-ink">/go/[slug]</code> عبور می‌کنند و دارای صفت استاندارد{' '}
+              <code class="ltr-isolate text-xs font-bold text-ink">rel="nofollow sponsored noopener"</code> هستند. در صورتی که از طریق این لینک‌ها در
+              کارگزاری ثبت‌نام و معامله کنید، ممکن است کارمزدی از محل همکاری در فروش (IB / Affiliate) به
+              این وب‌سایت تعلق بگیرد.
+            </p>
+            <ul class="m-0 divide-y divide-hairline border-y border-hairline list-none p-0 text-sm leading-[1.9] text-ink-muted sm:text-[0.95rem]">
+              <li class="py-4">
+                استفاده از این لینک‌ها <strong class="text-ink">هیچ هزینه اضافه‌ای</strong> برای شما ایجاد نمی‌کند و اسپرد یا
+                کمیسیون حساب شما را افزایش نمی‌دهد.
+              </li>
+              <li class="py-4">
+                لینک‌های بخش «منابع و راستی‌آزمایی» که به مستندات رسمی کارگزاری یا رجیستری‌های رگولاتوری
+                اشاره دارند هرگز لینک همکاری در فروش نیستند و به‌صورت مستقیم به نشانی منبع اصلی پیوند داده
+                می‌شوند.
+              </li>
+            </ul>
+          </section>
 
-    <section aria-labelledby="editorial-independence-heading">
-      <h2 id="editorial-independence-heading">تفکیک کامل درآمد از قضاوت تحریریه</h2>
-      <p>
-        همکاری در فروش هیچ تأثیری بر داده‌ها، جداول مقایسه یا نتیجه‌گیری‌های تحریریه ندارد:
-      </p>
-      <ul>
-        <li>
-          تمامی ارقام اسپرد، کمیسیون، حداقل واریز و لوریج مستقیماً از مستندات رسمی و پایگاه داده سایت
-          استخراج می‌شوند و برای تبلیغ دست‌کاری نمی‌شوند.
-        </li>
-        <li>
-          نقاط ضعف، محدودیت‌ها، هزینه‌های پنهان، توقف حساب‌های قدیمی و وضعیت غیرسطح‌یک رگولاتوری
-          آفشور به‌صراحت در بررسی‌ها و مقایسه‌ها ذکر می‌شوند.
-        </li>
-        <li>
-          این وب‌سایت هرگز کانال سیگنال، مدیریت حساب، ربات تضمین سود یا وعده بازدهی قطعی ارائه
-          نمی‌کند.
-        </li>
-      </ul>
-    </section>
+          <section aria-labelledby="editorial-independence-heading" class="border-t border-hairline pt-10 space-y-4">
+            <p class="num-tabular m-0 text-xs font-bold text-violet">02 / استقلال قضاوت</p>
+            <h2 id="editorial-independence-heading" class="m-0 text-[clamp(1.4rem,2vw+0.7rem,2.05rem)] font-bold leading-[1.35] text-ink">
+              تفکیک کامل درآمد از قضاوت تحریریه
+            </h2>
+            <p class="m-0 leading-[1.9] text-ink-muted">
+              همکاری در فروش هیچ تأثیری بر داده‌ها، جداول مقایسه یا نتیجه‌گیری‌های تحریریه ندارد:
+            </p>
+            <ul class="m-0 divide-y divide-hairline border-y border-hairline list-none p-0 text-sm leading-[1.9] text-ink-muted sm:text-[0.95rem]">
+              <li class="py-4">
+                تمامی ارقام اسپرد، کمیسیون، حداقل واریز و لوریج مستقیماً از مستندات رسمی و پایگاه داده سایت
+                استخراج می‌شوند و برای تبلیغ دست‌کاری نمی‌شوند.
+              </li>
+              <li class="py-4">
+                نقاط ضعف، محدودیت‌ها، هزینه‌های پنهان، توقف حساب‌های قدیمی و وضعیت غیرسطح‌یک رگولاتوری
+                آفشور به‌صراحت در بررسی‌ها و مقایسه‌ها ذکر می‌شوند.
+              </li>
+              <li class="py-4">
+                این وب‌سایت هرگز کانال سیگنال، مدیریت حساب، ربات تضمین سود یا وعده بازدهی قطعی ارائه
+                نمی‌کند.
+              </li>
+            </ul>
+          </section>
 
-    <section aria-labelledby="risk-warning-heading">
-      <h2 id="risk-warning-heading">هشدار ریسک معاملات فارکس و CFD</h2>
-      <p>
-        معاملات اهرم‌دار در بازار فارکس و قراردادهای مابه‌التفاوت (CFD) با ریسک بسیار بالای از دست
-        رفتن سریع سرمایه همراه است و برای همه افراد مناسب نیست. پیش از افتتاح حساب یا واریز هرگونه
-        وجه، میزان ریسک‌پذیری خود را ارزیابی کنید و شرایط به‌روز قرارداد، قوانین برداشت و محدودیت‌های
-        جغرافیایی را مستقیماً در وب‌سایت رسمی کارگزاری مطالعه نمایید.
-      </p>
-      <p>
-        همچنین می‌توانید <a href="/editorial-policy">خط‌مشی تحریریه و راستی‌آزمایی</a> و صفحه{' '}
-        <a href="/about">درباره ما</a> را مطالعه کنید.
-      </p>
-    </section>
+          <section aria-labelledby="risk-warning-heading" class="border-t border-hairline pt-10 space-y-4">
+            <p class="num-tabular m-0 text-xs font-bold text-warning">03 / هشدار ریسک</p>
+            <div class="border-s-2 border-s-warning ps-5 space-y-3">
+              <h2 id="risk-warning-heading" class="m-0 text-[clamp(1.35rem,1.8vw+0.6rem,1.85rem)] font-bold leading-[1.35] text-warning">
+                هشدار ریسک معاملات فارکس و CFD
+              </h2>
+              <p class="m-0 leading-[1.9] text-ink">
+                معاملات اهرم‌دار در بازار فارکس و قراردادهای مابه‌التفاوت (CFD) با ریسک بسیار بالای از دست
+                رفتن سریع سرمایه همراه است و برای همه افراد مناسب نیست. پیش از افتتاح حساب یا واریز هرگونه
+                وجه، میزان ریسک‌پذیری خود را ارزیابی کنید و شرایط به‌روز قرارداد، قوانین برداشت و محدودیت‌های
+                جغرافیایی را مستقیماً در وب‌سایت رسمی کارگزاری مطالعه نمایید.
+              </p>
+              <p class="m-0 text-sm leading-[1.9] text-ink-muted">
+                همچنین می‌توانید{' '}
+                <a href="/editorial-policy" class="font-bold text-violet underline underline-offset-4 hover:text-ink">
+                  خط‌مشی تحریریه و راستی‌آزمایی
+                </a>{' '}
+                و صفحه{' '}
+                <a href="/about" class="font-bold text-violet underline underline-offset-4 hover:text-ink">
+                  درباره ما
+                </a>{' '}
+                را مطالعه کنید.
+              </p>
+            </div>
+          </section>
+        </div>
+
+        <aside aria-label="فهرست شفافیت مالی" class="hidden lg:col-span-4 lg:block">
+          <div class="sticky top-24 space-y-8 border-s border-hairline ps-7">
+            <div>
+              <p class="m-0 mb-3.5 text-xs font-bold tracking-wide text-ink">در این صفحه</p>
+              <nav aria-label="بخش‌های شفافیت مالی">
+                <ul class="m-0 list-none space-y-2.5 p-0 text-sm">
+                  <li><a href="#affiliate-mechanism-heading" class="block text-ink-muted no-underline hover:text-ink">سازوکار لینک‌های /go/</a></li>
+                  <li><a href="#editorial-independence-heading" class="block text-ink-muted no-underline hover:text-ink">تفکیک درآمد از قضاوت</a></li>
+                  <li><a href="#risk-warning-heading" class="block text-ink-muted no-underline hover:text-ink">هشدار ریسک فارکس و CFD</a></li>
+                </ul>
+              </nav>
+            </div>
+            <div class="border-t border-hairline pt-6">
+              <p class="m-0 mb-2 text-xs font-bold tracking-wide text-ink">تضمین منابع اولیه</p>
+              <p class="m-0 text-xs leading-7 text-ink-muted">
+                لینک‌های موجود در باکس «منابع و راستی‌آزمایی» در کل سایت همیشه مستقیم و بدون کد رفرال هستند.
+              </p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
   </article>
 </BaseLayout>
