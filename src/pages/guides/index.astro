@@ -53,13 +53,48 @@ const collectionNode: Record<string, unknown> = {
 const formatDateIso = (date: Date): string => date.toISOString().slice(0, 10);
 
 const activeAccounts = alpariData.accounts.filter((account) => account.status === 'active');
-const minActiveDeposit = Math.min(
-  ...activeAccounts.map((a) => (typeof a.minDepositUsd === 'number' ? a.minDepositUsd : Infinity)),
+const discontinuedAccount = alpariData.accounts.find((account) => account.status === 'discontinued');
+const numericDepositAccounts = activeAccounts.filter(
+  (account): account is typeof account & { minDepositUsd: number } =>
+    typeof account.minDepositUsd === 'number',
 );
-const lowestSpreadAccount = activeAccounts.find((a) => a.spreadFrom.startsWith('0.0'));
-const maxLeverageValue = activeAccounts.some((a) => a.maxLeverage === '1:5000')
-  ? '1:5000'
-  : (activeAccounts[0]?.maxLeverage ?? '');
+const minDepositAccount = numericDepositAccounts.reduce(
+  (lowest, account) => (account.minDepositUsd < lowest.minDepositUsd ? account : lowest),
+  numericDepositAccounts[0],
+);
+const proEcnAccount = activeAccounts.find((account) => account.id === 'pro-ecn-mt4-mt5');
+
+const parseLeverageDenominator = (value: string): number => {
+  const match = /1:(\d+)/.exec(value);
+  return match ? Number(match[1]) : 0;
+};
+const maxLeverageAccount = activeAccounts.reduce(
+  (best, account) =>
+    parseLeverageDenominator(account.maxLeverage) > parseLeverageDenominator(best.maxLeverage)
+      ? account
+      : best,
+  activeAccounts[0],
+);
+const maxLeverageValue = maxLeverageAccount?.maxLeverage ?? '';
+
+const {
+  sources,
+  regulation,
+  operations,
+  onboardingAndKyc,
+  fundingAndWithdrawals,
+  offersAndRewards,
+} = alpariData;
+
+const officialTelegramHandle = `@${operations.supportChannels.officialPersianTelegramChannel
+  .replace(/^https?:\/\/t\.me\//i, '')
+  .replace(/\/+$/, '')}`;
+
+const sampleLiveServers = [
+  operations.servers.live.standardMt4[0],
+  operations.servers.live.ecnMt4[0],
+  operations.servers.live.standardMt5[0],
+].filter((server): server is string => Boolean(server));
 
 const GUIDE_CLUSTERS: ClusterId[] = [
   'accounts',
@@ -68,17 +103,6 @@ const GUIDE_CLUSTERS: ClusterId[] = [
   'access-platforms',
   'cashback',
 ];
-
-const clusterSnapshots: Record<ClusterId, string> = {
-  accounts: `${activeAccounts.length} حساب فعال (شروع از $${minActiveDeposit} در Micro MT4 تا Pro ECN) با حداکثر لوریج ${maxLeverageValue} و توقف رسمی Nano MT4.`,
-  costs: `اسپرد اعلامی از ${lowestSpreadAccount?.spreadFrom ?? '0.0 پیپ'} در Pro ECN (با کمیسیون ۵ دلار/لات فارکس و ۱۸ دلار/میلیون فلزات) و بدون کمیسیون در Standard و ECN.`,
-  'signup-deposit': `مجوز آفشور MISA (${alpariData.regulation.licenseNumber}) به نام ${alpariData.regulation.operatingEntity}، لغو عضویت فایننشال کامیشن (${alpariData.regulation.financialCommission.effectiveDate})، احراز هویت ~${alpariData.onboardingAndKyc.typicalVerificationMinutes} دقیقه و واریز کریپتو با کارمزد ${alpariData.fundingAndWithdrawals.crypto.alpariFeePercent}٪ آلپاری.`,
-  'access-platforms': `دامنه هدایت رسمی فارسی ${alpariData.operations.officialPersianRedirectDomain}، سرورهای زنده MT4 و MT5 (${alpariData.operations.servers.live.standardMt5.join(', ')}) و کانال رسمی تلگرام @alparipersiansupport.`,
-  cashback: `برنامه Alpari Rewards (${alpariData.offersAndRewards.alpariRewards.pointsPerUsd} امتیاز = ۱ دلار)، بونوس ${alpariData.offersAndRewards.welcomeBonus.code} (${alpariData.offersAndRewards.welcomeBonus.matchPercent}٪ تا $${alpariData.offersAndRewards.welcomeBonus.maxCreditUsd} اعتبار غیرقابل برداشت) و پنجره ${alpariData.operations.ibChangeWindow.windowHours} ساعته کد معرف.`,
-  comparisons: CLUSTER_META.comparisons.description,
-};
-
-const { sources } = alpariData;
 const hubSources: SourceBoxItem[] = [
   {
     title: sources['alpari-fa-accounts'].titleFa,
@@ -302,7 +326,62 @@ const hubSources: SourceBoxItem[] = [
 
                 <div class="space-y-3 lg:col-span-6">
                   <p class="m-0 text-sm leading-[1.85] text-ink">
-                    {clusterSnapshots[clusterId]}
+                    {clusterId === 'accounts' && (
+                      <>
+                        <span class="num-tabular font-bold">{activeAccounts.length}</span> حساب فعال (شروع از{' '}
+                        <span class="ltr-isolate num-tabular font-bold">${minDepositAccount.minDepositUsd}</span> در{' '}
+                        <span class="ltr-isolate font-medium">{minDepositAccount.name}</span> تا{' '}
+                        <span class="ltr-isolate font-medium">{proEcnAccount?.name ?? 'Pro ECN'}</span>) با حداکثر لوریج{' '}
+                        <span class="ltr-isolate num-tabular font-bold">{maxLeverageValue}</span> و توقف رسمی{' '}
+                        <span class="ltr-isolate font-medium">{discontinuedAccount?.name ?? 'Nano MT4'}</span>.
+                      </>
+                    )}
+                    {clusterId === 'costs' && proEcnAccount && (
+                      <>
+                        اسپرد اعلامی از <span class="num-tabular font-bold">{proEcnAccount.spreadFrom}</span> در{' '}
+                        <span class="ltr-isolate font-medium">{proEcnAccount.name}</span> (کمیسیون:{' '}
+                        <span class="num-tabular">{proEcnAccount.commission}</span>) و بدون کمیسیون معاملاتی در حساب‌های{' '}
+                        <span class="ltr-isolate font-medium">Standard</span> و{' '}
+                        <span class="ltr-isolate font-medium">ECN</span>.
+                      </>
+                    )}
+                    {clusterId === 'signup-deposit' && (
+                      <>
+                        مجوز آفشور <span class="ltr-isolate font-medium">MISA</span> (
+                        <span class="ltr-isolate num-tabular font-bold">{regulation.licenseNumber}</span>) به نام{' '}
+                        <span class="ltr-isolate font-medium">{regulation.operatingEntity}</span>، لغو عضویت فایننشال کامیشن (
+                        <span class="ltr-isolate num-tabular">{regulation.financialCommission.effectiveDate}</span>)، احراز هویت حدود{' '}
+                        <span class="num-tabular font-bold">{onboardingAndKyc.typicalVerificationMinutes}</span> دقیقه و واریز کریپتو با کارمزد{' '}
+                        <span class="num-tabular font-bold">{fundingAndWithdrawals.crypto.alpariFeePercent}٪</span> آلپاری.
+                      </>
+                    )}
+                    {clusterId === 'access-platforms' && (
+                      <>
+                        دامنه هدایت رسمی فارسی{' '}
+                        <span class="ltr-isolate font-medium">{operations.officialPersianRedirectDomain}</span>، سرورهای زنده{' '}
+                        <span class="ltr-isolate font-medium">MT4</span> و{' '}
+                        <span class="ltr-isolate font-medium">MT5</span> (مانند{' '}
+                        {sampleLiveServers.map((server, serverIndex) => (
+                          <>
+                            {serverIndex > 0 && '، '}
+                            <span class="ltr-isolate font-medium">{server}</span>
+                          </>
+                        ))}
+                        ) و کانال رسمی تلگرام{' '}
+                        <span class="ltr-isolate font-medium">{officialTelegramHandle}</span>.
+                      </>
+                    )}
+                    {clusterId === 'cashback' && (
+                      <>
+                        برنامه <span class="ltr-isolate font-medium">Alpari Rewards</span> (
+                        <span class="num-tabular font-bold">{offersAndRewards.alpariRewards.pointsPerUsd}</span> امتیاز برابر{' '}
+                        <span class="ltr-isolate num-tabular font-bold">$1</span>)، بونوس{' '}
+                        <code class="ltr-isolate text-xs font-bold">{offersAndRewards.welcomeBonus.code}</code> (
+                        <span class="num-tabular font-bold">{offersAndRewards.welcomeBonus.matchPercent}٪</span> تا{' '}
+                        <span class="ltr-isolate num-tabular font-bold">${offersAndRewards.welcomeBonus.maxCreditUsd}</span> اعتبار غیرقابل برداشت) و پنجره{' '}
+                        <span class="num-tabular font-bold">{operations.ibChangeWindow.windowHours}</span> ساعته کد معرف.
+                      </>
+                    )}
                   </p>
                   {clusterItems.length > 0 && (
                     <ul class="m-0 flex flex-wrap gap-x-5 gap-y-2 list-none p-0 text-xs">

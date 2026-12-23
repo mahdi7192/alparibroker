@@ -52,7 +52,7 @@ export const CLUSTER_META: Record<ClusterId, ClusterMetaItem> = {
     label: 'کش‌بک، ریبیت و بونوس',
     shortLabel: 'کش‌بک و پاداش',
     description:
-      'برنامه وفاداری Alpari Rewards، شرایط بونوس خوش‌آمدگویی ALPARI500 و قوانین پنجره ۷۲ ساعته کد معرف.',
+      'برنامه وفاداری Alpari Rewards، شرایط بونوس‌های فعال و قوانین ثبت یا تغییر کد معرف (IB).',
     hubHref: '/guides',
   },
   comparisons: {

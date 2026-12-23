@@ -220,53 +220,52 @@
 }
 
 /* Logical RTL Editorial Prose Refinements (MDX Guides & Comparisons) */
-.prose h2,
-.prose h3,
-.prose h4 {
-  scroll-margin-top: 5.5rem;
-}
+@layer components {
+  .prose :where(h2, h3, h4):not(:where(.not-prose, .not-prose *)) {
+    scroll-margin-top: 5.5rem;
+  }
 
-.prose blockquote {
-  border-inline-start: 2px solid var(--color-violet);
-  border-inline-end: 0;
-  padding-inline-start: 1.25rem;
-  padding-inline-end: 0;
-  font-style: normal;
-  color: var(--color-ink);
-}
+  .prose :where(blockquote):not(:where(.not-prose, .not-prose *)) {
+    border-inline-start: 2px solid var(--color-violet);
+    border-inline-end: 0;
+    padding-inline-start: 1.25rem;
+    padding-inline-end: 0;
+    font-style: normal;
+    color: var(--color-ink);
+  }
 
-.prose blockquote p::before,
-.prose blockquote p::after {
-  content: none;
-}
+  .prose :where(blockquote p):not(:where(.not-prose, .not-prose *))::before,
+  .prose :where(blockquote p):not(:where(.not-prose, .not-prose *))::after {
+    content: none;
+  }
 
-.prose ul,
-.prose ol {
-  padding-inline-start: 1.5rem;
-  padding-inline-end: 0;
-}
+  .prose :where(ul, ol):not(:where(.not-prose, .not-prose *)) {
+    padding-inline-start: 1.5rem;
+    padding-inline-end: 0;
+  }
 
-.prose table {
-  display: block;
-  max-width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  border-collapse: collapse;
-  font-variant-numeric: tabular-nums;
-}
+  .prose :where(table):not(.data-table):not(:where(.not-prose, .not-prose *)) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
 
-.prose thead th {
-  border-block-end: 1px solid var(--color-hairline-strong);
-  color: var(--color-ink-muted);
-  font-size: 0.8125rem;
-  padding-block: 0.75rem;
-  padding-inline: 0.75rem;
-  text-align: start;
-}
+  .prose :where(table:not(.data-table) thead th):not(:where(.not-prose, .not-prose *)) {
+    border-block-end: 1px solid var(--color-hairline-strong);
+    color: var(--color-ink-muted);
+    font-size: 0.8125rem;
+    padding-block: 0.75rem;
+    padding-inline: 0.75rem;
+    text-align: start;
+  }
 
-.prose tbody td {
-  border-block-end: 1px solid var(--color-hairline);
-  padding-block: 0.85rem;
-  padding-inline: 0.75rem;
-  text-align: start;
+  .prose :where(table:not(.data-table) tbody td):not(:where(.not-prose, .not-prose *)) {
+    border-block-end: 1px solid var(--color-hairline);
+    padding-block: 0.85rem;
+    padding-inline: 0.75rem;
+    text-align: start;
+  }
 }

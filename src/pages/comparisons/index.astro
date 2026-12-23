@@ -62,23 +62,28 @@ const activeAccounts = alpariData.accounts.filter((account) => account.status ==
 
 type AccountEntry = (typeof alpariData.accounts)[number];
 
-const formatSpecPoints = (account: AccountEntry, symbol: 'EURUSD' | 'XAUUSD'): string => {
-  if (!('contractSpecSamples' in account) || !account.contractSpecSamples) return '—';
+interface SpecPointsCell {
+  value: string;
+  platformTag?: string;
+}
+
+const formatSpecPoints = (account: AccountEntry, symbol: 'EURUSD' | 'XAUUSD'): SpecPointsCell => {
+  if (!('contractSpecSamples' in account) || !account.contractSpecSamples) return { value: '—' };
   const samples = account.contractSpecSamples as Record<string, unknown>;
 
   if ('MT5' in samples && samples.MT5 && typeof samples.MT5 === 'object') {
     const mt5Sym = (samples.MT5 as Record<string, { minSpreadPoints?: number | null; displayValue?: string }>)[symbol];
     if (typeof mt5Sym?.minSpreadPoints === 'number') {
-      return `${mt5Sym.minSpreadPoints} پوینت (MT5)`;
+      return { value: `${mt5Sym.minSpreadPoints} پوینت`, platformTag: 'MT5' };
     }
-    return mt5Sym?.displayValue ?? '—';
+    return { value: mt5Sym?.displayValue ?? '—' };
   }
 
   const directSym = samples[symbol] as { minSpreadPoints?: number | null; displayValue?: string } | undefined;
   if (typeof directSym?.minSpreadPoints === 'number') {
-    return `${directSym.minSpreadPoints} پوینت`;
+    return { value: `${directSym.minSpreadPoints} پوینت` };
   }
-  return directSym?.displayValue ?? '—';
+  return { value: directSym?.displayValue ?? '—' };
 };
 
 const proEcnAccount = alpariData.accounts.find((a) => a.id === 'pro-ecn-mt4-mt5');
@@ -314,40 +319,56 @@ const comparisonSources: SourceBoxItem[] = [
             </thead>
             <tbody class="text-sm">
               {
-                activeAccounts.map((account) => (
-                  <tr>
-                    <td class="whitespace-nowrap">
-                      <strong class="block font-bold text-ink">{account.nameFa}</strong>
-                      <span class="ltr-isolate text-xs text-ink-muted">{account.platforms.join(', ')}</span>
-                    </td>
-                    <td class="num-tabular whitespace-nowrap font-bold text-ink">
-                      {typeof account.minDepositUsd === 'number' ? (
-                        <span class="ltr-isolate">${account.minDepositUsd}</span>
-                      ) : (
-                        <span>{account.minDepositUsd}</span>
-                      )}
-                    </td>
-                    <td class="num-tabular whitespace-nowrap text-xs sm:text-sm">
-                      {formatSpecPoints(account, 'EURUSD')}
-                    </td>
-                    <td class="num-tabular whitespace-nowrap text-xs sm:text-sm">
-                      {formatSpecPoints(account, 'XAUUSD')}
-                    </td>
-                    <td class="max-w-[15rem] text-xs leading-6">{account.commission}</td>
-                    <td class="num-tabular whitespace-nowrap">
-                      <span class="ltr-isolate">{account.marginCall} / {account.stopOut}</span>
-                    </td>
-                    <td class="whitespace-nowrap text-xs">
-                      <span class={account.islamicAvailable ? 'font-bold text-verified' : 'text-ink-muted'}>
-                        {account.islamicAvailable ? 'دارد' : 'ندارد'}
-                      </span>
-                      {' / '}
-                      <span class={account.rewardsEligible ? 'font-bold text-verified' : 'text-ink-muted'}>
-                        {account.rewardsEligible ? 'مشمول' : 'غیرمشمول'}
-                      </span>
-                    </td>
-                  </tr>
-                ))
+                activeAccounts.map((account) => {
+                  const eurusdSpec = formatSpecPoints(account, 'EURUSD');
+                  const xauusdSpec = formatSpecPoints(account, 'XAUUSD');
+                  return (
+                    <tr>
+                      <td class="whitespace-nowrap">
+                        <strong class="block font-bold text-ink">{account.nameFa}</strong>
+                        <span class="ltr-isolate text-xs text-ink-muted">{account.platforms.join(', ')}</span>
+                      </td>
+                      <td class="num-tabular whitespace-nowrap font-bold text-ink">
+                        {typeof account.minDepositUsd === 'number' ? (
+                          <span class="ltr-isolate">${account.minDepositUsd}</span>
+                        ) : (
+                          <span>{account.minDepositUsd}</span>
+                        )}
+                      </td>
+                      <td class="num-tabular whitespace-nowrap text-xs sm:text-sm">
+                        {eurusdSpec.value}
+                        {eurusdSpec.platformTag && (
+                          <>
+                            {' '}(<span class="ltr-isolate">{eurusdSpec.platformTag}</span>)
+                          </>
+                        )}
+                      </td>
+                      <td class="num-tabular whitespace-nowrap text-xs sm:text-sm">
+                        {xauusdSpec.value}
+                        {xauusdSpec.platformTag && (
+                          <>
+                            {' '}(<span class="ltr-isolate">{xauusdSpec.platformTag}</span>)
+                          </>
+                        )}
+                      </td>
+                      <td class="num-tabular max-w-[15rem] text-xs leading-6">{account.commission}</td>
+                      <td class="num-tabular whitespace-nowrap">
+                        <span class="ltr-isolate">{account.marginCall}</span>
+                        {' / '}
+                        <span class="ltr-isolate">{account.stopOut}</span>
+                      </td>
+                      <td class="whitespace-nowrap text-xs">
+                        <span class={account.islamicAvailable ? 'font-bold text-verified' : 'text-ink-muted'}>
+                          {account.islamicAvailable ? 'دارد' : 'ندارد'}
+                        </span>
+                        {' / '}
+                        <span class={account.rewardsEligible ? 'font-bold text-verified' : 'text-ink-muted'}>
+                          {account.rewardsEligible ? 'مشمول' : 'غیرمشمول'}
+                        </span>
+                      </td>
+                    </tr>
+                  );
+                })
               }
             </tbody>
           </table>
@@ -401,7 +422,7 @@ const comparisonSources: SourceBoxItem[] = [
             <h3 class="m-0 text-base font-bold text-ink">ریل‌های مالی ایرانیان و کارمزدهای غیرمعاملاتی</h3>
           </div>
           <p class="m-0 text-sm leading-[1.85] text-ink-muted lg:col-span-8">
-            در آلپاری کارمزد کریپتو ({fundingAndWithdrawals.crypto.supportedCoins.join('/')}) از سمت بروکر {fundingAndWithdrawals.crypto.alpariFeePercent}٪ و حداقل تراکنش {fundingAndWithdrawals.crypto.minTransactionUsd} دلار است، اما کارمزد عدم فعالیت ماهانه {fundingAndWithdrawals.nonTradingFees.inactivityFeeAmount} دلار پس از {fundingAndWithdrawals.nonTradingFees.inactivityTriggerMonths} ماه و کارمزد {fundingAndWithdrawals.nonTradingFees.noTradingWithdrawalFeePercent}٪ برداشت بدون معامله وجود دارد.
+            در آلپاری کارمزد کریپتو (<span class="ltr-isolate font-medium text-ink">{fundingAndWithdrawals.crypto.supportedCoins.join('/')}</span>) از سمت بروکر <span class="num-tabular font-bold text-ink">{fundingAndWithdrawals.crypto.alpariFeePercent}٪</span> و حداقل تراکنش <span class="num-tabular font-bold text-ink">{fundingAndWithdrawals.crypto.minTransactionUsd} دلار</span> است، اما کارمزد عدم فعالیت ماهانه <span class="num-tabular font-bold text-ink">{fundingAndWithdrawals.nonTradingFees.inactivityFeeAmount} دلار</span> پس از <span class="num-tabular font-bold text-ink">{fundingAndWithdrawals.nonTradingFees.inactivityTriggerMonths} ماه</span> و کارمزد <span class="num-tabular font-bold text-ink">{fundingAndWithdrawals.nonTradingFees.noTradingWithdrawalFeePercent}٪</span> برداشت بدون معامله وجود دارد.
           </p>
         </div>
 
