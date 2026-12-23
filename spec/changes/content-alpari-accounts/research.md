@@ -50,9 +50,17 @@
 - **Tier 2 (`official-legal-en`):** `https://alpari.com/en/help/trading-accounts-account-types-and-conditions-micro-account-overview/` — شرایط رسمی و محدودیت‌های حساب Micro MT4
 - **Tier 2 (`official-legal-en`):** `https://alpari.com/en/trading-terms/deposit-withdrawals/` — کارمزد عدم فعالیت ۳ ماهه (`$10/ماه`) و برداشت بدون معامله (`3%`)
 - **Tier 2 (`official-legal-en`):** `https://alpari.com/en/help/trading-accounts/managing-trading-account/how-many-trading-accounts-can-I-open/` — سقف ۱۰ حساب لایو و ۱۰ دمو
+- **Tier 2 (`official-legal-en`):** `https://alpari.com/en/help/trading-accounts/managing-trading-account/how-to-add-funds-to-a-practice-account/` — سقف ۱۰ حساب دمو و شارژ ۱۰۰۰ دلاری موجودی مجازی
+- **Tier 2 (`official-legal-en`):** `https://alpari.com/en/help/trading-accounts/managing-trading-account/how-to-close-a-trading-account/` — حذف خودکار حساب دمو پس از ۱۴ روز عدم ورود
+- **Tier 2 (`official-legal-en`):** `https://alpari.com/en/help/about-us/loyalty-reward-programme/rewards-programme/` — راهنمای رسمی Alpari Rewards و نرخ تبدیل ۵۰۰ امتیاز به ۱ دلار
+- **Tier 2 (`official-legal-en`):** `https://alpari.com/en/documents/client-agreement/` — توافق‌نامه رسمی مشتریان (نبود تضمین محافظت از موجودی منفی)
+- **Tier 2 (`official-legal-en`):** `https://alpari.com/en/documents/welcome-bonus/` — شرایط حقوقی رسمی بونوس خوش‌آمدگویی ALPARI500
 - **Tier 3 (`official-site-fa`):** `https://alpari.com/fa/trading-accounts/` (ریدایرکت `alpariforexfa.org`) — صفحه رسمی مقایسه حساب‌های فارسی
 - **Tier 3 (`official-site-fa`):** `https://alpari.com/fa/trading-terms/fees/contract-specifications/` — جدول زنده مشخصات قراردادهای فارسی
 - **Tier 3 (`official-site-fa`):** `https://alpari.com/fa/trading-accounts/micro/` — صفحه اختصاصی فارسی حساب میکرو (مبنای ثبت تناقض کال‌مارجین/استاپ‌اوت)
 - **Tier 3 (`official-site-fa`):** `https://alpari.com/fa/help/trading-accounts/managing-trading-account/how-to-enable-and-manage-swap-free-accounts/` — قواعد ۳/۳۰ روزه حساب Swap-Free
 - **Tier 3 (`official-site-fa`):** `https://alpari.com/fa/help/trading-accounts/account-types-and-conditions/understanding-dynamic-margin-requirement/` — محدودیت‌های لوریج DMR در اخبار و پایان هفته
+- **Tier 3 (`official-site-fa`):** `https://alpari.com/fa/trading-terms/leverage-margin/` — صفحه کلی شرایط لوریج و مارجین (تناقض بازه ۲ ساعته DMR)
+- **Tier 3 (`official-site-fa`):** `https://alpari.com/fa/help/trading-platform/download-installation-logging-in/what-are-your-live-or-practice-account-server-addresses/` — نشانی سرورهای زنده و دمو MT4/MT5
 - **Tier 3 (`official-site-fa`):** `https://alpari.com/fa/alpari-rewards/` — شمول برنامه وفاداری روی Standard/ECN/Pro ECN و عدم شمول Micro
+- **Tier 1 (`regulatory-registry`):** `https://financialcommission.org/2024/02/06/financial-commission-announces-alpari-and-fxtm-membership-withdrawn/` — اطلاعیه لغو عضویت آلپاری در فایننشال کامیشن

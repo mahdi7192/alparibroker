@@ -15,19 +15,27 @@ const statusLabel = (status: string): string => {
 
 interface SpecSample {
   ticker: string;
+  contractSize?: number;
   minSpreadPoints: number | null;
   displayValue?: string;
   commission: string;
 }
 
+type CostCell =
+  | { kind: 'dollar'; amount: number }
+  | { kind: 'base-commission'; amount: number }
+  | { kind: 'micro-cent'; contractSize: number }
+  | { kind: 'none' };
+
 interface CostRow {
   labelFa: string;
   subLabel: string;
+  subLabelLtr?: boolean;
   eurusd: string;
   xauusd: string;
   bitcoin: string;
   commissionShort: string;
-  eurusdMinCost: string;
+  eurusdMinCost: CostCell;
 }
 
 const formatPoints = (sample?: SpecSample): string => {
@@ -38,13 +46,14 @@ const formatPoints = (sample?: SpecSample): string => {
   return sample.displayValue ?? '—';
 };
 
-const formatEurusdCost = (sample?: SpecSample, roundTurnCommissionUsd = 0): string => {
+const computeEurusdCost = (sample?: SpecSample, roundTurnCommissionUsd = 0): CostCell => {
   if (!sample || typeof sample.minSpreadPoints !== 'number') {
-    return roundTurnCommissionUsd > 0 ? `از $${roundTurnCommissionUsd.toFixed(2)} (کمیسیون پایه)` : 'ثبت نشده (—)';
+    return roundTurnCommissionUsd > 0
+      ? { kind: 'base-commission', amount: roundTurnCommissionUsd }
+      : { kind: 'none' };
   }
   const spreadUsd = sample.minSpreadPoints; // 1 standard lot EURUSD: 1 point (5th decimal) = $1
-  const totalUsd = spreadUsd + roundTurnCommissionUsd;
-  return `$${totalUsd.toFixed(2)}`;
+  return { kind: 'dollar', amount: spreadUsd + roundTurnCommissionUsd };
 };
 
 const byId = new Map(alpariData.accounts.map((acc) => [acc.id, acc]));
@@ -69,44 +78,51 @@ const proRoundTurnMatch = /\$(\d+(?:\.\d+)?)\s*round turn/i.exec(proForexCommiss
 const proFxRoundTurnUsd = proRoundTurnMatch ? Number.parseFloat(proRoundTurnMatch[1]) : 5;
 const proMetalsMatch = /\$(\d+(?:\.\d+)?)/i.exec(proMetalsCommissionRaw);
 const proMetalsPerMillionUsd = proMetalsMatch ? proMetalsMatch[1] : '18';
-const proCommissionCompact = `فارکس $${proFxRoundTurnUsd}/لات · فلزات $${proMetalsPerMillionUsd}/M`;
+const proCommissionCompact = `فارکس ${proFxRoundTurnUsd} دلار/لات · فلزات ${proMetalsPerMillionUsd} دلار/میلیون`;
 
 const costRows: CostRow[] = [
   {
     labelFa: microMt4?.nameFa ?? 'میکرو MT4',
-    subLabel: 'EURUSD_m / XAUUSD_m',
+    subLabel: `${microSpecs?.EURUSD?.ticker ?? 'EURUSD_m'} / ${microSpecs?.XAUUSD?.ticker ?? 'XAUUSD_m'}`,
+    subLabelLtr: true,
     eurusd: formatPoints(microSpecs?.EURUSD),
     xauusd: formatPoints(microSpecs?.XAUUSD),
     bitcoin: formatPoints(microSpecs?.BITCOIN),
     commissionShort: microMt4?.commission ?? 'بدون کمیسیون',
-    eurusdMinCost: 'حساب سنتی (واحد ۱۰۰۰)',
+    eurusdMinCost: {
+      kind: 'micro-cent',
+      contractSize: microSpecs?.EURUSD?.contractSize ?? 1000,
+    },
   },
   {
     labelFa: stdMt4?.nameFa ?? 'استاندارد MT4',
-    subLabel: 'EURUSD / XAUUSD',
+    subLabel: `${stdMt4Specs?.EURUSD?.ticker ?? 'EURUSD'} / ${stdMt4Specs?.XAUUSD?.ticker ?? 'XAUUSD'}`,
+    subLabelLtr: true,
     eurusd: formatPoints(stdMt4Specs?.EURUSD),
     xauusd: formatPoints(stdMt4Specs?.XAUUSD),
     bitcoin: formatPoints(stdMt4Specs?.BITCOIN),
     commissionShort: stdMt4?.commission ?? 'بدون کمیسیون',
-    eurusdMinCost: formatEurusdCost(stdMt4Specs?.EURUSD, 0),
+    eurusdMinCost: computeEurusdCost(stdMt4Specs?.EURUSD, 0),
   },
   {
     labelFa: stdMt5?.nameFa ?? 'استاندارد MT5',
-    subLabel: 'EURUSD_i / XAUUSD_i',
+    subLabel: `${stdMt5Specs?.EURUSD?.ticker ?? 'EURUSD_i'} / ${stdMt5Specs?.XAUUSD?.ticker ?? 'XAUUSD_i'}`,
+    subLabelLtr: true,
     eurusd: formatPoints(stdMt5Specs?.EURUSD),
     xauusd: formatPoints(stdMt5Specs?.XAUUSD),
     bitcoin: formatPoints(stdMt5Specs?.BITCOIN),
     commissionShort: stdMt5?.commission ?? 'بدون کمیسیون',
-    eurusdMinCost: formatEurusdCost(stdMt5Specs?.EURUSD, 0),
+    eurusdMinCost: computeEurusdCost(stdMt5Specs?.EURUSD, 0),
   },
   {
     labelFa: ecnMt4?.nameFa ?? 'ECN MT4',
-    subLabel: 'EURUSD / XAUUSD',
+    subLabel: `${ecnSpecs?.EURUSD?.ticker ?? 'EURUSD'} / ${ecnSpecs?.XAUUSD?.ticker ?? 'XAUUSD'}`,
+    subLabelLtr: true,
     eurusd: formatPoints(ecnSpecs?.EURUSD),
     xauusd: formatPoints(ecnSpecs?.XAUUSD),
     bitcoin: formatPoints(ecnSpecs?.BITCOIN),
     commissionShort: ecnMt4?.commission ?? 'بدون کمیسیون',
-    eurusdMinCost: formatEurusdCost(ecnSpecs?.EURUSD, 0),
+    eurusdMinCost: computeEurusdCost(ecnSpecs?.EURUSD, 0),
   },
   {
     labelFa: 'Pro ECN (MT4)',
@@ -115,7 +131,7 @@ const costRows: CostRow[] = [
     xauusd: formatPoints(proSpecs?.MT4?.XAUUSD),
     bitcoin: formatPoints(proSpecs?.MT4?.BITCOIN),
     commissionShort: proCommissionCompact,
-    eurusdMinCost: formatEurusdCost(proSpecs?.MT4?.EURUSD, proFxRoundTurnUsd),
+    eurusdMinCost: computeEurusdCost(proSpecs?.MT4?.EURUSD, proFxRoundTurnUsd),
   },
   {
     labelFa: 'Pro ECN (MT5)',
@@ -124,7 +140,7 @@ const costRows: CostRow[] = [
     xauusd: formatPoints(proSpecs?.MT5?.XAUUSD),
     bitcoin: formatPoints(proSpecs?.MT5?.BITCOIN),
     commissionShort: proCommissionCompact,
-    eurusdMinCost: formatEurusdCost(proSpecs?.MT5?.EURUSD, proFxRoundTurnUsd),
+    eurusdMinCost: computeEurusdCost(proSpecs?.MT5?.EURUSD, proFxRoundTurnUsd),
   },
 ];
 ---
@@ -179,17 +195,26 @@ const costRows: CostRow[] = [
                       <span class="text-xs font-medium text-ink-muted">متوقف‌شده</span>
                     )}
                   </td>
-                  <td class="num-tabular whitespace-nowrap">{account.spreadFrom}</td>
-                  <td class="max-w-[13rem] text-xs leading-6">{shortCommission}</td>
                   <td class="num-tabular whitespace-nowrap">
-                    <span class="ltr-isolate">{account.maxLeverage}</span>
+                    {isDiscontinued ? <span class="text-xs text-ink-muted">—</span> : account.spreadFrom}
+                  </td>
+                  <td class="max-w-[14rem] text-xs leading-6">
+                    {isDiscontinued ? <span class="text-ink-muted">—</span> : shortCommission}
                   </td>
                   <td class="num-tabular whitespace-nowrap">
                     {isDiscontinued ? (
                       <span class="text-xs text-ink-muted">—</span>
                     ) : (
-                      <span class="ltr-isolate">
-                        {account.marginCall} / {account.stopOut}
+                      <span class="ltr-isolate">{account.maxLeverage}</span>
+                    )}
+                  </td>
+                  <td class="num-tabular whitespace-nowrap">
+                    {isDiscontinued ? (
+                      <span class="text-xs text-ink-muted">—</span>
+                    ) : (
+                      <span>
+                        <span class="ltr-isolate">{account.marginCall}</span> /{' '}
+                        <span class="ltr-isolate">{account.stopOut}</span>
                       </span>
                     )}
                   </td>
@@ -252,14 +277,28 @@ const costRows: CostRow[] = [
               <tr>
                 <td class="whitespace-nowrap">
                   <strong class="block font-bold text-ink">{row.labelFa}</strong>
-                  <span class="text-xs text-ink-muted">{row.subLabel}</span>
+                  <span class:list={['text-xs text-ink-muted', row.subLabelLtr && 'ltr-isolate']}>
+                    {row.subLabel}
+                  </span>
                 </td>
                 <td class="num-tabular whitespace-nowrap">{row.eurusd}</td>
                 <td class="num-tabular whitespace-nowrap">{row.xauusd}</td>
                 <td class="num-tabular whitespace-nowrap">{row.bitcoin}</td>
                 <td class="text-xs leading-6">{row.commissionShort}</td>
                 <td class="num-tabular whitespace-nowrap font-bold text-ink">
-                  <span class="ltr-isolate">{row.eurusdMinCost}</span>
+                  {row.eurusdMinCost.kind === 'dollar' ? (
+                    <span class="ltr-isolate">${row.eurusdMinCost.amount.toFixed(2)}</span>
+                  ) : row.eurusdMinCost.kind === 'base-commission' ? (
+                    <span class="text-xs font-medium text-ink">
+                      از <span class="ltr-isolate font-bold">${row.eurusdMinCost.amount.toFixed(2)}</span> (کمیسیون پایه)
+                    </span>
+                  ) : row.eurusdMinCost.kind === 'micro-cent' ? (
+                    <span class="text-xs font-medium text-ink-muted">
+                      حساب سنتی (واحد <span class="ltr-isolate">{row.eurusdMinCost.contractSize}</span>)
+                    </span>
+                  ) : (
+                    <span class="text-xs font-medium text-ink-muted">ثبت نشده (—)</span>
+                  )}
                 </td>
               </tr>
             ))}

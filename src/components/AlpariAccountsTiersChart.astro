@@ -141,7 +141,7 @@ const maxDeposit = Math.max(...tiers.map((t) => t.minDepositUsd), 1);
               class="block h-2.5 w-full overflow-hidden rounded-full"
               preserveAspectRatio="none"
             >
-              <rect x="0" y="0" width="200" height="10" rx="5" fill="#F8F8F9" />
+              <rect x="0" y="0" width="200" height="10" rx="5" fill="rgba(2, 9, 29, 0.1)" />
               <rect
                 x={200 - depositBarWidth}
                 y="0"
@@ -177,7 +177,7 @@ const maxDeposit = Math.max(...tiers.map((t) => t.minDepositUsd), 1);
               class="block h-2 w-full overflow-hidden rounded-full"
               preserveAspectRatio="none"
             >
-              <rect x="0" y="0" width="120" height="8" rx="4" fill="#F8F8F9" />
+              <rect x="0" y="0" width="120" height="8" rx="4" fill="rgba(2, 9, 29, 0.1)" />
               <rect
                 x={120 - stopOutBarWidth}
                 y="0"
@@ -205,7 +205,7 @@ const maxDeposit = Math.max(...tiers.map((t) => t.minDepositUsd), 1);
         <strong class="text-ink">{nano.nameFa}</strong>
       </div>
       <span class="text-ink-muted">
-        امکان افتتاح جدید ندارد؛ جایگزین سنتی فعلی: <strong class="ltr-isolate text-ink">Micro MT4</strong>
+        امکان افتتاح جدید ندارد؛ جایگزین سنتی فعلی: <strong class="ltr-isolate text-ink">{micro?.name ?? 'Micro MT4'}</strong>
       </span>
     </div>
   )}

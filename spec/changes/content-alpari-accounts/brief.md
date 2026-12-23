@@ -46,9 +46,9 @@
 1. **`src/components/AlpariAccountsMatrix.astro` (کامپوننت Astro صفر-جاوااسکریپت متصل به `src/data/alpari.json`):**
    - جدول جامع مقایسه ۶ حساب آلپاری با کلاس‌های رسمی `DESIGN.md` (`.table-scroll`، `.data-table`، `.num-tabular`، `.ltr-isolate`، `.row-discontinued` با کنتراست کامل AAA و برچسب‌های وضعیت WCAG AA/AAA) و جدول دوم مقایسه نمونه‌های `Contract Specifications` (`EURUSD`، `XAUUSD`، `BITCOIN`) به‌همراه محاسبه شفاف هزینه رفت‌وبرگشت ۱ لات `EURUSD`.
    - بودجه جاوااسکریپت: **`0 KB`**، ۱۰۰٪ CSS منطقی RTL (`ms-*`/`me-*`/`ps-*`/`pe-*`/`border-s-*`/`text-start`).
-2. **`src/components/AlpariAccountsTiersChart.astro` (نمودار SVG داده‌محور RTL متصل به `src/data/alpari.json`):**
-   - نمودار بصری افقی/پله‌ای مقایسه ۴ رده فعال (`Micro MT4`، `Standard MT4/MT5`، `ECN MT4`، `Pro ECN MT4/MT5`) بر اساس حداقل واریز، سقف لوریج و جهش سطح استاپ‌اوت (`20%` در برابر `50%`).
-   - ویژگی‌های فنی: ابعاد ثابت (`viewBox="0 0 760 270"`، `width="760"`، `height="270"` برای `CLS = 0`)، فونت `Samim` ارث‌بری‌شده، `role="img"` و `aria-label` فارسی، صفر اسکرین‌شات جعلی، صفر جاوااسکریپت.
+2. **`src/components/AlpariAccountsTiersChart.astro` (طیف بصری رده‌بندی حساب‌ها با نوارهای SVG داده‌محور متصل به `src/data/alpari.json`):**
+   - قالب `<figure>` واکنش‌گرا با متن بومی RTL (خوانا در موبایل و دسکتاپ با فونت `Samim`) همراه با نوارهای تناسبی SVG درون‌خطی (`viewBox="0 0 200 10"` برای حداقل واریز و `viewBox="0 0 120 8"` برای آستانه استاپ‌اوت با ابعاد ثابت `width`/`height` و `aria-hidden="true"`) برای نمایش جهش ریسک استاپ‌اوت (`20%` در برابر `50%`) و نشان توقف `Nano MT4`.
+   - ویژگی‌های فنی: `CLS = 0`، کنتراست WCAG AA/AAA (رنگ پس‌زمینه ریل `rgba(2, 9, 29, 0.1)` روی `#FFFFFF`)، صفر اسکرین‌شات جعلی، صفر جاوااسکریپت.
 
 ## Internal Link Delta
 
