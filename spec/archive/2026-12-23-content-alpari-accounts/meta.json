@@ -2,7 +2,7 @@
   "id": "content-alpari-accounts",
   "track": "content",
   "changeType": "new-article",
-  "stage": "producing",
+  "stage": "archived",
   "priority": 2,
   "projectStageAtCreation": "greenfield",
   "route": "/guides/alpari-accounts",
@@ -20,9 +20,9 @@
   "blockers": [],
   "humanGate": "auto-after-maker-checker",
   "verification": {
-    "automatedPassed": false,
-    "independentVerifierPassed": false,
-    "verifierSummary": ""
+    "automatedPassed": true,
+    "independentVerifierPassed": true,
+    "verifierSummary": "Layer 1+2 independently verified by @content-verifier (#13) on commit 8d0c07ca (20/20 Tier 1-3 source parity, SSOT math, anti-cannibalization, RTL/BiDi) and final integrated post-merge dist HTML sign-off APPROVED by @verifier (#16) on main with draft:false (14 static pages, 8 indexable, 20 citations, 6 FAQs, 15/15 TOC anchors, 223 clean .ltr-isolate spans, 0 errors/warnings, 0 JS in dist/)."
   },
   "createdAt": "2026-12-23",
   "updatedAt": "2026-12-23",
@@ -46,6 +46,22 @@
       "stage": "producing",
       "date": "2026-12-23",
       "note": "Built AlpariAccountsMatrix.astro, AlpariAccountsTiersChart.astro, and alpari-accounts.mdx (draft: true)"
+    },
+    {
+      "stage": "verifying",
+      "date": "2026-12-23",
+      "note": "Merged into main, flipped draft:false, integrated build and seo:audit passed; awaiting final post-merge dist HTML sign-off"
+    },
+    {
+      "stage": "ready-to-publish",
+      "date": "2026-12-23",
+      "note": "Final post-merge dist HTML sign-off approved by @verifier (#16)"
+    },
+    {
+      "stage": "archived",
+      "date": "2026-12-23",
+      "note": "Archived and synced to spec/truth/"
     }
-  ]
+  ],
+  "archivedAt": "2026-12-23"
 }

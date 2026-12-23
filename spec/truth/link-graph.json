@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "1.0.0",
-    "updatedAt": "2026-12-18",
+    "updatedAt": "2026-12-23",
     "notes": "Tracks active internal links and pending inbound links waiting for planned routes to go live."
   },
   "activeLinks": [
@@ -28,7 +28,142 @@
       "to": "/contact",
       "anchor": "تماس با ما و گزارش خطا",
       "placement": "footer"
+    },
+    {
+      "from": "/",
+      "to": "/guides",
+      "anchor": "راهنماها",
+      "placement": "header-nav"
+    },
+    {
+      "from": "/",
+      "to": "/comparisons",
+      "anchor": "مقایسه‌ها",
+      "placement": "header-nav"
+    },
+    {
+      "from": "/guides",
+      "to": "/guides/alpari-accounts",
+      "anchor": "انواع حساب آلپاری: مقایسه ۵ حساب فعال و راهنمای انتخاب",
+      "placement": "hub-directory"
+    },
+    {
+      "from": "/guides/alpari-accounts",
+      "to": "/",
+      "anchor": "نمای کلی و داده‌های راستی‌آزمایی‌شده بروکر آلپاری",
+      "placement": "prose"
+    },
+    {
+      "from": "/guides/alpari-accounts",
+      "to": "/guides",
+      "anchor": "فهرست راهنماهای تخصصی آلپاری",
+      "placement": "breadcrumb-and-prose"
+    },
+    {
+      "from": "/guides/alpari-accounts",
+      "to": "/comparisons",
+      "anchor": "بخش مقایسه‌های تخصصی آلپاری",
+      "placement": "prose"
+    },
+    {
+      "from": "/guides/alpari-accounts",
+      "to": "/editorial-policy",
+      "anchor": "خط‌مشی تحریریه و راستی‌آزمایی",
+      "placement": "prose"
+    },
+    {
+      "from": "/guides/alpari-accounts",
+      "to": "/affiliate-disclosure",
+      "anchor": "شفافیت مالی و نحوه عملکرد لینک‌های همکاری در فروش",
+      "placement": "prose"
+    },
+    {
+      "from": "/guides/alpari-accounts",
+      "to": "/contact#report-error",
+      "anchor": "گزارش مغایرت یا تغییر جدید در شرایط حساب‌ها",
+      "placement": "prose"
     }
   ],
-  "pendingLinks": []
+  "pendingLinks": [
+    {
+      "from": "/guides/alpari-accounts",
+      "to": "/guides/alpari-micro-account",
+      "suggestedAnchor": "راهنمای کامل حساب میکرو آلپاری"
+    },
+    {
+      "from": "/guides/alpari-accounts",
+      "to": "/guides/alpari-standard-account",
+      "suggestedAnchor": "بررسی تخصصی حساب استاندارد MT4 و MT5 آلپاری"
+    },
+    {
+      "from": "/guides/alpari-accounts",
+      "to": "/guides/alpari-ecn-account",
+      "suggestedAnchor": "جزئیات کامل حساب ECN آلپاری"
+    },
+    {
+      "from": "/guides/alpari-accounts",
+      "to": "/guides/alpari-pro-ecn-account",
+      "suggestedAnchor": "راهنمای کامل حساب Pro ECN و جدول کمیسیون‌ها"
+    },
+    {
+      "from": "/guides/alpari-accounts",
+      "to": "/guides/alpari-nano-account",
+      "suggestedAnchor": "جزئیات توقف حساب نانو آلپاری و جایگزین‌ها"
+    },
+    {
+      "from": "/guides/alpari-accounts",
+      "to": "/guides/alpari-swap-free-account",
+      "suggestedAnchor": "شرایط فعال‌سازی و هزینه روزانه حساب اسلامی آلپاری"
+    },
+    {
+      "from": "/guides/alpari-accounts",
+      "to": "/guides/alpari-leverage-stop-out",
+      "suggestedAnchor": "راهنمای لوریج شناور، DMR و استاپ‌اوت آلپاری"
+    },
+    {
+      "from": "/guides/alpari-accounts",
+      "to": "/guides/alpari-demo-account",
+      "suggestedAnchor": "آموزش افتتاح و قوانین انقضای حساب دمو آلپاری"
+    },
+    {
+      "from": "/guides/alpari-accounts",
+      "to": "/guides/alpari-spreads-commissions",
+      "suggestedAnchor": "مقایسه جامع اسپرد و کمیسیون آلپاری"
+    },
+    {
+      "from": "/guides/alpari-accounts",
+      "to": "/guides/alpari-deposit-withdrawal",
+      "suggestedAnchor": "راهنمای واریز و برداشت و حداقل شارژ آلپاری"
+    },
+    {
+      "from": "/guides/alpari-accounts",
+      "to": "/guides/alpari-regulation-credibility",
+      "suggestedAnchor": "بررسی کامل اعتبار، رگوله MISA و وضعیت حقوقی آلپاری"
+    },
+    {
+      "from": "/guides/alpari-accounts",
+      "to": "/guides/alpari-rewards-bonus",
+      "suggestedAnchor": "جزئیات برنامه وفاداری Alpari Rewards و بونوس ALPARI500"
+    },
+    {
+      "from": "/guides/alpari-accounts",
+      "to": "/comparisons/standard-vs-ecn",
+      "suggestedAnchor": "مقایسه دوئل حساب استاندارد و ECN آلپاری"
+    },
+    {
+      "from": "/guides/alpari-accounts",
+      "to": "/comparisons/ecn-vs-pro-ecn",
+      "suggestedAnchor": "تفاوت عددی حساب ECN و Pro ECN آلپاری"
+    },
+    {
+      "from": "/guides/alpari-accounts",
+      "to": "/tools/account-selector",
+      "suggestedAnchor": "ابزار انتخاب بهترین حساب آلپاری"
+    },
+    {
+      "from": "/guides/alpari-accounts",
+      "to": "/tools/spread-commission-calculator",
+      "suggestedAnchor": "ماشین‌حساب اسپرد و کمیسیون آلپاری"
+    }
+  ]
 }

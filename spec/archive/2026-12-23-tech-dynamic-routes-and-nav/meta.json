@@ -2,7 +2,7 @@
   "id": "tech-dynamic-routes-and-nav",
   "track": "tech",
   "changeType": "tech-infra",
-  "stage": "implementing",
+  "stage": "archived",
   "priority": 2,
   "projectStageAtCreation": "greenfield",
   "route": null,
@@ -11,9 +11,9 @@
   "blockers": [],
   "humanGate": "auto-after-verify",
   "verification": {
-    "automatedPassed": false,
-    "independentVerifierPassed": false,
-    "verifierSummary": ""
+    "automatedPassed": true,
+    "independentVerifierPassed": true,
+    "verifierSummary": "Layer 1+2 independently verified by @verifier (#11) on commit 3288e627 and final integrated post-merge dist HTML sign-off APPROVED (#16) on main with draft:false (14 static pages, 8 indexable, 0 errors/warnings, 0 client JS files in dist/, 0 broken internal links or hash fragments)."
   },
   "createdAt": "2026-12-23",
   "updatedAt": "2026-12-23",
@@ -32,6 +32,17 @@
       "stage": "implementing",
       "date": "2026-12-23",
       "note": "Beginning implementation of dynamic routes, hubs, and navigation"
+    },
+    {
+      "stage": "verifying",
+      "date": "2026-12-23",
+      "note": "Merged into main, integrated build and seo:audit passed; awaiting final post-merge dist HTML sign-off"
+    },
+    {
+      "stage": "archived",
+      "date": "2026-12-23",
+      "note": "Archived and synced to spec/truth/"
     }
-  ]
+  ],
+  "archivedAt": "2026-12-23"
 }

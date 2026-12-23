@@ -6,7 +6,7 @@
     "growthMinLiveContent": 10,
     "matureMinLiveContent": 40
   },
-  "activePhase": "Phase 1 Complete -> Phase 2 (Dynamic Routes & Wave 1 Content)",
+  "activePhase": "Phase 2 Active (Dynamic Routes & Hubs Live; Wave 1 Content: 1/9 Live)",
   "gsc": {
     "mode": "offline",
     "lastIngested": null,

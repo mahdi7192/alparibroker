@@ -10,4 +10,4 @@
 - [x] به‌روزرسانی `src/pages/llms.txt.ts` برای انعکاس هاب‌های زنده و مقالات منتشرشده
 - [x] اجرای تست دود (Smoke Test) موقت با نمونه MDX (شامل راهنما، مقایسه و پیش‌نویس `draft: true`) و پاک‌سازی کامل فایل‌های موقت
 - [x] اجرای گیت ماشینی (`pnpm check && pnpm build && pnpm run seo:audit && pnpm run spec:validate tech-dynamic-routes-and-nav`) و تأیید صفر فایل JS در `dist/`
-- [ ] بررسی مستقل پس از ادغام (`verifying` -> `archived` پس از ادغام و بازرسی مستقل)
+- [x] بررسی مستقل پس از ادغام (`verifying` -> `archived` پس از ادغام و بازرسی مستقل)
