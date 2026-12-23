@@ -1,3 +1,76 @@
+export type ClusterId =
+  | 'accounts'
+  | 'costs'
+  | 'signup-deposit'
+  | 'access-platforms'
+  | 'cashback'
+  | 'comparisons';
+
+export interface ClusterMetaItem {
+  id: ClusterId;
+  label: string;
+  shortLabel: string;
+  description: string;
+  hubHref: '/guides' | '/comparisons';
+}
+
+export const CLUSTER_META: Record<ClusterId, ClusterMetaItem> = {
+  accounts: {
+    id: 'accounts',
+    label: 'حساب‌های معاملاتی',
+    shortLabel: 'حساب‌ها',
+    description:
+      'مشخصات رسمی حساب‌های Standard، ECN، Pro ECN، Micro MT4، وضعیت Nano MT4، لوریج و شرایط حساب اسلامی.',
+    hubHref: '/guides',
+  },
+  costs: {
+    id: 'costs',
+    label: 'اسپرد، کمیسیون و هزینه‌ها',
+    shortLabel: 'هزینه‌های معاملاتی',
+    description:
+      'تحلیل اسپرد طلا (XAUUSD) و جفت‌ارزها، فرمول کمیسیون Pro ECN و هزینه‌های نگهداری شبانه (سواپ).',
+    hubHref: '/guides',
+  },
+  'signup-deposit': {
+    id: 'signup-deposit',
+    label: 'رگولاتوری، ثبت‌نام و واریز',
+    shortLabel: 'ثبت‌نام و مالی',
+    description:
+      'بررسی رگولاتوری MISA، آموزش ثبت‌نام، احراز هویت ایرانیان و روش‌های واریز و برداشت کریپتو و TC Pay.',
+    hubHref: '/guides',
+  },
+  'access-platforms': {
+    id: 'access-platforms',
+    label: 'دسترسی، نت‌ملی و متاتریدر',
+    shortLabel: 'پلتفرم و دسترسی',
+    description:
+      'دامنه رسمی فارسی، ورود به کابین شخصی، نشانی سرورهای MT4 و MT5 و کانال‌های تأییدشده پشتیبانی.',
+    hubHref: '/guides',
+  },
+  cashback: {
+    id: 'cashback',
+    label: 'کش‌بک، ریبیت و بونوس',
+    shortLabel: 'کش‌بک و پاداش',
+    description:
+      'برنامه وفاداری Alpari Rewards، شرایط بونوس خوش‌آمدگویی ALPARI500 و قوانین پنجره ۷۲ ساعته کد معرف.',
+    hubHref: '/guides',
+  },
+  comparisons: {
+    id: 'comparisons',
+    label: 'مقایسه حساب‌ها و بروکرها',
+    shortLabel: 'مقایسه‌ها',
+    description:
+      'مقایسه مستقیم حساب‌های داخلی آلپاری و ارزیابی بی‌طرفانه آلپاری در برابر سایر بروکرهای فعال برای ایرانیان.',
+    hubHref: '/comparisons',
+  },
+};
+
+export const VERIFICATION_SCOPE_LABELS: Record<string, string> = {
+  'official-docs-only': 'مستندات رسمی (بدون تست لایو)',
+  'registry-and-docs': 'رجیستری عمومی و مستندات رسمی',
+  'calculated-from-official-specs': 'محاسبه‌شده از مشخصات رسمی',
+};
+
 export interface NavItem {
   label: string;
   href: string;
@@ -22,8 +95,12 @@ export const SITE = {
     image: '/og-default.png',
     imageAlt: 'راهنمای مستقل بروکر آلپاری برای معامله‌گران ایرانی',
   },
-  // Only live Phase 0 routes are listed here. Add Phase 2 cluster hubs (/guides, /comparisons, /tools) once created.
-  navigation: [{ label: 'صفحه اصلی', href: '/' }] satisfies NavItem[],
+  navigation: [
+    { label: 'صفحه اصلی', href: '/' },
+    { label: 'راهنماها', href: '/guides' },
+    { label: 'مقایسه‌ها', href: '/comparisons' },
+    { label: 'شفافیت و منابع', href: '/editorial-policy' },
+  ] satisfies NavItem[],
   editorialDeskName: 'تیم تحریریه و داده‌کاوی راهنمای مستقل آلپاری',
   editorialDescription:
     'مرجع مستقل آموزشی و داده‌محور بررسی حساب‌ها، هزینه‌های معاملاتی و شرایط بروکر آلپاری برای معامله‌گران ایرانی (غیرمرتبط با وب‌سایت رسمی کارگزاری).',
