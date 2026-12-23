@@ -100,21 +100,30 @@ export const GET: APIRoute = async ({ site }) => {
         `- [${item.date}] (${item.category} | sourceRef: ${item.sourceRef}) ${item.summaryFa}`,
     ),
     '',
+    '## Live Hub & Trust Routes',
+    `- Home Hub: ${normalizeCanonicalUrl('/', origin)}`,
+    `- Guides Hub: ${normalizeCanonicalUrl('/guides', origin)}`,
+    `- Comparisons Hub: ${normalizeCanonicalUrl('/comparisons', origin)}`,
+    `- About: ${normalizeCanonicalUrl('/about', origin)}`,
+    `- Editorial Policy & Verification: ${normalizeCanonicalUrl('/editorial-policy', origin)}`,
+    `- Affiliate Disclosure: ${normalizeCanonicalUrl('/affiliate-disclosure', origin)}`,
+    `- Contact & Error Reporting: ${normalizeCanonicalUrl('/contact', origin)}`,
+    '',
     '## Published Guides',
     ...(guides.length > 0
       ? guides.map(
           (entry) =>
-            `- [${entry.data.title}](${normalizeCanonicalUrl(`/guides/${entry.id}`, origin)}): ${entry.data.description} (lastVerified: ${formatDateIso(entry.data.lastVerified)} | scope: ${entry.data.verificationScope} | sources: ${entry.data.sources.length})`,
+            `- [${entry.data.title}](${normalizeCanonicalUrl(`/guides/${entry.id}`, origin)}): ${entry.data.description} (cluster: ${entry.data.cluster} | updatedDate: ${formatDateIso(entry.data.updatedDate)} | lastVerified: ${formatDateIso(entry.data.lastVerified)} | scope: ${entry.data.verificationScope} | sources: ${entry.data.sources.length})`,
         )
-      : ['- No guides published yet (Phase 0 bootstrap complete; guides scheduled for Phase 2).']),
+      : [`- No guides published yet; live guides hub is available at ${normalizeCanonicalUrl('/guides', origin)}.`]),
     '',
     '## Published Comparisons',
     ...(comparisons.length > 0
       ? comparisons.map(
           (entry) =>
-            `- [${entry.data.title}](${normalizeCanonicalUrl(`/comparisons/${entry.id}`, origin)}): ${entry.data.description} (lastVerified: ${formatDateIso(entry.data.lastVerified)} | scope: ${entry.data.verificationScope} | sources: ${entry.data.sources.length})`,
+            `- [${entry.data.title}](${normalizeCanonicalUrl(`/comparisons/${entry.id}`, origin)}): ${entry.data.description} (cluster: ${entry.data.cluster} | updatedDate: ${formatDateIso(entry.data.updatedDate)} | lastVerified: ${formatDateIso(entry.data.lastVerified)} | scope: ${entry.data.verificationScope} | sources: ${entry.data.sources.length})`,
         )
-      : ['- No comparisons published yet (Phase 0 bootstrap complete; comparisons scheduled for Phase 2).']),
+      : [`- No comparisons published yet; live comparisons hub is available at ${normalizeCanonicalUrl('/comparisons', origin)}.`]),
     '',
     '## Crawling & Redirect Policy',
     '- Outbound broker affiliate redirects under `/go/*` are marked `noindex, nofollow` and excluded from XML sitemaps.',

@@ -11,12 +11,19 @@ import type {
   PageSchemaType,
   SoftwareAppSchemaInput,
 } from '../components/JsonLd.astro';
-import { SITE } from '../data/site';
+import { SITE, VERIFICATION_SCOPE_LABELS } from '../data/site';
 
 export interface ArticleHeading {
   depth: number;
   slug: string;
   text: string;
+}
+
+export interface RelatedArticleLink {
+  title: string;
+  href: string;
+  clusterLabel?: string;
+  lastVerified?: Date | string;
 }
 
 export interface Props {
@@ -27,6 +34,7 @@ export interface Props {
   lastVerified: Date | string;
   pubDate?: Date | string;
   updatedDate?: Date | string;
+  verificationScope?: string;
   canonical?: string;
   noindex?: boolean;
   nofollow?: boolean;
@@ -44,6 +52,7 @@ export interface Props {
   faqs?: FaqSchemaItem[];
   howTo?: HowToSchemaInput;
   softwareApp?: SoftwareAppSchemaInput;
+  relatedLinks?: RelatedArticleLink[];
 }
 
 const {
@@ -54,13 +63,14 @@ const {
   lastVerified,
   pubDate,
   updatedDate,
+  verificationScope = 'official-docs-only',
   canonical,
   noindex = false,
   nofollow = false,
   ogType = 'article',
   ogImage,
   ogImageAlt,
-  pageType = 'WebPage',
+  pageType,
   breadcrumbs = [],
   article,
   headings = [],
@@ -71,6 +81,7 @@ const {
   faqs = [],
   howTo,
   softwareApp,
+  relatedLinks = [],
 } = Astro.props;
 
 const formatIsoDate = (value: Date | string): string => {
@@ -81,6 +92,9 @@ const formatIsoDate = (value: Date | string): string => {
 };
 
 const lastVerifiedIso = formatIsoDate(lastVerified);
+const updatedDateIso = updatedDate ? formatIsoDate(updatedDate) : undefined;
+const scopeLabel =
+  VERIFICATION_SCOPE_LABELS[verificationScope] ?? VERIFICATION_SCOPE_LABELS['official-docs-only'];
 const tocHeadings = headings.filter((item) => item.depth === 2 || item.depth === 3);
 const hasToc = tocHeadings.length > 0;
 ---
@@ -176,7 +190,7 @@ const hasToc = tocHeadings.length > 0;
             </div>
             <div class="flex items-center justify-between gap-4 py-2.5 last:pb-0">
               <dt class="text-muted-on-dark">دامنه منبع</dt>
-              <dd class="m-0 font-bold text-ink-on-dark">مستندات رسمی (بدون تست لایو)</dd>
+              <dd class="m-0 font-bold text-ink-on-dark">{scopeLabel}</dd>
             </div>
           </dl>
         </div>
@@ -197,6 +211,28 @@ const hasToc = tocHeadings.length > 0;
                   <slot name="summary" />
                 </div>
               </section>
+            )
+          }
+
+          {
+            hasToc && (
+              <details class="faq-item lg:hidden">
+                <summary class="text-sm text-ink">فهرست مطالب این صفحه</summary>
+                <nav aria-label="فهرست مطالب موبایل" class="pt-1">
+                  <ul class="m-0 list-none space-y-2 p-0 text-sm">
+                    {tocHeadings.map((item) => (
+                      <li class={item.depth === 3 ? 'ps-4 text-xs' : ''}>
+                        <a
+                          href={`#${item.slug}`}
+                          class="block leading-6 text-ink-muted no-underline transition-colors hover:text-ink"
+                        >
+                          {item.text}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              </details>
             )
           }
 
@@ -236,6 +272,34 @@ const hasToc = tocHeadings.length > 0;
               />
             )
           }
+
+          {
+            relatedLinks.length > 0 && (
+              <section aria-labelledby="related-articles-heading" class="border-t border-hairline pt-10">
+                <p class="m-0 mb-2 text-xs font-bold text-violet">ادامه مطالعه در همین خوشه</p>
+                <h2 id="related-articles-heading" class="m-0 mb-5 text-xl font-bold leading-[1.35] text-ink">
+                  مطالب مرتبط
+                </h2>
+                <ul class="m-0 divide-y divide-hairline border-y border-hairline list-none p-0">
+                  {relatedLinks.map((item) => (
+                    <li class="py-4">
+                      <a
+                        href={item.href}
+                        class="flex flex-wrap items-baseline justify-between gap-2 text-sm font-bold text-ink no-underline transition-colors hover:text-violet sm:text-base"
+                      >
+                        <span>{item.title}</span>
+                        {item.lastVerified && (
+                          <span class="ltr-isolate num-tabular text-xs font-normal text-ink-muted">
+                            {formatIsoDate(item.lastVerified)}
+                          </span>
+                        )}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )
+          }
         </div>
 
         <aside aria-label="فهرست و راهنمای صفحه" class="hidden lg:col-span-4 lg:block">
@@ -269,6 +333,14 @@ const hasToc = tocHeadings.length > 0;
                   <dt class="text-ink-muted">آخرین بررسی</dt>
                   <dd class="ltr-isolate num-tabular m-0 font-bold text-ink">{lastVerifiedIso}</dd>
                 </div>
+                {
+                  updatedDateIso && (
+                    <div class="flex items-center justify-between gap-3 py-2.5">
+                      <dt class="text-ink-muted">به‌روزرسانی محتوا</dt>
+                      <dd class="ltr-isolate num-tabular m-0 font-bold text-ink">{updatedDateIso}</dd>
+                    </div>
+                  )
+                }
                 <div class="flex items-center justify-between gap-3 py-2.5">
                   <dt class="text-ink-muted">تعداد منابع</dt>
                   <dd class="num-tabular m-0 font-bold text-ink">{sources.length} منبع اولیه</dd>

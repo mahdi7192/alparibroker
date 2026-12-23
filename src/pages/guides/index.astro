@@ -1,0 +1,439 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AffiliateLink from '../../components/AffiliateLink.astro';
+import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
+import SourcesBox from '../../components/SourcesBox.astro';
+import type { SourceBoxItem } from '../../components/SourcesBox.astro';
+import alpariData from '../../data/alpari.json';
+import { CLUSTER_META, SITE, normalizeCanonicalUrl } from '../../data/site';
+import type { ClusterId } from '../../data/site';
+
+const title = 'راهنمای بروکر آلپاری | فهرست آموزش‌ها و خوشه‌های تخصصی';
+const description =
+  'فهرست راهنماهای تخصصی بروکر آلپاری برای معامله‌گران ایرانی: بررسی حساب‌ها، اسپرد و کمیسیون طلا، ثبت‌نام، واریز و برداشت، نت‌ملی و رگولاتوری.';
+
+const breadcrumbs = [
+  { name: 'صفحه اصلی', item: '/' },
+  { name: 'راهنماها', item: '/guides' },
+];
+
+const publishedGuides = (await getCollection('guides', ({ data }) => !data.draft && !data.noindex)).sort(
+  (a, b) => b.data.updatedDate.getTime() - a.data.updatedDate.getTime(),
+);
+
+const canonicalUrl = normalizeCanonicalUrl('/guides', Astro.site);
+const origin = new URL(canonicalUrl).origin;
+
+const collectionNode: Record<string, unknown> = {
+  '@type': 'CollectionPage',
+  '@id': `${canonicalUrl}#webpage`,
+  url: canonicalUrl,
+  name: title,
+  description,
+  inLanguage: SITE.hreflang,
+  isPartOf: { '@id': `${origin}/#website` },
+  about: { '@id': `${origin}/#organization` },
+  ...(publishedGuides.length > 0
+    ? {
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: publishedGuides.length,
+          itemListElement: publishedGuides.map((entry, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: entry.data.title,
+            url: normalizeCanonicalUrl(`/guides/${entry.id}`, origin),
+          })),
+        },
+      }
+    : {}),
+};
+
+const formatDateIso = (date: Date): string => date.toISOString().slice(0, 10);
+
+const activeAccounts = alpariData.accounts.filter((account) => account.status === 'active');
+const discontinuedAccount = alpariData.accounts.find((account) => account.status === 'discontinued');
+const numericDepositAccounts = activeAccounts.filter(
+  (account): account is typeof account & { minDepositUsd: number } =>
+    typeof account.minDepositUsd === 'number',
+);
+const minDepositAccount = numericDepositAccounts.reduce(
+  (lowest, account) => (account.minDepositUsd < lowest.minDepositUsd ? account : lowest),
+  numericDepositAccounts[0],
+);
+const proEcnAccount = activeAccounts.find((account) => account.id === 'pro-ecn-mt4-mt5');
+
+const parseLeverageDenominator = (value: string): number => {
+  const match = /1:(\d+)/.exec(value);
+  return match ? Number(match[1]) : 0;
+};
+const maxLeverageAccount = activeAccounts.reduce(
+  (best, account) =>
+    parseLeverageDenominator(account.maxLeverage) > parseLeverageDenominator(best.maxLeverage)
+      ? account
+      : best,
+  activeAccounts[0],
+);
+const maxLeverageValue = maxLeverageAccount?.maxLeverage ?? '';
+
+const {
+  sources,
+  regulation,
+  operations,
+  onboardingAndKyc,
+  fundingAndWithdrawals,
+  offersAndRewards,
+} = alpariData;
+
+const officialTelegramHandle = `@${operations.supportChannels.officialPersianTelegramChannel
+  .replace(/^https?:\/\/t\.me\//i, '')
+  .replace(/\/+$/, '')}`;
+
+const sampleLiveServers = [
+  operations.servers.live.standardMt4[0],
+  operations.servers.live.ecnMt4[0],
+  operations.servers.live.standardMt5[0],
+].filter((server): server is string => Boolean(server));
+
+const GUIDE_CLUSTERS: ClusterId[] = [
+  'accounts',
+  'costs',
+  'signup-deposit',
+  'access-platforms',
+  'cashback',
+];
+const hubSources: SourceBoxItem[] = [
+  {
+    title: sources['alpari-fa-accounts'].titleFa,
+    url: sources['alpari-fa-accounts'].url,
+    tier: sources['alpari-fa-accounts'].tier,
+    verifiedDate: sources['alpari-fa-accounts'].lastChecked,
+  },
+  {
+    title: sources['alpari-en-accounts'].titleFa,
+    url: sources['alpari-en-accounts'].url,
+    tier: sources['alpari-en-accounts'].tier,
+    verifiedDate: sources['alpari-en-accounts'].lastChecked,
+  },
+  {
+    title: sources['alpari-fa-contract-specs'].titleFa,
+    url: sources['alpari-fa-contract-specs'].url,
+    tier: sources['alpari-fa-contract-specs'].tier,
+    verifiedDate: sources['alpari-fa-contract-specs'].lastChecked,
+  },
+  {
+    title: sources['alpari-en-deposit-withdrawals'].titleFa,
+    url: sources['alpari-en-deposit-withdrawals'].url,
+    tier: sources['alpari-en-deposit-withdrawals'].tier,
+    verifiedDate: sources['alpari-en-deposit-withdrawals'].lastChecked,
+  },
+  {
+    title: sources['alpari-fa-help-servers'].titleFa,
+    url: sources['alpari-fa-help-servers'].url,
+    tier: sources['alpari-fa-help-servers'].tier,
+    verifiedDate: sources['alpari-fa-help-servers'].lastChecked,
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  breadcrumbs={breadcrumbs}
+  extraNodes={[collectionNode]}
+>
+  <header class="band-dark-hero border-b border-hairline-dark">
+    <div class="mx-auto max-w-[75rem] px-5 py-12 sm:px-6 sm:py-16">
+      <nav aria-label="مسیر صفحه" class="mb-5">
+        <ol class="m-0 flex list-none flex-wrap items-center gap-2 p-0 text-xs text-muted-on-dark sm:text-[0.8125rem]">
+          <li>
+            <a href="/" class="text-muted-on-dark no-underline transition-colors hover:text-ink-on-dark hover:underline">
+              صفحه اصلی
+            </a>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" class="text-ink-on-dark">راهنماها</li>
+        </ol>
+      </nav>
+
+      <div class="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-12">
+        <div class="space-y-4 lg:col-span-8">
+          <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-hairline-dark bg-dark-surface/80 px-3 py-1 text-xs font-bold text-ink-on-dark">
+            <span aria-hidden="true" class="inline-block h-1.5 w-1.5 rounded-full bg-neon-dot"></span>
+            <span>هاب تخصصی ۵ خوشه آموزشی</span>
+          </div>
+
+          <h1 class="m-0 text-[clamp(1.75rem,3vw,2.65rem)] font-bold leading-[1.3] text-ink-on-dark">
+            راهنمای جامع بروکر آلپاری و فهرست آموزش‌های تخصصی
+          </h1>
+
+          <p class="m-0 max-w-[66ch] text-base leading-[1.85] text-muted-on-dark sm:text-[1.0625rem]">
+            تمامی راهنماهای این بخش بر پایه پایگاه داده مرکزی <code class="ltr-isolate text-xs text-ink-on-dark">alpari.json</code>، مستندات رسمی کارگزاری و رجیستری‌های عمومی تدوین می‌شوند تا پیش از افتتاح حساب یا واریز وجه، تصویر دقیقی از هزینه‌ها، قوانین و ریسک‌ها داشته باشید.
+          </p>
+        </div>
+
+        <dl class="m-0 divide-y divide-hairline-dark border-t border-hairline-dark pt-4 text-xs lg:col-span-4 lg:border-t-0 lg:border-s lg:ps-8 lg:pt-0 sm:text-[0.8125rem]">
+          <div class="flex items-center justify-between gap-4 py-2.5 first:pt-0">
+            <dt class="text-muted-on-dark">راهنماهای منتشرشده</dt>
+            <dd class="num-tabular m-0 font-bold text-ink-on-dark">
+              {publishedGuides.length > 0 ? `${publishedGuides.length} راهنما` : 'در آستانه انتشار موج ۱'}
+            </dd>
+          </div>
+          <div class="flex items-center justify-between gap-4 py-2.5">
+            <dt class="text-muted-on-dark">آخرین بررسی داده‌ها</dt>
+            <dd class="m-0">
+              <time datetime={alpariData.meta.lastVerified} class="ltr-isolate num-tabular font-bold text-ink-on-dark">
+                {alpariData.meta.lastVerified}
+              </time>
+            </dd>
+          </div>
+          <div class="flex items-center justify-between gap-4 py-2.5 last:pb-0">
+            <dt class="text-muted-on-dark">روش‌شناسی</dt>
+            <dd class="m-0 font-bold text-ink-on-dark">مستندات رسمی (بدون تست لایو)</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </header>
+
+  <section aria-labelledby="published-guides-heading" class="border-b border-hairline bg-canvas py-14 sm:py-20">
+    <div class="mx-auto max-w-[75rem] px-5 sm:px-6">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div class="space-y-2">
+          <p class="m-0 text-xs font-bold text-violet">فهرست به‌روز مقالات</p>
+          <h2 id="published-guides-heading" class="m-0 text-[clamp(1.4rem,2vw+0.7rem,2.05rem)] font-bold leading-[1.35] text-ink">
+            راهنماهای منتشرشده آلپاری
+          </h2>
+        </div>
+        <p class="m-0 text-xs text-ink-muted">
+          مرتب‌شده بر اساس تازه‌ترین به‌روزرسانی محتوا
+        </p>
+      </div>
+
+      {
+        publishedGuides.length > 0 ? (
+          <ul class="m-0 divide-y divide-hairline border-y border-hairline list-none p-0">
+            {publishedGuides.map((entry, index) => {
+              const cluster = CLUSTER_META[entry.data.cluster];
+              const number = String(index + 1).padStart(2, '0');
+              return (
+                <li class="py-6">
+                  <div class="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-baseline lg:gap-8">
+                    <div class="flex items-center gap-3 lg:col-span-3">
+                      <span class="num-tabular text-xs font-bold text-violet">{number}</span>
+                      <span class="inline-flex rounded-full bg-violet-soft px-2.5 py-0.5 text-xs font-bold text-violet">
+                        {cluster?.shortLabel ?? entry.data.cluster}
+                      </span>
+                    </div>
+                    <div class="space-y-2 lg:col-span-7">
+                      <h3 class="m-0 text-lg font-bold leading-snug text-ink">
+                        <a
+                          href={`/guides/${entry.id}`}
+                          class="text-ink no-underline transition-colors hover:text-violet"
+                        >
+                          {entry.data.title}
+                        </a>
+                      </h3>
+                      <p class="m-0 text-sm leading-[1.85] text-ink-muted">
+                        {entry.data.description}
+                      </p>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-muted lg:col-span-2 lg:flex-col lg:items-end">
+                      <span>
+                        راستی‌آزمایی:{' '}
+                        <time datetime={formatDateIso(entry.data.lastVerified)} class="ltr-isolate num-tabular font-bold text-ink">
+                          {formatDateIso(entry.data.lastVerified)}
+                        </time>
+                      </span>
+                      <a
+                        href={`/guides/${entry.id}`}
+                        class="font-bold text-violet no-underline transition-colors hover:text-ink"
+                      >
+                        مطالعه راهنما ←
+                      </a>
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <div class="border-s-2 border-s-violet ps-5 py-2 sm:ps-6">
+            <p class="m-0 text-sm font-bold text-ink">
+              انتشار تدریجی راهنماهای تخصصی موج اول در حال انجام است
+            </p>
+            <p class="m-0 mt-2 max-w-[70ch] text-sm leading-[1.85] text-ink-muted">
+              هر راهنما تنها پس از تطبیق عددی با پایگاه داده <code class="ltr-isolate text-xs">alpari.json</code> و بازبینی مستقل منابع اولیه منتشر می‌شود. تا زمان تکمیل مقالات موج اول، می‌توانید خلاصه کامل مشخصات حساب‌ها، کارمزدها و رگولاتوری را در{' '}
+              <a href="/#accounts-heading" class="font-bold text-violet underline underline-offset-4 hover:text-ink">
+                جدول جامع صفحه اصلی
+              </a>{' '}
+              و{' '}
+              <a href="/comparisons" class="font-bold text-violet underline underline-offset-4 hover:text-ink">
+                ماتریس مقایسه حساب‌ها
+              </a>{' '}
+              بررسی کنید.
+            </p>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <section aria-labelledby="clusters-heading" class="border-b border-hairline bg-surface-alt py-14 sm:py-20">
+    <div class="mx-auto max-w-[75rem] px-5 sm:px-6">
+      <div class="mb-10 max-w-[68ch] space-y-2.5">
+        <p class="m-0 text-xs font-bold text-violet">ساختار موضوعی پایگاه دانش</p>
+        <h2 id="clusters-heading" class="m-0 text-[clamp(1.4rem,2vw+0.7rem,2.05rem)] font-bold leading-[1.35] text-ink">
+          ۵ خوشه اصلی راهنمای آلپاری (بر پایه داده‌های راستی‌آزمایی‌شده)
+        </h2>
+        <p class="m-0 text-sm leading-[1.85] text-ink-muted sm:text-[0.95rem]">
+          پوشش موضوعی سایت بدون هم‌پوشانی کلیدواژه‌ای در ۵ خوشه تخصصی سازمان‌دهی شده است تا هر پرسش معامله‌گر یک مرجع دقیق و واحد داشته باشد.
+        </p>
+      </div>
+
+      <div class="divide-y divide-hairline border-y border-hairline">
+        {
+          GUIDE_CLUSTERS.map((clusterId, index) => {
+            const meta = CLUSTER_META[clusterId];
+            const clusterItems = publishedGuides.filter((item) => item.data.cluster === clusterId);
+            const number = String(index + 1).padStart(2, '0');
+
+            return (
+              <div class="grid grid-cols-1 gap-4 py-6 lg:grid-cols-12 lg:items-start lg:gap-8">
+                <div class="space-y-2 lg:col-span-4">
+                  <div class="flex items-baseline gap-3">
+                    <span class="num-tabular text-xs font-bold text-violet">{number}</span>
+                    <h3 class="m-0 text-base font-bold text-ink">{meta.label}</h3>
+                  </div>
+                  <p class="m-0 text-xs leading-6 text-ink-muted">{meta.description}</p>
+                </div>
+
+                <div class="lg:col-span-2">
+                  <span
+                    class:list={[
+                      'inline-flex rounded-full px-2.5 py-0.5 text-xs font-bold num-tabular',
+                      clusterItems.length > 0
+                        ? 'bg-verified-soft text-verified'
+                        : 'bg-surface text-ink-muted border border-hairline',
+                    ]}
+                  >
+                    {clusterItems.length > 0
+                      ? `${clusterItems.length} راهنمای منتشرشده`
+                      : 'در نوبت انتشار'}
+                  </span>
+                </div>
+
+                <div class="space-y-3 lg:col-span-6">
+                  <p class="m-0 text-sm leading-[1.85] text-ink">
+                    {clusterId === 'accounts' && (
+                      <>
+                        <span class="num-tabular font-bold">{activeAccounts.length}</span> حساب فعال (شروع از{' '}
+                        <span class="ltr-isolate num-tabular font-bold">${minDepositAccount.minDepositUsd}</span> در{' '}
+                        <span class="ltr-isolate font-medium">{minDepositAccount.name}</span> تا{' '}
+                        <span class="ltr-isolate font-medium">{proEcnAccount?.name ?? 'Pro ECN'}</span>) با حداکثر لوریج{' '}
+                        <span class="ltr-isolate num-tabular font-bold">{maxLeverageValue}</span> و توقف رسمی{' '}
+                        <span class="ltr-isolate font-medium">{discontinuedAccount?.name ?? 'Nano MT4'}</span>.
+                      </>
+                    )}
+                    {clusterId === 'costs' && proEcnAccount && (
+                      <>
+                        اسپرد اعلامی از <span class="num-tabular font-bold">{proEcnAccount.spreadFrom}</span> در{' '}
+                        <span class="ltr-isolate font-medium">{proEcnAccount.name}</span> (کمیسیون:{' '}
+                        <span class="num-tabular">{proEcnAccount.commission}</span>) و بدون کمیسیون معاملاتی در حساب‌های{' '}
+                        <span class="ltr-isolate font-medium">Standard</span> و{' '}
+                        <span class="ltr-isolate font-medium">ECN</span>.
+                      </>
+                    )}
+                    {clusterId === 'signup-deposit' && (
+                      <>
+                        مجوز آفشور <span class="ltr-isolate font-medium">MISA</span> (
+                        <span class="ltr-isolate num-tabular font-bold">{regulation.licenseNumber}</span>) به نام{' '}
+                        <span class="ltr-isolate font-medium">{regulation.operatingEntity}</span>، لغو عضویت فایننشال کامیشن (
+                        <span class="ltr-isolate num-tabular">{regulation.financialCommission.effectiveDate}</span>)، احراز هویت حدود{' '}
+                        <span class="num-tabular font-bold">{onboardingAndKyc.typicalVerificationMinutes}</span> دقیقه و واریز کریپتو با کارمزد{' '}
+                        <span class="num-tabular font-bold">{fundingAndWithdrawals.crypto.alpariFeePercent}٪</span> آلپاری.
+                      </>
+                    )}
+                    {clusterId === 'access-platforms' && (
+                      <>
+                        دامنه هدایت رسمی فارسی{' '}
+                        <span class="ltr-isolate font-medium">{operations.officialPersianRedirectDomain}</span>، سرورهای زنده{' '}
+                        <span class="ltr-isolate font-medium">MT4</span> و{' '}
+                        <span class="ltr-isolate font-medium">MT5</span> (مانند{' '}
+                        {sampleLiveServers.map((server, serverIndex) => (
+                          <>
+                            {serverIndex > 0 && '، '}
+                            <span class="ltr-isolate font-medium">{server}</span>
+                          </>
+                        ))}
+                        ) و کانال رسمی تلگرام{' '}
+                        <span class="ltr-isolate font-medium">{officialTelegramHandle}</span>.
+                      </>
+                    )}
+                    {clusterId === 'cashback' && (
+                      <>
+                        برنامه <span class="ltr-isolate font-medium">Alpari Rewards</span> (
+                        <span class="num-tabular font-bold">{offersAndRewards.alpariRewards.pointsPerUsd}</span> امتیاز برابر{' '}
+                        <span class="ltr-isolate num-tabular font-bold">$1</span>)، بونوس{' '}
+                        <code class="ltr-isolate text-xs font-bold">{offersAndRewards.welcomeBonus.code}</code> (
+                        <span class="num-tabular font-bold">{offersAndRewards.welcomeBonus.matchPercent}٪</span> تا{' '}
+                        <span class="ltr-isolate num-tabular font-bold">${offersAndRewards.welcomeBonus.maxCreditUsd}</span> اعتبار غیرقابل برداشت) و پنجره{' '}
+                        <span class="num-tabular font-bold">{operations.ibChangeWindow.windowHours}</span> ساعته کد معرف.
+                      </>
+                    )}
+                  </p>
+                  {clusterItems.length > 0 && (
+                    <ul class="m-0 flex flex-wrap gap-x-5 gap-y-2 list-none p-0 text-xs">
+                      {clusterItems.map((entry) => (
+                        <li>
+                          <a
+                            href={`/guides/${entry.id}`}
+                            class="font-bold text-violet underline decoration-hairline-strong underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
+                          >
+                            {entry.data.title}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </div>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="منابع و شفافیت هاب راهنماها" class="border-b border-hairline bg-canvas py-14 sm:py-16">
+    <div class="mx-auto max-w-[75rem] space-y-6 px-5 sm:px-6">
+      <AffiliateDisclosure />
+      <SourcesBox sources={hubSources} lastVerified={alpariData.meta.lastVerified} />
+    </div>
+  </section>
+
+  <section aria-labelledby="guides-cta-heading" class="band-dark-hero py-14 sm:py-16">
+    <div class="mx-auto flex max-w-[75rem] flex-col items-start justify-between gap-6 px-5 sm:px-6 md:flex-row md:items-center">
+      <div class="max-w-[58ch] space-y-2.5">
+        <h2 id="guides-cta-heading" class="m-0 text-[clamp(1.35rem,2vw+0.6rem,1.9rem)] font-bold leading-[1.35] text-ink-on-dark">
+          آماده مقایسه دقیق حساب‌ها یا شروع بررسی هستید؟
+        </h2>
+        <p class="m-0 text-sm leading-[1.85] text-muted-on-dark">
+          ماتریس مقایسه حساب‌های فعال آلپاری را در بخش مقایسه‌ها ببینید یا از مسیر متمرکز و شفاف به صفحه ثبت‌نام بروکر منتقل شوید.
+        </p>
+      </div>
+      <div class="flex shrink-0 flex-wrap items-center gap-3">
+        <a
+          href="/comparisons"
+          class="inline-flex items-center justify-center rounded-full border border-hairline-dark px-5 py-3 text-sm font-bold text-ink-on-dark no-underline transition-colors hover:bg-dark-surface"
+        >
+          مشاهده مقایسه‌ها
+        </a>
+        <AffiliateLink slug="signup" placement="guides-hub-footer" variant="dark-primary">
+          مسیر ثبت‌نام آلپاری
+        </AffiliateLink>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

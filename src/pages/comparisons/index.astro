@@ -1,0 +1,468 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AffiliateLink from '../../components/AffiliateLink.astro';
+import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
+import SourcesBox from '../../components/SourcesBox.astro';
+import type { SourceBoxItem } from '../../components/SourcesBox.astro';
+import alpariData from '../../data/alpari.json';
+import keywordMap from '../../data/keyword-map.json';
+import { SITE, normalizeCanonicalUrl } from '../../data/site';
+
+const title = 'مقایسه بروکر آلپاری با سایر بروکرها و مقایسه حساب‌ها';
+const description =
+  'مقایسه بی‌طرفانه حساب‌های آلپاری (استاندارد، ECN و Pro ECN) و ارزیابی جایگزین‌های آلپاری برای ایرانیان بر اساس مشخصات رسمی و هزینه‌های واقعی.';
+
+const breadcrumbs = [
+  { name: 'صفحه اصلی', item: '/' },
+  { name: 'مقایسه‌ها', item: '/comparisons' },
+];
+
+const publishedComparisons = (
+  await getCollection('comparisons', ({ data }) => !data.draft && !data.noindex)
+).sort((a, b) => b.data.updatedDate.getTime() - a.data.updatedDate.getTime());
+
+const publishedRouteSet = new Set(publishedComparisons.map((entry) => `/comparisons/${entry.id}`));
+
+const plannedComparisons = keywordMap.routes.filter(
+  (item) => item.type === 'comparisons' && !publishedRouteSet.has(item.route),
+);
+
+const canonicalUrl = normalizeCanonicalUrl('/comparisons', Astro.site);
+const origin = new URL(canonicalUrl).origin;
+
+const collectionNode: Record<string, unknown> = {
+  '@type': 'CollectionPage',
+  '@id': `${canonicalUrl}#webpage`,
+  url: canonicalUrl,
+  name: title,
+  description,
+  inLanguage: SITE.hreflang,
+  isPartOf: { '@id': `${origin}/#website` },
+  about: { '@id': `${origin}/#organization` },
+  ...(publishedComparisons.length > 0
+    ? {
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: publishedComparisons.length,
+          itemListElement: publishedComparisons.map((entry, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: entry.data.title,
+            url: normalizeCanonicalUrl(`/comparisons/${entry.id}`, origin),
+          })),
+        },
+      }
+    : {}),
+};
+
+const formatDateIso = (date: Date): string => date.toISOString().slice(0, 10);
+
+const activeAccounts = alpariData.accounts.filter((account) => account.status === 'active');
+
+type AccountEntry = (typeof alpariData.accounts)[number];
+
+interface SpecPointsCell {
+  value: string;
+  platformTag?: string;
+}
+
+const formatSpecPoints = (account: AccountEntry, symbol: 'EURUSD' | 'XAUUSD'): SpecPointsCell => {
+  if (!('contractSpecSamples' in account) || !account.contractSpecSamples) return { value: '—' };
+  const samples = account.contractSpecSamples as Record<string, unknown>;
+
+  if ('MT5' in samples && samples.MT5 && typeof samples.MT5 === 'object') {
+    const mt5Sym = (samples.MT5 as Record<string, { minSpreadPoints?: number | null; displayValue?: string }>)[symbol];
+    if (typeof mt5Sym?.minSpreadPoints === 'number') {
+      return { value: `${mt5Sym.minSpreadPoints} پوینت`, platformTag: 'MT5' };
+    }
+    return { value: mt5Sym?.displayValue ?? '—' };
+  }
+
+  const directSym = samples[symbol] as { minSpreadPoints?: number | null; displayValue?: string } | undefined;
+  if (typeof directSym?.minSpreadPoints === 'number') {
+    return { value: `${directSym.minSpreadPoints} پوینت` };
+  }
+  return { value: directSym?.displayValue ?? '—' };
+};
+
+const proEcnAccount = alpariData.accounts.find((a) => a.id === 'pro-ecn-mt4-mt5');
+const { sources, regulation, fundingAndWithdrawals } = alpariData;
+
+const comparisonSources: SourceBoxItem[] = [
+  {
+    title: sources['alpari-fa-accounts'].titleFa,
+    url: sources['alpari-fa-accounts'].url,
+    tier: sources['alpari-fa-accounts'].tier,
+    verifiedDate: sources['alpari-fa-accounts'].lastChecked,
+  },
+  {
+    title: sources['alpari-en-accounts'].titleFa,
+    url: sources['alpari-en-accounts'].url,
+    tier: sources['alpari-en-accounts'].tier,
+    verifiedDate: sources['alpari-en-accounts'].lastChecked,
+  },
+  {
+    title: sources['alpari-fa-contract-specs'].titleFa,
+    url: sources['alpari-fa-contract-specs'].url,
+    tier: sources['alpari-fa-contract-specs'].tier,
+    verifiedDate: sources['alpari-fa-contract-specs'].lastChecked,
+  },
+  {
+    title: sources['alpari-en-help-commissions'].titleFa,
+    url: sources['alpari-en-help-commissions'].url,
+    tier: sources['alpari-en-help-commissions'].tier,
+    verifiedDate: sources['alpari-en-help-commissions'].lastChecked,
+  },
+  {
+    title: sources['misa-register'].titleFa,
+    url: sources['misa-register'].url,
+    tier: sources['misa-register'].tier,
+    verifiedDate: sources['misa-register'].lastChecked,
+  },
+  {
+    title: sources['fincomm-withdrawal'].titleFa,
+    url: sources['fincomm-withdrawal'].url,
+    tier: sources['fincomm-withdrawal'].tier,
+    publishedDate: regulation.financialCommission.announcementDate,
+    verifiedDate: sources['fincomm-withdrawal'].lastChecked,
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  breadcrumbs={breadcrumbs}
+  extraNodes={[collectionNode]}
+>
+  <header class="band-dark-hero border-b border-hairline-dark">
+    <div class="mx-auto max-w-[75rem] px-5 py-12 sm:px-6 sm:py-16">
+      <nav aria-label="مسیر صفحه" class="mb-5">
+        <ol class="m-0 flex list-none flex-wrap items-center gap-2 p-0 text-xs text-muted-on-dark sm:text-[0.8125rem]">
+          <li>
+            <a href="/" class="text-muted-on-dark no-underline transition-colors hover:text-ink-on-dark hover:underline">
+              صفحه اصلی
+            </a>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" class="text-ink-on-dark">مقایسه‌ها</li>
+        </ol>
+      </nav>
+
+      <div class="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-12">
+        <div class="space-y-4 lg:col-span-8">
+          <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-hairline-dark bg-dark-surface/80 px-3 py-1 text-xs font-bold text-ink-on-dark">
+            <span aria-hidden="true" class="inline-block h-1.5 w-1.5 rounded-full bg-neon-dot"></span>
+            <span>مقایسه‌های داده‌محور حساب و بروکر</span>
+          </div>
+
+          <h1 class="m-0 text-[clamp(1.75rem,3vw,2.65rem)] font-bold leading-[1.3] text-ink-on-dark">
+            مقایسه بروکر آلپاری با رقبا و تفاوت حساب‌های معاملاتی
+          </h1>
+
+          <p class="m-0 max-w-[66ch] text-base leading-[1.85] text-muted-on-dark sm:text-[1.0625rem]">
+            انتخاب درست میان حساب‌های آلپاری یا مقایسه آن با بروکرهای جایگزین، بدون تکیه بر تبلیغات و تنها با بررسی هم‌زمان اسپرد، کمیسیون، استاپ‌اوت، وضعیت رگولاتوری آفشور و کارمزدهای واریز و برداشت ممکن است.
+          </p>
+        </div>
+
+        <dl class="m-0 divide-y divide-hairline-dark border-t border-hairline-dark pt-4 text-xs lg:col-span-4 lg:border-t-0 lg:border-s lg:ps-8 lg:pt-0 sm:text-[0.8125rem]">
+          <div class="flex items-center justify-between gap-4 py-2.5 first:pt-0">
+            <dt class="text-muted-on-dark">مقایسه‌های منتشرشده</dt>
+            <dd class="num-tabular m-0 font-bold text-ink-on-dark">
+              {publishedComparisons.length > 0
+                ? `${publishedComparisons.length} مقایسه کامل`
+                : 'ماتریس داخلی فعال / دوئل‌ها در نوبت انتشار'}
+            </dd>
+          </div>
+          <div class="flex items-center justify-between gap-4 py-2.5">
+            <dt class="text-muted-on-dark">آخرین بررسی مشخصات</dt>
+            <dd class="m-0">
+              <time datetime={alpariData.meta.lastVerified} class="ltr-isolate num-tabular font-bold text-ink-on-dark">
+                {alpariData.meta.lastVerified}
+              </time>
+            </dd>
+          </div>
+          <div class="flex items-center justify-between gap-4 py-2.5 last:pb-0">
+            <dt class="text-muted-on-dark">معیار راستی‌آزمایی</dt>
+            <dd class="m-0 font-bold text-ink-on-dark">مستندات رسمی و رجیستری عمومی</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </header>
+
+  <section aria-labelledby="published-comparisons-heading" class="border-b border-hairline bg-canvas py-14 sm:py-20">
+    <div class="mx-auto max-w-[75rem] px-5 sm:px-6">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div class="space-y-2">
+          <p class="m-0 text-xs font-bold text-violet">دوئل‌های تخصصی</p>
+          <h2 id="published-comparisons-heading" class="m-0 text-[clamp(1.4rem,2vw+0.7rem,2.05rem)] font-bold leading-[1.35] text-ink">
+            {publishedComparisons.length > 0
+              ? 'مقایسه‌های منتشرشده'
+              : 'مقایسه‌های در نوبت بررسی و انتشار'}
+          </h2>
+        </div>
+        <p class="m-0 text-xs text-ink-muted">
+          انتشار هر مقایسه منوط به استعلام مستقیم مستندات رسمی هر دو طرف است
+        </p>
+      </div>
+
+      {
+        publishedComparisons.length > 0 && (
+          <ul class="m-0 mb-10 divide-y divide-hairline border-y border-hairline list-none p-0">
+            {publishedComparisons.map((entry, index) => {
+              const number = String(index + 1).padStart(2, '0');
+              return (
+                <li class="py-6">
+                  <div class="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-baseline lg:gap-8">
+                    <div class="flex items-center gap-3 lg:col-span-2">
+                      <span class="num-tabular text-xs font-bold text-violet">{number}</span>
+                      <span class="inline-flex rounded-full bg-verified-soft px-2.5 py-0.5 text-xs font-bold text-verified">
+                        منتشرشده
+                      </span>
+                    </div>
+                    <div class="space-y-2 lg:col-span-8">
+                      <h3 class="m-0 text-lg font-bold leading-snug text-ink">
+                        <a
+                          href={`/comparisons/${entry.id}`}
+                          class="text-ink no-underline transition-colors hover:text-violet"
+                        >
+                          {entry.data.title}
+                        </a>
+                      </h3>
+                      <p class="m-0 text-sm leading-[1.85] text-ink-muted">
+                        {entry.data.description}
+                      </p>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-muted lg:col-span-2 lg:flex-col lg:items-end">
+                      <time datetime={formatDateIso(entry.data.lastVerified)} class="ltr-isolate num-tabular font-bold text-ink">
+                        {formatDateIso(entry.data.lastVerified)}
+                      </time>
+                      <a
+                        href={`/comparisons/${entry.id}`}
+                        class="font-bold text-violet no-underline transition-colors hover:text-ink"
+                      >
+                        مشاهده مقایسه ←
+                      </a>
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        )
+      }
+
+      {
+        plannedComparisons.length > 0 && (
+          <div class="space-y-4">
+            {publishedComparisons.length > 0 ? (
+              <p class="m-0 text-xs font-bold text-ink-muted">نقشه راه مقایسه‌های بعدی</p>
+            ) : (
+              <p class="m-0 max-w-[70ch] text-sm leading-[1.85] text-ink-muted">
+                مقایسه‌های دوتایی زیر در صف تدوین قرار دارند و پس از راستی‌آزمایی مستقیم اسناد رسمی و جدول قراردادهای طرف مقابل منتشر می‌شوند. در بخش بعدی می‌توانید مقایسه زنده حساب‌های فعال آلپاری را همین حالا بررسی کنید.
+              </p>
+            )}
+            <ul class="m-0 divide-y divide-hairline border-y border-hairline list-none p-0">
+              {plannedComparisons.map((item, index) => {
+                const number = String(index + 1).padStart(2, '0');
+                return (
+                  <li class="grid grid-cols-1 gap-2 py-4 sm:grid-cols-12 sm:items-center sm:gap-6">
+                    <div class="flex items-baseline gap-3 sm:col-span-6">
+                      <span class="num-tabular text-xs font-bold text-ink-muted">{number}</span>
+                      <span class="text-sm font-bold text-ink">{item.primaryKeyword}</span>
+                    </div>
+                    <p class="m-0 text-xs text-ink-muted sm:col-span-4">
+                      {item.secondaryKeywords.slice(0, 2).join(' · ')}
+                    </p>
+                    <div class="sm:col-span-2 sm:text-end">
+                      <span class="inline-flex rounded-full border border-hairline bg-surface-alt px-2.5 py-0.5 text-xs font-bold text-ink-muted">
+                        در نوبت انتشار
+                      </span>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <section aria-labelledby="internal-matrix-heading" class="border-b border-hairline bg-surface-alt py-14 sm:py-20">
+    <div class="mx-auto max-w-[75rem] px-5 sm:px-6">
+      <div class="mb-8 max-w-[68ch] space-y-2.5">
+        <p class="m-0 text-xs font-bold text-violet">مقایسه فوری از منبع واحد داده</p>
+        <h2 id="internal-matrix-heading" class="m-0 text-[clamp(1.4rem,2vw+0.7rem,2.05rem)] font-bold leading-[1.35] text-ink">
+          مقایسه مستقیم حساب‌های فعال آلپاری (بر پایه Contract Specifications)
+        </h2>
+        <p class="m-0 text-sm leading-[1.85] text-ink-muted sm:text-[0.95rem]">
+          جدول زیر تفاوت واقعی {activeAccounts.length} حساب فعال آلپاری را در حداقل واریز، اسپرد ثبت‌شده در جدول زنده <code class="ltr-isolate text-xs">Contract Specifications</code> برای <span class="ltr-isolate font-bold">EURUSD</span> و طلا (<span class="ltr-isolate font-bold">XAUUSD</span>)، کمیسیون و قوانین استاپ‌اوت نشان می‌دهد.
+        </p>
+      </div>
+
+      <div class="overflow-hidden rounded-2xl border border-hairline bg-surface">
+        <div class="table-scroll">
+          <table class="data-table min-w-[54rem]">
+            <thead>
+              <tr>
+                <th scope="col">حساب فعال</th>
+                <th scope="col">حداقل واریز</th>
+                <th scope="col">حداقل اسپرد EURUSD</th>
+                <th scope="col">حداقل اسپرد XAUUSD</th>
+                <th scope="col">کمیسیون</th>
+                <th scope="col">مارجین‌کال / استاپ‌اوت</th>
+                <th scope="col">سواپ‌فری / Rewards</th>
+              </tr>
+            </thead>
+            <tbody class="text-sm">
+              {
+                activeAccounts.map((account) => {
+                  const eurusdSpec = formatSpecPoints(account, 'EURUSD');
+                  const xauusdSpec = formatSpecPoints(account, 'XAUUSD');
+                  return (
+                    <tr>
+                      <td class="whitespace-nowrap">
+                        <strong class="block font-bold text-ink">{account.nameFa}</strong>
+                        <span class="ltr-isolate text-xs text-ink-muted">{account.platforms.join(', ')}</span>
+                      </td>
+                      <td class="num-tabular whitespace-nowrap font-bold text-ink">
+                        {typeof account.minDepositUsd === 'number' ? (
+                          <span class="ltr-isolate">${account.minDepositUsd}</span>
+                        ) : (
+                          <span>{account.minDepositUsd}</span>
+                        )}
+                      </td>
+                      <td class="num-tabular whitespace-nowrap text-xs sm:text-sm">
+                        {eurusdSpec.value}
+                        {eurusdSpec.platformTag && (
+                          <>
+                            {' '}(<span class="ltr-isolate">{eurusdSpec.platformTag}</span>)
+                          </>
+                        )}
+                      </td>
+                      <td class="num-tabular whitespace-nowrap text-xs sm:text-sm">
+                        {xauusdSpec.value}
+                        {xauusdSpec.platformTag && (
+                          <>
+                            {' '}(<span class="ltr-isolate">{xauusdSpec.platformTag}</span>)
+                          </>
+                        )}
+                      </td>
+                      <td class="num-tabular max-w-[15rem] text-xs leading-6">{account.commission}</td>
+                      <td class="num-tabular whitespace-nowrap">
+                        <span class="ltr-isolate">{account.marginCall}</span>
+                        {' / '}
+                        <span class="ltr-isolate">{account.stopOut}</span>
+                      </td>
+                      <td class="whitespace-nowrap text-xs">
+                        <span class={account.islamicAvailable ? 'font-bold text-verified' : 'text-ink-muted'}>
+                          {account.islamicAvailable ? 'دارد' : 'ندارد'}
+                        </span>
+                        {' / '}
+                        <span class={account.rewardsEligible ? 'font-bold text-verified' : 'text-ink-muted'}>
+                          {account.rewardsEligible ? 'مشمول' : 'غیرمشمول'}
+                        </span>
+                      </td>
+                    </tr>
+                  );
+                })
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {
+        proEcnAccount && 'commissionBreakdown' in proEcnAccount && proEcnAccount.commissionBreakdown && (
+          <p class="m-0 mt-4 border-s-2 border-s-caution ps-4 text-xs leading-7 text-ink-muted">
+            <strong class="text-ink">نکته مهم مقایسه Pro ECN در MT4 و MT5:</strong>{' '}
+            {proEcnAccount.commissionBreakdown.chargingDifferenceFa} همچنین حساب قدیمی <span class="ltr-isolate font-bold">Nano MT4</span> متوقف شده و برای مقایسه حساب‌های سنتی، <span class="ltr-isolate font-bold">Micro MT4</span> جایگزین رسمی آن است.
+          </p>
+        )
+      }
+    </div>
+  </section>
+
+  <section aria-labelledby="comparison-criteria-heading" class="border-b border-hairline bg-canvas py-14 sm:py-20">
+    <div class="mx-auto max-w-[75rem] space-y-10 px-5 sm:px-6">
+      <div class="max-w-[68ch] space-y-2.5">
+        <p class="m-0 text-xs font-bold text-violet">چارچوب ارزیابی بی‌طرفانه</p>
+        <h2 id="comparison-criteria-heading" class="m-0 text-[clamp(1.4rem,2vw+0.7rem,2.05rem)] font-bold leading-[1.35] text-ink">
+          ۴ معیار ثابت ما در مقایسه آلپاری با سایر بروکرها
+        </h2>
+      </div>
+
+      <div class="divide-y divide-hairline border-y border-hairline">
+        <div class="grid grid-cols-1 gap-3 py-5 lg:grid-cols-12 lg:items-baseline lg:gap-8">
+          <div class="flex items-baseline gap-3 lg:col-span-4">
+            <span class="num-tabular text-xs font-bold text-violet">01</span>
+            <h3 class="m-0 text-base font-bold text-ink">شفافیت رگولاتوری و پوشش اختلاف</h3>
+          </div>
+          <p class="m-0 text-sm leading-[1.85] text-ink-muted lg:col-span-8">
+            در آلپاری نهاد ارائه‌دهنده <span class="ltr-isolate font-medium text-ink">{regulation.operatingEntity}</span> با مجوز آفشور <span class="ltr-isolate font-medium text-ink">MISA ({regulation.licenseNumber})</span> است و عضویت فایننشال کامیشن از <span class="ltr-isolate num-tabular">{regulation.financialCommission.effectiveDate}</span> لغو شده است؛ در هر دوئل، ریسک حقوقی و وجود صندوق جبران خسارت رقیب نیز با همین شفافیت بررسی می‌شود.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-3 py-5 lg:grid-cols-12 lg:items-baseline lg:gap-8">
+          <div class="flex items-baseline gap-3 lg:col-span-4">
+            <span class="num-tabular text-xs font-bold text-violet">02</span>
+            <h3 class="m-0 text-base font-bold text-ink">هزینه تمام‌شده معامله (اسپرد + کمیسیون + سواپ)</h3>
+          </div>
+          <p class="m-0 text-sm leading-[1.85] text-ink-muted lg:col-span-8">
+            به‌جای مقایسه تیترهای تبلیغاتی «اسپرد از ۰.۰»، هزینه کل هر لات جفت‌ارز و طلا (<span class="ltr-isolate">XAUUSD</span>) بر اساس <span class="ltr-isolate">Contract Specifications</span> و فرمول دقیق کمیسیون و محدودیت روزهای سواپ‌فری مقایسه می‌شود.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-3 py-5 lg:grid-cols-12 lg:items-baseline lg:gap-8">
+          <div class="flex items-baseline gap-3 lg:col-span-4">
+            <span class="num-tabular text-xs font-bold text-violet">03</span>
+            <h3 class="m-0 text-base font-bold text-ink">ریل‌های مالی ایرانیان و کارمزدهای غیرمعاملاتی</h3>
+          </div>
+          <p class="m-0 text-sm leading-[1.85] text-ink-muted lg:col-span-8">
+            در آلپاری کارمزد کریپتو (<span class="ltr-isolate font-medium text-ink">{fundingAndWithdrawals.crypto.supportedCoins.join('/')}</span>) از سمت بروکر <span class="num-tabular font-bold text-ink">{fundingAndWithdrawals.crypto.alpariFeePercent}٪</span> و حداقل تراکنش <span class="num-tabular font-bold text-ink">{fundingAndWithdrawals.crypto.minTransactionUsd} دلار</span> است، اما کارمزد عدم فعالیت ماهانه <span class="num-tabular font-bold text-ink">{fundingAndWithdrawals.nonTradingFees.inactivityFeeAmount} دلار</span> پس از <span class="num-tabular font-bold text-ink">{fundingAndWithdrawals.nonTradingFees.inactivityTriggerMonths} ماه</span> و کارمزد <span class="num-tabular font-bold text-ink">{fundingAndWithdrawals.nonTradingFees.noTradingWithdrawalFeePercent}٪</span> برداشت بدون معامله وجود دارد.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-3 py-5 lg:grid-cols-12 lg:items-baseline lg:gap-8">
+          <div class="flex items-baseline gap-3 lg:col-span-4">
+            <span class="num-tabular text-xs font-bold text-violet">04</span>
+            <h3 class="m-0 text-base font-bold text-ink">ثبت تناقض‌های مستندات و نبود ادعای تست لایو</h3>
+          </div>
+          <p class="m-0 text-sm leading-[1.85] text-ink-muted lg:col-span-8">
+            تمامی مقایسه‌ها منحصراً بر پایه مستندات رسمی و رجیستری‌های عمومی تدوین می‌شوند و هیچ ادعایی درباره تست شخصی روی حساب واقعی مطرح نمی‌شود؛ هر تناقض میان نسخه فارسی و انگلیسی اسناد بروکرها نیز به‌صراحت گزارش می‌گردد.
+          </p>
+        </div>
+      </div>
+
+      <AffiliateDisclosure />
+      <SourcesBox sources={comparisonSources} lastVerified={alpariData.meta.lastVerified} />
+    </div>
+  </section>
+
+  <section aria-labelledby="comparisons-cta-heading" class="band-dark-hero py-14 sm:py-16">
+    <div class="mx-auto flex max-w-[75rem] flex-col items-start justify-between gap-6 px-5 sm:px-6 md:flex-row md:items-center">
+      <div class="max-w-[58ch] space-y-2.5">
+        <h2 id="comparisons-cta-heading" class="m-0 text-[clamp(1.35rem,2vw+0.6rem,1.9rem)] font-bold leading-[1.35] text-ink-on-dark">
+          پیش از تصمیم نهایی، راهنماهای تخصصی را هم ببینید
+        </h2>
+        <p class="m-0 text-sm leading-[1.85] text-muted-on-dark">
+          جزئیات رگولاتوری، احراز هویت، واریز و برداشت و سرورهای متاتریدر در بخش راهنماها گردآوری شده است.
+        </p>
+      </div>
+      <div class="flex shrink-0 flex-wrap items-center gap-3">
+        <a
+          href="/guides"
+          class="inline-flex items-center justify-center rounded-full border border-hairline-dark px-5 py-3 text-sm font-bold text-ink-on-dark no-underline transition-colors hover:bg-dark-surface"
+        >
+          مشاهده راهنماها
+        </a>
+        <AffiliateLink slug="signup" placement="comparisons-hub-footer" variant="dark-primary">
+          مسیر ثبت‌نام آلپاری
+        </AffiliateLink>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
