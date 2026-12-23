@@ -38,13 +38,16 @@ All structured data uses a single `@graph` payload inside `<script type="applica
   - `HowTo` for step-by-step onboarding, KYC, deposit, and `MT4`/`MT5` connection walkthroughs
   - `SoftwareApplication` (`applicationCategory: "FinanceApplication"`, `operatingSystem: "Web"`) for interactive calculators in Phase 2
 
-## 4. Hub-and-Spoke Internal Linking Rules
+## 4. Smart 3-Layer Internal Linking Strategy (Non-Forced, Focus-Preserving)
 
-Every page belongs to one primary topical cluster and must follow three linking directions:
+Every page belongs to one primary topical cluster. Avoid bloated "Related Posts" spam grids and never force unnatural keyword links inside prose. Instead apply three intentional layers:
 
-1. **Upward to Pillar:** Every spoke guide links back to its cluster pillar hub (and `/`) using descriptive Persian anchor text.
-2. **Sideways to Siblings:** Account guides link to adjacent accounts and head-to-head comparisons (e.g., `Standard` <-> `ECN` <-> `Pro ECN`).
-3. **Downward / Lateral to Tools & CTAs:** Cost, spread, and account guides link directly to interactive calculators (e.g., `/tools/spread-commission-calculator`) and contextual `<AffiliateLink>` placements.
+1. **Contextual In-Text Links (Layer A):** Link naturally using descriptive Persian anchor text only where a trader hits a real decision or concept boundary (1–2 organic links per major section; zero forced repetition).
+2. **Curated "گام بعدی" Strip at Page End (Layer B):** Place a compact, intent-sequenced strip of **2–3 logical next-step links** near the bottom (e.g., *مقایسه حساب‌ها* -> *واریز تتر و تاپ‌چنج* -> *ماشین‌حساب اسپرد*), keeping reading focus clean while passing PageRank up to the pillar, sideways to sibling comparisons, and laterally to `/tools/*` and contextual `<AffiliateLink>` placements.
+3. **Mandatory Retroactive Bidirectional Sync (Layer C — `spec/truth/link-graph.json`):**
+   - Outbound links to `planned` routes are logged in `spec/truth/link-graph.json` (`pendingLinks`).
+   - Whenever a new route goes live, agents **must** review `pendingLinks` and update relevant older live articles (`/` / pillar / siblings) with natural inbound links, then move those entries into `activeLinks`.
+   - Maintain a clean **<= 3 clicks from `/`** crawl depth for every indexable page.
 
 ## 5. Crawling, Indexing & GEO (`robots.txt`, Sitemap, `llms.txt`)
 

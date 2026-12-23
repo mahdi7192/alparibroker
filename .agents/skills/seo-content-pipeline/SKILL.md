@@ -38,9 +38,10 @@ Executes search-backed, anti-cannibalization, `official-sources-only` Persian co
   - Run `pnpm run spec:advance <id> researched`.
 - **Stage `brief-ready`:**
   - Author `brief.md` with:
-    1. **Information Gain:** Explicit official facts, EN-vs-FA discrepancies, cost math, or regulatory proofs missing from Top-5 competitors (never fake live-account tests).
-    2. **Asset Manifest:** Specify lightweight RTL SVG diagrams/charts bound to `src/data/alpari.json`, `<Image />` specs (`width`, `height`, Persian `alt`), or OG card. Zero fake live-account screenshots.
-    3. **Internal Link Delta:** Outbound links (up to pillar, sideways to siblings, lateral to `/tools/*` and `<AffiliateLink>`). If target routes are still `planned`, log them in `spec/truth/link-graph.json` `pendingLinks`. In `growth` / `mature`, list 2–5 existing live articles to update with retroactive inbound links.
+    1. **Page Archetype & Conversion Layout:** Explicitly choose `archetype` (`decision-landing` vs `tactical-guide` vs Wave-2 `tool-hub`) based on commercial importance and intent. For flagship pillars/comparisons, **never default to a dry news/essay layout** — specify visual bands, comparison cards, data bars, zero-dep Vanilla TS interactive widget (only if data is verified), and matched contextual CTAs.
+    2. **Information Gain:** Explicit official facts, EN-vs-FA discrepancies, cost math, or regulatory proofs missing from Top-5 competitors (never fake live-account tests).
+    3. **Asset Manifest:** Specify lightweight RTL SVG diagrams/charts bound to `src/data/alpari.json`, `<Image />` specs (`width`, `height`, Persian `alt`), or OG card. Zero fake live-account screenshots.
+    4. **Smart Internal Link Delta (3-Layer Non-Forced Strategy):** Plan (a) organic contextual in-text links (1–2 per major section, zero keyword stuffing), (b) a compact 2–3 link «گام بعدی» strip at the bottom (never a bloated related-posts wall), and (c) retroactive inbound links in existing live articles (checking `spec/truth/link-graph.json` `pendingLinks` whenever a planned route goes live). Log outbound links to future `planned` routes in `pendingLinks`.
   - Run `pnpm run spec:advance <id> brief-ready`.
 - **Stage `producing`:**
   - Sync verified data in `src/data/alpari.json` (and register any approved new URL in `src/data/keyword-map.json` + `docs/keyword-map.md`).

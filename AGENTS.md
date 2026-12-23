@@ -35,11 +35,11 @@ Run all commands from the repository root using `pnpm`:
    Define collections in `src/content.config.ts` using `glob()` from `'astro/loaders'` and `import { z } from 'astro/zod'`.
    Query with `getCollection()`, sort explicitly, render via `render(entry)`, and route using `entry.id`.
    Close every HTML tag (Astro 7 Rust compiler), keep `compressHTML: true`, and avoid reserved `src/fetch.ts`.
-6. **Design System Boundary:**
-   Follow `./DESIGN.md` once finalized in Phase 1.
-   While `./DESIGN.md` is marked pending, do NOT invent custom color palettes, spacing tokens, UI patterns, or custom fonts.
-7. **Persian RTL & Editorial Discipline:**
-   Enforce `lang="fa" dir="rtl"`, proper half-spaces (`نیم‌فاصله`), Persian punctuation (`،` `؟`), English kebab-case slugs, and concise answer-first copy free of AI filler.
+6. **Design System & Archetype-Driven UX:**
+   Follow finalized `./DESIGN.md` (v2 — Direction A: Fintech Precision Editorial, `Vazirmatn` + `Inter` variable fonts, restored Framed Prism Peaks `BrandMark.astro`).
+   Never default important pages to a dry news/essay layout: set `archetype: 'decision-landing'` for flagship pillars/comparisons (visual bands, comparison cards, data bars, lightweight Vanilla TS widgets when data is verified, contextual CTAs) and `'tactical-guide'` for narrow step-by-step guides.
+7. **Persian RTL, Editorial Voice & Smart Internal Linking:**
+   Enforce `lang="fa" dir="rtl"`, proper half-spaces (`نیم‌فاصله`), Persian punctuation (`،` `؟`), Persian numerals in prose/dates (`دی ۱۴۰۵`) and Latin tabular numerals in financial figures (`$30`, `0.0`), zero internal/defensive leaks (`alpari.json`, `SSOT`, `بدون تست لایو`, visible ISO dates), and smart non-forced internal linking (contextual in-text + compact 2–3 link «گام بعدی» strip + retroactive sync via `spec/truth/link-graph.json`).
 8. **Secrets Hygiene:**
    Never commit `.env`, API keys, tokens, or real referral credentials prior to intentional release configuration.
 

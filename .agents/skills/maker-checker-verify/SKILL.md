@@ -24,7 +24,10 @@ Verify:
 Invoke a subagent (`self` or `research` depending on whether live web lookup is needed; use `self` when live `google_search`/`google:browse` verification against official URLs is required) with **only** the Change Packet path, target files (`src/data/alpari.json`, target `.mdx`), and primary URLs — NOT relying on the author's summary:
 1. **Fact & Source Audit:** Confirm every number, account spec, entity name, license status, and date matches the primary Tier 1–4 URLs in `evidence.md` / `research.md` (`official-sources-only`).
 2. **Information Gain & Anti-Slop Audit:** Confirm the page provides concrete value beyond Top-5 SERP competitors, uses answer-first openings, has zero AI clichés, and makes zero fabricated live-account test claims.
-3. **Persian Editorial & Cannibalization Audit:** Check `نیم‌فاصله` (U+200C), Persian punctuation (`،`, `؟`), exact `primaryKeyword` / `excludes` boundaries, and internal link targets.
+3. **Technical SEO, Internal Linking & UX Archetype Audit:**
+   - Confirm `archetype` matches page importance (`decision-landing` / `tool-hub` / `tactical-guide` — important pages must not feel like dry essays).
+   - Verify canonical (`trailingSlash: 'never'`), `hreflang="fa-IR"`, `<title>` (`<=60` chars), meta description (`120–155` chars), single `<h1>`, JSON-LD (`Article` / `FAQPage` / `BreadcrumbList` / `CollectionPage`), 1:1 visible citation parity in collapsed `<SourcesBox />`, and `CLS = 0` / `0 KB` default JS (or tiny `client:visible`/Vanilla TS island).
+   - Check `نیم‌فاصله` (U+200C), Persian punctuation (`،`, `؟`), exact `primaryKeyword` / `excludes` boundaries, zero forbidden internal/defensive leaks (`alpari.json`, `SSOT`, `بدون تست لایو`, visible ISO dates), and smart non-forced internal links synced with `spec/truth/link-graph.json`.
 
 ## Layer 3: Sign-off & Selective Escalation
 1. Write concrete Layer 1 + Layer 2 findings into `verify-report.md` (replacing all `<!-- FILL: -->` markers).

@@ -57,13 +57,17 @@ Light-first editorial architecture: pure `#FFFFFF` cards over `#F4F6F8` alternat
 - **Sticky Navigation (`BaseLayout.astro`):** Clean 2-tone `BrandMark` + `راهنمای آلپاری` (no defensive subtitle), 3 live nav links (`حساب‌ها`, `راهنماها`, `مقایسه‌ها`), and 1 internal decision CTA pill (`مقایسه حساب‌ها` -> `/guides/alpari-accounts` — never `/go/*` in global chrome so trust pages stay affiliate-free).
 - **`DecisionLandingLayout.astro` (`archetype: 'decision-landing'`):** Full-bleed `max-w-[75rem]` layout for flagship pillar & comparison landings — Light split hero (`.band-light-hero`), clean Jalali freshness chip (`به‌روزرسانی دی ۱۴۰۵`), optional horizontal section-jump strip (NO 4-col sidebar TOC), full-width tables/widgets without clipping, 1-line `<AffiliateDisclosure />`, collapsed `<SourcesBox />` drawer, and full JSON-LD `@graph`.
 - **`ArticleLayout.astro` (`archetype: 'tactical-guide'`):** Compact light `#F4F6F8` masthead (never heavy dark mobile slab), slim H2-only sticky desktop TOC, Jalali display dates, breakout-safe tables, 1-line `<AffiliateDisclosure />`, and collapsed `<SourcesBox />` drawer.
+- **No Default Essay Mold (Per-Page Importance Rule):** Before authoring any new page or refresh, explicitly choose `archetype` based on search intent and commercial importance:
+  - **High-importance pillar & comparison pages** (`decision-landing`): design custom visual bands, comparison cards, static/interactive data bars, zero-dependency interactive widgets (when helpful and verified), and matched contextual CTAs.
+  - **Calculator / utility pages** (`tool-hub` — Wave 2): tool-first viewport #1 above benchmarks and FAQs.
+  - **Narrow how-to / single-account pages** (`tactical-guide`): crisp scannable steps, quick-facts card, and natural CTAs without bloat.
 - **Strict Logical RTL & Tailwind v4 `.prose` Hygiene:** Zero physical `ml-`/`mr-`/`pl-`/`pr-`/`left`/`right`. All `.prose` RTL overrides live outside `@layer components` (in `@layer utilities` after `@plugin "@tailwindcss/typography"`) with `font-style: normal` on blockquotes and `content: none` on `code::before`/`code::after`.
 
 ---
 
 ## 4. BrandMark, Trust Components & Conversion Rules
 
-- **2-Tone `BrandMark` (`BrandMark.astro` & `public/favicon.svg`):** Crisp Navy-Teal (`#0B3B5B`) rounded architectural frame housing a clean geometric ascending chart/prism mark in Emerald (`#10B981`) and Warm Gold (`#F59E0B`) accent — legible at `16px` favicon and `28–34px` header.
+- **Approved BrandMark (`BrandMark.astro` & `public/favicon.svg` — Framed Prism Peaks):** Owner-preferred dark `#02091D` rounded-square badge housing 3 stacked faceted tricolor zigzag peaks (green `#00C820`/`#00FF27`, violet `#5D00AD`/`#8A1CFF`, orange `#C83E00`/`#FF5900`) — sharp at `16px` favicon and `28–34px` header. Paired strictly with our independent Persian brand title «راهنمای آلپاری» and mandatory `SITE.disclaimer` in every footer (never hotlink external broker images).
 - **Collapsed `SourcesBox.astro`:** Native `<details>` drawer (`منابع رسمی این صفحه (دی ۱۴۰۵ · N منبع)`) keeping every clickable primary `<a>` link in static SSR DOM (100% `seo-audit.mjs` citation parity) + subtle footer links to `/editorial-policy` and `/contact#report-error`. Full AI/methodology statement lives once on `/editorial-policy`.
 - **Compact `AffiliateDisclosure.astro`:** Calm 1-line bar linking to `/affiliate-disclosure`.
 - **Footer (`BaseLayout.astro`):** 12-col aligned `#F4F6F8` footer with ONE dignified `SITE.disclaimer` and the 4 trust links (`/about`, `/editorial-policy`, `/affiliate-disclosure`, `/contact`).

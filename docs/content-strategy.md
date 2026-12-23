@@ -22,6 +22,16 @@ Before drafting or creating any new `.md`, `.mdx`, or `.astro` content page:
 3. **Never Split Merged Intents:** Keep Regulation + Scam-Check merged in `/guides/alpari-regulation-credibility`, MT4/MT5 download + servers + connection merged in `/guides/alpari-metatrader-setup`, and Minimum Deposit anchored inside `/guides/alpari-deposit-withdrawal` + `/guides/alpari-accounts`.
 4. **Release Gate:** Every build must pass `pnpm run seo:audit`, which enforces Gates 1–5 against `src/data/keyword-map.json` and `dist/`.
 
+## 2.5 Archetype & Page Importance Matrix (No Default Essay Mold)
+
+Never dump high-value pages into a plain article/news template by default. Choose the `archetype` and visual sections intentionally based on page importance and user intent:
+
+| Archetype | When to Use | Expected Structure & UX |
+| :--- | :--- | :--- |
+| **`decision-landing`** *(Flagship Pillars & Head-to-Head Comparisons)* | High-intent commercial & hub pages (`/`, `/guides/alpari-accounts`, spreads, gold spread, regulation, deposit/withdrawal, cashback, `Standard vs ECN`, broker vs broker) | Full-bleed `DecisionLandingLayout.astro`, light split hero + snapshot card, visual comparison cards, static/interactive data bars, zero-dep Vanilla TS helper widget (when verified & useful), matched contextual CTAs, collapsible mobile matrix, FAQ + collapsed `SourcesBox`. |
+| **`tool-hub`** *(Wave 2 Calculators)* | Utility & interactive search intents (`/tools/*`) | Tool-first viewport #1 preloaded with Iranian presets (`0.1 lot XAUUSD`), live SSR-backed result deck, benchmark table, formula transparency, FAQ + `SourcesBox`. |
+| **`tactical-guide`** *(Focused Tutorials & Single-Account Pages)* | Narrow informational or step-by-step intents (`Micro`, `Standard`, `KYC`, `TopChange`, `MT4/MT5 setup`) | Clean `ArticleLayout.astro` with light masthead, quick-facts card, numbered action steps, crisp tables, slim H2-only TOC, and smart contextual links. |
+
 ## 3. Persian Writing & Typography Guide
 
 1. **Mandatory Half-Space (`نیم‌فاصله` / U+200C):**
