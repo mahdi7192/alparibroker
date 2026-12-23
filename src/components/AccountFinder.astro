@@ -1,0 +1,362 @@
+---
+import {
+  DEFAULT_FINDER_INPUT,
+  buildFinderPayload,
+  recommendAlpariAccount,
+  type CapitalTier,
+  type PlatformPref,
+  type TradingStyle,
+} from '../lib/alpari-math';
+
+const initial = recommendAlpariAccount(DEFAULT_FINDER_INPUT);
+const payload = buildFinderPayload();
+const safePayloadJson = JSON.stringify(payload).replace(/<\//g, '<\\/');
+
+const CAPITAL_OPTIONS: Array<{ value: CapitalTier; label: string }> = [
+  { value: '30-100', label: '۳۰ تا ۱۰۰ دلار' },
+  { value: '100-500', label: '۱۰۰ تا ۵۰۰ دلار' },
+  { value: '500-plus', label: '۵۰۰ دلار به بالا' },
+];
+
+const STYLE_OPTIONS: Array<{ value: TradingStyle; label: string }> = [
+  { value: 'beginner', label: 'مبتدی و تمرین واقعی' },
+  { value: 'swing', label: 'روزانه و سوئینگ' },
+  { value: 'scalp', label: 'اسکالپ و اسپرد کم' },
+];
+
+const PLATFORM_OPTIONS: Array<{ value: PlatformPref; label: string; ltr?: boolean }> = [
+  { value: 'any', label: 'فرقی ندارد' },
+  { value: 'mt4', label: 'MT4', ltr: true },
+  { value: 'mt5', label: 'MT5', ltr: true },
+];
+---
+
+<section
+  id="account-finder"
+  class="not-prose my-6 scroll-mt-24 overflow-hidden rounded-2xl border border-hairline bg-surface shadow-[0_2px_10px_rgba(15,23,42,0.04)]"
+  data-account-finder
+  data-capital={DEFAULT_FINDER_INPUT.capital}
+  data-style={DEFAULT_FINDER_INPUT.style}
+  data-platform={DEFAULT_FINDER_INPUT.platform}
+  aria-label="حساب‌یاب سریع آلپاری"
+>
+  <div class="grid grid-cols-1 lg:grid-cols-12">
+    <div class="space-y-5 border-b border-hairline bg-surface-alt/70 p-5 sm:p-6 lg:col-span-6 lg:border-b-0 lg:border-e">
+      <div>
+        <p class="m-0 text-xs font-bold text-brand">۳ انتخاب ساده · پیشنهاد فوری</p>
+        <p class="m-0 mt-1 text-sm text-ink-muted">
+          سرمایه، سبک معاملاتی و پلتفرم خود را انتخاب کنید تا دقیق‌ترین حساب فعال آلپاری مشخص شود.
+        </p>
+      </div>
+
+      <fieldset class="m-0 border-0 p-0">
+        <legend class="mb-2.5 text-xs font-bold text-ink sm:text-[0.8125rem]">
+          ۱. سرمایه شروع شما چقدر است؟
+        </legend>
+        <div class="flex flex-wrap gap-2" role="radiogroup" aria-label="سرمایه شروع">
+          {CAPITAL_OPTIONS.map((opt) => {
+            const active = opt.value === DEFAULT_FINDER_INPUT.capital;
+            return (
+              <button
+                type="button"
+                role="radio"
+                aria-checked={active ? 'true' : 'false'}
+                data-finder-group="capital"
+                data-finder-value={opt.value}
+                class:list={[
+                  'cursor-pointer rounded-full border px-3.5 py-2 text-xs font-bold transition-colors sm:text-[0.8125rem]',
+                  active
+                    ? 'border-brand bg-brand text-ink-on-dark'
+                    : 'border-hairline-strong bg-surface text-ink hover:border-brand hover:bg-brand-soft',
+                ]}
+              >
+                {opt.label}
+              </button>
+            );
+          })}
+        </div>
+      </fieldset>
+
+      <fieldset class="m-0 border-0 p-0">
+        <legend class="mb-2.5 text-xs font-bold text-ink sm:text-[0.8125rem]">
+          ۲. سبک معامله شما چیست؟
+        </legend>
+        <div class="flex flex-wrap gap-2" role="radiogroup" aria-label="سبک معامله">
+          {STYLE_OPTIONS.map((opt) => {
+            const active = opt.value === DEFAULT_FINDER_INPUT.style;
+            return (
+              <button
+                type="button"
+                role="radio"
+                aria-checked={active ? 'true' : 'false'}
+                data-finder-group="style"
+                data-finder-value={opt.value}
+                class:list={[
+                  'cursor-pointer rounded-full border px-3.5 py-2 text-xs font-bold transition-colors sm:text-[0.8125rem]',
+                  active
+                    ? 'border-brand bg-brand text-ink-on-dark'
+                    : 'border-hairline-strong bg-surface text-ink hover:border-brand hover:bg-brand-soft',
+                ]}
+              >
+                {opt.label}
+              </button>
+            );
+          })}
+        </div>
+      </fieldset>
+
+      <fieldset class="m-0 border-0 p-0">
+        <legend class="mb-2.5 text-xs font-bold text-ink sm:text-[0.8125rem]">
+          ۳. پلتفرم دلخواه شما کدام است؟
+        </legend>
+        <div class="flex flex-wrap gap-2" role="radiogroup" aria-label="پلتفرم">
+          {PLATFORM_OPTIONS.map((opt) => {
+            const active = opt.value === DEFAULT_FINDER_INPUT.platform;
+            return (
+              <button
+                type="button"
+                role="radio"
+                aria-checked={active ? 'true' : 'false'}
+                data-finder-group="platform"
+                data-finder-value={opt.value}
+                class:list={[
+                  'cursor-pointer rounded-full border px-4 py-2 text-xs font-bold transition-colors sm:text-[0.8125rem]',
+                  opt.ltr && 'ltr-isolate',
+                  active
+                    ? 'border-brand bg-brand text-ink-on-dark'
+                    : 'border-hairline-strong bg-surface text-ink hover:border-brand hover:bg-brand-soft',
+                ]}
+              >
+                {opt.label}
+              </button>
+            );
+          })}
+        </div>
+      </fieldset>
+    </div>
+
+    <div
+      class="flex min-h-[25rem] flex-col justify-between gap-4 bg-surface p-5 sm:p-6 lg:col-span-6"
+      aria-live="polite"
+    >
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-cta-soft px-3 py-1 text-xs font-bold text-cta">
+            پیشنهاد متناسب با انتخاب شما
+          </span>
+          <span
+            data-finder-platforms
+            class="ltr-isolate rounded-full border border-hairline bg-surface-alt px-2.5 py-0.5 text-xs font-bold text-brand"
+          >
+            {initial.platformsLabel}
+          </span>
+        </div>
+
+        <div>
+          <h3 data-finder-name class="m-0 text-xl font-extrabold text-ink sm:text-2xl">
+            {initial.nameFa}
+          </h3>
+          <p data-finder-reason class="m-0 mt-2 text-sm leading-7 text-ink-muted">
+            {initial.reasonFa}
+          </p>
+        </div>
+
+        <dl class="m-0 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+          <div class="rounded-xl border border-hairline bg-surface-alt/70 px-3 py-2.5">
+            <dt class="text-[0.7rem] font-medium text-ink-muted">حداقل واریز</dt>
+            <dd
+              data-finder-deposit
+              class="ltr-isolate num-tabular m-0 mt-0.5 text-sm font-extrabold text-ink"
+            >
+              ${initial.minDepositUsd}
+            </dd>
+          </div>
+          <div class="rounded-xl border border-hairline bg-surface-alt/70 px-3 py-2.5">
+            <dt class="text-[0.7rem] font-medium text-ink-muted">اسپرد از</dt>
+            <dd data-finder-spread class="num-tabular m-0 mt-0.5 text-sm font-extrabold text-ink">
+              {initial.spreadFrom}
+            </dd>
+          </div>
+          <div class="rounded-xl border border-hairline bg-surface-alt/70 px-3 py-2.5">
+            <dt class="text-[0.7rem] font-medium text-ink-muted">لوریج تا</dt>
+            <dd
+              data-finder-leverage
+              class="ltr-isolate num-tabular m-0 mt-0.5 text-sm font-extrabold text-ink"
+            >
+              {initial.maxLeverage}
+            </dd>
+          </div>
+          <div class="rounded-xl border border-hairline bg-surface-alt/70 px-3 py-2.5">
+            <dt class="text-[0.7rem] font-medium text-ink-muted">استاپ‌اوت</dt>
+            <dd class="m-0 mt-0.5">
+              <span
+                data-finder-stopout
+                class:list={[
+                  'ltr-isolate num-tabular inline-flex rounded-full px-2 py-0.5 text-xs font-extrabold',
+                  initial.stopOutCaution
+                    ? 'bg-warning-soft text-warning'
+                    : 'bg-verified-soft text-verified',
+                ]}
+              >
+                {initial.stopOut}
+              </span>
+            </dd>
+          </div>
+        </dl>
+
+        <div class="rounded-xl border border-caution/20 bg-caution-soft/75 px-3.5 py-2.5 text-xs leading-6 text-ink">
+          <strong class="font-bold text-caution">نکته ریسک مهم: </strong>
+          <span data-finder-warning>{initial.riskWarningFa}</span>
+        </div>
+
+        <p class="m-0 text-xs leading-6 text-ink-muted">
+          <strong class="font-bold text-ink">جایگزین نزدیک: </strong>
+          <span data-finder-runnerup-name class="font-bold text-brand">{initial.runnerUpNameFa}</span>
+          <span> — </span>
+          <span data-finder-runnerup-note>{initial.runnerUpNoteFa}</span>
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 border-t border-hairline pt-4">
+        <a
+          data-finder-cta
+          href={initial.ctaHref}
+          rel="nofollow sponsored noopener"
+          target="_blank"
+          class="btn-emerald flex-1 sm:flex-none"
+        >
+          {initial.ctaLabelFa}
+        </a>
+        <a href="#account-cards" class="btn-outline flex-1 sm:flex-none">
+          مقایسه همه حساب‌ها
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script type="application/json" data-finder-payload set:html={safePayloadJson}></script>
+</section>
+
+<script>
+  interface FinderProfile {
+    nameFa: string;
+    platformsLabel: string;
+    minDepositUsd: number;
+    spreadFrom: string;
+    maxLeverage: string;
+    stopOut: string;
+    stopOutCaution: boolean;
+    ctaHref: string;
+    ctaLabelFa: string;
+  }
+
+  interface FinderCopy {
+    reasonFa: string;
+    riskWarningFa: string;
+    runnerUpNameFa: string;
+    runnerUpNoteFa: string;
+  }
+
+  interface FinderPayload {
+    profiles: FinderProfile[];
+    copies: FinderCopy[];
+    map: Record<string, [number, number]>;
+  }
+
+  const ACTIVE_CLASSES = ['border-brand', 'bg-brand', 'text-ink-on-dark'];
+  const INACTIVE_CLASSES = [
+    'border-hairline-strong',
+    'bg-surface',
+    'text-ink',
+    'hover:border-brand',
+    'hover:bg-brand-soft',
+  ];
+
+  const initFinder = (root: HTMLElement): void => {
+    const payloadScript = root.querySelector<HTMLScriptElement>('script[data-finder-payload]');
+    if (!payloadScript?.textContent) return;
+
+    let payload: FinderPayload;
+    try {
+      payload = JSON.parse(payloadScript.textContent) as FinderPayload;
+    } catch {
+      return;
+    }
+
+    const state = {
+      capital: root.dataset.capital ?? '100-500',
+      style: root.dataset.style ?? 'swing',
+      platform: root.dataset.platform ?? 'any',
+    };
+
+    const nameEl = root.querySelector<HTMLElement>('[data-finder-name]');
+    const platformsEl = root.querySelector<HTMLElement>('[data-finder-platforms]');
+    const reasonEl = root.querySelector<HTMLElement>('[data-finder-reason]');
+    const depositEl = root.querySelector<HTMLElement>('[data-finder-deposit]');
+    const spreadEl = root.querySelector<HTMLElement>('[data-finder-spread]');
+    const leverageEl = root.querySelector<HTMLElement>('[data-finder-leverage]');
+    const stopoutEl = root.querySelector<HTMLElement>('[data-finder-stopout]');
+    const warningEl = root.querySelector<HTMLElement>('[data-finder-warning]');
+    const runnerNameEl = root.querySelector<HTMLElement>('[data-finder-runnerup-name]');
+    const runnerNoteEl = root.querySelector<HTMLElement>('[data-finder-runnerup-note]');
+    const ctaEl = root.querySelector<HTMLAnchorElement>('[data-finder-cta]');
+
+    const render = (): void => {
+      const key = `${state.capital}|${state.style}|${state.platform}`;
+      const pair = payload.map[key];
+      if (!pair) return;
+      const profile = payload.profiles[pair[0]];
+      const copy = payload.copies[pair[1]];
+      if (!profile || !copy) return;
+
+      if (nameEl) nameEl.textContent = profile.nameFa;
+      if (platformsEl) platformsEl.textContent = profile.platformsLabel;
+      if (reasonEl) reasonEl.textContent = copy.reasonFa;
+      if (depositEl) depositEl.textContent = `$${profile.minDepositUsd}`;
+      if (spreadEl) spreadEl.textContent = profile.spreadFrom;
+      if (leverageEl) leverageEl.textContent = profile.maxLeverage;
+      if (stopoutEl) {
+        stopoutEl.textContent = profile.stopOut;
+        stopoutEl.classList.toggle('bg-warning-soft', profile.stopOutCaution);
+        stopoutEl.classList.toggle('text-warning', profile.stopOutCaution);
+        stopoutEl.classList.toggle('bg-verified-soft', !profile.stopOutCaution);
+        stopoutEl.classList.toggle('text-verified', !profile.stopOutCaution);
+      }
+      if (warningEl) warningEl.textContent = copy.riskWarningFa;
+      if (runnerNameEl) runnerNameEl.textContent = copy.runnerUpNameFa;
+      if (runnerNoteEl) runnerNoteEl.textContent = copy.runnerUpNoteFa;
+      if (ctaEl) {
+        ctaEl.href = profile.ctaHref;
+        ctaEl.textContent = profile.ctaLabelFa;
+        ctaEl.setAttribute('rel', 'nofollow sponsored noopener');
+        ctaEl.setAttribute('target', '_blank');
+      }
+    };
+
+    root.addEventListener('click', (event) => {
+      const target = (event.target as HTMLElement | null)?.closest<HTMLButtonElement>(
+        'button[data-finder-group]',
+      );
+      if (!target) return;
+
+      const group = target.dataset.finderGroup as keyof typeof state | undefined;
+      const value = target.dataset.finderValue;
+      if (!group || !value || !(group in state)) return;
+
+      state[group] = value;
+      root.dataset[group] = value;
+
+      const siblings = root.querySelectorAll<HTMLButtonElement>(`button[data-finder-group="${group}"]`);
+      siblings.forEach((btn) => {
+        const isActive = btn === target;
+        btn.setAttribute('aria-checked', isActive ? 'true' : 'false');
+        ACTIVE_CLASSES.forEach((cls) => btn.classList.toggle(cls, isActive));
+        INACTIVE_CLASSES.forEach((cls) => btn.classList.toggle(cls, !isActive));
+      });
+
+      render();
+    });
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-account-finder]').forEach(initFinder);
+</script>

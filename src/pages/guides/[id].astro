@@ -4,8 +4,11 @@ import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import DecisionLandingLayout from '../../layouts/DecisionLandingLayout.astro';
+import AffiliateLink from '../../components/AffiliateLink.astro';
 import type { RelatedArticleLink } from '../../layouts/ArticleLayout.astro';
 import { CLUSTER_META, SITE } from '../../data/site';
+import alpariData from '../../data/alpari.json';
+import { toPersianDigits } from '../../lib/format';
 
 interface Props {
   entry: CollectionEntry<'guides'>;
@@ -86,11 +89,63 @@ const layoutProps = {
   noindex: entry.data.noindex,
   relatedLinks,
 };
+const isAccountsLanding = isDecisionLanding && entry.id === 'alpari-accounts';
+const activeAccountsCount = alpariData.accounts.filter((a) => a.status === 'active').length;
+const microAcc = alpariData.accounts.find((a) => a.id === 'micro-mt4');
+const proAcc = alpariData.accounts.find((a) => a.id === 'pro-ecn-mt4-mt5');
 ---
 
 {
   isDecisionLanding ? (
     <DecisionLandingLayout {...layoutProps}>
+      {isAccountsLanding && (
+        <div slot="hero-actions" class="flex flex-wrap items-center gap-3">
+          <a href="#account-finder" class="btn-emerald">
+            انتخاب بهترین حساب
+          </a>
+          <AffiliateLink
+            slug="signup"
+            placement="guide-alpari-accounts-hero"
+            variant="secondary"
+          >
+            افتتاح حساب در آلپاری
+          </AffiliateLink>
+        </div>
+      )}
+      {isAccountsLanding && (
+        <div
+          slot="hero-aside"
+          class="rounded-2xl border border-hairline bg-surface p-4 shadow-[0_2px_12px_rgba(15,23,42,0.05)] sm:p-5"
+        >
+          <p class="m-0 mb-3 text-xs font-bold text-brand">خلاصه شرایط حساب‌های آلپاری</p>
+          <dl class="m-0 grid grid-cols-2 gap-2.5">
+            <div class="rounded-xl bg-surface-alt px-3 py-2.5">
+              <dt class="text-[0.7rem] font-medium text-ink-muted">حساب‌های فعال</dt>
+              <dd class="m-0 mt-0.5 text-sm font-extrabold text-ink">
+                {toPersianDigits(activeAccountsCount)} حساب (<span class="ltr-isolate">MT4 / MT5</span>)
+              </dd>
+            </div>
+            <div class="rounded-xl bg-surface-alt px-3 py-2.5">
+              <dt class="text-[0.7rem] font-medium text-ink-muted">بازه حداقل واریز</dt>
+              <dd class="ltr-isolate num-tabular m-0 mt-0.5 text-sm font-extrabold text-ink">
+                ${microAcc?.minDepositUsd ?? 30} – ${proAcc?.minDepositUsd ?? 500}
+              </dd>
+            </div>
+            <div class="rounded-xl bg-surface-alt px-3 py-2.5">
+              <dt class="text-[0.7rem] font-medium text-ink-muted">کمترین اسپرد</dt>
+              <dd class="num-tabular m-0 mt-0.5 text-sm font-extrabold text-cta">
+                از <span class="ltr-isolate">0.0</span> پیپ (<span class="ltr-isolate">Pro ECN</span>)
+              </dd>
+            </div>
+            <div class="rounded-xl bg-surface-alt px-3 py-2.5">
+              <dt class="text-[0.7rem] font-medium text-ink-muted">حساب <span class="ltr-isolate">Nano</span></dt>
+              <dd class="m-0 mt-0.5 text-xs font-bold text-warning">
+                متوقف‌شده (جایگزین: <span class="ltr-isolate">Micro</span>)
+              </dd>
+            </div>
+          </dl>
+        </div>
+      )}
       <Content />
     </DecisionLandingLayout>
   ) : (

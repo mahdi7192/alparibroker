@@ -1,14 +1,15 @@
 ---
-title: "انواع حساب آلپاری: مقایسه ۵ حساب فعال و راهنمای انتخاب"
-description: "مقایسه انواع حساب آلپاری (Micro، Standard، ECN و Pro ECN) بر پایه اسناد رسمی؛ حداقل واریز، اسپرد، کمیسیون، لوریج، وضعیت توقف Nano و تناقض‌های سایت."
+title: "انواع حساب آلپاری (۱۴۰۵): کدام حساب برای شما بهتر است؟"
+description: "مقایسه ۵ حساب فعال آلپاری (Micro، Standard، ECN و Pro ECN): حداقل واریز، اسپرد، کمیسیون، حساب اسلامی و راهنمای انتخاب بهترین حساب برای شما."
 cluster: "accounts"
 intent: "commercial"
+archetype: "decision-landing"
 primaryKeyword: "انواع حساب آلپاری"
 secondaryKeywords:
   - "حساب‌های معاملاتی آلپاری"
   - "بهترین حساب آلپاری"
   - "جدول مقایسه حساب‌های آلپاری"
-cannibalizationBoundary: "نمای جامع، جدول مقایسه کل حساب‌ها و چارچوب انتخاب اولیه از alpari.json؛ دوئل‌های دوتایی در /comparisons/standard-vs-ecn و /comparisons/ecn-vs-pro-ecn و انتخابگر تعاملی در /tools/account-selector."
+cannibalizationBoundary: "راهنمای جامع مقایسه ۵ حساب فعال آلپاری و انتخاب اولیه؛ مقایسه‌های دوتایی در /comparisons/standard-vs-ecn و /comparisons/ecn-vs-pro-ecn و ابزار تخصصی در /tools/account-selector."
 pubDate: 2026-12-23
 updatedDate: 2026-12-23
 lastVerified: 2026-12-22
@@ -96,225 +97,134 @@ sources:
     publishedDate: 2024-02-06
     verifiedDate: 2026-12-18
 discrepancyNotes:
-  - "اسپرد تیتر در برابر Contract Specifications: در جدول مقایسه حداقل اسپرد Standard برابر ۱.۲ و ECN برابر ۰.۸ پیپ است، اما در جدول زنده برای EURUSD به‌ترتیب ۱۶.۵ پوینت (۱.۶۵ پیپ) و ۸.۵۴ پوینت (۰.۸۵۴ پیپ) ثبت شده است."
-  - "پلتفرم و اسپرد ECN: جدول مقایسه، سرورها و Contract Specifications فقط MT4 را ثبت کرده‌اند، اما کارت خلاصه /trading-accounts/ecn/ در فارسی و انگلیسی MT5 را هم نشان می‌دهد و متن بالای صفحه فارسی عبارت «از ۰.۱ پیپ» دارد."
-  - "شرایط Micro MT4: جدول مقایسه اصلی کال‌مارجین/استاپ‌اوت را ۵۰٪/۲۰٪ و اسپرد را ۱.۲ پیپ نوشته، اما کارت صفحه فارسی /micro/ مقدار ۸۰٪/۵۰٪ و کارت پایین صفحه مقایسه ۱.۵ پیپ را نمایش می‌دهد."
-  - "سواپ‌فری حساب Micro: راهنمای رسمی انگلیسی و FAQ صفحه فارسی Micro نبود سواپ‌فری را تأیید می‌کنند، اما ستون Swap free days در جدول زنده Contract Specifications برای EURUSD_m و XAUUSD_m مقدار 7 (7 Enhanced) نمایش می‌دهد."
-  - "مقالات قدیمی Help Centre انگلیسی هنوز ارقام منقضی (واریز ۲۰۰ دلار، لوریج ۱:۳۰۰۰، استاپ‌اوت ۵۰٪ و کمیسیون ۰.۰۳٪ کریپتو برای ECN و لوریج ۱:۱۰۰۰ برای Standard) را دارند که با جدول رسمی ۲۰۲۶ در تضاد است."
+  - "اسپرد اعلامی در برابر جدول قراردادها: در صفحه مقایسه حداقل اسپرد Standard برابر 1.2 پیپ و ECN برابر 0.8 پیپ است، اما در جدول مشخصات قراردادها برای EURUSD به‌ترتیب 16.5 پوینت و 8.54 پوینت ثبت شده است."
+  - "پلتفرم ECN: جدول مقایسه، فهرست سرورها و مشخصات قراردادها حساب ECN را فقط روی MT4 ثبت کرده‌اند، درحالی‌که کارت خلاصه صفحه اختصاصی ECN هر دو پلتفرم MT4 و MT5 را نمایش می‌دهد."
+  - "حساب Micro MT4: جدول اصلی و راهنمای انگلیسی، کال‌مارجین/استاپ‌اوت را 50%/20% و نبود سواپ‌فری را تأیید می‌کنند، اما کارت صفحه فارسی میکرو 80%/50% و ستون جدول قراردادها عدد 7 روز را نشان می‌دهد."
+  - "برخی مقالات قدیمی‌تر مرکز راهنمای انگلیسی آلپاری هنوز ارقام قبلی (واریز 200 دلار و کمیسیون رمزارز برای ECN یا لوریج 1:1000 برای Standard) را دارند که با جدول جدید مغایرت دارد."
 hasAffiliateLinks: true
 aiAssisted: true
 faqs:
   - question: "بروکر آلپاری در حال حاضر چند نوع حساب معاملاتی فعال دارد؟"
-    answer: "بر اساس صفحه رسمی مقایسه حساب‌های آلپاری (راستی‌آزمایی ۲۰۲۶-۱۲-۲۲)، این بروکر ۵ حساب واقعی فعال در ۴ رده ارائه می‌دهد: Micro MT4، Standard MT4، Standard MT5، ECN MT4 و Pro ECN (روی MT4 و MT5). حساب قدیمی Nano MT4 متوقف شده و قابل افتتاح نیست."
+    answer: "بر اساس مشخصات رسمی آلپاری در دی ۱۴۰۵، این بروکر ۵ حساب واقعی فعال در ۴ رده ارائه می‌دهد: Micro MT4، Standard MT4، Standard MT5، ECN MT4 و Pro ECN (روی MT4 و MT5). حساب قدیمی Nano MT4 متوقف شده و قابل افتتاح نیست."
   - question: "آیا حساب نانو آلپاری هنوز فعال است یا جایگزین دارد؟"
-    answer: "خیر؛ حساب Nano MT4 از فهرست حساب‌های قابل افتتاح آلپاری حذف و متوقف شده است. جایگزین رسمی و فعال فعلی برای معاملات سنتی با سرمایه کم، حساب Micro MT4 با حداقل واریز ۳۰ دلار (معادل ۳۰۰۰ سنت) است."
+    answer: "خیر؛ حساب Nano MT4 از فهرست حساب‌های قابل افتتاح آلپاری حذف و متوقف شده است. جایگزین رسمی و فعال برای معاملات سنتی با سرمایه کم، حساب Micro MT4 با حداقل واریز $30 (معادل 3,000 سنت) است."
   - question: "کدام حساب آلپاری بدون کمیسیون است و کدام حساب کمیسیون دارد؟"
-    answer: "حساب‌های Micro MT4، Standard MT4/MT5 و ECN MT4 طبق جدول رسمی ۲۰۲۶ و Contract Specifications (حتی روی نماد BITCOIN) بدون کمیسیون هستند. تنها حساب Pro ECN (MT4/MT5) دارای کمیسیون مجزا است؛ از جمله ۲.۵ دلار به‌ازای هر لات در هر سمت (۵ دلار رفت‌وبرگشت) در فارکس و ۱۸ دلار به‌ازای هر میلیون دلار ارزش اسمی در فلزات."
-  - question: "آیا قابلیت حساب اسلامی (Swap-Free) در همه حساب‌های آلپاری فعال است؟"
-    answer: "خیر؛ طبق FAQ صفحه رسمی میکرو و راهنمای Micro Account Overview، حساب Micro MT4 فاقد گزینه سواپ‌فری است. این قابلیت روی حساب‌های Standard، ECN و Pro ECN با دوره معافیت محدود (۳ روز عادی و تا ۳۰ روز در سطح Gold به بالا برای فارکس و طلا؛ ۱ و ۳ روز برای کریپتو) ارائه می‌شود."
+    answer: "حساب‌های Micro MT4، Standard MT4/MT5 و ECN MT4 (حتی روی نماد BITCOIN) بدون کمیسیون معاملاتی هستند. تنها حساب Pro ECN کمیسیون مجزا دارد؛ از جمله $2.5 در هر سمت ($5 رفت‌وبرگشت) در هر لات فارکس و $18 به ازای هر ۱ میلیون دلار ارزش معامله در فلزات."
+  - question: "آیا حساب اسلامی (Swap-Free) در همه حساب‌های آلپاری فعال است؟"
+    answer: "خیر؛ حساب Micro MT4 فاقد گزینه سواپ‌فری است. این قابلیت روی حساب‌های Standard، ECN و Pro ECN با دوره معافیت محدود ارائه می‌شود: ۳ روز عادی و تا ۳۰ روز از سطح Gold به بالا برای فارکس و طلا، و ۱ تا ۳ روز برای رمزارزها."
   - question: "تفاوت اصلی حساب ECN MT4 با Pro ECN در چیست؟"
-    answer: "حساب ECN MT4 با حداقل واریز ۳۰۰ دلار، اسپرد از ۰.۸ پیپ، بدون کمیسیون، لوریج تا ۱:۵۰۰۰ و استاپ‌اوت ۲۰٪ فقط روی MT4 عرضه می‌شود. در مقابل، Pro ECN با حداقل واریز ۵۰۰ دلار، اسپرد خام از ۰.۰ پیپ، کمیسیون مجزا، پشتیبانی از MT4 و MT5 (به همراه CFD سهام و ETF در MT5)، سقف لوریج ۱:۳۰۰۰ و استاپ‌اوت سخت‌گیرانه‌تر ۵۰٪ ارائه می‌گردد."
-  - question: "در هر پروفایل آلپاری حداکثر چند حساب واقعی و دمو می‌توان افتتاح کرد؟"
-    answer: "بر اساس راهنمای رسمی آلپاری، هر کاربر احراز هویت‌شده می‌تواند حداکثر ۱۰ حساب لایو فعال و ۱۰ حساب دمو داشته باشد. حساب‌های دمو پس از ۱۴ روز عدم ورود به‌طور خودکار و غیرقابل بازیابی حذف می‌شوند و حساب Micro MT4 فاقد نسخه دمو است."
+    answer: "حساب ECN MT4 با حداقل واریز $300، اسپرد از 0.8 پیپ، بدون کمیسیون، لوریج تا 1:5000 و استاپ‌اوت 20% فقط روی MT4 عرضه می‌شود. در مقابل، Pro ECN با حداقل $500، اسپرد خام از 0.0 پیپ، کمیسیون مجزا، پشتیبانی از MT4 و MT5 (به همراه CFD سهام و ETF در MT5)، لوریج 1:3000 و استاپ‌اوت سخت‌گیرانه‌تر 50% ارائه می‌شود."
+  - question: "در هر پروفایل آلپاری حداکثر چند حساب واقعی و دمو می‌توان باز کرد؟"
+    answer: "هر کاربر احراز هویت‌شده می‌تواند حداکثر ۱۰ حساب واقعی فعال و ۱۰ حساب دمو داشته باشد. حساب‌های دمو پس از ۱۴ روز عدم ورود به‌طور خودکار و غیرقابل بازیابی حذف می‌شوند و حساب Micro MT4 نسخه دمو ندارد."
 draft: false
 ---
 
 import alpari from '../../data/alpari.json';
 import AffiliateLink from '../../components/AffiliateLink.astro';
+import AccountFinder from '../../components/AccountFinder.astro';
+import AccountCardsGrid from '../../components/AccountCardsGrid.astro';
+import EurusdCostBar from '../../components/EurusdCostBar.astro';
 import AlpariAccountsMatrix from '../../components/AlpariAccountsMatrix.astro';
-import AlpariAccountsTiersChart from '../../components/AlpariAccountsTiersChart.astro';
+import { toPersianDigits } from '../../lib/format';
+import {
+  getAlpariAccount,
+  getProEcnFxPerSideUsd,
+  getProEcnFxRoundTurnUsd,
+  getProEcnMetalsPerMillionUsd,
+} from '../../lib/alpari-math';
 
-export const accountById = Object.fromEntries(alpari.accounts.map((a) => [a.id, a]));
-export const micro = accountById['micro-mt4'];
-export const stdMt4 = accountById['standard-mt4'];
-export const stdMt5 = accountById['standard-mt5'];
-export const ecn = accountById['ecn-mt4'];
-export const proEcn = accountById['pro-ecn-mt4-mt5'];
-export const nano = accountById['nano-mt4'];
-export const activeAccounts = alpari.accounts.filter((a) => a.status === 'active');
-export const stdEurusdPips = Number((stdMt4.contractSpecSamples.EURUSD.minSpreadPoints / 10).toFixed(2));
-export const ecnEurusdPips = Number((ecn.contractSpecSamples.EURUSD.minSpreadPoints / 10).toFixed(3));
+export const micro = getAlpariAccount('micro-mt4');
+export const stdMt4 = getAlpariAccount('standard-mt4');
+export const ecn = getAlpariAccount('ecn-mt4');
+export const proEcn = getAlpariAccount('pro-ecn-mt4-mt5');
+export const activeCountFa = toPersianDigits(alpari.accounts.filter((a) => a.status === 'active').length);
+export const proFxSideUsd = getProEcnFxPerSideUsd();
+export const proFxRtUsd = getProEcnFxRoundTurnUsd();
+export const proMetalsUsd = getProEcnMetalsPerMillionUsd();
 
-بر اساس جدول مقایسه رسمی وب‌سایت فارسی و انگلیسی آلپاری و مشخصات زنده قراردادها (راستی‌آزمایی‌شده در <span class="ltr-isolate num-tabular font-bold">{alpari.meta.lastVerified}</span>)، این کارگزاری هم‌اکنون **{activeAccounts.length} حساب معاملاتی فعال** در چهار رده عرضه می‌کند: **{micro.nameFa}** (حداقل واریز <span class="ltr-isolate num-tabular">${micro.minDepositUsd}</span>)، **{stdMt4.nameFa}** و **{stdMt5.nameFa}** (<span class="ltr-isolate num-tabular">${stdMt4.minDepositUsd}</span>)، **{ecn.nameFa}** (<span class="ltr-isolate num-tabular">${ecn.minDepositUsd}</span>) و **{proEcn.nameFa}** (<span class="ltr-isolate num-tabular">${proEcn.minDepositUsd}</span>). حساب قدیمی **{nano.nameFa}** دیگر برای افتتاح جدید در دسترس نیست.
+آلپاری در حال حاضر **{activeCountFa} حساب واقعی فعال** از <span class="ltr-isolate num-tabular font-bold">${micro.minDepositUsd}</span> تا <span class="ltr-isolate num-tabular font-bold">${proEcn.minDepositUsd}</span> ارائه می‌دهد و حساب قدیمی <span class="ltr-isolate font-bold">Nano MT4</span> دیگر فعال نیست. برای شروع ساده بدون کمیسیون با حساب اسلامی و بیشترین امتیاز پاداش، **استاندارد (<span class="ltr-isolate">Standard MT4 / MT5</span>)** متعادل‌ترین انتخاب است؛ اگر با متاتریدر ۴ کار می‌کنید و اسپرد کمتر بدون کمیسیون می‌خواهید **<span class="ltr-isolate">ECN MT4</span>** (<span class="ltr-isolate num-tabular">${ecn.minDepositUsd}</span>)، و برای اسکالپ با اسپرد خام از <span class="ltr-isolate num-tabular">0.0</span> پیپ یا سهام و ETF در متاتریدر ۵ حساب **<span class="ltr-isolate">Pro ECN</span>** (<span class="ltr-isolate num-tabular">${proEcn.minDepositUsd}</span>) مناسب‌تر است.
 
-اگر به‌دنبال تمرین با سرمایه اندک روی بازار واقعی هستید، **{micro.name}** تنها حساب سنتی فعال است (اما بدون دمو، بدون سواپ‌فری و خارج از برنامه پاداش). برای شروع منظم بدون کمیسیون، **{stdMt4.name} / {stdMt5.name}**؛ برای اسپرد پایین‌تر بدون کمیسیون روی متاتریدر ۴، **{ecn.name}**؛ و برای اسکالپ، اسپرد خام و دسترسی به CFD سهام/ETF در متاتریدر ۵، **{proEcn.name}** طراحی شده است (با هشدار مهم جهش استاپ‌اوت به <span class="ltr-isolate num-tabular">{proEcn.stopOut}</span>).
+## حساب‌یاب سریع آلپاری
 
-<div class="not-prose my-6 flex flex-wrap items-center gap-3">
-  <AffiliateLink slug="signup" placement="guide-alpari-accounts-hero" variant="primary">
-    مشاهده مسیر افتتاح حساب در آلپاری
-  </AffiliateLink>
-  <a
-    href="#accounts-matrix"
-    class="inline-flex items-center justify-center rounded-full border border-hairline-strong bg-surface px-5 py-3 text-sm font-bold text-ink no-underline transition-colors hover:bg-surface-alt"
-  >
-    جدول مقایسه ۶ حساب
-  </a>
-</div>
+با سه انتخاب ساده، دقیق‌ترین حساب متناسب با سرمایه، سبک معامله و پلتفرم خود را ببینید:
 
-> این راهنما منحصراً بر پایه مستندات رسمی بروکر و رجیستری‌های عمومی تدوین شده است (<code class="ltr-isolate">{alpari.meta.methodology.verificationModel}</code>) و هیچ ادعایی درباره تست عملی روی حساب لایو ندارد؛ برای جزئیات روش‌شناسی به [خط‌مشی تحریریه و راستی‌آزمایی](/editorial-policy) مراجعه کنید.
+<AccountFinder />
 
-<div id="accounts-matrix" class="scroll-mt-24"></div>
+## مقایسه ۵ حساب فعال آلپاری
 
-## جدول جامع مقایسه انواع حساب آلپاری
+چهار رده زیر تمام ۵ حساب فعال فعلی آلپاری را پوشش می‌دهند. پیش از انتخاب نهایی، به تفاوت استاپ‌اوت (<span class="ltr-isolate num-tabular font-bold">20%</span> در برابر <span class="ltr-isolate num-tabular font-bold text-warning">50%</span>) و وضعیت حساب اسلامی دقت کنید:
 
-بخش قابل توجهی از صفحات فارسی رتبه‌دار در گوگل همچنان اطلاعات منقضی (مانند حداقل واریز ۵۰ دلاری برای Standard MT4، فعال بودن حساب Nano یا شمول سواپ‌فری برای تمام حساب‌ها) را تکرار می‌کنند. جدول زیر مستقیماً از پایگاه داده واحد پروژه (<code class="ltr-isolate">src/data/alpari.json</code>) تولید شده و وضعیت هر ۵ حساب فعال و ۱ حساب متوقف‌شده را کنار هم نشان می‌دهد:
+<AccountCardsGrid />
+
+## هزینه واقعی ۱ لات EURUSD و کمیسیون‌ها
+
+عدد «اسپرد از ... پیپ» به‌تنهایی هزینه واقعی معامله را نشان نمی‌دهد. نمودار زیر مجموع حداقل اسپرد جدول مشخصات قراردادها و کمیسیون رفت‌وبرگشت را برای ۱ لات استاندارد <span class="ltr-isolate font-bold">EURUSD</span> مقایسه می‌کند:
+
+<EurusdCostBar />
+
+تنها حساب دارای کمیسیون مجزا در آلپاری **<span class="ltr-isolate">Pro ECN</span>** است (حساب‌های <span class="ltr-isolate">Micro</span>، <span class="ltr-isolate">Standard</span> و حتی <span class="ltr-isolate">ECN MT4</span> روی تمام بازارها از جمله بیت‌کوین بدون کمیسیون‌اند):
+
+- **جفت‌ارزهای فارکس:** <span class="ltr-isolate num-tabular font-bold">${proFxSideUsd}</span> در هر سمت به ازای هر لات (معادل <span class="ltr-isolate num-tabular font-bold">${proFxRtUsd}</span> رفت‌وبرگشت).
+- **فلزات نقدی (از جمله طلا <span class="ltr-isolate">XAUUSD</span>):** <span class="ltr-isolate num-tabular font-bold">${proMetalsUsd}</span> به ازای هر ۱ میلیون دلار ارزش معامله.
+- **شاخص‌ها، شاخص طلا و کالاها:** <span class="ltr-isolate num-tabular font-bold">$25</span> به ازای هر ۱ میلیون دلار ارزش معامله.
+- **رمزارزها:** <span class="ltr-isolate num-tabular font-bold">0.03%</span> ارزش معامله.
+- **سهام و صندوق‌های ETF (فقط در <span class="ltr-isolate">MT5</span>):** سهام جهانی <span class="ltr-isolate num-tabular font-bold">$0.02</span> و ETF برابر <span class="ltr-isolate num-tabular font-bold">$0.01</span> به ازای هر سهم؛ سهام امارات <span class="ltr-isolate num-tabular font-bold">0.04%</span> ارزش معامله.
+
+## جدول فنی کامل و مشخصات قراردادها
+
+برای بررسی جزئیات کامل لوریج، کال‌مارجین، پلتفرم، پاداش و حداقل اسپرد ثبت‌شده روی نمادهای پرمعامله (<span class="ltr-isolate">EURUSD</span>، <span class="ltr-isolate">XAUUSD</span> و <span class="ltr-isolate">BITCOIN</span>) دو جدول زیر را ببینید:
 
 <AlpariAccountsMatrix view="overview" />
 
-برای درک بهتر جهش شرایط میان رده‌ها — به‌ویژه افت سقف لوریج از <span class="ltr-isolate num-tabular">{ecn.maxLeverage}</span> به <span class="ltr-isolate num-tabular">{proEcn.maxLeverage}</span> و سخت‌گیرانه‌تر شدن استاپ‌اوت از <span class="ltr-isolate num-tabular">{ecn.stopOut}</span> به <span class="ltr-isolate num-tabular">{proEcn.stopOut}</span> در حساب Pro ECN — طیف زیر چهار رده فعال را بر اساس سرمایه اولیه و آستانه ریسک مقایسه می‌کند:
-
-<AlpariAccountsTiersChart />
-
-## بررسی دقیق ۵ حساب فعال آلپاری و وضعیت توقف Nano
-
-هر حساب در آلپاری ترکیب متفاوتی از حداقل سرمایه، ساختار هزینه (اسپرد در برابر کمیسیون)، پلتفرم پشتیبانی‌شده و آستانه استاپ‌اوت دارد. در ادامه ویژگی‌ها و محدودیت‌های رسمی هر حساب را به‌صورت مجزا مرور می‌کنیم.
-
-### ۱. حساب میکرو (Micro MT4) — تنها حساب سنتی فعال
-
-حساب **{micro.nameFa}** برای معامله‌گرانی طراحی شده که قصد دارند با ریسک دلاری اندک وارد بازار واقعی شوند. موجودی این حساب بر پایه سنت دلار یا یورو نمایش داده می‌شود؛ بنابراین حداقل واریز <span class="ltr-isolate num-tabular font-bold">${micro.minDepositUsd}</span> معادل <span class="ltr-isolate num-tabular">{micro.minDepositUsd * 100} USC</span> در ترمینال متاتریدر ۴ ثبت می‌گردد.
-
-- **مشخصات کلیدی:** پلتفرم انحصاری <span class="ltr-isolate">{micro.platforms.join(' / ')}</span>، اسپرد شناور از <span class="num-tabular">{micro.spreadFrom}</span>، {micro.commission}، سقف لوریج <span class="ltr-isolate num-tabular">{micro.maxLeverage}</span> و کال‌مارجین/استاپ‌اوت <span class="ltr-isolate num-tabular">{micro.marginCall}</span> / <span class="ltr-isolate num-tabular">{micro.stopOut}</span>.
-- **اندازه قراردادهای کوچک‌تر:** در جدول زنده <span class="ltr-isolate">Contract Specifications</span> نمادها با پسوند <span class="ltr-isolate">_m</span> تعریف شده‌اند؛ اندازه ۱ لات <span class="ltr-isolate">{micro.contractSpecSamples.EURUSD.ticker}</span> برابر <span class="num-tabular">{micro.contractSpecSamples.EURUSD.contractSize}</span> واحد (یک‌صدم لات استاندارد)، <span class="ltr-isolate">{micro.contractSpecSamples.XAUUSD.ticker}</span> برابر <span class="num-tabular">{micro.contractSpecSamples.XAUUSD.contractSize}</span> اونس و در نماد <span class="ltr-isolate">{micro.contractSpecSamples.BITCOIN.ticker}</span> مطابق مشخصات قرارداد (<span class="ltr-isolate">{micro.contractSpecSamples.BITCOIN.lotNote}</span>) تعریف شده است.
-- **محدودیت‌های مهم:** برخلاف ادعای بسیاری از سایت‌های فارسی، حساب Micro **فاقد حساب دمو** است، **گزینه سواپ‌فری ندارد**، مشمول برنامه وفاداری `Alpari Rewards` و بونوس خوش‌آمدگویی <span class="ltr-isolate">{alpari.offersAndRewards.welcomeBonus.code}</span> **نمی‌شود** و نام سرور اختصاصی آن نیز در صفحه رسمی نشانی سرورهای آلپاری درج نشده است.
-
-### ۲. حساب‌های استاندارد (Standard MT4 و Standard MT5)
-
-حساب‌های **{stdMt4.nameFa}** و **{stdMt5.nameFa}** نقطه شروع متعادل آلپاری با مدل بدون کمیسیون هستند و هر دو نسخه شرایط عددی هم‌ترازی دارند: حداقل واریز <span class="ltr-isolate num-tabular font-bold">${stdMt4.minDepositUsd}</span>، اسپرد اعلامی از <span class="num-tabular">{stdMt4.spreadFrom}</span>، {stdMt4.commission}، اجرای بازار (<span class="ltr-isolate">{stdMt4.executionType}</span>)، سقف لوریج شناور <span class="ltr-isolate num-tabular">{stdMt4.maxLeverage}</span> و کال‌مارجین/استاپ‌اوت <span class="ltr-isolate num-tabular">{stdMt4.marginCall}</span> / <span class="ltr-isolate num-tabular">{stdMt4.stopOut}</span>.
-
-- **تفاوت فنی MT4 و MT5:** علاوه بر ابزارها و تایم‌فریم‌های بیشتر در متاتریدر ۵، نمادهای نسخه <span class="ltr-isolate">Standard MT5</span> در جدول مشخصات قرارداد با پسوند <span class="ltr-isolate">_i</span> (مانند <span class="ltr-isolate">{stdMt5.contractSpecSamples.EURUSD.ticker}</span> و <span class="ltr-isolate">{stdMt5.contractSpecSamples.XAUUSD.ticker}</span>) و روی سرور {alpari.operations.servers.live.standardMt5.map((s, i) => (<>{i > 0 && '، '}<span class="ltr-isolate">{s}</span></>))} ارائه می‌شوند؛ درحالی‌که نسخه MT4 روی سرورهای {alpari.operations.servers.live.standardMt4.map((s, i) => (<>{i > 0 && '، '}<span class="ltr-isolate">{s}</span></>))} فعال است.
-- **مزیت وفاداری و سواپ‌فری:** هر دو نسخه مشمول گزینه سواپ‌فری و دارای بالاترین نرخ کسب امتیاز در برنامه پاداش `Alpari Rewards` هستند.
-- **دسترسی:** <AffiliateLink slug="standard" placement="guide-alpari-accounts-standard" variant="inline">مشاهده شرایط و مسیر افتتاح حساب استاندارد آلپاری</AffiliateLink>.
-
-### ۳. حساب ECN MT4 (اسپرد کمتر، بدون کمیسیون، انحصاراً MT4)
-
-**{ecn.nameFa}** شکاف میان حساب‌های بدون کمیسیون و حساب‌های اسپرد خام را پر می‌کند. حداقل واریز آن <span class="ltr-isolate num-tabular font-bold">${ecn.minDepositUsd}</span>، اسپرد اعلامی از <span class="num-tabular">{ecn.spreadFrom}</span>، سقف لوریج <span class="ltr-isolate num-tabular">{ecn.maxLeverage}</span>، کال‌مارجین/استاپ‌اوت <span class="ltr-isolate num-tabular">{ecn.marginCall}</span> / <span class="ltr-isolate num-tabular">{ecn.stopOut}</span> و نوع اجرا <span class="ltr-isolate">{ecn.executionType}</span> روی سرور {alpari.operations.servers.live.ecnMt4.map((s, i) => (<>{i > 0 && '، '}<span class="ltr-isolate">{s}</span></>))} است.
-
-- **دو اصلاح مهم بر اطلاعات رایج وب فارسی:** نخست، طبق جدول مقایسه رسمی، فهرست سرورها و منوی <span class="ltr-isolate">Contract Specifications</span>، این حساب **فقط روی پلتفرم MT4** ارائه می‌شود (عدم پشتیبانی از MT5). دوم، برخلاف مقالات قدیمی راهنمای انگلیسی و برخی سایت‌های فارسی، در جدول زنده مشخصات قراردادهای ۲۰۲۶ حتی برای نماد <span class="ltr-isolate">{ecn.contractSpecSamples.BITCOIN.ticker}</span> مقدار کمیسیون **صفر (<code class="ltr-isolate">{ecn.contractSpecSamples.BITCOIN.commission}</code>)** ثبت شده است.
-- **دسترسی:** <AffiliateLink slug="ecn" placement="guide-alpari-accounts-ecn" variant="inline">مشاهده شرایط و مسیر افتتاح حساب ECN آلپاری</AffiliateLink>.
-
-### ۴. حساب Pro ECN در MT4 و MT5 (اسپرد خام + کمیسیون)
-
-**{proEcn.nameFa}** برای معامله‌گران فعال، اسکالپرها و تریدرهایی طراحی شده که به اسپرد نزدیک به صفر (<span class="num-tabular">{proEcn.spreadFrom}</span>) و دسترسی کامل به ابزارهای مالی نیاز دارند. حداقل واریز این حساب <span class="ltr-isolate num-tabular font-bold">${proEcn.minDepositUsd}</span> است و روی سرورهای {alpari.operations.servers.live.proEcnMt4.map((s, i) => (<>{i > 0 && '، '}<span class="ltr-isolate">{s}</span></>))} (MT4) و {alpari.operations.servers.live.proEcnMt5.map((s, i) => (<>{i > 0 && '، '}<span class="ltr-isolate">{s}</span></>))} (MT5) میزبانی می‌شود.
-
-- **تفاوت کلیدی ریسک و پلتفرم:** در <span class="ltr-isolate">Pro ECN</span> حداکثر لوریج به <span class="ltr-isolate num-tabular">{proEcn.maxLeverage}</span> محدود می‌شود و سطح کال‌مارجین/استاپ‌اوت به‌طور محسوسی سخت‌گیرانه‌تر است (<span class="ltr-isolate num-tabular">{proEcn.marginCall}</span> / <span class="ltr-isolate num-tabular">{proEcn.stopOut}</span> در برابر <span class="ltr-isolate num-tabular">{ecn.marginCall}</span> / <span class="ltr-isolate num-tabular">{ecn.stopOut}</span> در سایر حساب‌ها). همچنین دسترسی به CFD سهام و صندوق‌های ETF منحصراً در نسخه **MT5** این حساب فعال است.
-- **تفاوت زمان کسر کمیسیون:** {proEcn.commissionBreakdown.chargingDifferenceFa}
-- **دسترسی:** <AffiliateLink slug="pro-ecn" placement="guide-alpari-accounts-pro-ecn" variant="inline">مشاهده شرایط و مسیر افتتاح حساب Pro ECN آلپاری</AffiliateLink>.
-
-### ۵. وضعیت حساب قدیمی Nano MT4 (متوقف‌شده)
-
-حساب **{nano.nameFa}** که پیش‌تر به‌عنوان حساب سنتی با حداقل واریز بسیار پایین شناخته می‌شد، در فهرست رسمی فعلی آلپاری **متوقف شده** و امکان افتتاح جدید ندارد (تاریخ دقیق آرشیوی توقف آن در وب‌سایت فعلی بروکر منتشر نشده است). اگر در سایت‌های فارسی همچنان نام نانو را کنار حساب‌های فعال می‌بینید، آن محتوا به‌روز نیست؛ جایگزین فعلی برای معاملات سنتی در آلپاری حساب **{micro.name}** است.
-
-## هزینه واقعی معامله: اسپرد اعلامی در برابر Contract Specifications و کمیسیون
-
-اتکا به عدد «اسپرد از ... پیپ» در جدول معرفی، تصویر کاملی از هزینه معاملاتی نمی‌دهد. در جدول زیر، مقادیر ثبت‌شده در جدول زنده <span class="ltr-isolate">Contract Specifications</span> برای سه نماد پرمعامله (`EURUSD`، `XAUUSD` و `BITCOIN`) در کنار کف هزینه محاسباتی ۱ لات استاندارد `EURUSD` (اسپرد + کمیسیون رفت‌وبرگشت) مقایسه شده‌اند:
-
 <AlpariAccountsMatrix view="cost-specs" />
 
-ساختار رسمی کمیسیون حساب **Pro ECN** بر اساس راهنمای کمیسیون‌های آلپاری در کلاس‌های دارایی مختلف به شکل زیر تفکیک شده است:
+## نکات کلیدی و محدودیت‌ها پیش از افتتاح حساب
 
-- **جفت‌ارزهای فارکس (Forex CFDs):** <span class="ltr-isolate num-tabular font-bold">{proEcn.commissionBreakdown.forexCfds}</span>
-- **فلزات نقدی (Metals CFDs از جمله طلا):** <span class="ltr-isolate num-tabular font-bold">{proEcn.commissionBreakdown.metalsCfds}</span>
-- **شاخص‌ها، شاخص طلا، کالاها و کراس‌ها:** <span class="ltr-isolate num-tabular font-bold">{proEcn.commissionBreakdown.indicesGoldIndexCommoditiesCrossesCfds}</span>
-- **رمزارزها (Crypto CFDs):** <span class="ltr-isolate num-tabular font-bold">{proEcn.commissionBreakdown.cryptoCfds}</span>
-- **سهام CFD (انحصاراً در MT5):** <span class="ltr-isolate num-tabular font-bold">{proEcn.commissionBreakdown.stockCfdsMt5Only}</span> (سهام امارات: <span class="ltr-isolate num-tabular">{proEcn.commissionBreakdown.uaeStockCfdsMt5Only}</span>)
-- **صندوق‌های ETF (انحصاراً در MT5):** <span class="ltr-isolate num-tabular font-bold">{proEcn.commissionBreakdown.etfCfdsMt5Only}</span>
-
-> **مرز متغیرهای بازار:** ارقام جدول بالا بر پایه حداقل اسپرد شناور منتشرشده در اسناد رسمی و فرمول قراردادی کمیسیون محاسبه شده‌اند؛ هنگام انتشار اخبار کلان اقتصادی، تغییر روز معاملاتی (Rollover) یا افت نقدینگی، اسپرد واقعی می‌تواند به‌شدت افزایش یابد و اسلیپیج رخ دهد.
-
-## محدودیت‌های کلیدی پیش از انتخاب حساب (لوریج DMR، سواپ‌فری، پاداش و ریسک‌ها)
-
-ارزیابی حساب‌ها فقط به اسپرد و حداقل واریز محدود نمی‌شود؛ قوانین مارجین، مدت معافیت سواپ‌فری، کارمزدهای غیرمعاملاتی و شرایط حقوقی می‌توانند انتخاب نهایی شما را تغییر دهند.
-
-### لوریج شناور، استاپ‌اوت و مقررات مارجین پویا (DMR)
-
-سقف لوریج ثبت‌شده در جدول (<span class="ltr-isolate num-tabular">{stdMt4.maxLeverage}</span> در Standard و ECN، <span class="ltr-isolate num-tabular">{proEcn.maxLeverage}</span> در Pro ECN و <span class="ltr-isolate num-tabular">{micro.maxLeverage}</span> در Micro) ثابت نیست و تحت مقررات **الزامات مارجین پویا (`DMR`)** در بازه‌های حساس برای پوزیشن‌های جدید، سفارش‌های در انتظار فعال‌شده و خروج از هج کاهش می‌یابد:
-
-- **اخبار مهم اقتصادی:** کاهش موقت سقف لوریج به <span class="ltr-isolate num-tabular font-bold">{alpari.operations.leverageDmr.newsCap}</span> در بازه {alpari.operations.leverageDmr.newsWindow}.
-- **بسته شدن نشست روزانه:** {alpari.operations.leverageDmr.dailyBreakWindow}.
-- **بسته شدن آخر هفته و تعطیلات:** {alpari.operations.leverageDmr.weekendHolidayCloseWindow} (در صفحه کلی لوریج آلپاری این بازه به‌صورت خلاصه ۲ ساعت با سقف <span class="ltr-isolate num-tabular">1:200</span> درج شده است).
-
-### شرایط واقعی حساب اسلامی (Swap-Free) و استثنای حساب میکرو
-
-برخلاف ادعای پرتکرار در وب فارسی، قابلیت بدون سوآپ در آلپاری همگانی و نامحدود نیست:
-
-- **حساب Micro MT4:** فاقد قابلیت سواپ‌فری است.
-- **حساب‌های Standard، ECN و Pro ECN:** دوره معافیت برای جفت‌ارزها و طلا در حالت عادی <span class="num-tabular font-bold">{stdMt4.swapFreeAllowance.fxGoldNormalDays} روز</span> و در سطوح Enhanced (از سطح <span class="ltr-isolate">{stdMt4.swapFreeAllowance.enhancedMinTier}</span> به بالا) تا <span class="num-tabular font-bold">{stdMt4.swapFreeAllowance.fxGoldEnhancedDays} روز</span> است؛ برای رمزارزها این مهلت <span class="num-tabular font-bold">{stdMt4.swapFreeAllowance.cryptoNormalDays} روز</span> عادی و <span class="num-tabular font-bold">{stdMt4.swapFreeAllowance.cryptoEnhancedDays} روز</span> در حالت Enhanced است. پس از پایان دوره معافیت، کارمزد اداری روزانه (مثلاً <span class="ltr-isolate num-tabular">{stdMt4.contractSpecSamples.EURUSD.swapFreeDailyFee}</span> در `EURUSD`، <span class="ltr-isolate num-tabular">{stdMt4.contractSpecSamples.XAUUSD.swapFreeDailyFee}</span> در `XAUUSD` و <span class="ltr-isolate num-tabular">{stdMt4.contractSpecSamples.BITCOIN.swapFreeDailyFee}</span> در `BITCOIN` طبق جدول قراردادها) اعمال می‌شود.
-
-### شمول برنامه وفاداری Alpari Rewards، بونوس ALPARI500 و سقف حساب‌ها
-
-- **برنامه وفاداری (`Alpari Rewards`):** تنها روی حساب‌های {alpari.offersAndRewards.alpariRewards.eligibleAccounts.map((acc, i) => (<>{i > 0 && '، '}<span class="ltr-isolate">{acc}</span></>))} فعال است (حساب‌های {alpari.offersAndRewards.alpariRewards.excludedAccounts.map((acc, i) => (<>{i > 0 && '، '}<span class="ltr-isolate">{acc}</span></>))} غیرمشمول‌اند) و نیازمند فعال‌سازی دستی از مسیر <code class="ltr-isolate">{alpari.offersAndRewards.alpariRewards.manualActivationPath}</code> است. نرخ تبدیل نقدی <span class="num-tabular font-bold">{alpari.offersAndRewards.alpariRewards.pointsPerUsd} امتیاز</span> معادل <span class="ltr-isolate num-tabular font-bold">$1</span> و مهلت انقضای امتیازهای پاداش <span class="num-tabular">{alpari.offersAndRewards.alpariRewards.rewardPointsExpiryMonths} ماه</span> است.
-- **بونوس خوش‌آمدگویی (<code class="ltr-isolate">{alpari.offersAndRewards.welcomeBonus.code}</code>):** تطبیق <span class="num-tabular">{alpari.offersAndRewards.welcomeBonus.matchPercent}٪</span> اولین واریز تا سقف <span class="ltr-isolate num-tabular">${alpari.offersAndRewards.welcomeBonus.maxCreditUsd}</span> به‌صورت اعتبار معاملاتی غیرقابل برداشت با اعتبار <span class="num-tabular">{alpari.offersAndRewards.welcomeBonus.creditValidityDays} روز</span> (در سند حقوقی آوریل ۲۰۲۶ ایران صریحاً واجد شرایط است، اما حساب‌های {alpari.offersAndRewards.welcomeBonus.excludedAccounts.map((acc, i) => (<>{i > 0 && ' و '}<span class="ltr-isolate">{acc}</span></>))} مشمول نیستند و هرگونه برداشت، اعتبار را فوراً لغو می‌کند).
-- **سقف تعداد حساب و دمو:** هر پروفایل احراز هویت‌شده مجاز به داشتن حداکثر <span class="num-tabular font-bold">{alpari.tradingLimitsAndProtections.maxLiveAccountsPerProfile} حساب لایو</span> و <span class="num-tabular font-bold">{alpari.tradingLimitsAndProtections.maxDemoAccountsPerProfile} حساب دمو</span> است؛ حساب دمو پس از <span class="num-tabular">{alpari.tradingLimitsAndProtections.demoAutoDeleteInactiveDays} روز</span> عدم ورود به‌طور دائمی حذف می‌شود.
-
-### کارمزدهای غیرمعاملاتی، نبود تضمین NBP و زمینه حقوقی
-
-- **کارمزد عدم فعالیت و برداشت بدون معامله:** پس از <span class="num-tabular font-bold">{alpari.fundingAndWithdrawals.nonTradingFees.inactivityTriggerMonths} ماه</span> بدون معامله، کارمزد ماهانه <span class="ltr-isolate num-tabular font-bold">{alpari.fundingAndWithdrawals.nonTradingFees.inactivityFeeAmount} {alpari.fundingAndWithdrawals.nonTradingFees.inactivityFeeCurrencies.join('/')}</span> تا صفر شدن موجودی کسر می‌شود؛ همچنین در برداشت بدون انجام معامله، بروکر حق کسر هزینه بانکی یا <span class="num-tabular font-bold">{alpari.fundingAndWithdrawals.nonTradingFees.noTradingWithdrawalFeePercent}٪</span> از مبلغ برداشت را محفوظ می‌دارد.
-- **نبود تضمین محافظت از موجودی منفی (`NBP`):** در توافق‌نامه مشتری و بند ۴.۶ شرایط بونوس خوش‌آمدگویی، محافظت از موجودی منفی تضمین نشده است؛ بنابراین در گپ‌های شدید بازار، انتخاب استاپ‌اوت و مدیریت حجم اهمیت مضاعفی دارد.
-- **نهاد حقوقی و پوشش شکایات:** تمامی این حساب‌ها تحت نهاد آفشور <span class="ltr-isolate font-bold">{alpari.regulation.operatingEntity}</span> (شماره ثبت <span class="ltr-isolate">{alpari.regulation.incorporationNumber}</span>، مجوز <span class="ltr-isolate">{alpari.regulation.licenseNumber}</span> از نهاد غیرسطح‌یک MISA) ارائه می‌شوند و عضویت آلپاری در `Financial Commission` از تاریخ <span class="ltr-isolate num-tabular">{alpari.regulation.financialCommission.effectiveDate}</span> لغو شده است (جزئیات کامل اسناد رگولاتوری در [صفحه اصلی پایگاه داده آلپاری](/) مستند شده است).
-
-## حسابرسی تناقض‌های موجود در صفحات رسمی فارسی و انگلیسی آلپاری
-
-یکی از دلایل سردرگمی معامله‌گران ایرانی، وجود ناهماهنگی‌های مستند میان صفحات مختلف خود وب‌سایت آلپاری است. در بازبینی اسناد رسمی (<span class="ltr-isolate num-tabular">{alpari.meta.lastVerified}</span>)، پنج تناقض زیر ثبت و در این صفحه شفاف‌سازی شده‌اند:
-
-1. **اسپرد تیتر در برابر جدول زنده قراردادها:** در جدول مقایسه اصلی، اسپرد `Standard` «از {stdMt4.spreadFrom}» و `ECN` «از {ecn.spreadFrom}» درج شده، اما در جدول زنده <span class="ltr-isolate">Contract Specifications</span> برای `EURUSD` مقادیر <span class="num-tabular">{stdMt4.contractSpecSamples.EURUSD.minSpreadPoints}</span> پوینت (<span class="num-tabular">{stdEurusdPips}</span> پیپ) و <span class="num-tabular">{ecn.contractSpecSamples.EURUSD.minSpreadPoints}</span> پوینت (<span class="num-tabular">{ecnEurusdPips}</span> پیپ) دیده می‌شود.
-2. **تناقض پلتفرم و متن صفحه ECN:** با اینکه جدول مقایسه، سرورها و مشخصات قراردادها `ECN` را انحصاراً روی **MT4** ثبت کرده‌اند، کارت خلاصه صفحه <code class="ltr-isolate">/trading-accounts/ecn/</code> در فارسی و انگلیسی هر دو پلتفرم MT4 و MT5 را نشان می‌دهد و متن بالای صفحه فارسی عبارت «از ۰.۱ پیپ» دارد؛ همچنین دکمه «مشاهده حساب ECN» در صفحه فارسی Pro ECN به اشتباه به <code class="ltr-isolate">/pro-ecn/</code> لینک شده است.
-3. **خطای کال‌مارجین و اسپرد در صفحه Micro:** در جدول مقایسه اصلی و راهنمای انگلیسی، کال‌مارجین/استاپ‌اوت میکرو <span class="ltr-isolate num-tabular">{micro.marginCall}</span> / <span class="ltr-isolate num-tabular">{micro.stopOut}</span> و اسپرد <span class="num-tabular">{micro.spreadFrom}</span> ثبت شده، اما کارت بالای صفحه فارسی <code class="ltr-isolate">/micro/</code> مقدار <span class="ltr-isolate num-tabular">80%</span> / <span class="ltr-isolate num-tabular">50%</span> و کارت پایین صفحه مقایسه عدد ۱.۵ پیپ را نمایش می‌دهد.
-4. **تناقض سواپ‌فری حساب Micro:** بخش پرسش‌های متداول فارسی و راهنمای رسمی انگلیسی Micro صریحاً نبود سواپ‌فری را اعلام کرده‌اند، اما ستون <span class="ltr-isolate">Swap free days</span> در جدول زنده قراردادها برای <code class="ltr-isolate">{micro.contractSpecSamples.EURUSD.ticker}</code> و <code class="ltr-isolate">{micro.contractSpecSamples.XAUUSD.ticker}</code> عبارت <span class="ltr-isolate">{micro.contractSpecSamples.EURUSD.swapFreeDaysTableValue}</span> را نشان می‌دهد.
-5. **ماندن ارقام منقضی در مقالات قدیمی Help Centre:** برخی مقالات قدیمی راهنمای انگلیسی هنوز حداقل واریز ۲۰۰ دلاری، استاپ‌اوت ۵۰٪، لوریج <span class="ltr-isolate num-tabular">1:3000</span> و کمیسیون ۰.۰۳٪ رمزارز برای `ECN` و لوریج <span class="ltr-isolate num-tabular">1:1000</span> برای `Standard` را نمایش می‌دهند که با جدول ۲۰۲۶ در تضاد است.
-
-## چارچوب عملی انتخاب بهترین حساب آلپاری بر اساس سرمایه و سبک معامله
-
-هیچ حسابی به‌طور مطلق «بهترین» نیست؛ انتخاب منطقی به سرمایه اولیه، پلتفرم مورد نیاز (`MT4` در برابر `MT5`)، حساسیت به استاپ‌اوت و نیاز به سواپ‌فری یا برنامه پاداش بستگی دارد:
-
-<div class="not-prose my-6 divide-y divide-hairline border-y border-hairline">
-  <div class="grid grid-cols-1 gap-2 py-4 sm:grid-cols-12 sm:items-baseline sm:gap-6">
-    <div class="flex items-baseline gap-2.5 sm:col-span-4">
-      <span class="num-tabular text-xs font-bold text-violet">01</span>
-      <strong class="text-sm font-bold text-ink">سرمایه زیر <span class="ltr-isolate num-tabular">${stdMt4.minDepositUsd}</span> و تمرین واقعی</strong>
-    </div>
-    <p class="m-0 text-sm leading-7 text-ink-muted sm:col-span-8">
-      حساب <strong class="ltr-isolate text-ink">{micro.name}</strong> (شروع از <span class="ltr-isolate num-tabular font-bold text-ink">${micro.minDepositUsd}</span>) تنها گزینه سنتی فعال است؛ به شرطی که نبود دمو، سواپ‌فری و پاداش برای استراتژی شما محدودیت ایجاد نکند.
+<div class="not-prose my-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+  <div class="rounded-2xl border border-caution/25 bg-caution-soft/65 p-5">
+    <p class="m-0 text-xs font-bold text-caution">نکته مهم اول · محدودیت‌های حساب Micro MT4</p>
+    <p class="m-0 mt-2 text-sm leading-7 text-ink">
+      حساب سنتی <span class="ltr-isolate font-bold">Micro MT4</span> (حداقل <span class="ltr-isolate num-tabular font-bold">${micro.minDepositUsd}</span> معادل <span class="ltr-isolate num-tabular">3,000</span> سنت) <strong>فاقد حساب اسلامی (سواپ‌فری)</strong>، فاقد نسخه دمو و خارج از برنامه پاداش <span class="ltr-isolate">Alpari Rewards</span> و بونوس <span class="ltr-isolate">{alpari.offersAndRewards.welcomeBonus.code}</span> است. همچنین اندازه هر ۱ لات یورو/دلار در آن معادل یک‌صدم لات استاندارد (<span class="ltr-isolate num-tabular">1,000</span> واحد) و هر ۱ لات بیت‌کوین برابر <span class="ltr-isolate num-tabular">0.01</span> بیت‌کوین است.
     </p>
   </div>
-  <div class="grid grid-cols-1 gap-2 py-4 sm:grid-cols-12 sm:items-baseline sm:gap-6">
-    <div class="flex items-baseline gap-2.5 sm:col-span-4">
-      <span class="num-tabular text-xs font-bold text-violet">02</span>
-      <strong class="text-sm font-bold text-ink">شروع منظم بدون کمیسیون (<span class="ltr-isolate num-tabular">${stdMt4.minDepositUsd}–${ecn.minDepositUsd}</span>)</strong>
-    </div>
-    <p class="m-0 text-sm leading-7 text-ink-muted sm:col-span-8">
-      حساب‌های <strong class="ltr-isolate text-ink">{stdMt4.name}</strong> یا <strong class="ltr-isolate text-ink">{stdMt5.name}</strong> (حداقل <span class="ltr-isolate num-tabular font-bold text-ink">${stdMt4.minDepositUsd}</span>) با استاپ‌اوت <span class="ltr-isolate num-tabular">{stdMt4.stopOut}</span>، دسترسی به سواپ‌فری و بالاترین نرخ امتیاز <span class="ltr-isolate">Alpari Rewards</span> گزینه متعادل‌تری هستند.
-    </p>
-  </div>
-  <div class="grid grid-cols-1 gap-2 py-4 sm:grid-cols-12 sm:items-baseline sm:gap-6">
-    <div class="flex items-baseline gap-2.5 sm:col-span-4">
-      <span class="num-tabular text-xs font-bold text-violet">03</span>
-      <strong class="text-sm font-bold text-ink">اسپرد کمتر بدون کمیسیون (<span class="ltr-isolate num-tabular">${ecn.minDepositUsd}+</span>)</strong>
-    </div>
-    <p class="m-0 text-sm leading-7 text-ink-muted sm:col-span-8">
-      اگر با پلتفرم <span class="ltr-isolate font-bold text-ink">MT4</span> کار می‌کنید و نمی‌خواهید با استاپ‌اوت <span class="ltr-isolate num-tabular">{proEcn.stopOut}</span> یا محاسبه کمیسیون جداگانه درگیر شوید، <strong class="ltr-isolate text-ink">{ecn.name}</strong> هزینه کل کمتری نسبت به استاندارد دارد.
-    </p>
-  </div>
-  <div class="grid grid-cols-1 gap-2 py-4 sm:grid-cols-12 sm:items-baseline sm:gap-6">
-    <div class="flex items-baseline gap-2.5 sm:col-span-4">
-      <span class="num-tabular text-xs font-bold text-violet">04</span>
-      <strong class="text-sm font-bold text-ink">اسکالپ، حجم بالا یا سهام/ETF در MT5</strong>
-    </div>
-    <p class="m-0 text-sm leading-7 text-ink-muted sm:col-span-8">
-      حساب <strong class="ltr-isolate text-ink">{proEcn.name}</strong> (حداقل <span class="ltr-isolate num-tabular font-bold text-ink">${proEcn.minDepositUsd}</span>) پایین‌ترین کف هزینه محاسباتی را روی جفت‌ارزهای اصلی و فلزات ارائه می‌دهد، اما مدیریت مارجین باید با استاپ‌اوت <span class="ltr-isolate num-tabular font-bold text-caution">{proEcn.stopOut}</span> و سقف لوریج <span class="ltr-isolate num-tabular">{proEcn.maxLeverage}</span> تنظیم شود.
+  <div class="rounded-2xl border border-warning/25 bg-warning-soft/65 p-5">
+    <p class="m-0 text-xs font-bold text-warning">نکته مهم دوم · استاپ‌اوت 50% در Pro ECN و تک‌پلتفرمی بودن ECN</p>
+    <p class="m-0 mt-2 text-sm leading-7 text-ink">
+      در حساب <span class="ltr-isolate font-bold">Pro ECN</span> سطح کال‌مارجین <span class="ltr-isolate num-tabular font-bold">{proEcn.marginCall}</span> و استاپ‌اوت <span class="ltr-isolate num-tabular font-bold text-warning">{proEcn.stopOut}</span> است (در برابر <span class="ltr-isolate num-tabular">{ecn.marginCall}</span> / <span class="ltr-isolate num-tabular">{ecn.stopOut}</span> در سایر حساب‌ها)؛ در نسخه <span class="ltr-isolate">MT4</span> کل کمیسیون هنگام باز شدن معامله کسر می‌شود، اما در <span class="ltr-isolate">MT5</span> نیمی هنگام باز شدن و نیم دیگر هنگام بستن. همچنین حساب <span class="ltr-isolate font-bold">ECN MT4</span> فقط روی <span class="ltr-isolate">MT4</span> فعال است و از <span class="ltr-isolate">MT5</span> پشتیبانی نمی‌کند.
     </p>
   </div>
 </div>
 
-برای مرور سایر آموزش‌های این پایگاه دانش می‌توانید به [فهرست راهنماهای آلپاری](/guides) و [بخش مقایسه‌ها](/comparisons) مراجعه کنید، یا پیش از اقدام از [صفحه شفافیت مالی و همکاری در فروش](/affiliate-disclosure) بازدید نمایید. در صورت مشاهده تغییر جدید در مشخصات کابین، مورد را از طریق [فرم گزارش خطا](/contact#report-error) اطلاع دهید.
+- **قانون واقعی حساب اسلامی (Swap-Free):** روی حساب‌های <span class="ltr-isolate">Standard</span>، <span class="ltr-isolate">ECN</span> و <span class="ltr-isolate">Pro ECN</span> دوره معافیت برای فارکس و طلا **{toPersianDigits(stdMt4.swapFreeAllowance.fxGoldNormalDays)} روز** (و از سطح <span class="ltr-isolate">{stdMt4.swapFreeAllowance.enhancedMinTier}</span> به بالا تا **{toPersianDigits(stdMt4.swapFreeAllowance.fxGoldEnhancedDays)} روز**) و برای رمزارزها **{toPersianDigits(stdMt4.swapFreeAllowance.cryptoNormalDays)}** تا **{toPersianDigits(stdMt4.swapFreeAllowance.cryptoEnhancedDays)} روز** است؛ پس از آن کارمزد روزانه اعمال می‌شود.
+- **لوریج پویا در اخبار و آخر هفته (DMR):** سقف لوریج در بازه ۱۲ دقیقه قبل تا ۲ دقیقه بعد از اخبار مهم به <span class="ltr-isolate num-tabular font-bold">{alpari.operations.leverageDmr.newsCap}</span> و پیش از تعطیلی پایان هفته به <span class="ltr-isolate num-tabular font-bold">1:200</span> (و برای فلزات نقدی و نفت به <span class="ltr-isolate num-tabular font-bold">1:100</span>) کاهش می‌یابد.
+- **پاداش و بونوس:** برنامه <span class="ltr-isolate">Alpari Rewards</span> روی <span class="ltr-isolate">Standard</span>، <span class="ltr-isolate">ECN</span> و <span class="ltr-isolate">Pro ECN</span> با فعال‌سازی دستی در کابین کار می‌کند (هر ۵۰۰ امتیاز معادل <span class="ltr-isolate num-tabular">$1</span> با انقضای ۳ ماهه). بونوس <span class="ltr-isolate">{alpari.offersAndRewards.welcomeBonus.code}</span> تا <span class="ltr-isolate num-tabular">${alpari.offersAndRewards.welcomeBonus.maxCreditUsd}</span> اعتبار غیرقابل برداشت می‌دهد که با هرگونه برداشت فوراً لغو می‌شود.
+- **سقف حساب، عدم فعالیت و ریسک حقوقی:** در هر پروفایل حداکثر ۱۰ حساب واقعی و ۱۰ حساب دمو مجاز است (حساب دمو پس از ۱۴ روز عدم ورود حذف می‌شود). پس از ۳ ماه بدون معامله کارمزد ماهانه <span class="ltr-isolate num-tabular font-bold">${alpari.fundingAndWithdrawals.nonTradingFees.inactivityFeeAmount}</span> و در برداشت بدون معامله کارمزد تا <span class="ltr-isolate num-tabular font-bold">{alpari.fundingAndWithdrawals.nonTradingFees.noTradingWithdrawalFeePercent}%</span> قابل اعمال است. محافظت از موجودی منفی (<span class="ltr-isolate">NBP</span>) تضمین نشده و تمام حساب‌ها تحت نهاد آفشور <span class="ltr-isolate">{alpari.regulation.operatingEntity}</span> (مجوز <span class="ltr-isolate">MISA</span>، بدون پوشش فایننشال کامیشن) ارائه می‌شوند.
 
-<div class="not-prose mt-7 flex flex-wrap items-center gap-3">
-  <AffiliateLink slug="signup" placement="guide-alpari-accounts-bottom" variant="primary">
-    ورود به مسیر ثبت‌نام و انتخاب حساب در آلپاری
-  </AffiliateLink>
-  <a
-    href="/"
-    class="inline-flex items-center justify-center rounded-full border border-hairline-strong bg-surface px-5 py-3 text-sm font-bold text-ink no-underline transition-colors hover:bg-surface-alt"
-  >
-    بازگشت به نمای کلی بروکر
-  </a>
+<div class="not-prose band-dark-closing mt-10 rounded-2xl p-6 sm:p-8">
+  <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+    <div class="max-w-[40rem] space-y-2">
+      <p class="m-0 text-xs font-bold text-cta-soft">گام بعدی</p>
+      <h3 class="m-0 text-xl font-extrabold text-ink-on-dark sm:text-2xl">
+        حساب مناسب خود را انتخاب کردید؟
+      </h3>
+      <p class="m-0 text-sm leading-7 text-muted-on-dark">
+        پس از انتخاب نوع حساب در بالا، مستقیماً وارد صفحه ثبت‌نام آلپاری شوید یا سایر راهنماها و مقایسه‌ها را مرور کنید.
+      </p>
+    </div>
+    <div class="flex flex-wrap items-center gap-3 shrink-0">
+      <AffiliateLink
+        slug="signup"
+        placement="guide-alpari-accounts-bottom"
+        variant="dark-primary"
+      >
+        افتتاح حساب در آلپاری
+      </AffiliateLink>
+      <a
+        href="/"
+        class="inline-flex items-center justify-center rounded-full border border-hairline-dark bg-dark-surface px-5 py-3 text-sm font-bold text-ink-on-dark no-underline transition-colors hover:bg-white/10"
+      >
+        نمای کلی آلپاری
+      </a>
+    </div>
+  </div>
 </div>

@@ -1,0 +1,137 @@
+---
+import alpariData from '../data/alpari.json';
+import { formatIsoDate, formatJalaliMonthYear, toPersianDigits } from '../lib/format';
+import {
+  getAccountContractSpecs,
+  getProEcnMetalsPerMillionUsd,
+  getVerifiedEurusdCosts,
+} from '../lib/alpari-math';
+
+const rows = getVerifiedEurusdCosts();
+const metalsPerMillionUsd = getProEcnMetalsPerMillionUsd();
+const microContractSize = getAccountContractSpecs('micro-mt4').EURUSD?.contractSize ?? 1000;
+const lastVerifiedIso = formatIsoDate(alpariData.meta.lastVerified);
+const lastVerifiedJalali = formatJalaliMonthYear(lastVerifiedIso);
+---
+
+<figure class="not-prose my-6 rounded-2xl border border-hairline bg-surface p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] sm:p-7">
+  <div class="mb-5 flex flex-wrap items-start justify-between gap-3 border-b border-hairline pb-4">
+    <div>
+      <p class="m-0 text-xs font-bold text-brand">مقایسه هزینه واقعی معامله (رفت‌وبرگشت)</p>
+      <h3 class="m-0 mt-1 text-base font-extrabold text-ink sm:text-lg">
+        هزینه کل ۱ لات استاندارد <span class="ltr-isolate">EURUSD</span> به دلار
+      </h3>
+      <p class="m-0 mt-1 text-xs leading-6 text-ink-muted">
+        محاسبه‌شده از حداقل اسپرد جدول مشخصات قراردادهای آلپاری به‌علاوه کمیسیون رفت‌وبرگشت
+      </p>
+    </div>
+    <span class="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-surface-alt px-3 py-1 text-xs text-ink-muted">
+      <span>به‌روزرسانی</span>
+      <time datetime={lastVerifiedIso} class="font-bold text-ink">{lastVerifiedJalali}</time>
+    </span>
+  </div>
+
+  <div class="space-y-5">
+    {rows.map((row) => (
+      <div
+        class:list={[
+          'rounded-xl border p-4 transition-colors',
+          row.highlight
+            ? 'border-cta/30 bg-cta-soft/35'
+            : 'border-hairline bg-surface-alt/45',
+        ]}
+      >
+        <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <strong class="text-sm font-extrabold text-ink sm:text-[0.95rem]">{row.nameFa}</strong>
+            <span class="ltr-isolate rounded-md border border-hairline bg-surface px-2 py-0.5 text-[0.7rem] font-semibold text-ink-muted">
+              {row.platformsLabel}
+            </span>
+            {row.savingsVsStandardUsd > 0 && (
+              <span
+                class:list={[
+                  'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[0.72rem] font-bold',
+                  row.highlight
+                    ? 'bg-cta-soft text-cta border border-cta/20'
+                    : 'bg-brand-soft text-brand border border-brand/15',
+                ]}
+              >
+                <span>
+                  {row.highlight ? 'کمترین هزینه · ' : ''}صرفه‌جویی{' '}
+                  <span class="ltr-isolate num-tabular">${row.savingsVsStandardUsd.toFixed(2)}</span> در هر لات
+                </span>
+                <span class="opacity-80">({toPersianDigits(row.savingsVsStandardPct)}٪ کمتر)</span>
+              </span>
+            )}
+          </div>
+
+          <div class="text-end">
+            <span
+              class:list={[
+                'ltr-isolate num-tabular text-lg font-extrabold sm:text-xl',
+                row.highlight ? 'text-cta' : 'text-ink',
+              ]}
+            >
+              ${row.totalCostUsd.toFixed(2)}
+            </span>
+            <span class="ms-1 text-xs text-ink-muted">/ لات</span>
+          </div>
+        </div>
+
+        <div
+          class="flex h-3.5 w-full overflow-hidden rounded-full border border-hairline/80 bg-surface"
+          role="img"
+          aria-label={`${row.nameFa}: مجموع $${row.totalCostUsd.toFixed(2)} شامل $${row.spreadCostUsd.toFixed(2)} اسپرد و $${row.commissionCostUsd.toFixed(2)} کمیسیون`}
+        >
+          <div
+            class="h-full bg-brand transition-all"
+            style={`width: ${row.spreadBarPct}%`}
+          ></div>
+          {row.commissionBarPct > 0 && (
+            <div
+              class="h-full bg-cta transition-all"
+              style={`width: ${row.commissionBarPct}%`}
+            ></div>
+          )}
+        </div>
+
+        <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-ink-muted">
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span>
+              اسپرد:{' '}
+              <strong class="ltr-isolate num-tabular font-bold text-ink">{row.minSpreadPoints}</strong>{' '}
+              پوینت (<span class="ltr-isolate num-tabular font-semibold text-ink">${row.spreadCostUsd.toFixed(2)}</span>)
+            </span>
+            <span>
+              کمیسیون رفت‌وبرگشت:{' '}
+              <strong class="ltr-isolate num-tabular font-bold text-ink">${row.commissionCostUsd.toFixed(2)}</strong>
+            </span>
+          </div>
+          {row.savingsVsStandardUsd === 0 && (
+            <span class="text-[0.72rem] font-medium text-ink-muted">مبنای مقایسه (بدون کمیسیون)</span>
+          )}
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-hairline pt-4 text-xs text-ink-muted">
+    <span class="inline-flex items-center gap-2">
+      <span class="h-2.5 w-2.5 rounded-full bg-brand" aria-hidden="true"></span>
+      <span>هزینه اسپرد (هر ۱۰ پوینت = ۱ پیپ = <span class="ltr-isolate num-tabular">$10</span> در ۱ لات)</span>
+    </span>
+    <span class="inline-flex items-center gap-2">
+      <span class="h-2.5 w-2.5 rounded-full bg-cta" aria-hidden="true"></span>
+      <span>کمیسیون رفت‌وبرگشت فارکس</span>
+    </span>
+  </div>
+
+  <div class="mt-4 rounded-xl border border-gold/20 bg-gold-soft/60 px-4 py-3 text-xs leading-6 text-ink">
+    <strong class="font-bold text-gold">نکته درباره هزینه معامله طلا (<span class="ltr-isolate">XAUUSD</span>):</strong>{' '}
+    کمیسیون فلزات در <span class="ltr-isolate font-semibold">Pro ECN</span> بر مبنای ارزش اسمی (<span class="ltr-isolate num-tabular font-semibold">${metalsPerMillionUsd}</span> به ازای هر ۱ میلیون دلار معامله) محاسبه می‌شود؛ بنابراین هزینه دلاری دقیق هر لات طلا به قیمت لحظه‌ای اونس و اسپرد شناور همان لحظه بستگی دارد.
+  </div>
+
+  <figcaption class="mt-3 text-[0.75rem] leading-6 text-ink-muted">
+    ارقام فوق بر پایه حداقل اسپرد شناور جدول قراردادها هستند و در زمان اخبار مهم افزایش می‌یابند. حساب <span class="ltr-isolate">Micro MT4</span> قرارداد سنتی (<span class="ltr-isolate num-tabular">{microContractSize}</span> واحد) دارد و در جدول <span class="ltr-isolate">Pro ECN MT4</span> برای <span class="ltr-isolate">EURUSD</span> عدد حداقل اسپرد ثبت نشده است.
+  </figcaption>
+</figure>

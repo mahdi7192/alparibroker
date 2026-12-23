@@ -1,0 +1,256 @@
+---
+import AffiliateLink, { type AffiliateSlug } from './AffiliateLink.astro';
+import { toPersianDigits } from '../lib/format';
+import { getAlpariAccount, getProEcnFxRoundTurnUsd, getProEcnMetalsPerMillionUsd } from '../lib/alpari-math';
+
+const micro = getAlpariAccount('micro-mt4');
+const stdMt4 = getAlpariAccount('standard-mt4');
+const stdMt5 = getAlpariAccount('standard-mt5');
+const ecn = getAlpariAccount('ecn-mt4');
+const proEcn = getAlpariAccount('pro-ecn-mt4-mt5');
+const nano = getAlpariAccount('nano-mt4');
+
+const proFxRtUsd = getProEcnFxRoundTurnUsd();
+const proMetalsUsd = getProEcnMetalsPerMillionUsd();
+const stdSwapNormalFa = toPersianDigits(stdMt4.swapFreeAllowance?.fxGoldNormalDays ?? 3);
+const stdSwapEnhancedFa = toPersianDigits(stdMt4.swapFreeAllowance?.fxGoldEnhancedDays ?? 30);
+
+interface AccountCard {
+  id: string;
+  titleFa: string;
+  subtitleEn: string;
+  variantsLabel: string;
+  popular?: boolean;
+  minDepositUsd: number;
+  spreadFrom: string;
+  commissionShort: string;
+  maxLeverage: string;
+  marginCall: string;
+  stopOut: string;
+  stopOutCaution: boolean;
+  swapFreeLabel: string;
+  swapFreeAvailable: boolean;
+  bestForFa: string;
+  notForFa: string;
+  affiliateSlug: AffiliateSlug;
+  placement: string;
+  ctaLabelFa: string;
+}
+
+const cards: AccountCard[] = [
+  {
+    id: 'micro-mt4',
+    titleFa: 'حساب میکرو (سنتی)',
+    subtitleEn: micro.name,
+    variantsLabel: 'فقط روی MT4',
+    minDepositUsd: Number(micro.minDepositUsd),
+    spreadFrom: micro.spreadFrom,
+    commissionShort: micro.commission,
+    maxLeverage: micro.maxLeverage,
+    marginCall: micro.marginCall,
+    stopOut: micro.stopOut,
+    stopOutCaution: false,
+    swapFreeLabel: 'ندارد',
+    swapFreeAvailable: false,
+    bestForFa: 'تازه‌کارها و تست استراتژی واقعی با سرمایه کم ($30 معادل 3,000 سنت).',
+    notForFa: 'نیازمندان به حساب اسلامی (سواپ‌فری)، حساب دمو، پاداش یا متاتریدر ۵.',
+    affiliateSlug: micro.affiliateSlug as AffiliateSlug,
+    placement: 'accounts-card-micro',
+    ctaLabelFa: 'افتتاح حساب میکرو در آلپاری',
+  },
+  {
+    id: 'standard',
+    titleFa: 'حساب استاندارد',
+    subtitleEn: `${stdMt4.name} / ${stdMt5.name}`,
+    variantsLabel: 'در دو نسخه MT4 و MT5',
+    popular: true,
+    minDepositUsd: Number(stdMt4.minDepositUsd),
+    spreadFrom: stdMt4.spreadFrom,
+    commissionShort: stdMt4.commission,
+    maxLeverage: stdMt4.maxLeverage,
+    marginCall: stdMt4.marginCall,
+    stopOut: stdMt4.stopOut,
+    stopOutCaution: false,
+    swapFreeLabel: `دارد (${stdSwapNormalFa} تا ${stdSwapEnhancedFa} روز)`,
+    swapFreeAvailable: true,
+    bestForFa: 'شروع منظم بدون کمیسیون، معاملات روزانه/سوئینگ و بیشترین امتیاز Alpari Rewards.',
+    notForFa: 'اسکالپرهای پرحجم که به اسپرد زیر ۱ پیپ روی یورو و طلا نیاز دارند.',
+    affiliateSlug: stdMt4.affiliateSlug as AffiliateSlug,
+    placement: 'accounts-card-standard',
+    ctaLabelFa: 'افتتاح حساب استاندارد آلپاری',
+  },
+  {
+    id: 'ecn-mt4',
+    titleFa: 'حساب ECN MT4',
+    subtitleEn: ecn.name,
+    variantsLabel: 'فقط روی MT4',
+    minDepositUsd: Number(ecn.minDepositUsd),
+    spreadFrom: ecn.spreadFrom,
+    commissionShort: 'بدون کمیسیون (حتی رمزارزها)',
+    maxLeverage: ecn.maxLeverage,
+    marginCall: ecn.marginCall,
+    stopOut: ecn.stopOut,
+    stopOutCaution: false,
+    swapFreeLabel: `دارد (${stdSwapNormalFa} تا ${stdSwapEnhancedFa} روز)`,
+    swapFreeAvailable: true,
+    bestForFa: 'معامله‌گران فعال MT4 که اسپرد کمتر از استاندارد بدون محاسبه کمیسیون می‌خواهند.',
+    notForFa: 'کاربران متاتریدر ۵ یا معامله‌گران سهام و ETF (این حساب فقط روی MT4 است).',
+    affiliateSlug: ecn.affiliateSlug as AffiliateSlug,
+    placement: 'accounts-card-ecn',
+    ctaLabelFa: 'افتتاح حساب ECN آلپاری',
+  },
+  {
+    id: 'pro-ecn',
+    titleFa: 'حساب Pro ECN',
+    subtitleEn: proEcn.name,
+    variantsLabel: 'پشتیبانی از MT4 و MT5',
+    minDepositUsd: Number(proEcn.minDepositUsd),
+    spreadFrom: proEcn.spreadFrom,
+    commissionShort: `$${proFxRtUsd}/لات فارکس · $${proMetalsUsd}/میلیون فلزات`,
+    maxLeverage: proEcn.maxLeverage,
+    marginCall: proEcn.marginCall,
+    stopOut: proEcn.stopOut,
+    stopOutCaution: true,
+    swapFreeLabel: `دارد (${stdSwapNormalFa} تا ${stdSwapEnhancedFa} روز)`,
+    swapFreeAvailable: true,
+    bestForFa: 'اسکالپرها، حجم بالا و علاقه‌مندان به اسپرد خام و سهام/ETF در MT5.',
+    notForFa: 'معامله‌گران تازه‌کار یا حساس به استاپ‌اوت سخت‌گیرانه‌تر 50% و کال‌مارجین 80%.',
+    affiliateSlug: proEcn.affiliateSlug as AffiliateSlug,
+    placement: 'accounts-card-pro-ecn',
+    ctaLabelFa: 'افتتاح حساب Pro ECN آلپاری',
+  },
+];
+---
+
+<section id="account-cards" class="not-prose my-6 scroll-mt-24 space-y-4" aria-label="کارت‌های ۵ حساب فعال آلپاری">
+  <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+    {cards.map((card) => (
+      <article
+        class:list={[
+          'flex flex-col justify-between rounded-2xl border bg-surface p-5 sm:p-6 transition-shadow',
+          card.popular
+            ? 'border-brand/40 shadow-[0_6px_22px_rgba(11,59,91,0.08)] ring-1 ring-brand/10'
+            : 'border-hairline shadow-[0_1px_3px_rgba(15,23,42,0.04)]',
+        ]}
+      >
+        <div>
+          <div class="flex flex-wrap items-start justify-between gap-2 border-b border-hairline pb-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="m-0 text-lg font-extrabold text-ink">{card.titleFa}</h3>
+                {card.popular && <span class="badge-gold">محبوب‌ترین برای شروع</span>}
+              </div>
+              <p class="m-0 mt-1 flex flex-wrap items-center gap-2 text-xs text-ink-muted">
+                <span class="ltr-isolate font-semibold text-brand">{card.subtitleEn}</span>
+                <span aria-hidden="true">·</span>
+                <span>{card.variantsLabel}</span>
+              </p>
+            </div>
+            <div class="text-end">
+              <span class="block text-[0.6875rem] font-medium text-ink-muted">حداقل واریز</span>
+              <span class="ltr-isolate num-tabular text-xl font-extrabold text-ink">
+                ${card.minDepositUsd}
+              </span>
+            </div>
+          </div>
+
+          <dl class="m-0 grid grid-cols-2 gap-2.5 py-4 sm:grid-cols-3">
+            <div class="rounded-xl bg-surface-alt px-3 py-2">
+              <dt class="text-[0.6875rem] font-medium text-ink-muted">اسپرد از</dt>
+              <dd class="num-tabular m-0 mt-0.5 text-xs font-extrabold text-ink sm:text-[0.8125rem]">
+                {card.spreadFrom}
+              </dd>
+            </div>
+            <div class="rounded-xl bg-surface-alt px-3 py-2">
+              <dt class="text-[0.6875rem] font-medium text-ink-muted">حداکثر لوریج</dt>
+              <dd class="ltr-isolate num-tabular m-0 mt-0.5 text-xs font-extrabold text-ink sm:text-[0.8125rem]">
+                {card.maxLeverage}
+              </dd>
+            </div>
+            <div class="rounded-xl bg-surface-alt px-3 py-2">
+              <dt class="text-[0.6875rem] font-medium text-ink-muted">استاپ‌اوت</dt>
+              <dd class="m-0 mt-0.5">
+                <span
+                  class:list={[
+                    'ltr-isolate num-tabular inline-flex rounded-full px-2 py-0.5 text-[0.72rem] font-extrabold',
+                    card.stopOutCaution
+                      ? 'bg-warning-soft text-warning'
+                      : 'bg-verified-soft text-verified',
+                  ]}
+                >
+                  {card.stopOut}
+                </span>
+              </dd>
+            </div>
+            <div class="col-span-2 rounded-xl bg-surface-alt px-3 py-2 sm:col-span-2">
+              <dt class="text-[0.6875rem] font-medium text-ink-muted">کمیسیون</dt>
+              <dd class="num-tabular m-0 mt-0.5 text-xs font-bold text-ink">
+                {card.commissionShort}
+              </dd>
+            </div>
+            <div class="col-span-2 rounded-xl bg-surface-alt px-3 py-2 sm:col-span-1">
+              <dt class="text-[0.6875rem] font-medium text-ink-muted">حساب اسلامی</dt>
+              <dd class="m-0 mt-0.5">
+                <span
+                  class:list={[
+                    'inline-flex rounded-full px-2 py-0.5 text-[0.7rem] font-bold',
+                    card.swapFreeAvailable
+                      ? 'bg-verified-soft text-verified'
+                      : 'bg-caution-soft text-caution',
+                  ]}
+                >
+                  {card.swapFreeLabel}
+                </span>
+              </dd>
+            </div>
+          </dl>
+
+          <div class="space-y-2 border-t border-hairline pt-3.5 text-xs leading-6">
+            <p class="m-0 flex items-start gap-2 text-ink">
+              <span
+                class="mt-1 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-verified-soft text-[0.68rem] font-extrabold text-verified"
+                aria-hidden="true"
+              >
+                ✓
+              </span>
+              <span>
+                <strong class="font-bold text-ink">مناسب چه کسی هست: </strong>
+                <span class="text-ink-muted">{card.bestForFa}</span>
+              </span>
+            </p>
+            <p class="m-0 flex items-start gap-2 text-ink">
+              <span
+                class="mt-1 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-surface-alt text-[0.68rem] font-extrabold text-ink-muted border border-hairline-strong"
+                aria-hidden="true"
+              >
+                ×
+              </span>
+              <span>
+                <strong class="font-bold text-ink">مناسب چه کسی نیست: </strong>
+                <span class="text-ink-muted">{card.notForFa}</span>
+              </span>
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-5 pt-2">
+          <AffiliateLink
+            slug={card.affiliateSlug}
+            placement={card.placement}
+            variant="primary"
+            class="w-full"
+          >
+            {card.ctaLabelFa}
+          </AffiliateLink>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <div class="rounded-xl border border-warning/20 bg-warning-soft/75 px-4 py-3 text-xs leading-6 text-ink sm:text-[0.8125rem]">
+    <strong class="font-bold text-warning">خبر مهم برای کاربران قدیمی نانو:</strong>{' '}
+    حساب <span class="ltr-isolate font-bold">{nano.name.replace(' (Legacy)', '')}</span> دیگر توسط آلپاری ارائه نمی‌شود و متوقف شده است؛ جایگزین فعال برای معاملات سنتی با سرمایه کم، حساب{' '}
+    <span class="ltr-isolate font-bold">{micro.name}</span> (حداقل{' '}
+    <span class="ltr-isolate num-tabular font-bold">${micro.minDepositUsd}</span>) است.
+  </div>
+</section>
