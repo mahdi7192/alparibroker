@@ -332,6 +332,47 @@
       "language": "en",
       "status": "verified",
       "lastChecked": "2026-12-22"
+    },
+    "alpari-en-help-max-volume": {
+      "tier": "official-legal-en",
+      "titleFa": "راهنمای رسمی انگلیسی آلپاری درباره حداکثر حجم معامله (لات) در فارکس و CFD",
+      "url": "https://alpari.com/en/help/markets-and-trading/trading-instruments/maximum-trading-volume-in-forex-instruments-and-CFDs/",
+      "language": "en",
+      "status": "verified",
+      "lastChecked": "2026-12-23"
+    },
+    "alpari-en-help-low-tx-fee": {
+      "tier": "official-legal-en",
+      "titleFa": "راهنمای رسمی آلپاری درباره کارمزد ۳ دلاری تراکنش‌های واریز و برداشت زیر ۳۰ دلار",
+      "url": "https://alpari.com/en/help/funds/commissions-and-fees/low-transaction-fee-3-commission-on-transactions-below-30/",
+      "language": "en",
+      "status": "verified",
+      "lastChecked": "2026-12-23"
+    },
+    "alpari-en-help-crypto-deposit": {
+      "tier": "official-legal-en",
+      "titleFa": "راهنمای رسمی انگلیسی آلپاری درباره مراحل واریز با ارز دیجیتال و کارمزد زیر ۳۰ دلار",
+      "url": "https://alpari.com/en/help/funds/cryptocurrency/how-to-deposit-via-cryptocurrency/",
+      "language": "en",
+      "status": "verified",
+      "lastChecked": "2026-12-23"
+    },
+    "alpari-en-help-crypto-withdraw": {
+      "tier": "official-legal-en",
+      "titleFa": "راهنمای رسمی انگلیسی آلپاری درباره برداشت کریپتو، زمان ۳۰ دقیقه‌ای و قانون Wallet Binding",
+      "url": "https://alpari.com/en/help/cryptocurrency/how-to-withdraw-via-cryptocurrency/",
+      "language": "en",
+      "status": "verified",
+      "lastChecked": "2026-12-23"
+    },
+    "alpari-fa-help-commissions": {
+      "tier": "official-site-fa",
+      "titleFa": "راهنمای رسمی فارسی آلپاری درباره جدول کمیسیون حساب Pro ECN",
+      "url": "https://alpari.com/fa/help/trading-accounts/account-types-and-conditions/do-you-charge-commission-on-trading-accounts/",
+      "observedRedirectUrl": "https://alpariforexfa.org/fa/help/trading-accounts/account-types-and-conditions/do-you-charge-commission-on-trading-accounts/",
+      "language": "fa",
+      "status": "verified",
+      "lastChecked": "2026-12-23"
     }
   },
   "regulation": {
@@ -500,6 +541,8 @@
       "commissionBreakdown": {
         "forexCfds": "$2.5 per lot per side ($5 round turn)",
         "metalsCfds": "$18 per million notional traded",
+        "metalsCfdsBasisExplicitlyPublished": false,
+        "metalsCfdsBasisNoteFa": "هر دو نسخه انگلیسی و فارسی راهنمای رسمی کمیسیون و صفحه اختصاصی Pro ECN، نرخ فلزات اسپات را صرفاً «۱۸ دلار به‌ازای هر یک میلیون ارزش اسمی معامله‌شده» نوشته‌اند و برخلاف ردیف فارکس ($5 round turn) و سهام/ETF (per side/lot)، عبارت یک‌طرفه یا رفت‌وبرگشت را صریحاً درج نکرده‌اند. تا زمان استعلام مستقیم از ترمینال لایو MT5، محاسبه‌گر طلا نباید یک عدد قطعی بدون هشدار نمایش دهد.",
         "indicesGoldIndexCommoditiesCrossesCfds": "$25 per million notional traded",
         "cryptoCfds": "0.03% of notional traded",
         "stockCfdsMt5Only": "$0.02 per side/lot (1 share = 1 lot)",
@@ -507,6 +550,8 @@
         "etfCfdsMt5Only": "$0.01 per side/lot (1 share = 1 lot)",
         "chargingDifferenceFa": "در Pro ECN MT4 کل کمیسیون باز و بسته شدن معامله هنگام باز کردن پوزیشن کسر می‌شود؛ اما در Pro ECN MT5 نیمی از کمیسیون هنگام باز کردن و نیم دیگر هنگام بستن معامله اخذ می‌گردد."
       },
+      "accountCurrencies": ["USD", "EUR"],
+      "minVolume": 0.01,
       "maxLeverage": "1:3000",
       "marginCall": "80%",
       "stopOut": "50%",
@@ -528,13 +573,21 @@
           "BITCOIN": { "ticker": "BITCOIN", "minSpreadPoints": null, "displayValue": "—", "commission": "Yes", "swapFreeDays": "1 (3 Enhanced)" }
         },
         "MT5": {
-          "EURUSD": { "ticker": "EURUSD", "minSpreadPoints": 1, "commission": "Yes", "swapFreeDays": "3 (30 Enhanced)" },
-          "XAUUSD": { "ticker": "XAUUSD", "minSpreadPoints": 9.08, "commission": "Yes", "swapFreeDays": "3 (30 Enhanced)" },
-          "BITCOIN": { "ticker": "BITCOIN", "minSpreadPoints": 0.1, "commission": "Yes", "swapFreeDays": "1 (3 Enhanced)" }
+          "EURUSD": { "ticker": "EURUSD", "minSpreadPoints": 1, "contractSize": 100000, "minimumVolume": 0.01, "commission": "Yes", "swapFreeDays": "3 (30 Enhanced)", "swapFreeDailyFee": -15 },
+          "GBPUSD": { "ticker": "GBPUSD", "minSpreadPoints": 2, "contractSize": 100000, "minimumVolume": 0.01, "commission": "Yes", "swapFreeDays": "3 (30 Enhanced)", "swapFreeDailyFee": -5 },
+          "USDJPY": { "ticker": "USDJPY", "minSpreadPoints": 2.04, "contractSize": 100000, "minimumVolume": 0.01, "commission": "Yes", "swapFreeDays": "3 (30 Enhanced)", "swapFreeDailyFee": -20 },
+          "XAUUSD": { "ticker": "XAUUSD", "minSpreadPoints": 9.08, "contractSize": 100, "minimumVolume": 0.01, "commission": "Yes", "swapFreeDays": "3 (30 Enhanced)", "swapFreeDailyFee": -60 },
+          "XAGUSD": { "ticker": "XAGUSD", "minSpreadPoints": 14, "contractSize": 5000, "minimumVolume": 0.01, "commission": "Yes", "swapFreeDays": "3 (30 Enhanced)", "swapFreeDailyFee": -100 },
+          "NAS100": { "ticker": "NAS100", "minSpreadPoints": 10.6, "contractSize": 1, "minimumVolume": 0.01, "commission": "Yes", "swapFreeDays": "7 (7 Enhanced)", "swapFreeDailyFee": -5 },
+          "US30": { "ticker": "US30", "minSpreadPoints": 12, "contractSize": 1, "minimumVolume": 0.01, "commission": "Yes", "swapFreeDays": "7 (7 Enhanced)", "swapFreeDailyFee": -11 },
+          "US500": { "ticker": "US500", "minSpreadPoints": 1, "contractSize": 1, "minimumVolume": 0.1, "commission": "Yes", "swapFreeDays": "7 (7 Enhanced)", "swapFreeDailyFee": -2 },
+          "WTI": { "ticker": "WTI", "minSpreadPoints": 1, "contractSize": 1000, "minimumVolume": 0.01, "commission": "Yes", "swapFreeDays": "0 (3 Enhanced)", "swapFreeDailyFee": -35 },
+          "BRN": { "ticker": "BRN", "minSpreadPoints": 2, "contractSize": 1000, "minimumVolume": 0.01, "commission": "Yes", "swapFreeDays": "0 (3 Enhanced)", "swapFreeDailyFee": -50 },
+          "BITCOIN": { "ticker": "BITCOIN", "minSpreadPoints": 0.1, "contractSize": 1, "minimumVolume": 0.01, "commission": "Yes", "swapFreeDays": "1 (3 Enhanced)", "swapFreeDailyFee": -42 }
         }
       },
       "affiliateSlug": "pro-ecn",
-      "sourceRefs": ["alpari-fa-accounts", "alpari-fa-contract-specs", "alpari-en-accounts", "alpari-en-contract-specs", "alpari-en-help-commissions", "alpari-fa-help-swap-free"],
+      "sourceRefs": ["alpari-fa-accounts", "alpari-fa-contract-specs", "alpari-en-accounts", "alpari-en-contract-specs", "alpari-en-help-commissions", "alpari-fa-help-commissions", "alpari-fa-help-swap-free"],
       "notesFa": "حساب حرفه‌ای ECN با اسپرد خام از ۰.۰ پیپ، کمیسیون رقابتی و پوشش کامل بازارها از جمله CFD سهام و ETF (انحصاراً در MT5). کال‌مارجین ۸۰٪ و استاپ‌اوت ۵۰٪ در این حساب سخت‌گیرانه‌تر از سایر حساب‌ها است.",
       "discrepancyNotesFa": [
         "در جدول زنده Contract Specifications برای شاخه Pro ECN MT4، ستون حداقل اسپرد جفت‌ارز EURUSD و BITCOIN با خط تیره (—) نمایش داده شده، درحالی‌که در Pro ECN MT5 مقدار ۱ پوینت (۰.۱ پیپ) برای EURUSD و ۰.۱ پوینت برای BITCOIN ثبت شده است.",
@@ -669,14 +722,23 @@
     },
     "crypto": {
       "supportedCoins": ["USDT", "BTC", "ETH", "TRX"],
+      "networksPubliclyListed": false,
+      "networksNoteFa": "مستندات عمومی راهنمای آلپاری نام شبکه مشخصی (مانند TRC20، ERC20 یا BEP20) را به‌صورت ثابت فهرست نکرده‌اند؛ شبکه و آدرس فعال در لحظه تراکنش روی صفحه درگاه پرداخت نمایش داده می‌شود و باید دقیقاً با شبکه انتخابی در کیف پول مبدأ/مقصد یکسان باشد.",
       "alpariFeePercent": 0,
       "blockchainFeeApplies": true,
+      "lowTransactionFeeUsd": 3,
+      "lowTransactionThresholdUsd": 30,
+      "lowTransactionFeeNoteFa": "طبق راهنمای رسمی واریز کریپتو و قانون Low Transaction Fee، برای تراکنش‌های کمتر از ۳۰ دلار کارمزد ثابت ۳ دلار اعمال می‌شود (در واریز از مبلغ واریزی کسر می‌گردد و در برداشت باید علاوه بر مبلغ درخواستی ۳ دلار مارجین آزاد اضافه وجود داشته باشد).",
       "processingTimeHours": 1,
+      "withdrawalProcessingMinutes": 30,
+      "processingTimeDiscrepancyNoteFa": "در جدول راهنمای واریز کریپتو زمان پردازش برداشت «۱ ساعت» درج شده، اما در راهنمای اختصاصی برداشت کریپتو زمان پردازش پس از تأیید «۳۰ دقیقه» عنوان شده است.",
       "minTransactionUsd": 10,
       "maxDepositPerTxUsd": 600000,
       "maxWithdrawalPerTxUsd": 50000,
       "maxTransactionsCount": null,
-      "walletVerificationRequired": false
+      "walletVerificationRequired": false,
+      "walletBindingRequired": true,
+      "walletBindingNoteFa": "در اولین برداشت به هر آدرس کیف پول کریپتو جدید (فارغ از مبلغ)، فقط ۱ آدرس فعال مجاز است و باید با وارد کردن پین امنیتی و تأیید تلفنی روی شماره ثبت‌شده متصل (Bind) شود. تغییر آدرس قبلی نیازمند بررسی دستی و تکرار این فرایند است."
     },
     "tcPay": {
       "withdrawalFee": "Free",
@@ -694,6 +756,9 @@
     "sourceRefs": [
       "alpari-en-deposit-withdrawals",
       "alpari-en-help-crypto-payments",
+      "alpari-en-help-crypto-deposit",
+      "alpari-en-help-crypto-withdraw",
+      "alpari-en-help-low-tx-fee",
       "alpari-en-help-withdrawal-fee",
       "alpari-en-help-tcpay",
       "alpari-fa-help-withdrawal-rules"
@@ -752,10 +817,25 @@
     "demoAutoDeleteInactiveDays": 14,
     "negativeBalanceProtectionGuaranteed": false,
     "pammAvailable": true,
+    "accountCurrencies": {
+      "standardEcnProEcn": ["USD", "EUR"],
+      "micro": ["USC", "EUC"]
+    },
+    "maxVolumeLimits": {
+      "forexPerOrderLots": 100,
+      "forexAllOrders": "unlimited",
+      "commoditiesPerOrderLots": 5,
+      "commoditiesAllOrdersLots": 100,
+      "indicesLotsRange": "100-1000",
+      "stocksCfdPerOrderLots": 2000,
+      "stocksCfdAllOrdersLots": 99999,
+      "noteFa": "بر اساس راهنمای رسمی حداکثر حجم معاملات MT4/MT5 آلپاری؛ ارقام دقیق هر نماد در بخش مشخصات قرارداد داخل ترمینال قابل بررسی است."
+    },
     "sourceRefs": [
       "alpari-en-help-account-limits",
       "alpari-en-help-close-account",
       "alpari-en-help-demo-funds",
+      "alpari-en-help-max-volume",
       "alpari-en-client-agreement",
       "alpari-en-welcome-bonus-terms"
     ],

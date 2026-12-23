@@ -1,0 +1,48 @@
+{
+  "id": "fact-alpari-calculator-and-usdt-facts",
+  "track": "content",
+  "changeType": "fact-sync",
+  "stage": "archived",
+  "priority": 2,
+  "projectStageAtCreation": "greenfield",
+  "route": null,
+  "title": "تکمیل دیتای کمیسیون طلا، اسپرد میکرو، شبکه‌های تتر و محدودیت لات",
+  "dependsOnFacts": [],
+  "blockers": [],
+  "humanGate": "auto-after-maker-checker",
+  "verification": {
+    "automatedPassed": true,
+    "independentVerifierPassed": true,
+    "verifierSummary": "Layer 1 (check/build/seo:audit) and Layer 2 independent research verifier both passed: all 5 new official HTTPS sources, 11 Pro ECN MT5 contract specs, $3 fee under $30, wallet binding, maxVolumeLimits, account currencies, and honest ambiguity flags verified."
+  },
+  "createdAt": "2026-12-23",
+  "updatedAt": "2026-12-23",
+  "history": [
+    {
+      "stage": "discovered",
+      "date": "2026-12-23",
+      "note": "Created via spec:new (content/fact-sync)"
+    },
+    {
+      "stage": "verified",
+      "date": "2026-12-23",
+      "note": "Verified Tier 2/3 official Alpari facts and documented unverified ambiguities honestly"
+    },
+    {
+      "stage": "applying",
+      "date": "2026-12-23",
+      "note": "Updated src/data/alpari.json"
+    },
+    {
+      "stage": "verifying",
+      "date": "2026-12-23",
+      "note": "Layer 1 and Layer 2 passed"
+    },
+    {
+      "stage": "archived",
+      "date": "2026-12-23",
+      "note": "Archived and synced to spec/truth/"
+    }
+  ],
+  "archivedAt": "2026-12-23"
+}
