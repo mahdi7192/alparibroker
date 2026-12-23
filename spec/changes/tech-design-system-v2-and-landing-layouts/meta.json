@@ -1,0 +1,42 @@
+{
+  "id": "tech-design-system-v2-and-landing-layouts",
+  "track": "tech",
+  "changeType": "tech-design",
+  "stage": "verifying",
+  "priority": 1,
+  "projectStageAtCreation": "greenfield",
+  "route": null,
+  "title": "Design System v2, Variable Fonts, Core Layouts & Components",
+  "dependsOnFacts": [],
+  "blockers": [],
+  "humanGate": "required-before-implementing",
+  "verification": {
+    "automatedPassed": true,
+    "independentVerifierPassed": false,
+    "verifierSummary": "Packet 1 automated gates passed (check, build, seo:audit, spec:validate, 0 KB JS, 92.32 KB variable fonts, Jalali UTC verified); awaiting Wave C independent verifier."
+  },
+  "createdAt": "2026-12-23",
+  "updatedAt": "2026-12-23",
+  "history": [
+    {
+      "stage": "proposed",
+      "date": "2026-12-23",
+      "note": "Created via spec:new (tech/tech-design)"
+    },
+    {
+      "stage": "designed",
+      "date": "2026-12-23",
+      "note": "Direction A tokens, variable font strategy, and layout architecture approved by owner"
+    },
+    {
+      "stage": "implementing",
+      "date": "2026-12-23",
+      "note": "Owner approved all 4 decisions; implementing Packet 1 Wave A"
+    },
+    {
+      "stage": "verifying",
+      "date": "2026-12-23",
+      "note": "All Packet 1 deliverables implemented and automated gates green"
+    }
+  ]
+}

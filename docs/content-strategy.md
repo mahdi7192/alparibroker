@@ -39,6 +39,18 @@ Before drafting or creating any new `.md`, `.mdx`, or `.astro` content page:
    - Keep paragraphs short (2–4 lines max), favor comparison tables, bulleted checklists, and concrete steps.
    - Maintain a neutral, analytical, transparent tone — explicitly note limitations, minimums, and `TODO_VERIFY` / `lastVerified` boundaries.
 
+## 3.5 Persian Editorial Voice Guide (9 Rules for All Pages & Rewrites)
+
+1. **Trader-First, Never Site-First:** Open with the trader's decision, number, or answer — never with «این پایگاه دانش...»، «بر اساس بررسی‌های ما...»، or methodology disclaimers.
+2. **Say Independence Once, Dignifiedly:** Legal independence (`SITE.disclaimer`) lives ONCE in the footer; methodology and AI usage live ONCE on `/editorial-policy`. Never apologize for being unofficial or repeat «بدون تست لایو» inside articles or heroes.
+3. **Zero Internal Plumbing in Visible Copy:** Never expose `alpari.json`, `SSOT`, `/go/[slug]`, `verified`, `official-docs-only`, `pubDate`/`lastVerified`, `موج ۱`, `دوئل`, or SEO cluster/cannibalization jargon to readers.
+4. **Warm, Authoritative Trader-to-Trader Persian:** Write like an experienced, calm Iranian trader helping a colleague — clear active verbs («مقایسه کنید»، «ببینید»، «شروع کنید»), zero academic/bureaucratic phrasing («اخذ می‌گردد»، «مراجعه نمایید»، «شرایط عملیاتی»).
+5. **Direct, Natural CTAs:** Use clear action labels («افتتاح حساب در آلپاری»، «مقایسه حساب‌ها»، «محاسبه هزینه معامله») instead of robotic euphemisms («ورود به مسیر ثبت‌نام»).
+6. **Translate Every Spec Into Practical Impact:** Never leave raw English formulas (`$18 per million notional traded`) or unexplained acronyms (`DMR`, `NBP`, `Closed Loop`) without explaining what they actually cost or mean in a real trade.
+7. **Scannable Landing Rhythm Over Essays:** Put the quick verdict and comparison view in the first 30% of the page; cap prose paragraphs at 2–3 lines; use spec chips, «مناسب چه کسی است / مناسب چه کسی نیست» callouts, and subheadings phrased as real trader questions.
+8. **Calm Honesty Without Combativeness:** State real drawbacks (offshore MISA risk, 50% Pro ECN stop-out, Micro lacking swap-free, discontinued Nano) plainly and constructively — avoid bashing other Persian sites, and surface official EN/FA discrepancies concisely when they protect the trader from a mistake.
+9. **Persian Typographic Polish & Natural Dates:** Enforce `نیم‌فاصله` (`می‌شود`، `حساب‌های`، `معامله‌گران`، `سواپ‌فری`، `استاپ‌اوت`، `به‌روز`) and Persian punctuation (`،` `؟`), keep official Latin tickers/account names (`XAUUSD`, `Standard`, `Pro ECN`, `MT5`) crisp, use Persian numerals in prose/counts/dates (`۵ حساب`, `دی ۱۴۰۵`) and Latin tabular numerals in financial figures/tables (`$30`, `0.0`, `1:5000`), and display user-facing freshness in Jalali (`دی ۱۴۰۵`) while preserving ISO `YYYY-MM-DD` in `<time datetime>` and JSON-LD.
+
 ## 4. Persian Evidence-Bound Phrasing & Forbidden Fake-Test Contract
 
 This site operates strictly on an **`official-sources-only`** verification model (`liveAccountTesting: false`). Never fabricate first-hand trading tests, live screenshots, or unverified broker claims.

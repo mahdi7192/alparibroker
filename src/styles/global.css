@@ -1,76 +1,97 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-/* Self-hosted Samim (SIL OFL) — zero external CDN latency */
+/* Self-hosted Variable Vazirmatn (Arabic/Persian + ZWNJ U+200C, SIL OFL) */
 @font-face {
-  font-family: "Samim";
-  src: url("/fonts/Samim-Regular.woff2") format("woff2");
-  font-weight: 400;
+  font-family: "Vazirmatn";
+  src: url("/fonts/Vazirmatn-Arabic-VF.woff2") format("woff2");
+  font-weight: 400 800;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF,
+    U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
 }
 
+/* Self-hosted Variable Inter (Basic Latin, financial digits & symbols; excludes U+200C) */
 @font-face {
-  font-family: "Samim";
-  src: url("/fonts/Samim-Medium.woff2") format("woff2");
-  font-weight: 500;
+  font-family: "Inter";
+  src: url("/fonts/Inter-Latin-VF.woff2") format("woff2");
+  font-weight: 400 800;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+2013-2014, U+2022, U+2026, U+20AC,
+    U+2190-2193, U+2212;
 }
 
+/* Metric-adjusted system fallbacks for CLS = 0 during font swap */
 @font-face {
-  font-family: "Samim";
-  src: url("/fonts/Samim-Bold.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* Metric-adjusted system fallback for CLS = 0 during font swap */
-@font-face {
-  font-family: "Samim-Fallback";
+  font-family: "Vazirmatn-Fallback";
   src: local("Tahoma"), local("Arial"), local("Segoe UI");
-  size-adjust: 102%;
-  ascent-override: 96%;
+  size-adjust: 100%;
+  ascent-override: 98%;
   descent-override: 32%;
   line-gap-override: 0%;
 }
 
-@theme {
-  --font-sans: "Samim", "Samim-Fallback", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+@font-face {
+  font-family: "Inter-Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Segoe UI");
+  size-adjust: 107%;
+  ascent-override: 90%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
 
-  /* Core Surfaces & Ink (Deep Contrast + Alpari 2026 Harmony) */
+@theme {
+  --font-sans: "Vazirmatn", "Inter", "Vazirmatn-Fallback", "Inter-Fallback", system-ui,
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+
+  /* Direction A — Fintech Precision Editorial (WCAG 2.1 AA/AAA Verified) */
   --color-canvas: #FFFFFF;
   --color-surface: #FFFFFF;
-  --color-surface-alt: #F8F8F9;
-  --color-dark: #02091D;
-  --color-dark-surface: #111827;
+  --color-surface-alt: #F4F6F8;
+  --color-hero-wash: #F0F6FA;
+  --color-dark: #0F172A;
+  --color-dark-surface: #1E293B;
 
-  --color-ink: #02091D;
-  --color-ink-muted: #4B5563;
+  --color-ink: #0F172A;
+  --color-ink-muted: #475569;
   --color-ink-on-dark: #FFFFFF;
-  --color-muted-on-dark: #B8C2D6;
+  --color-muted-on-dark: #CBD5E1;
 
-  /* Primary & Restrained Semantic Accents (WCAG AA/AAA) */
-  --color-primary: #02091D;
-  --color-primary-hover: #1A2238;
-  --color-violet: #5D00AD;
-  --color-violet-soft: #F5EEFF;
-  --color-verified: #166534;
+  /* Brand Structure (Navy-Teal), Primary CTA (Emerald) & Semantic Accents */
+  --color-brand: #0B3B5B;
+  --color-brand-hover: #082D46;
+  --color-brand-soft: #EFF6FA;
+
+  --color-cta: #047857;
+  --color-cta-hover: #065F46;
+  --color-cta-soft: #ECFDF5;
+
+  --color-gold: #92400E;
+  --color-gold-soft: #FEF3C7;
+
+  --color-verified: #047857;
   --color-verified-soft: #ECFDF5;
-  --color-caution: #AF3F00;
-  --color-caution-soft: #FFF4ED;
-  --color-warning: #B91C1C;
-  --color-warning-soft: #FEF2F2;
-  --color-neon-dot: #00FF27;
+  --color-caution: #92400E;
+  --color-caution-soft: #FEF3C7;
+  --color-warning: #BE123C;
+  --color-warning-soft: #FFF1F2;
 
   /* Hairlines & Containers */
-  --color-hairline: rgba(2, 9, 29, 0.08);
-  --color-hairline-strong: rgba(2, 9, 29, 0.15);
-  --color-hairline-dark: rgba(255, 255, 255, 0.12);
+  --color-hairline: #E2E8F0;
+  --color-hairline-strong: #CBD5E1;
+  --color-hairline-dark: rgba(255, 255, 255, 0.14);
 
   --container-reading: 52rem;
   --container-wide: 75rem;
+
+  /* Legacy Semantic Aliases (retained for Wave A compatibility with Packet 2 pages) */
+  --color-primary: #047857;
+  --color-primary-hover: #065F46;
+  --color-violet: #0B3B5B;
+  --color-violet-soft: #EFF6FA;
+  --color-neon-dot: #10B981;
 }
 
 @layer base {
@@ -84,12 +105,12 @@
 
   body {
     margin: 0;
-    line-height: 1.85;
+    line-height: 1.9;
     font-size: 1rem;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-violet);
+    outline: 2px solid var(--color-brand);
     outline-offset: 2px;
   }
 }
@@ -105,23 +126,89 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Band & Header Surfaces */
+/* Header & Band Surfaces */
 .header-frosted {
-  background-color: rgba(255, 255, 255, 0.86);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background-color: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-block-end: 1px solid var(--color-hairline);
 }
 
+.band-light-hero {
+  background:
+    radial-gradient(58% 78% at 12% 0%, rgba(11, 59, 91, 0.06), transparent 72%),
+    radial-gradient(42% 65% at 88% 12%, rgba(4, 120, 87, 0.045), transparent 68%),
+    linear-gradient(180deg, var(--color-hero-wash) 0%, #F7FAFC 68%, var(--color-canvas) 100%);
+  border-block-end: 1px solid var(--color-hairline);
+}
+
+.band-dark-closing,
 .band-dark-hero {
   background:
-    radial-gradient(55% 75% at 15% 0%, rgba(124, 0, 255, 0.14), transparent 70%),
-    radial-gradient(45% 65% at 85% 10%, rgba(0, 255, 39, 0.06), transparent 65%),
+    radial-gradient(55% 75% at 15% 0%, rgba(11, 59, 91, 0.35), transparent 70%),
+    radial-gradient(45% 65% at 85% 100%, rgba(4, 120, 87, 0.16), transparent 65%),
     var(--color-dark);
   color: var(--color-ink-on-dark);
 }
 
-/* Stripe/Wise Borderless Data Table */
+/* Action Buttons & Semantic Badges */
+.btn-emerald {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background-color: var(--color-cta);
+  color: var(--color-ink-on-dark);
+  padding-block: 0.7rem;
+  padding-inline: 1.4rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.btn-emerald:hover {
+  background-color: var(--color-cta-hover);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid var(--color-hairline-strong);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  padding-block: 0.7rem;
+  padding-inline: 1.4rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.btn-outline:hover {
+  background-color: var(--color-surface-alt);
+  border-color: var(--color-brand);
+}
+
+.badge-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 9999px;
+  background-color: var(--color-gold-soft);
+  color: var(--color-gold);
+  border: 1px solid rgba(146, 64, 14, 0.16);
+  padding-block: 0.2rem;
+  padding-inline: 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* Borderless Fintech Data Table */
 .table-scroll {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
@@ -135,7 +222,7 @@
 
 .data-table th,
 .data-table td {
-  padding-block: 1rem;
+  padding-block: 0.95rem;
   padding-inline: 0.9rem;
   border-block-end: 1px solid var(--color-hairline);
   vertical-align: middle;
@@ -158,7 +245,55 @@
   background-color: var(--color-surface-alt);
 }
 
-/* Zero-JS Native <details> Accordion */
+/* Collapsed Sources Drawer (<details>) */
+.sources-drawer {
+  border: 1px solid var(--color-hairline);
+  border-radius: 1rem;
+  background-color: var(--color-surface-alt);
+}
+
+.sources-drawer > summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.95rem;
+  padding-inline: 1.25rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.sources-drawer > summary::-webkit-details-marker {
+  display: none;
+}
+
+.sources-drawer > summary::after {
+  content: "+";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 9999px;
+  border: 1px solid var(--color-hairline-strong);
+  background-color: var(--color-surface);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-brand);
+  flex-shrink: 0;
+}
+
+.sources-drawer[open] > summary::after {
+  content: "−";
+}
+
+.sources-drawer[open] > summary {
+  border-block-end: 1px solid var(--color-hairline);
+}
+
+/* Zero-JS Native <details> FAQ Accordion */
 .faq-item {
   border-block-end: 1px solid var(--color-hairline);
   padding-block: 1rem;
@@ -186,7 +321,8 @@
   content: "+";
   font-size: 1.25rem;
   font-weight: 400;
-  color: var(--color-ink-muted);
+  color: var(--color-brand);
+  flex-shrink: 0;
 }
 
 .faq-item[open] summary::after {
@@ -219,53 +355,75 @@
   display: inline-block;
 }
 
-/* Logical RTL Editorial Prose Refinements (MDX Guides & Comparisons) */
-@layer components {
-  .prose :where(h2, h3, h4):not(:where(.not-prose, .not-prose *)) {
-    scroll-margin-top: 5.5rem;
-  }
+/*
+ * Logical RTL Editorial Prose Overrides (UNLAYERED so they reliably beat
+ * @tailwindcss/typography rules emitted inside Tailwind v4 @layer utilities).
+ */
+.prose :where(h2, h3, h4):not(:where(.not-prose, .not-prose *)) {
+  scroll-margin-top: 5.5rem;
+}
 
-  .prose :where(blockquote):not(:where(.not-prose, .not-prose *)) {
-    border-inline-start: 2px solid var(--color-violet);
-    border-inline-end: 0;
-    padding-inline-start: 1.25rem;
-    padding-inline-end: 0;
-    font-style: normal;
-    color: var(--color-ink);
-  }
+.prose :where(blockquote):not(:where(.not-prose, .not-prose *)) {
+  border-inline-start: 3px solid var(--color-brand);
+  border-inline-end: 0;
+  padding-inline-start: 1.25rem;
+  padding-inline-end: 0;
+  font-style: normal;
+  font-weight: 500;
+  quotes: none;
+  color: var(--color-ink);
+}
 
-  .prose :where(blockquote p):not(:where(.not-prose, .not-prose *))::before,
-  .prose :where(blockquote p):not(:where(.not-prose, .not-prose *))::after {
-    content: none;
-  }
+.prose :where(blockquote p):not(:where(.not-prose, .not-prose *))::before,
+.prose :where(blockquote p):not(:where(.not-prose, .not-prose *))::after {
+  content: none;
+}
 
-  .prose :where(ul, ol):not(:where(.not-prose, .not-prose *)) {
-    padding-inline-start: 1.5rem;
-    padding-inline-end: 0;
-  }
+.prose :where(code):not(:where(.not-prose, .not-prose *))::before,
+.prose :where(code):not(:where(.not-prose, .not-prose *))::after {
+  content: none;
+}
 
-  .prose :where(table):not(.data-table):not(:where(.not-prose, .not-prose *)) {
-    display: block;
-    max-width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    border-collapse: collapse;
-    font-variant-numeric: tabular-nums;
-  }
+.prose :where(code):not(:where(pre code, .not-prose, .not-prose *)) {
+  background-color: var(--color-surface-alt);
+  border: 1px solid var(--color-hairline);
+  border-radius: 0.375rem;
+  padding-block: 0.1rem;
+  padding-inline: 0.375rem;
+  font-size: 0.875em;
+  font-weight: 600;
+  color: var(--color-ink);
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
 
-  .prose :where(table:not(.data-table) thead th):not(:where(.not-prose, .not-prose *)) {
-    border-block-end: 1px solid var(--color-hairline-strong);
-    color: var(--color-ink-muted);
-    font-size: 0.8125rem;
-    padding-block: 0.75rem;
-    padding-inline: 0.75rem;
-    text-align: start;
-  }
+.prose :where(ul, ol):not(:where(.not-prose, .not-prose *)) {
+  padding-inline-start: 1.5rem;
+  padding-inline-end: 0;
+}
 
-  .prose :where(table:not(.data-table) tbody td):not(:where(.not-prose, .not-prose *)) {
-    border-block-end: 1px solid var(--color-hairline);
-    padding-block: 0.85rem;
-    padding-inline: 0.75rem;
-    text-align: start;
-  }
+.prose :where(table):not(.data-table):not(:where(.not-prose, .not-prose *)) {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.prose :where(table:not(.data-table) thead th):not(:where(.not-prose, .not-prose *)) {
+  border-block-end: 1px solid var(--color-hairline-strong);
+  color: var(--color-ink-muted);
+  font-size: 0.8125rem;
+  padding-block: 0.75rem;
+  padding-inline: 0.75rem;
+  text-align: start;
+}
+
+.prose :where(table:not(.data-table) tbody td):not(:where(.not-prose, .not-prose *)) {
+  border-block-end: 1px solid var(--color-hairline);
+  padding-block: 0.85rem;
+  padding-inline: 0.75rem;
+  text-align: start;
 }

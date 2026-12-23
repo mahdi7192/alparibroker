@@ -13,6 +13,8 @@ export const CLUSTERS = [
 
 export const INTENTS = ['transactional', 'commercial', 'informational', 'tool'] as const;
 
+export const ARCHETYPES = ['decision-landing', 'tactical-guide'] as const;
+
 export const SOURCE_TIERS = [
   'regulatory-registry', // Tier 1: MISA, Financial Commission, Central Bank notices
   'official-legal-en', // Tier 2: Alpari EN Contract Specs, Client Agreement, Risk Disclosure, EN accounts
@@ -30,6 +32,7 @@ export const VERIFICATION_SCOPES = [
 
 export type Cluster = (typeof CLUSTERS)[number];
 export type Intent = (typeof INTENTS)[number];
+export type Archetype = (typeof ARCHETYPES)[number];
 export type SourceTier = (typeof SOURCE_TIERS)[number];
 export type VerificationScope = (typeof VERIFICATION_SCOPES)[number];
 
@@ -71,6 +74,7 @@ const contentSchema = z
     description: z.string().min(70).max(160),
     cluster: z.enum(CLUSTERS),
     intent: z.enum(INTENTS),
+    archetype: z.enum(ARCHETYPES).default('tactical-guide'),
     primaryKeyword: z.string().min(4).max(65),
     secondaryKeywords: z.array(z.string().min(3).max(65)).min(1).max(5),
     cannibalizationBoundary: z.string().max(240).optional(),

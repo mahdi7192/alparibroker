@@ -4,7 +4,7 @@ import { SITE } from '../data/site';
 
 const title = 'خط‌مشی تحریریه، راستی‌آزمایی و استفاده از هوش مصنوعی';
 const description =
-  'سیاست‌های تیم تحریریه و داده‌کاوی درباره راستی‌آزمایی مستندات رسمی آلپاری، شفافیت استفاده از هوش مصنوعی، سلسله‌مراتب منابع و اصلاح خطاها.';
+  'سیاست‌های تحریریه راهنمای آلپاری درباره راستی‌آزمایی مستندات رسمی، شفافیت استفاده از هوش مصنوعی، سلسله‌مراتب منابع و اصلاح خطاها.';
 const breadcrumbs = [
   { name: 'صفحه اصلی', item: '/' },
   { name: 'خط‌مشی تحریریه و راستی‌آزمایی', item: '/editorial-policy' },
@@ -18,184 +18,175 @@ const breadcrumbs = [
   breadcrumbs={breadcrumbs}
 >
   <article class="w-full">
-    <header class="band-dark-hero border-b border-hairline-dark">
-      <div class="mx-auto max-w-[75rem] px-5 py-12 sm:px-6 sm:py-16">
-        <nav aria-label="مسیر صفحه" class="mb-5">
-          <ol class="m-0 flex list-none flex-wrap items-center gap-2 p-0 text-xs text-muted-on-dark sm:text-[0.8125rem]">
+    <header class="border-b border-hairline bg-surface-alt">
+      <div class="mx-auto max-w-[75rem] px-5 py-8 sm:px-6 sm:py-12">
+        <nav aria-label="مسیر صفحه" class="mb-4">
+          <ol class="m-0 flex list-none flex-wrap items-center gap-2 p-0 text-xs text-ink-muted sm:text-[0.8125rem]">
             <li>
-              <a href="/" class="text-muted-on-dark no-underline transition-colors hover:text-ink-on-dark hover:underline">
+              <a href="/" class="text-ink-muted no-underline transition-colors hover:text-brand hover:underline">
                 صفحه اصلی
               </a>
             </li>
             <li aria-hidden="true">/</li>
-            <li aria-current="page" class="text-ink-on-dark">خط‌مشی تحریریه و راستی‌آزمایی</li>
+            <li aria-current="page" class="font-medium text-ink">خط‌مشی تحریریه و راستی‌آزمایی</li>
           </ol>
         </nav>
         <div class="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-12">
-          <div class="space-y-4 lg:col-span-8">
-            <h1 class="m-0 text-[clamp(1.75rem,3vw,2.65rem)] font-bold leading-[1.3] text-ink-on-dark">
+          <div class="space-y-3.5 lg:col-span-8">
+            <h1 class="m-0 text-[clamp(1.65rem,2.8vw,2.45rem)] font-extrabold leading-[1.32] text-ink">
               خط‌مشی تحریریه، راستی‌آزمایی و شفافیت هوش مصنوعی
             </h1>
-            <p class="m-0 max-w-[66ch] text-base leading-[1.85] text-muted-on-dark">
-              این صفحه توضیح می‌دهد مطالب و جداول «{SITE.name}» توسط چه کسی، با چه روش و منابعی، و با چه
+            <p class="m-0 max-w-[64ch] text-base leading-[1.85] text-ink-muted">
+              این صفحه توضیح می‌دهد مطالب و جداول «{SITE.shortName}» توسط چه کسی، از چه منابعی و با چه
               استانداردهایی برای حفظ دقت و شفافیت تولید و به‌روزرسانی می‌شوند.
             </p>
           </div>
-          <dl class="m-0 divide-y divide-hairline-dark border-t border-hairline-dark pt-4 text-xs lg:col-span-4 lg:border-t-0 lg:border-s lg:ps-8 lg:pt-0 sm:text-[0.8125rem]">
+          <dl class="m-0 divide-y divide-hairline border-t border-hairline pt-4 text-xs lg:col-span-4 lg:border-t-0 lg:border-s lg:ps-8 lg:pt-0 sm:text-[0.8125rem]">
             <div class="flex items-center justify-between gap-4 py-2.5 first:pt-0">
-              <dt class="text-muted-on-dark">مدل راستی‌آزمایی</dt>
-              <dd class="m-0 font-bold text-ink-on-dark">فقط منابع رسمی</dd>
+              <dt class="text-ink-muted">مدل راستی‌آزمایی</dt>
+              <dd class="m-0 font-bold text-ink">فقط منابع رسمی و رجیستری</dd>
             </div>
             <div class="flex items-center justify-between gap-4 py-2.5">
-              <dt class="text-muted-on-dark">سلسله‌مراتب منابع</dt>
-              <dd class="num-tabular m-0 font-bold text-ink-on-dark">۶ سطح اولویت‌بندی‌شده</dd>
+              <dt class="text-ink-muted">سلسله‌مراتب منابع</dt>
+              <dd class="m-0 font-bold text-ink">۶ سطح اولویت‌بندی‌شده</dd>
             </div>
             <div class="flex items-center justify-between gap-4 py-2.5 last:pb-0">
-              <dt class="text-muted-on-dark">تست حساب لایو</dt>
-              <dd class="m-0 font-bold text-ink-on-dark">انجام نمی‌شود (شفاف)</dd>
+              <dt class="text-ink-muted">تست حساب لایو</dt>
+              <dd class="m-0 font-bold text-ink">انجام نمی‌شود (شفاف)</dd>
             </div>
           </dl>
         </div>
       </div>
     </header>
 
-    <div class="bg-canvas py-12 sm:py-16">
+    <div class="bg-canvas py-10 sm:py-14">
       <div class="mx-auto grid max-w-[75rem] grid-cols-1 gap-10 px-5 sm:px-6 lg:grid-cols-12 lg:gap-12">
-        <div class="min-w-0 space-y-12 lg:col-span-8">
+        <div class="min-w-0 space-y-10 lg:col-span-8">
           <section aria-labelledby="authorship-heading" class="space-y-3">
-            <p class="num-tabular m-0 text-xs font-bold text-violet">01 / مسئولیت تحریریه</p>
-            <h2 id="authorship-heading" class="m-0 text-[clamp(1.4rem,2vw+0.7rem,2.05rem)] font-bold leading-[1.35] text-ink">
+            <p class="m-0 text-xs font-bold text-brand">۰۱ / مسئولیت تحریریه</p>
+            <h2 id="authorship-heading" class="m-0 text-[clamp(1.35rem,2vw+0.6rem,1.95rem)] font-bold leading-[1.35] text-ink">
               مسئولیت تحریریه و سیاست عدم استفاده از نام‌های جعلی
             </h2>
             <p class="m-0 leading-[1.9] text-ink-muted">
               تمامی راهنماها، مقایسه‌ها و مستندات این وب‌سایت زیر نظر و با مسئولیت{' '}
-              <strong class="text-ink">{SITE.editorialDeskName}</strong> منتشر می‌شوند. از آنجا که محتوای این مرجع نتیجه
-              تلفیق داده‌های ساختاریافته رسمی، پایش مستندات کارگزاری و بازبینی گروهی است و توسط یک کارشناس
-              مالیِ دارای مجوز فردی امضا نمی‌شود، ما از نمایش پروفایل نویسندگان ساختگی، نام‌های جعلی،
-              تصاویر تولیدشده یا عناوین شغلی غیرواقعی به‌طور مطلق خودداری می‌کنیم. همچنین «هوش مصنوعی» را
-              به‌عنوان نویسنده مستقل معرفی نمی‌کنیم؛ مسئولیت کامل صحت و اصلاح مطالب بر عهده تحریریه این
-              وب‌سایت است.
+              <strong class="text-ink">{SITE.editorialDeskName}</strong> منتشر می‌شوند. از آنجا که محتوای این
+              سایت نتیجه تلفیق داده‌های رسمی کارگزاری، استعلام رجیستری‌های عمومی و بازبینی گروهی است و توسط
+              یک کارشناس مالیِ دارای مجوز فردی امضا نمی‌شود، ما از ساخت پروفایل نویسندگان جعلی، تصاویر
+              ساختگی یا عناوین غیرواقعی خودداری می‌کنیم. همچنین «هوش مصنوعی» را به‌عنوان نویسنده مستقل معرفی
+              نمی‌کنیم؛ مسئولیت کامل صحت و اصلاح مطالب بر عهده تحریریه این وب‌سایت است.
             </p>
           </section>
 
-          <section aria-labelledby="ai-disclosure-heading" class="border-t border-hairline pt-10 space-y-4">
-            <p class="num-tabular m-0 text-xs font-bold text-violet">02 / شفافیت ابزارها</p>
-            <h2 id="ai-disclosure-heading" class="m-0 text-[clamp(1.4rem,2vw+0.7rem,2.05rem)] font-bold leading-[1.35] text-ink">
+          <section aria-labelledby="ai-disclosure-heading" class="border-t border-hairline pt-9 space-y-4">
+            <p class="m-0 text-xs font-bold text-brand">۰۲ / شفافیت ابزارها</p>
+            <h2 id="ai-disclosure-heading" class="m-0 text-[clamp(1.35rem,2vw+0.6rem,1.95rem)] font-bold leading-[1.35] text-ink">
               شفافیت استفاده از هوش مصنوعی (چگونگی تولید محتوا)
             </h2>
-            <div class="border-s-2 border-s-violet ps-5 space-y-3">
-              <p class="m-0 leading-[1.9] text-ink-muted">
-                در «{SITE.name}» از ابزارهای هوش مصنوعی به‌عنوان دستیار ساختاردهی، ترجمه دقیق اصطلاحات و
+            <div class="rounded-2xl border border-hairline bg-surface-alt/70 border-s-4 border-s-brand px-5 py-4 space-y-3">
+              <p class="m-0 text-sm leading-[1.9] text-ink sm:text-[0.95rem]">
+                در «{SITE.shortName}» از ابزارهای هوش مصنوعی برای ساختاردهی، ترجمه دقیق اصطلاحات فنی و
                 یکپارچه‌سازی داده‌های رسمی استفاده می‌شود؛ اما هیچ عدد، اسپرد، کمیسیون یا شرط معاملاتی توسط
-                هوش مصنوعی تولید یا حدس زده نمی‌شود. تمامی داده‌های عددی منحصراً از مستندات رسمی بروکر آلپاری،
-                رجیستری‌های عمومی و فایل مرجع پایگاه داده سایت استخراج می‌شوند و موارد تأییدنشده به‌صراحت با
-                برچسب نیازمند راستی‌آزمایی مشخص می‌گردند.
+                هوش مصنوعی حدس زده یا تولید نمی‌شود. تمامی ارقام مستقیماً از مستندات رسمی بروکر آلپاری و
+                رجیستری‌های عمومی استخراج شده و پیش از انتشار بازبینی می‌شوند.
               </p>
-              <p class="m-0 leading-[1.9] text-ink-muted">
-                پیش از انتشار هر صفحه، تطابق ارقام با پایگاه داده مرکزی، وجود لینک مستقیم به منابع اولیه، ذکر
-                محدودیت‌ها و معایب واقعی و رعایت نگارش استاندارد فارسی بررسی می‌شود.
+              <p class="m-0 text-sm leading-[1.9] text-ink-muted sm:text-[0.95rem]">
+                پیش از انتشار هر صفحه، تطابق اعداد با منابع اولیه، درج لینک مستقیم به اسناد رسمی، ذکر
+                محدودیت‌ها و معایب واقعی و رعایت نگارش استاندارد فارسی کنترل می‌شود.
               </p>
             </div>
           </section>
 
-          <section aria-labelledby="source-hierarchy-heading" class="border-t border-hairline pt-10 space-y-5">
-            <p class="num-tabular m-0 text-xs font-bold text-violet">03 / سلسله‌مراتب منابع</p>
-            <h2 id="source-hierarchy-heading" class="m-0 text-[clamp(1.4rem,2vw+0.7rem,2.05rem)] font-bold leading-[1.35] text-ink">
+          <section aria-labelledby="source-hierarchy-heading" class="border-t border-hairline pt-9 space-y-4">
+            <p class="m-0 text-xs font-bold text-brand">۰۳ / سلسله‌مراتب منابع</p>
+            <h2 id="source-hierarchy-heading" class="m-0 text-[clamp(1.35rem,2vw+0.6rem,1.95rem)] font-bold leading-[1.35] text-ink">
               سلسله‌مراتب ۶ سطحی منابع و دامنه راستی‌آزمایی
             </h2>
             <p class="m-0 leading-[1.9] text-ink-muted">
-              این وب‌سایت تست عملی روی حساب واقعی یا برداشت لایو انجام نمی‌دهد و ادعایی مبنی بر ثبت اسپرد
-              لحظه‌ای یا اسکرین‌شات معاملاتی در حساب شخصی ندارد. تمامی اطلاعات بر پایه روش «مستندات رسمی و
-              رجیستری‌های عمومی» و با اولویت‌بندی زیر گردآوری می‌شوند:
+              این وب‌سایت تست عملی روی حساب لایو یا برداشت واقعی انجام نمی‌دهد و ادعایی درباره ثبت اسپرد
+              لحظه‌ای در حساب شخصی ندارد. تمامی اطلاعات منحصراً بر پایه مستندات رسمی کارگزاری و رجیستری‌های
+              عمومی با اولویت‌بندی زیر گردآوری می‌شوند:
             </p>
             <ol class="m-0 divide-y divide-hairline border-y border-hairline list-none p-0 text-sm leading-[1.9] text-ink-muted sm:text-[0.95rem]">
-              <li class="py-4">
+              <li class="py-3.5">
                 <strong class="block text-ink">۱. ثبت رسمی رگولاتوری (سطح ۱)</strong>
-                فهرست‌های رسمی نهادهای ثبتی، رگولاتورها و نهادهای حل اختلاف (مانند رجیستری MISA و اعلامیه‌های رسمی فایننشال کامیشن). این سطح در موضوعات مجوز و پوشش جبران خسارت بر متن‌های تبلیغاتی بروکر اولویت دارد.
+                فهرست‌های رسمی نهادهای ثبتی، رگولاتورها و نهادهای حل اختلاف (مانند رجیستری MISA و اعلامیه‌های رسمی فایننشال کامیشن). این سطح در موضوع مجوز و پوشش جبران خسارت بر متن‌های تبلیغاتی بروکر اولویت دارد.
               </li>
-              <li class="py-4">
-                <strong class="block text-ink">۲. جدول مقایسه فارسی، مشخصات قراردادها و اسناد حقوقی آلپاری (سطح ۲)</strong>
-                جدول مقایسه رسمی حساب‌ها در وب‌سایت فارسی آلپاری، جدول زنده مشخصات قراردادها (Contract Specifications)، توافق‌نامه مشتری (Client Agreement) و بیانیه افشای ریسک انگلیسی. در صورت وجود تناقض داخلی بین صفحات فارسی و انگلیسی یا میان جدول و کارت حساب‌ها، هر دو مورد به‌طور شفاف گزارش می‌شوند.
+              <li class="py-3.5">
+                <strong class="block text-ink">۲. اسناد حقوقی و مشخصات قراردادهای انگلیسی آلپاری (سطح ۲)</strong>
+                جدول زنده مشخصات قراردادها (Contract Specifications)، توافق‌نامه مشتری (Client Agreement)، بیانیه افشای ریسک و صفحه مقایسه حساب‌های انگلیسی. در صورت تناقض میان صفحات فارسی و انگلیسی، هر دو مورد شفاف گزارش می‌شوند.
               </li>
-              <li class="py-4">
-                <strong class="block text-ink">۳. مرکز راهنمای رسمی فارسی و انگلیسی آلپاری (سطح ۳)</strong>
-                مقالات مرکز راهنمای رسمی کارگزاری (Help Centre) و صفحه پشتیبانی فارسی و انگلیسی برای تطبیق نام منوها، محدودیت‌ها و جزئیات اجرایی.
+              <li class="py-3.5">
+                <strong class="block text-ink">۳. وب‌سایت و مرکز راهنمای رسمی فارسی آلپاری (سطح ۳)</strong>
+                صفحات رسمی فارسی و مقالات مرکز راهنمای کارگزاری (Help Centre) برای تطبیق نام منوها و جزئیات اجرایی کاربران ایرانی.
               </li>
-              <li class="py-4">
+              <li class="py-3.5">
                 <strong class="block text-ink">۴. اطلاعیه‌های رسمی کانال‌های تأییدشده آلپاری (سطح ۴)</strong>
-                اطلاعیه‌های زمان‌دار مربوط به تغییرات عملیاتی، تعطیلات یا روش‌های انتقال وجه؛ تنها پس از تأیید نشانی کانال در وب‌سایت رسمی کارگزاری و همراه با ذکر تاریخ انتشار.
+                اطلاعیه‌های زمان‌دار درباره تغییرات عملیاتی، تعطیلات یا روش‌های انتقال وجه؛ تنها پس از تأیید نشانی کانال در وب‌سایت رسمی بروکر و با ذکر تاریخ انتشار.
               </li>
-              <li class="py-4">
+              <li class="py-3.5">
                 <strong class="block text-ink">۵. مستندات فنی پلتفرم</strong>
                 مستندات رسمی MetaQuotes برای پلتفرم‌های MT4 و MT5.
               </li>
-              <li class="py-4">
-                <strong class="block text-ink">۶. مستندات درگاه پرداخت</strong>
+              <li class="py-3.5">
+                <strong class="block text-ink">۶. مستندات درگاه‌ها و شبکه‌های پرداخت</strong>
                 قوانین و کارمزدهای رسمی شبکه‌ها و درگاه‌های پرداخت مرتبط (مانند شبکه تتر یا TopChange).
               </li>
             </ol>
-            <p class="m-0 leading-[1.9] text-ink-muted">
-              در صورتی که بین دو سند رسمی (برای نمونه جدول مقایسه و کارت معرفی یک حساب، یا نام حقوقی ثبت‌شده
-              در رجیستری و فوتر وب‌سایت) تناقضی مشاهده شود، هر دو سند در بخش «منابع و راستی‌آزمایی» صفحه ذکر
-              می‌شوند.
+            <p class="m-0 text-sm leading-[1.9] text-ink-muted sm:text-[0.95rem]">
+              با توجه به امکان تغییر شرایط کارگزاری، پیش از افتتاح حساب یا واریز وجه حتماً مشخصات نهایی را
+              در کابین رسمی آلپاری بررسی کنید. در هر راهنما، کشوی «منابع رسمی این صفحه» لینک مستقیم به تمام
+              اسناد مرجع را در اختیار شما قرار می‌دهد.
             </p>
           </section>
 
-          <section id="corrections" aria-labelledby="corrections-heading" class="border-t border-hairline pt-10 space-y-5">
-            <p class="num-tabular m-0 text-xs font-bold text-violet">04 / تاریخ‌گذاری و اصلاح خطا</p>
-            <h2 id="corrections-heading" class="m-0 text-[clamp(1.4rem,2vw+0.7rem,2.05rem)] font-bold leading-[1.35] text-ink">
+          <section id="corrections" aria-labelledby="corrections-heading" class="border-t border-hairline pt-9 space-y-4">
+            <p class="m-0 text-xs font-bold text-brand">۰۴ / تاریخ‌گذاری و اصلاح خطا</p>
+            <h2 id="corrections-heading" class="m-0 text-[clamp(1.35rem,2vw+0.6rem,1.95rem)] font-bold leading-[1.35] text-ink">
               سیاست تاریخ‌گذاری، به‌روزرسانی و اصلاح خطاها
             </h2>
             <dl class="m-0 divide-y divide-hairline border-y border-hairline">
-              <div class="py-4">
-                <dt class="font-bold text-ink">
-                  تاریخ انتشار (<code class="ltr-isolate text-xs font-bold text-violet">pubDate</code>)
-                </dt>
-                <dd class="m-0 mt-1.5 text-sm leading-[1.9] text-ink-muted sm:text-[0.95rem]">
-                  تاریخ نخستین انتشار رسمی صفحه است و پس از انتشار تغییر داده نمی‌شود.
+              <div class="py-3.5">
+                <dt class="font-bold text-ink">تاریخ نخستین انتشار</dt>
+                <dd class="m-0 mt-1 text-sm leading-[1.9] text-ink-muted sm:text-[0.95rem]">
+                  نشان‌دهنده زمان اولین انتشار صفحه است و پس از انتشار تغییر داده نمی‌شود.
                 </dd>
               </div>
-              <div class="py-4">
-                <dt class="font-bold text-ink">
-                  تاریخ به‌روزرسانی محتوا (<code class="ltr-isolate text-xs font-bold text-violet">updatedDate</code>)
-                </dt>
-                <dd class="m-0 mt-1.5 text-sm leading-[1.9] text-ink-muted sm:text-[0.95rem]">
+              <div class="py-3.5">
+                <dt class="font-bold text-ink">تاریخ به‌روزرسانی محتوا</dt>
+                <dd class="m-0 mt-1 text-sm leading-[1.9] text-ink-muted sm:text-[0.95rem]">
                   تنها زمانی تغییر می‌کند که اصلاح محتوایی واقعی، تغییر در شرایط حساب‌ها یا افزودن بخش جدیدی
-                  انجام شده باشد. ما هرگز تاریخ به‌روزرسانی صفحات را به‌صورت صوری یا خودکار برای تازه‌نمایی
-                  تغییر نمی‌دهیم.
+                  انجام شده باشد. ما هرگز تاریخ صفحات را به‌صورت صوری یا خودکار برای تازه‌نمایی تغییر نمی‌دهیم.
                 </dd>
               </div>
-              <div class="py-4">
-                <dt class="font-bold text-ink">
-                  تاریخ آخرین راستی‌آزمایی (<code class="ltr-isolate text-xs font-bold text-violet">lastVerified</code>)
-                </dt>
-                <dd class="m-0 mt-1.5 text-sm leading-[1.9] text-ink-muted sm:text-[0.95rem]">
-                  نشان‌دهنده آخرین تاریخی است که داده‌های عددی و وضعیت منابع صفحه در برابر مستندات رسمی بررسی
-                  شده‌اند؛ این تاریخ ممکن است مستقل از تغییر متن مقاله به‌روز شود.
+              <div class="py-3.5">
+                <dt class="font-bold text-ink">تاریخ آخرین بررسی مستندات</dt>
+                <dd class="m-0 mt-1 text-sm leading-[1.9] text-ink-muted sm:text-[0.95rem]">
+                  آخرین زمانی است که ارقام و لینک‌های منبع صفحه در برابر مستندات رسمی بررسی شده‌اند و ممکن
+                  است مستقل از تغییر متن مقاله به‌روز شود.
                 </dd>
               </div>
             </dl>
             <p class="m-0 leading-[1.9] text-ink-muted">
-              اگر در هر یک از جداول، ارقام اسپرد و کمیسیون، شرایط واریز و برداشت یا لینک‌های منابع مغایرتی
-              مشاهده کردید، لطفاً از طریق صفحه{' '}
-              <a href="/contact#report-error" class="font-bold text-violet underline underline-offset-4 hover:text-ink">
-                تماس با ما و گزارش خطای اطلاعاتی
+              اگر در جداول، ارقام اسپرد و کمیسیون، شرایط واریز و برداشت یا لینک منابع مغایرتی مشاهده کردید،
+              از طریق صفحه{' '}
+              <a href="/contact#report-error" class="font-bold text-brand underline underline-offset-4 hover:text-cta">
+                تماس با ما و گزارش خطا
               </a>{' '}
-              اطلاع دهید تا پس از بررسی در برابر منبع رسمی، اصلاح لازم همراه با ثبت تاریخ راستی‌آزمایی جدید اعمال شود.
+              اطلاع دهید تا پس از بررسی با سند رسمی، اصلاح لازم اعمال شود.
             </p>
           </section>
         </div>
 
         <aside aria-label="فهرست خط‌مشی تحریریه" class="hidden lg:col-span-4 lg:block">
-          <div class="sticky top-24 space-y-8 border-s border-hairline ps-7">
+          <div class="sticky top-24 space-y-7 border-s border-hairline ps-7">
             <div>
-              <p class="m-0 mb-3.5 text-xs font-bold tracking-wide text-ink">در این صفحه</p>
+              <p class="m-0 mb-3 text-xs font-bold tracking-wide text-ink">در این صفحه</p>
               <nav aria-label="بخش‌های خط‌مشی">
                 <ul class="m-0 list-none space-y-2.5 p-0 text-sm">
-                  <li><a href="#authorship-heading" class="block text-ink-muted no-underline hover:text-ink">مسئولیت تحریریه</a></li>
-                  <li><a href="#ai-disclosure-heading" class="block text-ink-muted no-underline hover:text-ink">شفافیت هوش مصنوعی</a></li>
-                  <li><a href="#source-hierarchy-heading" class="block text-ink-muted no-underline hover:text-ink">سلسله‌مراتب ۶ سطحی منابع</a></li>
-                  <li><a href="#corrections-heading" class="block text-ink-muted no-underline hover:text-ink">تاریخ‌گذاری و اصلاح خطا</a></li>
+                  <li><a href="#authorship-heading" class="block text-ink-muted no-underline hover:text-brand">مسئولیت تحریریه</a></li>
+                  <li><a href="#ai-disclosure-heading" class="block text-ink-muted no-underline hover:text-brand">شفافیت هوش مصنوعی</a></li>
+                  <li><a href="#source-hierarchy-heading" class="block text-ink-muted no-underline hover:text-brand">سلسله‌مراتب ۶ سطحی منابع</a></li>
+                  <li><a href="#corrections-heading" class="block text-ink-muted no-underline hover:text-brand">تاریخ‌گذاری و اصلاح خطا</a></li>
                 </ul>
               </nav>
             </div>
@@ -203,7 +194,7 @@ const breadcrumbs = [
               <p class="m-0 mb-2 text-xs font-bold tracking-wide text-ink">گزارش مغایرت</p>
               <p class="m-0 text-xs leading-7 text-ink-muted">
                 مغایرتی میان ارقام سایت و سند رسمی بروکر دیدید؟{' '}
-                <a href="/contact#report-error" class="font-bold text-violet underline underline-offset-4 hover:text-ink">
+                <a href="/contact#report-error" class="font-bold text-brand underline underline-offset-4 hover:text-cta">
                   ثبت گزارش خطا
                 </a>
               </p>

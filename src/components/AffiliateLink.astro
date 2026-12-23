@@ -25,13 +25,13 @@ const href = `/go/${slug}?src=${encodeURIComponent(placement)}`;
 
 const VARIANT_CLASSES: Record<AffiliateVariant, string> = {
   primary:
-    'inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold text-ink-on-dark no-underline transition-colors hover:bg-primary-hover focus-visible:outline-violet',
+    'inline-flex items-center justify-center gap-2 rounded-full bg-cta px-6 py-3 text-sm font-bold text-ink-on-dark no-underline transition-colors hover:bg-cta-hover focus-visible:outline-brand',
   secondary:
-    'inline-flex items-center justify-center gap-2 rounded-full border border-hairline-strong bg-surface px-6 py-3 text-sm font-bold text-ink no-underline transition-colors hover:bg-surface-alt focus-visible:outline-violet',
+    'inline-flex items-center justify-center gap-2 rounded-full border border-hairline-strong bg-surface px-6 py-3 text-sm font-bold text-ink no-underline transition-colors hover:border-brand hover:bg-surface-alt focus-visible:outline-brand',
   'dark-primary':
-    'inline-flex items-center justify-center gap-2 rounded-full bg-ink-on-dark px-6 py-3 text-sm font-bold text-dark no-underline transition-colors hover:bg-surface-alt focus-visible:outline-neon-dot',
+    'inline-flex items-center justify-center gap-2 rounded-full bg-cta px-6 py-3 text-sm font-bold text-ink-on-dark no-underline transition-colors hover:bg-cta-hover focus-visible:outline-ink-on-dark',
   inline:
-    'font-medium text-violet underline underline-offset-4 transition-colors hover:text-ink',
+    'font-bold text-brand underline underline-offset-4 transition-colors hover:text-cta',
 };
 
 const resolvedClasses = [VARIANT_CLASSES[variant], className].filter(Boolean).join(' ');

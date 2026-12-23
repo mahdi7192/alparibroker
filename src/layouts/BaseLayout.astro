@@ -61,11 +61,9 @@ const currentPath = rawPathname === '/' ? '/' : rawPathname.replace(/\/+$/, '') 
 const isExactCurrent = (href: string): boolean => currentPath === href;
 const isActiveSection = (href: string): boolean => {
   if (href === '/') return currentPath === '/';
+  if (href === '/guides' && currentPath === '/guides/alpari-accounts') return false;
   return currentPath === href || currentPath.startsWith(`${href}/`);
 };
-
-const trustHrefSet = new Set<string>(SITE.trustNav.map((item) => item.href));
-const footerPrimaryNav = SITE.navigation.filter((item) => !trustHrefSet.has(item.href));
 ---
 
 <!doctype html>
@@ -76,14 +74,14 @@ const footerPrimaryNav = SITE.navigation.filter((item) => !trustHrefSet.has(item
       rel="preload"
       as="font"
       type="font/woff2"
-      href="/fonts/Samim-Regular.woff2"
+      href="/fonts/Vazirmatn-Arabic-VF.woff2"
       crossorigin="anonymous"
     />
     <link
       rel="preload"
       as="font"
       type="font/woff2"
-      href="/fonts/Samim-Bold.woff2"
+      href="/fonts/Inter-Latin-VF.woff2"
       crossorigin="anonymous"
     />
     <SEOHead
@@ -118,23 +116,20 @@ const footerPrimaryNav = SITE.navigation.filter((item) => !trustHrefSet.has(item
   <body class="bg-canvas text-ink min-h-screen flex flex-col">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-50 focus:rounded-full focus:bg-dark focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-ink-on-dark"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-50 focus:rounded-full focus:bg-brand focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-ink-on-dark"
     >
       پرش به محتوای اصلی
     </a>
 
     <header class="header-frosted sticky top-0 z-40">
-      <div class="mx-auto flex max-w-[75rem] items-center justify-between gap-4 px-5 py-3.5 sm:px-6">
+      <div class="mx-auto flex max-w-[75rem] items-center justify-between gap-4 px-5 py-3 sm:px-6">
         <a
           href="/"
           aria-current={isExactCurrent('/') ? 'page' : undefined}
-          class="inline-flex shrink-0 items-center gap-2.5 text-sm font-bold text-ink no-underline transition-colors hover:text-violet sm:text-[0.95rem]"
+          class="inline-flex shrink-0 items-center gap-2.5 text-[0.95rem] font-extrabold text-ink no-underline transition-colors hover:text-brand"
         >
-          <BrandMark size={34} />
-          <span class="flex flex-col leading-tight">
-            <span>{SITE.shortName}</span>
-            <span class="text-[0.7rem] font-normal text-ink-muted">مرجع مستقل آموزشی</span>
-          </span>
+          <BrandMark size={32} />
+          <span>{SITE.shortName}</span>
         </a>
 
         <nav aria-label="ناوبری اصلی" class="hidden items-center md:flex">
@@ -151,7 +146,7 @@ const footerPrimaryNav = SITE.navigation.filter((item) => !trustHrefSet.has(item
                       class:list={[
                         'inline-flex rounded-full px-3.5 py-1.5 text-sm no-underline transition-colors',
                         active
-                          ? 'bg-violet-soft font-bold text-violet'
+                          ? 'bg-brand-soft font-bold text-brand'
                           : 'font-medium text-ink-muted hover:bg-surface-alt hover:text-ink',
                       ]}
                     >
@@ -163,6 +158,15 @@ const footerPrimaryNav = SITE.navigation.filter((item) => !trustHrefSet.has(item
             }
           </ul>
         </nav>
+
+        <div class="hidden items-center md:flex">
+          <a
+            href={SITE.headerCta.href}
+            class="inline-flex items-center justify-center rounded-full bg-cta px-4 py-2 text-xs font-bold text-ink-on-dark no-underline transition-colors hover:bg-cta-hover"
+          >
+            {SITE.headerCta.label}
+          </a>
+        </div>
 
         <details class="mobile-nav relative md:hidden">
           <summary
@@ -203,7 +207,7 @@ const footerPrimaryNav = SITE.navigation.filter((item) => !trustHrefSet.has(item
 
           <nav
             aria-label="ناوبری موبایل"
-            class="absolute end-0 top-[calc(100%+0.5rem)] z-50 w-60 rounded-2xl border border-hairline-strong bg-surface p-2 shadow-lg"
+            class="absolute end-0 top-[calc(100%+0.5rem)] z-50 w-64 rounded-2xl border border-hairline-strong bg-surface p-2.5 shadow-lg"
           >
             <ul class="m-0 list-none space-y-1 p-0">
               {
@@ -218,7 +222,7 @@ const footerPrimaryNav = SITE.navigation.filter((item) => !trustHrefSet.has(item
                         class:list={[
                           'flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm no-underline transition-colors',
                           active
-                            ? 'bg-violet-soft font-bold text-violet'
+                            ? 'bg-brand-soft font-bold text-brand'
                             : 'font-medium text-ink hover:bg-surface-alt',
                         ]}
                       >
@@ -230,12 +234,18 @@ const footerPrimaryNav = SITE.navigation.filter((item) => !trustHrefSet.has(item
                 })
               }
             </ul>
-            <div class="mt-2 border-t border-hairline pt-2">
+            <div class="mt-2.5 border-t border-hairline pt-2.5 space-y-2">
+              <a
+                href={SITE.headerCta.href}
+                class="flex items-center justify-center rounded-full bg-cta px-4 py-2.5 text-xs font-bold text-ink-on-dark no-underline transition-colors hover:bg-cta-hover"
+              >
+                {SITE.headerCta.label}
+              </a>
               <a
                 href="/contact#report-error"
-                class="block rounded-xl px-3.5 py-2 text-xs font-medium text-ink-muted no-underline transition-colors hover:bg-surface-alt hover:text-ink"
+                class="block rounded-xl px-3 py-1.5 text-center text-xs font-medium text-ink-muted no-underline transition-colors hover:bg-surface-alt hover:text-ink"
               >
-                تماس و گزارش خطای اطلاعاتی
+                گزارش خطای اطلاعاتی
               </a>
             </div>
           </nav>
@@ -253,10 +263,10 @@ const footerPrimaryNav = SITE.navigation.filter((item) => !trustHrefSet.has(item
           <div class="space-y-3 text-start lg:col-span-5">
             <a
               href="/"
-              class="inline-flex items-center gap-2.5 text-sm font-bold text-ink no-underline transition-colors hover:text-violet"
+              class="inline-flex items-center gap-2.5 text-sm font-extrabold text-ink no-underline transition-colors hover:text-brand"
             >
               <BrandMark size={28} />
-              <span>{SITE.name}</span>
+              <span>{SITE.shortName}</span>
             </a>
             <p class="m-0 max-w-[44ch] text-sm leading-[1.85] text-ink-muted">
               {SITE.editorialDescription}
@@ -267,41 +277,34 @@ const footerPrimaryNav = SITE.navigation.filter((item) => !trustHrefSet.has(item
             <p class="m-0 text-xs font-bold tracking-wide text-ink">بخش‌های اصلی</p>
             <nav aria-label="بخش‌های اصلی فوتر">
               <ul class="m-0 list-none space-y-2.5 p-0">
+                <li>
+                  <a
+                    href="/"
+                    aria-current={isExactCurrent('/') ? 'page' : undefined}
+                    class="text-sm font-medium text-ink-muted no-underline transition-colors hover:text-brand"
+                  >
+                    صفحه اصلی
+                  </a>
+                </li>
                 {
-                  footerPrimaryNav.map((item) => (
+                  SITE.navigation.map((item) => (
                     <li>
                       <a
                         href={item.href}
                         aria-current={isExactCurrent(item.href) ? 'page' : undefined}
-                        class="text-sm font-medium text-ink-muted no-underline transition-colors hover:text-ink"
+                        class="text-sm font-medium text-ink-muted no-underline transition-colors hover:text-brand"
                       >
                         {item.label}
                       </a>
                     </li>
                   ))
                 }
-                <li>
-                  <a
-                    href="/#accounts-heading"
-                    class="text-sm font-medium text-ink-muted no-underline transition-colors hover:text-ink"
-                  >
-                    جدول حساب‌های آلپاری
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/#regulation-heading"
-                    class="text-sm font-medium text-ink-muted no-underline transition-colors hover:text-ink"
-                  >
-                    وضعیت رگولاتوری و شفافیت
-                  </a>
-                </li>
               </ul>
             </nav>
           </div>
 
           <div class="space-y-3 text-start lg:col-span-4">
-            <p class="m-0 text-xs font-bold tracking-wide text-ink">اعتماد، شفافیت و تحریریه</p>
+            <p class="m-0 text-xs font-bold tracking-wide text-ink">شفافیت و تحریریه</p>
             <nav aria-label="لینک‌های اعتماد و شفافیت">
               <ul class="m-0 list-none space-y-2.5 p-0">
                 {
@@ -309,7 +312,7 @@ const footerPrimaryNav = SITE.navigation.filter((item) => !trustHrefSet.has(item
                     <li>
                       <a
                         href={item.href}
-                        class="text-sm font-medium text-ink-muted no-underline transition-colors hover:text-ink"
+                        class="text-sm font-medium text-ink-muted no-underline transition-colors hover:text-brand"
                       >
                         {item.label}
                       </a>
@@ -326,7 +329,7 @@ const footerPrimaryNav = SITE.navigation.filter((item) => !trustHrefSet.has(item
             {SITE.disclaimer}
           </p>
           <p class="m-0 text-start text-xs text-ink-muted num-tabular lg:col-span-3 lg:text-end">
-            © {currentYear} {SITE.shortName} — منبع مستقل آموزشی
+            © {currentYear} {SITE.shortName}
           </p>
         </div>
       </div>
