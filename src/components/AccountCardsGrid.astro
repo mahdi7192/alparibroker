@@ -52,7 +52,7 @@ const cards: AccountCard[] = [
     stopOutCaution: false,
     swapFreeLabel: 'ندارد',
     swapFreeAvailable: false,
-    bestForFa: 'تازه‌کارها و تست استراتژی واقعی با سرمایه کم ($30 معادل 3,000 سنت).',
+    bestForFa: 'تازه‌کارها و تست استراتژی واقعی با سرمایه کم (\u2066$30\u2069 معادل \u20663,000\u2069 سنت).',
     notForFa: 'نیازمندان به حساب اسلامی (سواپ‌فری)، حساب دمو، پاداش یا متاتریدر ۵.',
     affiliateSlug: micro.affiliateSlug as AffiliateSlug,
     placement: 'accounts-card-micro',
@@ -106,7 +106,7 @@ const cards: AccountCard[] = [
     variantsLabel: 'پشتیبانی از MT4 و MT5',
     minDepositUsd: Number(proEcn.minDepositUsd),
     spreadFrom: proEcn.spreadFrom,
-    commissionShort: `$${proFxRtUsd}/لات فارکس · $${proMetalsUsd}/میلیون فلزات`,
+    commissionShort: `\u2066$${proFxRtUsd}\u2069/لات فارکس · \u2066$${proMetalsUsd}\u2069/میلیون فلزات`,
     maxLeverage: proEcn.maxLeverage,
     marginCall: proEcn.marginCall,
     stopOut: proEcn.stopOut,
@@ -182,13 +182,7 @@ const cards: AccountCard[] = [
                 </span>
               </dd>
             </div>
-            <div class="col-span-2 rounded-xl bg-surface-alt px-3 py-2 sm:col-span-2">
-              <dt class="text-[0.6875rem] font-medium text-ink-muted">کمیسیون</dt>
-              <dd class="num-tabular m-0 mt-0.5 text-xs font-bold text-ink">
-                {card.commissionShort}
-              </dd>
-            </div>
-            <div class="col-span-2 rounded-xl bg-surface-alt px-3 py-2 sm:col-span-1">
+            <div class="rounded-xl bg-surface-alt px-3 py-2">
               <dt class="text-[0.6875rem] font-medium text-ink-muted">حساب اسلامی</dt>
               <dd class="m-0 mt-0.5">
                 <span
@@ -201,6 +195,12 @@ const cards: AccountCard[] = [
                 >
                   {card.swapFreeLabel}
                 </span>
+              </dd>
+            </div>
+            <div class="col-span-2 rounded-xl bg-surface-alt px-3 py-2 sm:col-span-2">
+              <dt class="text-[0.6875rem] font-medium text-ink-muted">کمیسیون</dt>
+              <dd class="num-tabular m-0 mt-0.5 text-xs font-bold text-ink">
+                {card.commissionShort}
               </dd>
             </div>
           </dl>

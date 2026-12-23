@@ -109,7 +109,7 @@ faqs:
   - question: "آیا حساب نانو آلپاری هنوز فعال است یا جایگزین دارد؟"
     answer: "خیر؛ حساب Nano MT4 از فهرست حساب‌های قابل افتتاح آلپاری حذف و متوقف شده است. جایگزین رسمی و فعال برای معاملات سنتی با سرمایه کم، حساب Micro MT4 با حداقل واریز $30 (معادل 3,000 سنت) است."
   - question: "کدام حساب آلپاری بدون کمیسیون است و کدام حساب کمیسیون دارد؟"
-    answer: "حساب‌های Micro MT4، Standard MT4/MT5 و ECN MT4 (حتی روی نماد BITCOIN) بدون کمیسیون معاملاتی هستند. تنها حساب Pro ECN کمیسیون مجزا دارد؛ از جمله $2.5 در هر سمت ($5 رفت‌وبرگشت) در هر لات فارکس و $18 به ازای هر ۱ میلیون دلار ارزش معامله در فلزات."
+    answer: "حساب‌های Micro MT4، Standard MT4/MT5 و ECN MT4 (حتی روی نماد BITCOIN) بدون کمیسیون معاملاتی هستند. تنها حساب Pro ECN کمیسیون مجزا دارد؛ از جمله $2.5 در هر سمت ($5 رفت‌وبرگشت) در هر لات فارکس و $18 به‌ازای هر ۱ میلیون دلار ارزش معامله در فلزات."
   - question: "آیا حساب اسلامی (Swap-Free) در همه حساب‌های آلپاری فعال است؟"
     answer: "خیر؛ حساب Micro MT4 فاقد گزینه سواپ‌فری است. این قابلیت روی حساب‌های Standard، ECN و Pro ECN با دوره معافیت محدود ارائه می‌شود: ۳ روز عادی و تا ۳۰ روز از سطح Gold به بالا برای فارکس و طلا، و ۱ تا ۳ روز برای رمزارزها."
   - question: "تفاوت اصلی حساب ECN MT4 با Pro ECN در چیست؟"
@@ -164,11 +164,11 @@ export const proMetalsUsd = getProEcnMetalsPerMillionUsd();
 
 تنها حساب دارای کمیسیون مجزا در آلپاری **<span class="ltr-isolate">Pro ECN</span>** است (حساب‌های <span class="ltr-isolate">Micro</span>، <span class="ltr-isolate">Standard</span> و حتی <span class="ltr-isolate">ECN MT4</span> روی تمام بازارها از جمله بیت‌کوین بدون کمیسیون‌اند):
 
-- **جفت‌ارزهای فارکس:** <span class="ltr-isolate num-tabular font-bold">${proFxSideUsd}</span> در هر سمت به ازای هر لات (معادل <span class="ltr-isolate num-tabular font-bold">${proFxRtUsd}</span> رفت‌وبرگشت).
-- **فلزات نقدی (از جمله طلا <span class="ltr-isolate">XAUUSD</span>):** <span class="ltr-isolate num-tabular font-bold">${proMetalsUsd}</span> به ازای هر ۱ میلیون دلار ارزش معامله.
-- **شاخص‌ها، شاخص طلا و کالاها:** <span class="ltr-isolate num-tabular font-bold">$25</span> به ازای هر ۱ میلیون دلار ارزش معامله.
+- **جفت‌ارزهای فارکس:** <span class="ltr-isolate num-tabular font-bold">${proFxSideUsd}</span> در هر سمت به‌ازای هر لات (معادل <span class="ltr-isolate num-tabular font-bold">${proFxRtUsd}</span> رفت‌وبرگشت).
+- **فلزات نقدی (از جمله طلا <span class="ltr-isolate">XAUUSD</span>):** <span class="ltr-isolate num-tabular font-bold">${proMetalsUsd}</span> به‌ازای هر ۱ میلیون دلار ارزش معامله.
+- **شاخص‌ها، شاخص طلا و کالاها:** <span class="ltr-isolate num-tabular font-bold">$25</span> به‌ازای هر ۱ میلیون دلار ارزش معامله.
 - **رمزارزها:** <span class="ltr-isolate num-tabular font-bold">0.03%</span> ارزش معامله.
-- **سهام و صندوق‌های ETF (فقط در <span class="ltr-isolate">MT5</span>):** سهام جهانی <span class="ltr-isolate num-tabular font-bold">$0.02</span> و ETF برابر <span class="ltr-isolate num-tabular font-bold">$0.01</span> به ازای هر سهم؛ سهام امارات <span class="ltr-isolate num-tabular font-bold">0.04%</span> ارزش معامله.
+- **سهام و صندوق‌های ETF (فقط در <span class="ltr-isolate">MT5</span>):** سهام جهانی <span class="ltr-isolate num-tabular font-bold">$0.02</span> و ETF برابر <span class="ltr-isolate num-tabular font-bold">$0.01</span> به‌ازای هر سهم؛ سهام امارات <span class="ltr-isolate num-tabular font-bold">0.04%</span> ارزش معامله.
 
 ## جدول فنی کامل و مشخصات قراردادها
 

@@ -85,13 +85,6 @@
 
   --container-reading: 52rem;
   --container-wide: 75rem;
-
-  /* Legacy Semantic Aliases (retained for Wave A compatibility with Packet 2 pages) */
-  --color-primary: #047857;
-  --color-primary-hover: #065F46;
-  --color-violet: #0B3B5B;
-  --color-violet-soft: #EFF6FA;
-  --color-neon-dot: #10B981;
 }
 
 @layer base {
@@ -142,8 +135,7 @@
   border-block-end: 1px solid var(--color-hairline);
 }
 
-.band-dark-closing,
-.band-dark-hero {
+.band-dark-closing {
   background:
     radial-gradient(55% 75% at 15% 0%, rgba(11, 59, 91, 0.35), transparent 70%),
     radial-gradient(45% 65% at 85% 100%, rgba(4, 120, 87, 0.16), transparent 65%),

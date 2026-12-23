@@ -121,26 +121,44 @@ const proAcc = alpariData.accounts.find((a) => a.id === 'pro-ecn-mt4-mt5');
           <dl class="m-0 grid grid-cols-2 gap-2.5">
             <div class="rounded-xl bg-surface-alt px-3 py-2.5">
               <dt class="text-[0.7rem] font-medium text-ink-muted">حساب‌های فعال</dt>
-              <dd class="m-0 mt-0.5 text-sm font-extrabold text-ink">
-                {toPersianDigits(activeAccountsCount)} حساب (<span class="ltr-isolate">MT4 / MT5</span>)
+              <dd class="m-0 mt-0.5">
+                <span class="block text-sm font-extrabold text-ink">
+                  {toPersianDigits(activeAccountsCount)} حساب
+                </span>
+                <span class="ltr-isolate mt-0.5 block text-[0.7rem] font-semibold text-ink-muted">
+                  MT4 / MT5
+                </span>
               </dd>
             </div>
             <div class="rounded-xl bg-surface-alt px-3 py-2.5">
               <dt class="text-[0.7rem] font-medium text-ink-muted">بازه حداقل واریز</dt>
-              <dd class="ltr-isolate num-tabular m-0 mt-0.5 text-sm font-extrabold text-ink">
-                ${microAcc?.minDepositUsd ?? 30} – ${proAcc?.minDepositUsd ?? 500}
+              <dd class="m-0 mt-0.5">
+                <span class="ltr-isolate num-tabular block text-sm font-extrabold text-ink">
+                  ${microAcc?.minDepositUsd ?? 30} – ${proAcc?.minDepositUsd ?? 500}
+                </span>
+                <span class="mt-0.5 block text-[0.7rem] font-medium text-ink-muted">
+                  میکرو تا <span class="ltr-isolate font-semibold">Pro ECN</span>
+                </span>
               </dd>
             </div>
             <div class="rounded-xl bg-surface-alt px-3 py-2.5">
               <dt class="text-[0.7rem] font-medium text-ink-muted">کمترین اسپرد</dt>
-              <dd class="num-tabular m-0 mt-0.5 text-sm font-extrabold text-cta">
-                از <span class="ltr-isolate">0.0</span> پیپ (<span class="ltr-isolate">Pro ECN</span>)
+              <dd class="m-0 mt-0.5">
+                <span class="num-tabular block text-sm font-extrabold text-cta">
+                  از <span class="ltr-isolate">0.0</span> پیپ
+                </span>
+                <span class="ltr-isolate mt-0.5 block text-[0.7rem] font-semibold text-ink-muted">
+                  Pro ECN
+                </span>
               </dd>
             </div>
             <div class="rounded-xl bg-surface-alt px-3 py-2.5">
               <dt class="text-[0.7rem] font-medium text-ink-muted">حساب <span class="ltr-isolate">Nano</span></dt>
-              <dd class="m-0 mt-0.5 text-xs font-bold text-warning">
-                متوقف‌شده (جایگزین: <span class="ltr-isolate">Micro</span>)
+              <dd class="m-0 mt-0.5">
+                <span class="block text-sm font-extrabold text-warning">متوقف‌شده</span>
+                <span class="mt-0.5 block text-[0.7rem] font-medium text-ink-muted">
+                  جایگزین: <span class="ltr-isolate font-semibold text-ink">Micro</span>
+                </span>
               </dd>
             </div>
           </dl>

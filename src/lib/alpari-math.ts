@@ -2,6 +2,9 @@ import alpariData from '../data/alpari.json';
 import type { AffiliateSlug } from '../components/AffiliateLink.astro';
 import { toPersianDigits } from './format';
 
+const isolateDollar = (text: string): string =>
+  text.replace(/(\$\d[\d,.]*\+?)/g, '\u2066$1\u2069');
+
 export const EURUSD_STANDARD_LOT_POINT_USD = 1;
 
 export type CapitalTier = '30-100' | '100-500' | '500-plus';
@@ -299,7 +302,7 @@ function buildBaseProfiles(): Record<string, BaseAccountProfile> {
       platformsLabel: 'MT4 / MT5',
       minDepositUsd: numericMin(proEcn.minDepositUsd),
       spreadFrom: proEcn.spreadFrom,
-      commissionShort: `$${proFxRt} رفت‌وبرگشت در هر لات فارکس`,
+      commissionShort: isolateDollar(`$${proFxRt} رفت‌وبرگشت در هر لات فارکس`),
       maxLeverage: proEcn.maxLeverage,
       marginCall: proEcn.marginCall,
       stopOut: proEcn.stopOut,
@@ -314,7 +317,7 @@ function buildBaseProfiles(): Record<string, BaseAccountProfile> {
       platformsLabel: 'MT4',
       minDepositUsd: numericMin(proEcn.minDepositUsd),
       spreadFrom: proEcn.spreadFrom,
-      commissionShort: `$${proFxRt} رفت‌وبرگشت در هر لات فارکس`,
+      commissionShort: isolateDollar(`$${proFxRt} رفت‌وبرگشت در هر لات فارکس`),
       maxLeverage: proEcn.maxLeverage,
       marginCall: proEcn.marginCall,
       stopOut: proEcn.stopOut,
@@ -329,7 +332,7 @@ function buildBaseProfiles(): Record<string, BaseAccountProfile> {
       platformsLabel: 'MT5',
       minDepositUsd: numericMin(proEcn.minDepositUsd),
       spreadFrom: proEcn.spreadFrom,
-      commissionShort: `$${proFxRt} رفت‌وبرگشت در هر لات فارکس`,
+      commissionShort: isolateDollar(`$${proFxRt} رفت‌وبرگشت در هر لات فارکس`),
       maxLeverage: proEcn.maxLeverage,
       marginCall: proEcn.marginCall,
       stopOut: proEcn.stopOut,
@@ -372,10 +375,10 @@ export function recommendAlpariAccount(input: AccountFinderInput): AccountRecomm
     return {
       profileKey,
       ...p,
-      reasonFa,
-      riskWarningFa,
+      reasonFa: isolateDollar(reasonFa),
+      riskWarningFa: isolateDollar(riskWarningFa),
       runnerUpNameFa,
-      runnerUpNoteFa,
+      runnerUpNoteFa: isolateDollar(runnerUpNoteFa),
       ctaHref: `/go/${p.affiliateSlug}?src=accounts-finder`,
     };
   };
@@ -466,7 +469,7 @@ export function recommendAlpariAccount(input: AccountFinderInput): AccountRecomm
         `بهترین شروع منظم بدون پیچیدگی کمیسیون: با $${stdMin} به حساب دمو، حساب اسلامی، استاپ‌اوت ${stdProfile.stopOut} و بیشترین نرخ امتیاز پاداش آلپاری دسترسی دارید.`,
         `لوریج تا ${stdProfile.maxLeverage} ثابت نیست و در زمان اخبار مهم اقتصادی و ساعات پایانی هفته به ${dmrNewsCap} (و برای طلا و نفت تا 1:100) کاهش می‌یابد.`,
         'حساب میکرو MT4',
-        `اگر می‌خواهید بخش کوچکی از سرمایه را با $${microMin} به صورت سنتی تمرین کنید.`,
+        `اگر می‌خواهید بخش کوچکی از سرمایه را با $${microMin} به‌صورت سنتی تمرین کنید.`,
       );
     }
 

@@ -2,7 +2,7 @@
   "id": "tech-design-system-v2-and-landing-layouts",
   "track": "tech",
   "changeType": "tech-design",
-  "stage": "verifying",
+  "stage": "archived",
   "priority": 1,
   "projectStageAtCreation": "greenfield",
   "route": null,
@@ -12,8 +12,8 @@
   "humanGate": "required-before-implementing",
   "verification": {
     "automatedPassed": true,
-    "independentVerifierPassed": false,
-    "verifierSummary": "Packet 1 automated gates passed (check, build, seo:audit, spec:validate, 0 KB JS, 92.32 KB variable fonts, Jalali UTC verified); awaiting Wave C independent verifier."
+    "independentVerifierPassed": true,
+    "verifierSummary": "Wave C independent Maker-Checker (#19) & Visual/Interactive 27-state CDP QA (#20) passed; all P1/P2 copy, ZWNJ, visual, BiDi, dead-code, and Spec-Ops truth-sync items resolved."
   },
   "createdAt": "2026-12-23",
   "updatedAt": "2026-12-23",
@@ -37,6 +37,12 @@
       "stage": "verifying",
       "date": "2026-12-23",
       "note": "All Packet 1 deliverables implemented and automated gates green"
+    },
+    {
+      "stage": "archived",
+      "date": "2026-12-23",
+      "note": "Archived and synced to spec/truth/"
     }
-  ]
+  ],
+  "archivedAt": "2026-12-23"
 }

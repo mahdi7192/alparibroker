@@ -31,6 +31,12 @@
     },
     {
       "from": "/",
+      "to": "/guides/alpari-accounts",
+      "anchor": "مقایسه حساب‌ها",
+      "placement": "header-cta-and-hero"
+    },
+    {
+      "from": "/",
       "to": "/guides",
       "anchor": "راهنماها",
       "placement": "header-nav"
@@ -44,8 +50,14 @@
     {
       "from": "/guides",
       "to": "/guides/alpari-accounts",
-      "anchor": "انواع حساب آلپاری: مقایسه ۵ حساب فعال و راهنمای انتخاب",
+      "anchor": "انواع حساب آلپاری (۱۴۰۵): کدام حساب برای شما بهتر است؟",
       "placement": "hub-directory"
+    },
+    {
+      "from": "/comparisons",
+      "to": "/guides/alpari-accounts",
+      "anchor": "انواع حساب آلپاری (۱۴۰۵): کدام حساب برای شما بهتر است؟",
+      "placement": "hub-crosslink"
     },
     {
       "from": "/guides/alpari-accounts",
@@ -148,7 +160,7 @@
     {
       "from": "/guides/alpari-accounts",
       "to": "/comparisons/standard-vs-ecn",
-      "suggestedAnchor": "مقایسه دوئل حساب استاندارد و ECN آلپاری"
+      "suggestedAnchor": "مقایسه حساب استاندارد و ECN آلپاری"
     },
     {
       "from": "/guides/alpari-accounts",
