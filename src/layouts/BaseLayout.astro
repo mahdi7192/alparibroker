@@ -59,11 +59,16 @@ const rawPathname = Astro.url.pathname.split(/[?#]/)[0] || '/';
 const currentPath = rawPathname === '/' ? '/' : rawPathname.replace(/\/+$/, '') || '/';
 
 const isExactCurrent = (href: string): boolean => currentPath === href;
-const isActiveSection = (href: string): boolean => {
-  if (href === '/') return currentPath === '/';
-  if (href === '/guides' && currentPath === '/guides/alpari-accounts') return false;
-  return currentPath === href || currentPath.startsWith(`${href}/`);
-};
+const exactActiveGroupId = SITE.navGroups.find((group) =>
+  group.items.some((item) => currentPath === item.href),
+)?.id;
+const fallbackActiveGroupId = exactActiveGroupId
+  ? undefined
+  : SITE.navGroups.find((group) =>
+      group.items.some((item) => item.href !== '/' && currentPath.startsWith(`${item.href}/`)),
+    )?.id;
+const activeGroupId = exactActiveGroupId ?? fallbackActiveGroupId;
+const isGroupActive = (group: (typeof SITE.navGroups)[number]): boolean => activeGroupId === group.id;
 ---
 
 <!doctype html>
@@ -132,26 +137,79 @@ const isActiveSection = (href: string): boolean => {
           <span>{SITE.shortName}</span>
         </a>
 
-        <nav aria-label="ناوبری اصلی" class="hidden items-center md:flex">
-          <ul class="m-0 flex list-none items-center gap-1.5 p-0">
+        <nav aria-label="ناوبری اصلی" class="hidden items-center lg:flex">
+          <ul class="m-0 flex list-none items-center gap-1 p-0">
             {
-              SITE.navigation.map((item) => {
-                const exact = isExactCurrent(item.href);
-                const active = isActiveSection(item.href);
+              SITE.navGroups.map((group, groupIndex) => {
+                const groupActive = isGroupActive(group);
+                const exactTrigger = isExactCurrent(group.href);
+                const alignEnd = groupIndex >= SITE.navGroups.length - 1;
                 return (
-                  <li>
+                  <li class="nav-group">
                     <a
-                      href={item.href}
-                      aria-current={exact ? 'page' : undefined}
+                      href={group.href}
+                      aria-current={exactTrigger ? 'page' : undefined}
                       class:list={[
-                        'inline-flex rounded-full px-3.5 py-1.5 text-sm no-underline transition-colors',
-                        active
-                          ? 'bg-brand-soft font-bold text-brand'
+                        'inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm no-underline transition-colors',
+                        groupActive
+                          ? 'bg-brand-soft font-bold text-brand ring-1 ring-brand/15'
                           : 'font-medium text-ink-muted hover:bg-surface-alt hover:text-ink',
                       ]}
                     >
-                      {item.label}
+                      <span>{group.label}</span>
+                      <svg
+                        class="nav-group-chevron h-3.5 w-3.5 shrink-0 opacity-75"
+                        viewBox="0 0 20 20"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M5 7.5L10 12.5L15 7.5" />
+                      </svg>
                     </a>
+
+                    <div
+                      class:list={[
+                        'nav-dropdown rounded-2xl border border-hairline-strong bg-surface p-2 shadow-[0_18px_40px_-14px_rgba(15,23,42,0.18)]',
+                        alignEnd && 'nav-dropdown-end',
+                      ]}
+                    >
+                      <ul class="m-0 list-none space-y-1 p-0">
+                        {group.items.map((sub) => {
+                          const subExact = isExactCurrent(sub.href);
+                          return (
+                            <li>
+                              <a
+                                href={sub.href}
+                                aria-current={subExact ? 'page' : undefined}
+                                class:list={[
+                                  'block rounded-xl px-3.5 py-2.5 no-underline transition-colors',
+                                  subExact
+                                    ? 'bg-brand-soft text-brand ring-1 ring-brand/15'
+                                    : 'text-ink hover:bg-surface-alt',
+                                ]}
+                              >
+                                <span class="flex items-center justify-between gap-2 text-sm font-bold leading-snug">
+                                  <span>{sub.label}</span>
+                                  {subExact && (
+                                    <span
+                                      aria-hidden="true"
+                                      class="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-brand"
+                                    ></span>
+                                  )}
+                                </span>
+                                <span class="mt-0.5 block text-xs leading-5 text-ink-muted">
+                                  {sub.description}
+                                </span>
+                              </a>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
                   </li>
                 );
               })
@@ -159,16 +217,17 @@ const isActiveSection = (href: string): boolean => {
           </ul>
         </nav>
 
-        <div class="hidden items-center md:flex">
+        <div class="hidden items-center lg:flex">
           <a
             href={SITE.headerCta.href}
-            class="inline-flex items-center justify-center rounded-full bg-cta px-4 py-2 text-xs font-bold text-ink-on-dark no-underline transition-colors hover:bg-cta-hover"
+            class="inline-flex items-center justify-center gap-1.5 rounded-full bg-cta px-4 py-2 text-xs font-bold text-ink-on-dark no-underline transition-colors hover:bg-cta-hover"
           >
-            {SITE.headerCta.label}
+            <span>{SITE.headerCta.label}</span>
+            <span aria-hidden="true">←</span>
           </a>
         </div>
 
-        <details class="mobile-nav relative md:hidden">
+        <details class="mobile-nav relative lg:hidden">
           <summary
             aria-label="منوی ناوبری"
             class="inline-flex min-h-10 items-center gap-2 rounded-full border border-hairline-strong bg-surface px-3.5 py-1.5 text-sm font-bold text-ink transition-colors hover:bg-surface-alt"
@@ -207,39 +266,49 @@ const isActiveSection = (href: string): boolean => {
 
           <nav
             aria-label="ناوبری موبایل"
-            class="absolute end-0 top-[calc(100%+0.5rem)] z-50 w-64 rounded-2xl border border-hairline-strong bg-surface p-2.5 shadow-lg"
+            class="absolute end-0 top-[calc(100%+0.5rem)] z-50 max-h-[calc(100dvh-5rem)] w-[min(90dvw,21rem)] overflow-y-auto rounded-2xl border border-hairline-strong bg-surface p-3.5 shadow-xl"
           >
-            <ul class="m-0 list-none space-y-1 p-0">
+            <div class="space-y-4">
               {
-                SITE.navigation.map((item) => {
-                  const exact = isExactCurrent(item.href);
-                  const active = isActiveSection(item.href);
-                  return (
-                    <li>
-                      <a
-                        href={item.href}
-                        aria-current={exact ? 'page' : undefined}
-                        class:list={[
-                          'flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm no-underline transition-colors',
-                          active
-                            ? 'bg-brand-soft font-bold text-brand'
-                            : 'font-medium text-ink hover:bg-surface-alt',
-                        ]}
-                      >
-                        <span>{item.label}</span>
-                        {active && <span aria-hidden="true" class="text-xs">•</span>}
-                      </a>
-                    </li>
-                  );
-                })
+                SITE.navGroups.map((group) => (
+                  <div>
+                    <p class="m-0 mb-1.5 px-2.5 text-[0.72rem] font-extrabold tracking-wide text-brand">
+                      {group.label}
+                    </p>
+                    <ul class="m-0 list-none space-y-1 p-0">
+                      {group.items.map((sub) => {
+                        const exact = isExactCurrent(sub.href);
+                        return (
+                          <li>
+                            <a
+                              href={sub.href}
+                              aria-current={exact ? 'page' : undefined}
+                              class:list={[
+                                'flex min-h-10 items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-sm no-underline transition-colors',
+                                exact
+                                  ? 'bg-brand-soft font-bold text-brand'
+                                  : 'font-medium text-ink hover:bg-surface-alt',
+                              ]}
+                            >
+                              <span>{sub.label}</span>
+                              {exact && <span aria-hidden="true" class="h-1.5 w-1.5 shrink-0 rounded-full bg-brand"></span>}
+                            </a>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                ))
               }
-            </ul>
-            <div class="mt-2.5 border-t border-hairline pt-2.5 space-y-2">
+            </div>
+
+            <div class="mt-4 space-y-2 border-t border-hairline pt-3.5">
               <a
                 href={SITE.headerCta.href}
-                class="flex items-center justify-center rounded-full bg-cta px-4 py-2.5 text-xs font-bold text-ink-on-dark no-underline transition-colors hover:bg-cta-hover"
+                class="flex min-h-10 items-center justify-center gap-1.5 rounded-full bg-cta px-4 py-2.5 text-xs font-bold text-ink-on-dark no-underline transition-colors hover:bg-cta-hover"
               >
-                {SITE.headerCta.label}
+                <span>{SITE.headerCta.label}</span>
+                <span aria-hidden="true">←</span>
               </a>
               <a
                 href="/contact#report-error"
@@ -259,8 +328,8 @@ const isActiveSection = (href: string): boolean => {
 
     <footer class="border-t border-hairline bg-surface-alt text-ink">
       <div class="mx-auto max-w-[75rem] px-5 py-12 sm:px-6 sm:py-14">
-        <div class="grid grid-cols-1 gap-10 border-b border-hairline pb-10 lg:grid-cols-12 lg:gap-8">
-          <div class="space-y-3 text-start lg:col-span-5">
+        <div class="grid grid-cols-1 gap-10 border-b border-hairline pb-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+          <div class="space-y-3 text-start sm:col-span-2 lg:col-span-4">
             <a
               href="/"
               class="inline-flex items-center gap-2.5 text-sm font-extrabold text-ink no-underline transition-colors hover:text-brand"
@@ -268,43 +337,41 @@ const isActiveSection = (href: string): boolean => {
               <BrandMark size={28} />
               <span>{SITE.shortName}</span>
             </a>
-            <p class="m-0 max-w-[44ch] text-sm leading-[1.85] text-ink-muted">
+            <p class="m-0 max-w-[40ch] text-sm leading-[1.85] text-ink-muted">
               {SITE.editorialDescription}
             </p>
           </div>
 
-          <div class="space-y-3 text-start lg:col-span-3">
-            <p class="m-0 text-xs font-bold tracking-wide text-ink">بخش‌های اصلی</p>
-            <nav aria-label="بخش‌های اصلی فوتر">
-              <ul class="m-0 list-none space-y-2.5 p-0">
-                <li>
-                  <a
-                    href="/"
-                    aria-current={isExactCurrent('/') ? 'page' : undefined}
-                    class="text-sm font-medium text-ink-muted no-underline transition-colors hover:text-brand"
-                  >
-                    صفحه اصلی
-                  </a>
-                </li>
-                {
-                  SITE.navigation.map((item) => (
-                    <li>
-                      <a
-                        href={item.href}
-                        aria-current={isExactCurrent(item.href) ? 'page' : undefined}
-                        class="text-sm font-medium text-ink-muted no-underline transition-colors hover:text-brand"
-                      >
-                        {item.label}
-                      </a>
-                    </li>
-                  ))
-                }
-              </ul>
-            </nav>
-          </div>
+          {
+            SITE.footerColumns.map((col) => (
+              <div class="space-y-3 text-start lg:col-span-3">
+                <p class="m-0 text-xs font-bold tracking-wide text-ink">{col.title}</p>
+                <nav aria-label={col.ariaLabel}>
+                  <ul class="m-0 list-none space-y-2.5 p-0">
+                    {col.links.map((item) => (
+                      <li>
+                        <a
+                          href={item.href}
+                          aria-current={isExactCurrent(item.href) ? 'page' : undefined}
+                          class:list={[
+                            'text-sm no-underline transition-colors hover:text-brand',
+                            isExactCurrent(item.href)
+                              ? 'font-bold text-brand'
+                              : 'font-medium text-ink-muted',
+                          ]}
+                        >
+                          {item.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              </div>
+            ))
+          }
 
-          <div class="space-y-3 text-start lg:col-span-4">
-            <p class="m-0 text-xs font-bold tracking-wide text-ink">شفافیت و تحریریه</p>
+          <div class="space-y-3 text-start lg:col-span-2">
+            <p class="m-0 text-xs font-bold tracking-wide text-ink">درباره {SITE.shortName}</p>
             <nav aria-label="لینک‌های اعتماد و شفافیت">
               <ul class="m-0 list-none space-y-2.5 p-0">
                 {
@@ -312,7 +379,13 @@ const isActiveSection = (href: string): boolean => {
                     <li>
                       <a
                         href={item.href}
-                        class="text-sm font-medium text-ink-muted no-underline transition-colors hover:text-brand"
+                        aria-current={isExactCurrent(item.href) ? 'page' : undefined}
+                        class:list={[
+                          'text-sm no-underline transition-colors hover:text-brand',
+                          isExactCurrent(item.href)
+                            ? 'font-bold text-brand'
+                            : 'font-medium text-ink-muted',
+                        ]}
                       >
                         {item.label}
                       </a>

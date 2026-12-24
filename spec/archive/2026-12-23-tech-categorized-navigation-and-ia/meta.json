@@ -1,0 +1,48 @@
+{
+  "id": "tech-categorized-navigation-and-ia",
+  "track": "tech",
+  "changeType": "tech-infra",
+  "stage": "archived",
+  "priority": 2,
+  "projectStageAtCreation": "greenfield",
+  "route": null,
+  "title": "Categorized zero-JS pillar navigation, footer IA, and homepage pillar links",
+  "dependsOnFacts": [],
+  "blockers": [],
+  "humanGate": "auto-after-verify",
+  "verification": {
+    "automatedPassed": true,
+    "independentVerifierPassed": true,
+    "verifierSummary": "PASS across Layer 1 (astro check, build, seo:audit, spec:validate, 0 KB JS) and Layer 2 independent subagent re-verification (SSOT accuracy, single-active 4-group zero-JS nav, 4-col footer, brand 'آلپاری بروکر', single-page /affiliate-disclosure consolidation, logical RTL CSS)."
+  },
+  "createdAt": "2026-12-23",
+  "updatedAt": "2026-12-23",
+  "history": [
+    {
+      "stage": "proposed",
+      "date": "2026-12-23",
+      "note": "Created via spec:new (tech/tech-infra)"
+    },
+    {
+      "stage": "designed",
+      "date": "2026-12-23",
+      "note": "Documented Hub-and-Spoke zero-JS categorized navigation IA"
+    },
+    {
+      "stage": "implementing",
+      "date": "2026-12-23",
+      "note": "Beginning implementation across site.ts, BaseLayout, index, and guides hub"
+    },
+    {
+      "stage": "verifying",
+      "date": "2026-12-23",
+      "note": "Advanced to verifying"
+    },
+    {
+      "stage": "archived",
+      "date": "2026-12-23",
+      "note": "Archived and synced to spec/truth/"
+    }
+  ],
+  "archivedAt": "2026-12-23"
+}

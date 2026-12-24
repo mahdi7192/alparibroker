@@ -1,0 +1,163 @@
+---
+import AffiliateLink from '../AffiliateLink.astro';
+import alpariData from '../../data/alpari.json';
+import { SITE } from '../../data/site';
+import { formatIsoDate, formatJalaliMonthYear, toPersianDigits } from '../../lib/format';
+
+const { meta, regulation, onboardingAndKyc, fundingAndWithdrawals } = alpariData;
+
+const lastVerifiedIso = formatIsoDate(meta.lastVerified);
+const lastVerifiedJalali = formatJalaliMonthYear(meta.lastVerified);
+
+const getAccount = (id: string) => {
+  const found = alpariData.accounts.find((a) => a.id === id);
+  if (!found) throw new Error(`Missing account in alpari.json: ${id}`);
+  return found;
+};
+
+const extractNumber = (value: string): string => {
+  const match = /\d+(?:\.\d+)?/.exec(value);
+  return match ? match[0] : value;
+};
+
+const microAccount = getAccount('micro-mt4');
+const standardMt4 = getAccount('standard-mt4');
+const ecnAccount = getAccount('ecn-mt4');
+const proEcnAccount = getAccount('pro-ecn-mt4-mt5');
+
+const quickActions = [
+  { label: 'آدرس و نت‌ملی', href: '/guides/alpari-net-melli-access' },
+  { label: 'اسپرد طلا XAUUSD', href: '/guides/alpari-gold-xauusd-spread' },
+  { label: 'واریز تتر و تاپ‌چنج', href: '/guides/alpari-deposit-withdrawal' },
+  { label: 'رگولاتوری و اعتبار', href: '/guides/alpari-regulation-credibility' },
+];
+---
+
+<section class="band-dark-hero relative overflow-hidden">
+  <div class="band-dark-hero-grid">
+    <div class="mx-auto grid max-w-[75rem] grid-cols-1 items-center gap-9 px-5 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:gap-10 lg:py-20">
+      <div class="space-y-5 lg:col-span-7">
+        <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs text-muted-on-dark">
+          <span aria-hidden="true" class="inline-block h-2 w-2 rounded-full bg-emerald-400"></span>
+          <span>
+            <strong class="font-bold text-ink-on-dark">{SITE.shortName}</strong>
+            {' '}· به‌روزرسانی{' '}
+            <time datetime={lastVerifiedIso} class="font-bold text-ink-on-dark">
+              {lastVerifiedJalali}
+            </time>
+            {' '}· مطابق مشخصات رسمی کارگزاری
+          </span>
+        </div>
+
+        <h1 class="m-0 text-[clamp(1.9rem,3.6vw,3rem)] font-extrabold leading-[1.24] text-ink-on-dark">
+          بروکر آلپاری برای ایرانیان: مقایسه حساب‌ها، هزینه‌ها و شرایط ۱۴۰۵
+        </h1>
+
+        <p class="m-0 max-w-[58ch] text-base leading-[1.85] text-muted-on-dark sm:text-[1.05rem]">
+          پیش از افتتاح حساب یا واریز سرمایه، تفاوت واقعی حساب‌های Standard، ECN، Pro ECN و Micro را
+          در کنار اسپرد طلا، کارمزد تتر و تاپ‌چنج و وضعیت رگولاتوری آلپاری یکجا ببینید.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="/guides/alpari-accounts#account-finder" class="btn-emerald">
+            <span>پیدا کردن بهترین حساب</span>
+            <span aria-hidden="true">←</span>
+          </a>
+          <a
+            href="/guides/alpari-registration"
+            class="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/5 px-5 py-3 text-sm font-bold text-ink-on-dark no-underline transition-colors hover:border-white/35 hover:bg-white/10"
+          >
+            شروع ثبت‌نام و ورود
+          </a>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 text-xs text-muted-on-dark/90">
+          <p class="m-0 leading-6">
+            {SITE.shortName} وب‌سایت رسمی کارگزاری نیست؛ مرجع مستقل فارسی برای معرفی دقیق‌تر و شفاف‌تر خدمات آلپاری است.
+          </p>
+          <AffiliateLink
+            slug="signup"
+            placement="home-hero-direct"
+            variant="inline"
+            class="text-emerald-300! hover:text-emerald-200! shrink-0"
+          >
+            افتتاح مستقیم حساب در آلپاری ←
+          </AffiliateLink>
+        </div>
+      </div>
+
+      <aside
+        aria-label="آمار کلیدی بروکر آلپاری"
+        class="rounded-2xl border border-white/12 bg-dark-surface/90 p-5 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.65)] sm:p-6 lg:col-span-5"
+      >
+        <div class="mb-4 flex items-center justify-between gap-3 border-b border-white/10 pb-3.5">
+          <h2 class="m-0 text-base font-extrabold text-ink-on-dark">آلپاری در یک نگاه</h2>
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-500/15 px-2.5 py-0.5 text-xs font-bold text-emerald-300">
+            <span aria-hidden="true" class="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+            <span>{regulation.restrictedCountries.iranRestricted ? 'محدود برای ایران' : 'پذیرش ایران فعال'}</span>
+          </span>
+        </div>
+
+        <dl class="m-0 grid grid-cols-2 gap-2.5 text-xs">
+          <div class="rounded-xl border border-white/8 bg-white/[0.04] p-3.5">
+            <dt class="font-medium text-muted-on-dark">شروع واریز</dt>
+            <dd class="m-0 mt-1.5">
+              <span class="ltr-isolate num-tabular block text-lg font-extrabold text-ink-on-dark">
+                ${microAccount.minDepositUsd} / ${standardMt4.minDepositUsd}
+              </span>
+              <span class="mt-0.5 block text-[0.72rem] text-muted-on-dark">میکرو / استاندارد</span>
+            </dd>
+          </div>
+
+          <div class="rounded-xl border border-white/8 bg-white/[0.04] p-3.5">
+            <dt class="font-medium text-muted-on-dark">کمترین اسپرد</dt>
+            <dd class="m-0 mt-1.5">
+              <span class="ltr-isolate num-tabular block text-lg font-extrabold text-ink-on-dark">
+                {extractNumber(proEcnAccount.spreadFrom)} – {extractNumber(ecnAccount.spreadFrom)}
+              </span>
+              <span class="mt-0.5 block text-[0.72rem] text-muted-on-dark">پیپ (Pro ECN / ECN)</span>
+            </dd>
+          </div>
+
+          <div class="rounded-xl border border-white/8 bg-white/[0.04] p-3.5">
+            <dt class="font-medium text-muted-on-dark">کارمزد تتر آلپاری</dt>
+            <dd class="m-0 mt-1.5">
+              <span class="ltr-isolate num-tabular block text-lg font-extrabold text-emerald-300">
+                {fundingAndWithdrawals.crypto.alpariFeePercent}%
+              </span>
+              <span class="mt-0.5 block text-[0.72rem] text-muted-on-dark">
+                از <span class="ltr-isolate num-tabular">${fundingAndWithdrawals.crypto.lowTransactionThresholdUsd}</span> به بالا + تاپ‌چنج
+              </span>
+            </dd>
+          </div>
+
+          <div class="rounded-xl border border-white/8 bg-white/[0.04] p-3.5">
+            <dt class="font-medium text-muted-on-dark">احراز هویت ایران</dt>
+            <dd class="m-0 mt-1.5">
+              <span class="block text-lg font-extrabold text-ink-on-dark">
+                ~{toPersianDigits(onboardingAndKyc.typicalVerificationMinutes)} دقیقه
+              </span>
+              <span class="mt-0.5 block text-[0.72rem] text-muted-on-dark">کارت ملی یا پاسپورت</span>
+            </dd>
+          </div>
+        </dl>
+
+        <div class="mt-4 border-t border-white/10 pt-4">
+          <p class="m-0 mb-2.5 text-[0.72rem] font-bold text-muted-on-dark">دسترسی سریع به نیازهای پرتکرار:</p>
+          <nav aria-label="دسترسی سریع موضوعات کلیدی" class="flex flex-wrap gap-2">
+            {
+              quickActions.map((item) => (
+                <a
+                  href={item.href}
+                  class="inline-flex items-center rounded-full border border-white/15 bg-white/[0.05] px-3 py-1.5 text-xs font-semibold text-ink-on-dark no-underline transition-colors hover:border-emerald-400/50 hover:bg-emerald-500/15"
+                >
+                  {item.label}
+                </a>
+              ))
+            }
+          </nav>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

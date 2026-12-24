@@ -5,177 +5,72 @@
     "notes": "Tracks active internal links and pending inbound links waiting for planned routes to go live."
   },
   "activeLinks": [
-    {
-      "from": "/",
-      "to": "/about",
-      "anchor": "درباره ما",
-      "placement": "footer"
-    },
-    {
-      "from": "/",
-      "to": "/editorial-policy",
-      "anchor": "خط‌مشی تحریریه و راستی‌آزمایی",
-      "placement": "footer"
-    },
-    {
-      "from": "/",
-      "to": "/affiliate-disclosure",
-      "anchor": "شفافیت مالی و همکاری در فروش",
-      "placement": "footer"
-    },
-    {
-      "from": "/",
-      "to": "/contact",
-      "anchor": "تماس با ما و گزارش خطا",
-      "placement": "footer"
-    },
-    {
-      "from": "/",
-      "to": "/guides/alpari-accounts",
-      "anchor": "مقایسه حساب‌ها",
-      "placement": "header-cta-and-hero"
-    },
-    {
-      "from": "/",
-      "to": "/guides",
-      "anchor": "راهنماها",
-      "placement": "header-nav"
-    },
-    {
-      "from": "/",
-      "to": "/comparisons",
-      "anchor": "مقایسه‌ها",
-      "placement": "header-nav"
-    },
-    {
-      "from": "/guides",
-      "to": "/guides/alpari-accounts",
-      "anchor": "انواع حساب آلپاری (۱۴۰۵): کدام حساب برای شما بهتر است؟",
-      "placement": "hub-directory"
-    },
-    {
-      "from": "/comparisons",
-      "to": "/guides/alpari-accounts",
-      "anchor": "انواع حساب آلپاری (۱۴۰۵): کدام حساب برای شما بهتر است؟",
-      "placement": "hub-crosslink"
-    },
-    {
-      "from": "/guides/alpari-accounts",
-      "to": "/",
-      "anchor": "بررسی کامل بروکر آلپاری برای ایرانیان",
-      "placement": "prose"
-    },
-    {
-      "from": "/guides/alpari-accounts",
-      "to": "/guides",
-      "anchor": "فهرست راهنماهای تخصصی آلپاری",
-      "placement": "breadcrumb-and-prose"
-    },
-    {
-      "from": "/guides/alpari-accounts",
-      "to": "/comparisons",
-      "anchor": "بخش مقایسه‌های تخصصی آلپاری",
-      "placement": "prose"
-    },
-    {
-      "from": "/guides/alpari-accounts",
-      "to": "/editorial-policy",
-      "anchor": "خط‌مشی تحریریه و راستی‌آزمایی",
-      "placement": "prose"
-    },
-    {
-      "from": "/guides/alpari-accounts",
-      "to": "/affiliate-disclosure",
-      "anchor": "شفافیت مالی و نحوه عملکرد لینک‌های همکاری در فروش",
-      "placement": "prose"
-    },
-    {
-      "from": "/guides/alpari-accounts",
-      "to": "/contact#report-error",
-      "anchor": "گزارش مغایرت یا تغییر جدید در شرایط حساب‌ها",
-      "placement": "prose"
-    }
+    { "from": "/", "to": "/about", "anchor": "درباره ما", "placement": "footer" },
+    { "from": "/", "to": "/editorial-policy", "anchor": "خط‌مشی تحریریه و راستی‌آزمایی", "placement": "footer" },
+    { "from": "/", "to": "/affiliate-disclosure", "anchor": "شفافیت مالی و همکاری در فروش", "placement": "footer" },
+    { "from": "/", "to": "/contact", "anchor": "تماس با ما و گزارش خطا", "placement": "footer" },
+    { "from": "/", "to": "/guides/alpari-accounts", "anchor": "مقایسه حساب‌ها", "placement": "header-cta-and-hero" },
+    { "from": "/", "to": "/guides", "anchor": "راهنماها", "placement": "header-nav" },
+    { "from": "/", "to": "/comparisons", "anchor": "مقایسه‌ها", "placement": "header-nav" },
+    { "from": "/guides", "to": "/guides/alpari-accounts", "anchor": "انواع حساب آلپاری (۱۴۰۵): کدام حساب برای شما بهتر است؟", "placement": "hub-directory" },
+    { "from": "/comparisons", "to": "/guides/alpari-accounts", "anchor": "انواع حساب آلپاری (۱۴۰۵): کدام حساب برای شما بهتر است؟", "placement": "hub-crosslink" },
+    { "from": "/comparisons", "to": "/comparisons/standard-vs-ecn", "anchor": "مقایسه حساب استاندارد و ECN آلپاری", "placement": "hub-directory" },
+    { "from": "/guides/alpari-accounts", "to": "/", "anchor": "بررسی کامل بروکر آلپاری برای ایرانیان", "placement": "prose" },
+    { "from": "/guides/alpari-accounts", "to": "/guides/alpari-gold-xauusd-spread", "anchor": "اسپرد طلا در آلپاری", "placement": "prose" },
+    { "from": "/guides/alpari-accounts", "to": "/guides/alpari-spreads-commissions", "anchor": "جدول اسپرد و کمیسیون آلپاری", "placement": "prose" },
+    { "from": "/guides/alpari-accounts", "to": "/guides/alpari-deposit-withdrawal", "anchor": "راهنمای واریز و برداشت آلپاری", "placement": "prose" },
+    { "from": "/guides/alpari-accounts", "to": "/guides/alpari-regulation-credibility", "anchor": "بررسی اعتبار و رگوله آلپاری", "placement": "prose" },
+    { "from": "/guides/alpari-accounts", "to": "/comparisons/standard-vs-ecn", "anchor": "مقایسه حساب استاندارد و ECN آلپاری", "placement": "prose" },
+    { "from": "/guides/alpari-regulation-credibility", "to": "/guides/alpari-accounts", "anchor": "انواع حساب آلپاری", "placement": "prose" },
+    { "from": "/guides/alpari-regulation-credibility", "to": "/guides/alpari-deposit-withdrawal", "anchor": "قوانین واریز و برداشت آلپاری", "placement": "prose" },
+    { "from": "/guides/alpari-regulation-credibility", "to": "/guides/alpari-net-melli-access", "anchor": "راهنمای تشخیص آدرس رسمی فارسی آلپاری", "placement": "prose" },
+    { "from": "/guides/alpari-regulation-credibility", "to": "/guides/alpari-registration", "anchor": "آموزش ثبت‌نام در آلپاری", "placement": "bottom-cta" },
+    { "from": "/guides/alpari-gold-xauusd-spread", "to": "/guides/alpari-spreads-commissions", "anchor": "جدول کامل اسپرد و کمیسیون همه بازارها", "placement": "prose" },
+    { "from": "/guides/alpari-gold-xauusd-spread", "to": "/comparisons/standard-vs-ecn", "anchor": "مقایسه مستقیم Standard و ECN", "placement": "prose" },
+    { "from": "/guides/alpari-gold-xauusd-spread", "to": "/guides/alpari-accounts", "anchor": "راهنمای انواع حساب آلپاری", "placement": "prose" },
+    { "from": "/guides/alpari-gold-xauusd-spread", "to": "/guides/alpari-deposit-withdrawal", "anchor": "قوانین واریز و برداشت آلپاری", "placement": "prose" },
+    { "from": "/guides/alpari-spreads-commissions", "to": "/guides/alpari-gold-xauusd-spread", "anchor": "اسپرد طلا در آلپاری (XAUUSD)", "placement": "prose" },
+    { "from": "/guides/alpari-spreads-commissions", "to": "/comparisons/standard-vs-ecn", "anchor": "مقایسه حساب استاندارد و ECN آلپاری", "placement": "prose" },
+    { "from": "/guides/alpari-spreads-commissions", "to": "/guides/alpari-deposit-withdrawal", "anchor": "راهنمای واریز و برداشت آلپاری", "placement": "prose" },
+    { "from": "/guides/alpari-spreads-commissions", "to": "/guides/alpari-accounts", "anchor": "حساب‌یاب سریع آلپاری", "placement": "bottom-cta" },
+    { "from": "/guides/alpari-deposit-withdrawal", "to": "/guides/alpari-accounts", "anchor": "مقایسه ۵ حساب فعال آلپاری", "placement": "prose" },
+    { "from": "/guides/alpari-deposit-withdrawal", "to": "/guides/alpari-spreads-commissions", "anchor": "جدول هزینه‌ها و کارمزدهای آلپاری", "placement": "prose" },
+    { "from": "/guides/alpari-deposit-withdrawal", "to": "/guides/alpari-registration", "anchor": "آموزش ثبت‌نام در آلپاری", "placement": "prose" },
+    { "from": "/guides/alpari-deposit-withdrawal", "to": "/guides/alpari-regulation-credibility", "anchor": "بررسی اعتبار و رگوله آلپاری", "placement": "prose" },
+    { "from": "/guides/alpari-registration", "to": "/guides/alpari-net-melli-access", "anchor": "راهنمای تشخیص آدرس رسمی فارسی آلپاری", "placement": "prose" },
+    { "from": "/guides/alpari-registration", "to": "/guides/alpari-regulation-credibility", "anchor": "بررسی اعتبار و رگوله آلپاری", "placement": "prose" },
+    { "from": "/guides/alpari-registration", "to": "/guides/alpari-deposit-withdrawal", "anchor": "راهنمای واریز و برداشت آلپاری", "placement": "prose" },
+    { "from": "/guides/alpari-registration", "to": "/guides/alpari-accounts", "anchor": "حساب‌یاب سریع و مقایسه ۵ حساب فعال آلپاری", "placement": "prose" },
+    { "from": "/guides/alpari-net-melli-access", "to": "/guides/alpari-regulation-credibility", "anchor": "بررسی اعتبار و رگوله آلپاری", "placement": "prose" },
+    { "from": "/guides/alpari-net-melli-access", "to": "/guides/alpari-registration", "anchor": "ثبت‌نام در آلپاری", "placement": "prose" },
+    { "from": "/guides/alpari-net-melli-access", "to": "/guides/alpari-deposit-withdrawal", "anchor": "راهنمای واریز و برداشت آلپاری", "placement": "prose" },
+    { "from": "/guides/alpari-net-melli-access", "to": "/guides/alpari-accounts", "anchor": "انواع حساب آلپاری", "placement": "prose" },
+    { "from": "/comparisons/standard-vs-ecn", "to": "/guides/alpari-gold-xauusd-spread", "anchor": "راهنمای اسپرد طلا در آلپاری", "placement": "prose" },
+    { "from": "/comparisons/standard-vs-ecn", "to": "/guides/alpari-spreads-commissions", "anchor": "جدول اسپرد و کمیسیون آلپاری", "placement": "prose" },
+    { "from": "/comparisons/standard-vs-ecn", "to": "/guides/alpari-accounts", "anchor": "راهنمای کامل ۵ حساب فعال آلپاری", "placement": "prose" },
+    { "from": "/comparisons/standard-vs-ecn", "to": "/guides/alpari-deposit-withdrawal", "anchor": "راهنمای واریز و برداشت آلپاری", "placement": "prose" }
   ],
   "pendingLinks": [
-    {
-      "from": "/guides/alpari-accounts",
-      "to": "/guides/alpari-micro-account",
-      "suggestedAnchor": "راهنمای کامل حساب میکرو آلپاری"
-    },
-    {
-      "from": "/guides/alpari-accounts",
-      "to": "/guides/alpari-standard-account",
-      "suggestedAnchor": "بررسی تخصصی حساب استاندارد MT4 و MT5 آلپاری"
-    },
-    {
-      "from": "/guides/alpari-accounts",
-      "to": "/guides/alpari-ecn-account",
-      "suggestedAnchor": "جزئیات کامل حساب ECN آلپاری"
-    },
-    {
-      "from": "/guides/alpari-accounts",
-      "to": "/guides/alpari-pro-ecn-account",
-      "suggestedAnchor": "راهنمای کامل حساب Pro ECN و جدول کمیسیون‌ها"
-    },
-    {
-      "from": "/guides/alpari-accounts",
-      "to": "/guides/alpari-nano-account",
-      "suggestedAnchor": "جزئیات توقف حساب نانو آلپاری و جایگزین‌ها"
-    },
-    {
-      "from": "/guides/alpari-accounts",
-      "to": "/guides/alpari-swap-free-account",
-      "suggestedAnchor": "شرایط فعال‌سازی و هزینه روزانه حساب اسلامی آلپاری"
-    },
-    {
-      "from": "/guides/alpari-accounts",
-      "to": "/guides/alpari-leverage-stop-out",
-      "suggestedAnchor": "راهنمای لوریج شناور، DMR و استاپ‌اوت آلپاری"
-    },
-    {
-      "from": "/guides/alpari-accounts",
-      "to": "/guides/alpari-demo-account",
-      "suggestedAnchor": "آموزش افتتاح و قوانین انقضای حساب دمو آلپاری"
-    },
-    {
-      "from": "/guides/alpari-accounts",
-      "to": "/guides/alpari-spreads-commissions",
-      "suggestedAnchor": "مقایسه جامع اسپرد و کمیسیون آلپاری"
-    },
-    {
-      "from": "/guides/alpari-accounts",
-      "to": "/guides/alpari-deposit-withdrawal",
-      "suggestedAnchor": "راهنمای واریز و برداشت و حداقل شارژ آلپاری"
-    },
-    {
-      "from": "/guides/alpari-accounts",
-      "to": "/guides/alpari-regulation-credibility",
-      "suggestedAnchor": "بررسی کامل اعتبار، رگوله MISA و وضعیت حقوقی آلپاری"
-    },
-    {
-      "from": "/guides/alpari-accounts",
-      "to": "/guides/alpari-rewards-bonus",
-      "suggestedAnchor": "جزئیات برنامه وفاداری Alpari Rewards و بونوس ALPARI500"
-    },
-    {
-      "from": "/guides/alpari-accounts",
-      "to": "/comparisons/standard-vs-ecn",
-      "suggestedAnchor": "مقایسه حساب استاندارد و ECN آلپاری"
-    },
-    {
-      "from": "/guides/alpari-accounts",
-      "to": "/comparisons/ecn-vs-pro-ecn",
-      "suggestedAnchor": "تفاوت عددی حساب ECN و Pro ECN آلپاری"
-    },
-    {
-      "from": "/guides/alpari-accounts",
-      "to": "/tools/account-selector",
-      "suggestedAnchor": "ابزار انتخاب بهترین حساب آلپاری"
-    },
-    {
-      "from": "/guides/alpari-accounts",
-      "to": "/tools/spread-commission-calculator",
-      "suggestedAnchor": "ماشین‌حساب اسپرد و کمیسیون آلپاری"
-    }
+    { "from": "/guides/alpari-accounts", "to": "/guides/alpari-micro-account", "suggestedAnchor": "راهنمای کامل حساب میکرو آلپاری" },
+    { "from": "/guides/alpari-accounts", "to": "/guides/alpari-standard-account", "suggestedAnchor": "بررسی تخصصی حساب استاندارد MT4 و MT5 آلپاری" },
+    { "from": "/guides/alpari-accounts", "to": "/guides/alpari-ecn-account", "suggestedAnchor": "جزئیات کامل حساب ECN آلپاری" },
+    { "from": "/guides/alpari-accounts", "to": "/guides/alpari-pro-ecn-account", "suggestedAnchor": "راهنمای کامل حساب Pro ECN و جدول کمیسیون‌ها" },
+    { "from": "/guides/alpari-accounts", "to": "/guides/alpari-nano-account", "suggestedAnchor": "جزئیات توقف حساب نانو آلپاری و جایگزین‌ها" },
+    { "from": "/guides/alpari-accounts", "to": "/guides/alpari-swap-free-account", "suggestedAnchor": "شرایط فعال‌سازی و هزینه روزانه حساب اسلامی آلپاری" },
+    { "from": "/guides/alpari-accounts", "to": "/guides/alpari-leverage-stop-out", "suggestedAnchor": "راهنمای لوریج شناور، DMR و استاپ‌اوت آلپاری" },
+    { "from": "/guides/alpari-accounts", "to": "/guides/alpari-demo-account", "suggestedAnchor": "آموزش افتتاح و قوانین انقضای حساب دمو آلپاری" },
+    { "from": "/guides/alpari-accounts", "to": "/guides/alpari-rewards-bonus", "suggestedAnchor": "جزئیات برنامه وفاداری Alpari Rewards و بونوس ALPARI500" },
+    { "from": "/guides/alpari-accounts", "to": "/comparisons/ecn-vs-pro-ecn", "suggestedAnchor": "تفاوت عددی حساب ECN و Pro ECN آلپاری" },
+    { "from": "/guides/alpari-accounts", "to": "/tools/account-selector", "suggestedAnchor": "ابزار انتخاب بهترین حساب آلپاری" },
+    { "from": "/guides/alpari-accounts", "to": "/tools/spread-commission-calculator", "suggestedAnchor": "ماشین‌حساب اسپرد و کمیسیون آلپاری" },
+    { "from": "/guides/alpari-gold-xauusd-spread", "to": "/tools/spread-commission-calculator", "suggestedAnchor": "ماشین‌حساب اسپرد و کمیسیون طلا در آلپاری" },
+    { "from": "/guides/alpari-spreads-commissions", "to": "/tools/spread-commission-calculator", "suggestedAnchor": "ماشین‌حساب آنلاین هزینه معامله در آلپاری" },
+    { "from": "/guides/alpari-deposit-withdrawal", "to": "/guides/alpari-usdt-deposit", "suggestedAnchor": "آموزش گام‌به‌گام شارژ حساب آلپاری با تتر" },
+    { "from": "/guides/alpari-deposit-withdrawal", "to": "/guides/alpari-topchange-rial", "suggestedAnchor": "آموزش واریز و برداشت ریالی با تاپ‌چنج" },
+    { "from": "/guides/alpari-registration", "to": "/guides/alpari-kyc-verification", "suggestedAnchor": "راهنمای کامل احراز هویت و رفع خطاهای KYC آلپاری" },
+    { "from": "/guides/alpari-registration", "to": "/guides/alpari-referral-code", "suggestedAnchor": "قوانین کد معرف (IB) آلپاری" },
+    { "from": "/guides/alpari-net-melli-access", "to": "/guides/alpari-metatrader-setup", "suggestedAnchor": "آموزش اتصال آلپاری به متاتریدر ۴ و ۵" },
+    { "from": "/guides/alpari-net-melli-access", "to": "/guides/alpari-persian-support", "suggestedAnchor": "راه‌های رسمی ارتباط با پشتیبانی فارسی آلپاری" },
+    { "from": "/comparisons/standard-vs-ecn", "to": "/comparisons/ecn-vs-pro-ecn", "suggestedAnchor": "تفاوت حساب ECN و Pro ECN آلپاری" }
   ]
 }

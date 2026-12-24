@@ -1,0 +1,203 @@
+---
+import {
+  getAlpariAccount,
+  getAccountContractSpecs,
+  getProEcnContractSpecs,
+  getProEcnMetalsPerMillionUsd,
+} from '../lib/alpari-math';
+
+const stdMt4 = getAlpariAccount('standard-mt4');
+const ecnMt4 = getAlpariAccount('ecn-mt4');
+const proEcn = getAlpariAccount('pro-ecn-mt4-mt5');
+const microMt4 = getAlpariAccount('micro-mt4');
+
+const stdGold = getAccountContractSpecs('standard-mt4').XAUUSD;
+const ecnGold = getAccountContractSpecs('ecn-mt4').XAUUSD;
+const proGoldMt5 = getProEcnContractSpecs().MT5.XAUUSD;
+const microGold = getAccountContractSpecs('micro-mt4').XAUUSD;
+
+const ratePerMillion = getProEcnMetalsPerMillionUsd();
+const stdPts = stdGold.minSpreadPoints ?? 35.9;
+const ecnPts = ecnGold.minSpreadPoints ?? 31.9;
+const proPts = proGoldMt5.minSpreadPoints ?? 9.08;
+
+const goldBars = [
+  {
+    nameFa: 'استاندارد (MT4 و MT5)',
+    ticker: 'XAUUSD / XAUUSD_i',
+    spreadPoints: stdPts,
+    spreadUsdPerLot: stdPts,
+    commissionLabel: 'بدون کمیسیون',
+    barPct: 100,
+    accent: 'bg-brand',
+    note: 'ساده و بدون کمیسیون مجزا',
+  },
+  {
+    nameFa: 'حساب ECN MT4',
+    ticker: 'XAUUSD',
+    spreadPoints: ecnPts,
+    spreadUsdPerLot: ecnPts,
+    commissionLabel: 'بدون کمیسیون',
+    barPct: Math.round((ecnPts / stdPts) * 100),
+    accent: 'bg-brand/80',
+    note: `\u2066$${(stdPts - ecnPts).toFixed(2)}\u2069 ارزان‌تر از استاندارد`,
+  },
+  {
+    nameFa: 'حساب Pro ECN (MT4 / MT5)',
+    ticker: 'XAUUSD',
+    spreadPoints: proPts,
+    spreadUsdPerLot: proPts,
+    commissionLabel: `\u2066$${ratePerMillion}\u2069 به‌ازای هر ۱ میلیون نوشنال`,
+    barPct: Math.round((proPts / stdPts) * 100),
+    accent: 'bg-cta',
+    note: 'کمترین اسپرد خام + کمیسیون نوشنال',
+  },
+];
+
+const goldPrices = [2500, 3000, 3500];
+const proScenarios = goldPrices.map((price) => {
+  const notional = price * 100; // 1 standard lot = 100 oz
+  const oneSideComm = (notional / 1_000_000) * ratePerMillion;
+  const roundTurnComm = oneSideComm * 2;
+  return {
+    price,
+    notional,
+    oneSideTotal: proPts + oneSideComm,
+    oneSideComm,
+    roundTurnTotal: proPts + roundTurnComm,
+    roundTurnComm,
+  };
+});
+---
+
+<div id="gold-spread-matrix" class="not-prose my-7 space-y-6 scroll-mt-24">
+  <div class="rounded-2xl border border-hairline bg-surface p-5 sm:p-6">
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+      <p class="m-0 text-xs font-bold text-brand">مقایسه کف اسپرد طلا (XAUUSD) در ۱ لات استاندارد (۱۰۰ اونس)</p>
+      <span class="badge-gold">هر ۱ پوینت = <span class="ltr-isolate num-tabular">$1</span> در ۱ لات</span>
+    </div>
+
+    <div class="space-y-4">
+      {
+        goldBars.map((row) => (
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 text-sm">
+              <div>
+                <strong class="font-bold text-ink">{row.nameFa}</strong>
+                <span class="ms-2 text-xs text-ink-muted">({row.commissionLabel})</span>
+              </div>
+              <div class="ltr-isolate num-tabular text-xs font-extrabold text-ink sm:text-sm">
+                {row.spreadPoints} pts · ${row.spreadUsdPerLot.toFixed(2)}
+              </div>
+            </div>
+            <div class="h-3 w-full overflow-hidden rounded-full bg-surface-alt">
+              <div class:list={['h-full rounded-full', row.accent]} style={`width: ${row.barPct}%`} />
+            </div>
+            <p class="m-0 text-xs text-ink-muted">{row.note}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="overflow-hidden rounded-2xl border border-hairline bg-surface">
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">حساب فعال</th>
+            <th scope="col">نماد طلا</th>
+            <th scope="col">اندازه ۱ لات</th>
+            <th scope="col">حداقل اسپرد جدول</th>
+            <th scope="col">کمیسیون طلا</th>
+            <th scope="col">سواپ‌فری (روز)</th>
+            <th scope="col">حداقل واریز</th>
+          </tr>
+        </thead>
+        <tbody class="text-sm">
+          <tr>
+            <td class="whitespace-nowrap font-bold text-ink">Standard (MT4 / MT5)</td>
+            <td class="ltr-isolate whitespace-nowrap text-xs font-semibold text-ink">XAUUSD / XAUUSD_i</td>
+            <td class="whitespace-nowrap text-xs"><span class="ltr-isolate num-tabular font-semibold">100</span> اونس</td>
+            <td class="whitespace-nowrap"><span class="ltr-isolate num-tabular font-bold text-ink">{stdPts}</span> پوینت</td>
+            <td class="whitespace-nowrap text-xs font-semibold text-verified">بدون کمیسیون</td>
+            <td class="whitespace-nowrap text-xs">۳ روز (۳۰ روز <span class="ltr-isolate font-semibold">Gold+</span>)</td>
+            <td class="ltr-isolate num-tabular whitespace-nowrap font-bold text-ink">${stdMt4.minDepositUsd}</td>
+          </tr>
+          <tr>
+            <td class="whitespace-nowrap font-bold text-ink">ECN MT4</td>
+            <td class="ltr-isolate whitespace-nowrap text-xs font-semibold text-ink">{ecnGold.ticker}</td>
+            <td class="whitespace-nowrap text-xs"><span class="ltr-isolate num-tabular font-semibold">100</span> اونس</td>
+            <td class="whitespace-nowrap"><span class="ltr-isolate num-tabular font-bold text-ink">{ecnPts}</span> پوینت</td>
+            <td class="whitespace-nowrap text-xs font-semibold text-verified">بدون کمیسیون</td>
+            <td class="whitespace-nowrap text-xs">۳ روز (۳۰ روز <span class="ltr-isolate font-semibold">Gold+</span>)</td>
+            <td class="ltr-isolate num-tabular whitespace-nowrap font-bold text-ink">${ecnMt4.minDepositUsd}</td>
+          </tr>
+          <tr class="bg-cta-soft/35">
+            <td class="whitespace-nowrap font-bold text-ink">Pro ECN (MT4 / MT5)</td>
+            <td class="ltr-isolate whitespace-nowrap text-xs font-semibold text-ink">{proGoldMt5.ticker}</td>
+            <td class="whitespace-nowrap text-xs"><span class="ltr-isolate num-tabular font-semibold">{proGoldMt5.contractSize}</span> اونس</td>
+            <td class="whitespace-nowrap"><span class="ltr-isolate num-tabular font-bold text-cta">{proPts}</span> پوینت</td>
+            <td class="whitespace-nowrap text-xs font-semibold text-ink">
+              <span class="ltr-isolate num-tabular font-bold">${ratePerMillion}</span> / میلیون نوشنال
+            </td>
+            <td class="whitespace-nowrap text-xs">۳ روز (۳۰ روز <span class="ltr-isolate font-semibold">Gold+</span>)</td>
+            <td class="ltr-isolate num-tabular whitespace-nowrap font-bold text-ink">${proEcn.minDepositUsd}</td>
+          </tr>
+          <tr>
+            <td class="whitespace-nowrap font-bold text-ink">Micro MT4 (سنتی)</td>
+            <td class="ltr-isolate whitespace-nowrap text-xs font-semibold text-ink">{microGold.ticker}</td>
+            <td class="whitespace-nowrap text-xs"><span class="ltr-isolate num-tabular font-semibold">{microGold.contractSize}</span> اونس</td>
+            <td class="whitespace-nowrap text-xs text-ink-muted"><span class="ltr-isolate">—</span> (فقط در ترمینال)</td>
+            <td class="whitespace-nowrap text-xs font-semibold text-verified">بدون کمیسیون</td>
+            <td class="whitespace-nowrap text-xs font-semibold text-warning">ندارد</td>
+            <td class="ltr-isolate num-tabular whitespace-nowrap font-bold text-ink">${microMt4.minDepositUsd}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="rounded-2xl border border-caution/30 bg-caution-soft/55 p-5">
+    <p class="m-0 text-xs font-bold text-caution">شفاف‌سازی هزینه کل ۱ لات طلا در Pro ECN (دو سناریوی نرخ <span class="ltr-isolate num-tabular">${ratePerMillion}</span> در میلیون)</p>
+    <p class="m-0 mt-1.5 text-xs leading-6 text-ink sm:text-[0.84rem]">
+      در راهنمای رسمی فارسی و انگلیسی آلپاری، کمیسیون فلزات صرفاً «<span class="ltr-isolate num-tabular font-bold">${ratePerMillion}</span> به‌ازای هر ۱ میلیون دلار ارزش معامله» ثبت شده و یک‌طرفه یا رفت‌وبرگشت بودن آن تصریح نشده است. جدول زیر مجموع کف اسپرد (<span class="ltr-isolate num-tabular font-bold">${proPts}</span>) + کمیسیون را در هر دو حالت نشان می‌دهد:
+    </p>
+    <div class="mt-3 overflow-hidden rounded-xl border border-hairline bg-surface">
+      <div class="table-scroll">
+        <table class="data-table text-xs sm:text-sm">
+          <thead>
+            <tr>
+              <th scope="col">قیمت هر اونس طلا</th>
+              <th scope="col">ارزش اسمی ۱ لات</th>
+              <th scope="col">حالت الف (نرخ کل رفت‌وبرگشت)</th>
+              <th scope="col">حالت ب (نرخ در هر سمت × ۲)</th>
+              <th scope="col">مقایسه با کف ECN (<span class="ltr-isolate num-tabular">${ecnPts}</span>)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              proScenarios.map((row) => (
+                <tr>
+                  <td class="ltr-isolate num-tabular whitespace-nowrap font-bold text-ink">${row.price.toLocaleString('en-US')}</td>
+                  <td class="ltr-isolate num-tabular whitespace-nowrap text-ink-muted">${row.notional.toLocaleString('en-US')}</td>
+                  <td class="whitespace-nowrap">
+                    <span class="ltr-isolate num-tabular font-extrabold text-cta">${row.oneSideTotal.toFixed(2)}</span>
+                    <span class="ms-1 text-xs text-ink-muted">(کمیسیون <span class="ltr-isolate num-tabular">${row.oneSideComm.toFixed(2)}</span>)</span>
+                  </td>
+                  <td class="whitespace-nowrap">
+                    <span class="ltr-isolate num-tabular font-extrabold text-ink">${row.roundTurnTotal.toFixed(2)}</span>
+                    <span class="ms-1 text-xs text-ink-muted">(کمیسیون <span class="ltr-isolate num-tabular">${row.roundTurnComm.toFixed(2)}</span>)</span>
+                  </td>
+                  <td class="whitespace-nowrap text-xs font-semibold text-verified">
+                    در هر دو حالت ارزان‌تر از ECN
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

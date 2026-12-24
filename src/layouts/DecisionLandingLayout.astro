@@ -1,6 +1,5 @@
 ---
 import BaseLayout from './BaseLayout.astro';
-import AffiliateDisclosure from '../components/AffiliateDisclosure.astro';
 import SourcesBox from '../components/SourcesBox.astro';
 import type { SourceBoxItem } from '../components/SourcesBox.astro';
 import type {
@@ -44,7 +43,6 @@ export interface Props {
   sources?: SourceBoxItem[];
   discrepancyNotes?: string[];
   aiAssisted?: boolean;
-  showAffiliateDisclosure?: boolean;
   faqs?: FaqSchemaItem[];
   howTo?: HowToSchemaInput;
   softwareApp?: SoftwareAppSchemaInput;
@@ -75,7 +73,6 @@ const {
   sources = [],
   discrepancyNotes = [],
   aiAssisted = true,
-  showAffiliateDisclosure = true,
   faqs = [],
   howTo,
   softwareApp,
@@ -235,7 +232,7 @@ const hasHeroActions = Astro.slots.has('hero-actions');
     </div>
 
     {
-      (faqs.length > 0 || showAffiliateDisclosure || sources.length > 0 || relatedLinks.length > 0) && (
+      (faqs.length > 0 || sources.length > 0 || relatedLinks.length > 0) && (
         <div class="w-full border-t border-hairline bg-canvas">
           <div class="mx-auto max-w-[75rem] space-y-10 px-5 py-12 sm:px-6 sm:py-14">
             {
@@ -260,8 +257,6 @@ const hasHeroActions = Astro.slots.has('hero-actions');
                 </section>
               )
             }
-
-            {showAffiliateDisclosure && <AffiliateDisclosure />}
 
             {
               sources.length > 0 && (

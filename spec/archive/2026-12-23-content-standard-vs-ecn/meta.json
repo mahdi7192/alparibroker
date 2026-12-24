@@ -1,0 +1,64 @@
+{
+  "id": "content-standard-vs-ecn",
+  "track": "content",
+  "changeType": "new-article",
+  "stage": "archived",
+  "priority": 2,
+  "projectStageAtCreation": "greenfield",
+  "route": "/comparisons/standard-vs-ecn",
+  "title": "new-article: مقایسه حساب استاندارد و ECN آلپاری",
+  "dependsOnFacts": [
+    "accounts",
+    "operations.servers",
+    "operations.leverageDmr",
+    "offersAndRewards.alpariRewards",
+    "offersAndRewards.welcomeBonus"
+  ],
+  "blockers": [],
+  "humanGate": "auto-after-maker-checker",
+  "verification": {
+    "automatedPassed": true,
+    "independentVerifierPassed": true,
+    "verifierSummary": "Layer 1 (astro check, build, seo:audit, spec:validate: 0 errors/warnings, 0 KB JS) + Layer 2 fresh-context independent verifier (4996358d) APPROVED."
+  },
+  "createdAt": "2026-12-23",
+  "updatedAt": "2026-12-23",
+  "history": [
+    {
+      "stage": "discovered",
+      "date": "2026-12-23",
+      "note": "Created via spec:new (content/new-article)"
+    },
+    {
+      "stage": "researched",
+      "date": "2026-12-23",
+      "note": "Completed SERP audit and head-to-head Standard vs ECN specs"
+    },
+    {
+      "stage": "brief-ready",
+      "date": "2026-12-23",
+      "note": "Completed SEO brief, Information Gain, Asset Manifest, and Internal Link Delta"
+    },
+    {
+      "stage": "producing",
+      "date": "2026-12-23",
+      "note": "Authored StandardVsEcnTable.astro and standard-vs-ecn.mdx (draft: true)"
+    },
+    {
+      "stage": "verifying",
+      "date": "2026-12-23",
+      "note": "Passed Layer 1 build/audit and Layer 2 independent verification"
+    },
+    {
+      "stage": "ready-to-publish",
+      "date": "2026-12-23",
+      "note": "Independent Maker-Checker APPROVED on live dist build"
+    },
+    {
+      "stage": "archived",
+      "date": "2026-12-23",
+      "note": "Archived and synced to spec/truth/"
+    }
+  ],
+  "archivedAt": "2026-12-23"
+}

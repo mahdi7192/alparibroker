@@ -1,0 +1,257 @@
+---
+import AffiliateLink from '../AffiliateLink.astro';
+import type { AffiliateSlug } from '../AffiliateLink.astro';
+import alpariData from '../../data/alpari.json';
+
+const getAccount = (id: string) => {
+  const found = alpariData.accounts.find((a) => a.id === id);
+  if (!found) throw new Error(`Missing account in alpari.json: ${id}`);
+  return found;
+};
+
+const extractNumber = (value: string): string => {
+  const match = /\d+(?:\.\d+)?/.exec(value);
+  return match ? match[0] : value;
+};
+
+const microAccount = getAccount('micro-mt4');
+const standardMt4 = getAccount('standard-mt4');
+const ecnAccount = getAccount('ecn-mt4');
+const proEcnAccount = getAccount('pro-ecn-mt4-mt5');
+
+const proEcnForexRoundTurnMatch = /\$(\d+(?:\.\d+)?)\s*round turn/i.exec(
+  (proEcnAccount as { commissionBreakdown?: { forexCfds?: string } }).commissionBreakdown?.forexCfds ?? '',
+);
+const proEcnForexRoundTurnUsd = proEcnForexRoundTurnMatch ? `$${proEcnForexRoundTurnMatch[1]}` : '$5';
+
+interface HomeAccountCard {
+  id: string;
+  nameFa: string;
+  platforms: string;
+  badgeText: string;
+  badgeTone: 'gold' | 'brand' | 'neutral';
+  featured?: boolean;
+  minDepositUsd: number;
+  spreadNum: string;
+  commissionShort: string;
+  maxLeverage: string;
+  stopOut: string;
+  stopOutStrict?: boolean;
+  bestForFa: string;
+  affiliateSlug: AffiliateSlug;
+  placement: string;
+  ctaLabel: string;
+}
+
+const accountCards: HomeAccountCard[] = [
+  {
+    id: 'micro',
+    nameFa: 'میکرو MT4',
+    platforms: microAccount.platforms.join(' / '),
+    badgeText: 'شروع با سرمایه کم',
+    badgeTone: 'neutral',
+    minDepositUsd: Number(microAccount.minDepositUsd),
+    spreadNum: extractNumber(microAccount.spreadFrom),
+    commissionShort: microAccount.commission,
+    maxLeverage: microAccount.maxLeverage,
+    stopOut: microAccount.stopOut,
+    bestForFa: 'تمرین روی حساب سنتی با ریسک خرد (بدون سواپ‌فری و امتیاز وفاداری).',
+    affiliateSlug: microAccount.affiliateSlug as AffiliateSlug,
+    placement: 'home-card-micro',
+    ctaLabel: 'افتتاح حساب Micro',
+  },
+  {
+    id: 'standard',
+    nameFa: 'استاندارد MT4 / MT5',
+    platforms: 'MT4 / MT5',
+    badgeText: 'محبوب‌ترین',
+    badgeTone: 'gold',
+    featured: true,
+    minDepositUsd: Number(standardMt4.minDepositUsd),
+    spreadNum: extractNumber(standardMt4.spreadFrom),
+    commissionShort: standardMt4.commission,
+    maxLeverage: standardMt4.maxLeverage,
+    stopOut: standardMt4.stopOut,
+    bestForFa: 'شروع جدی، معاملات روزانه و بیشترین امتیاز در Alpari Rewards.',
+    affiliateSlug: standardMt4.affiliateSlug as AffiliateSlug,
+    placement: 'home-card-standard',
+    ctaLabel: 'افتتاح حساب Standard',
+  },
+  {
+    id: 'ecn',
+    nameFa: 'حساب ECN MT4',
+    platforms: ecnAccount.platforms.join(' / '),
+    badgeText: 'اسپرد کمتر بدون کمیسیون',
+    badgeTone: 'brand',
+    minDepositUsd: Number(ecnAccount.minDepositUsd),
+    spreadNum: extractNumber(ecnAccount.spreadFrom),
+    commissionShort: ecnAccount.commission,
+    maxLeverage: ecnAccount.maxLeverage,
+    stopOut: ecnAccount.stopOut,
+    bestForFa: 'تریدرهای فعال MT4 که اسپرد پایین‌تر بدون کمیسیون جدا می‌خواهند.',
+    affiliateSlug: ecnAccount.affiliateSlug as AffiliateSlug,
+    placement: 'home-card-ecn',
+    ctaLabel: 'افتتاح حساب ECN',
+  },
+  {
+    id: 'pro-ecn',
+    nameFa: 'حساب Pro ECN',
+    platforms: proEcnAccount.platforms.join(' / '),
+    badgeText: 'اسپرد خام و حرفه‌ای',
+    badgeTone: 'brand',
+    minDepositUsd: Number(proEcnAccount.minDepositUsd),
+    spreadNum: extractNumber(proEcnAccount.spreadFrom),
+    commissionShort: `فارکس ${proEcnForexRoundTurnUsd} رفت‌وبرگشت`,
+    maxLeverage: proEcnAccount.maxLeverage,
+    stopOut: proEcnAccount.stopOut,
+    stopOutStrict: true,
+    bestForFa: 'اسکالپ، معاملات پرتکرار طلا و فارکس و دسترسی به CFD سهام در MT5.',
+    affiliateSlug: proEcnAccount.affiliateSlug as AffiliateSlug,
+    placement: 'home-card-pro-ecn',
+    ctaLabel: 'افتتاح حساب Pro ECN',
+  },
+];
+---
+
+<section aria-labelledby="accounts-heading" class="border-b border-hairline bg-surface-alt py-14 sm:py-18">
+  <div class="mx-auto max-w-[75rem] px-5 sm:px-6">
+    <div class="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div class="max-w-[62ch] space-y-2">
+        <p class="m-0 text-xs font-bold text-brand">مقایسه فشرده حساب‌های فعال</p>
+        <h2 id="accounts-heading" class="m-0 text-[clamp(1.35rem,1.9vw+0.65rem,1.95rem)] font-bold leading-[1.35] text-ink">
+          ۴ گروه حساب آلپاری در یک نگاه
+        </h2>
+        <p class="m-0 text-sm leading-[1.85] text-ink-muted">
+          اعداد رسمی حداقل واریز، اسپرد، کمیسیون، لوریج و استاپ‌اوت حساب‌های فعال آلپاری پیش از ورود به جدول کامل.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 text-sm font-bold">
+        <a
+          href="/comparisons/standard-vs-ecn"
+          class="inline-flex shrink-0 items-center gap-1.5 text-ink-muted no-underline transition-colors hover:text-brand"
+        >
+          <span>تفاوت Standard و ECN</span>
+          <span aria-hidden="true">←</span>
+        </a>
+        <a
+          href="/guides/alpari-accounts#account-finder"
+          class="inline-flex shrink-0 items-center gap-1.5 text-brand no-underline transition-colors hover:text-cta"
+        >
+          <span>حساب‌یاب سریع</span>
+          <span aria-hidden="true">←</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        accountCards.map((card) => (
+          <article
+            class:list={[
+              'flex flex-col justify-between rounded-2xl border bg-surface p-5 transition-colors',
+              card.featured
+                ? 'border-brand/40 shadow-sm ring-1 ring-brand/10'
+                : 'border-hairline hover:border-hairline-strong',
+            ]}
+          >
+            <div class="space-y-4">
+              <div class="flex items-start justify-between gap-2 md:min-h-[4rem]">
+                <div>
+                  <h3 class="m-0 text-base font-extrabold text-ink">{card.nameFa}</h3>
+                  <p class="ltr-isolate m-0 mt-0.5 text-xs font-medium text-ink-muted">{card.platforms}</p>
+                </div>
+                <span
+                  class:list={[
+                    card.badgeTone === 'gold'
+                      ? 'badge-gold shrink-0'
+                      : card.badgeTone === 'brand'
+                        ? 'inline-flex shrink-0 rounded-full bg-brand-soft px-2.5 py-0.5 text-[0.7rem] font-bold text-brand'
+                        : 'inline-flex shrink-0 rounded-full bg-surface-alt px-2.5 py-0.5 text-[0.7rem] font-bold text-ink-muted',
+                  ]}
+                >
+                  {card.badgeText}
+                </span>
+              </div>
+
+              <div class="rounded-xl bg-surface-alt px-3.5 py-3">
+                <p class="m-0 text-[0.72rem] font-semibold text-ink-muted">حداقل واریز</p>
+                <p class="ltr-isolate num-tabular m-0 mt-0.5 text-2xl font-extrabold leading-tight text-ink">
+                  ${card.minDepositUsd}
+                </p>
+              </div>
+
+              <dl class="m-0 divide-y divide-hairline text-xs">
+                <div class="flex items-center justify-between gap-2 py-2.5 first:pt-0">
+                  <dt class="text-ink-muted">کمترین اسپرد</dt>
+                  <dd class="m-0 font-bold text-ink">
+                    از <span class="ltr-isolate num-tabular">{card.spreadNum}</span> پیپ
+                  </dd>
+                </div>
+                <div class="flex items-center justify-between gap-2 py-2.5">
+                  <dt class="text-ink-muted">کمیسیون</dt>
+                  <dd class="m-0 text-end font-semibold text-ink">
+                    {card.id === 'pro-ecn' ? (
+                      <>
+                        فارکس <span class="ltr-isolate num-tabular font-bold">{proEcnForexRoundTurnUsd}</span> رفت‌وبرگشت
+                      </>
+                    ) : (
+                      card.commissionShort
+                    )}
+                  </dd>
+                </div>
+                <div class="flex items-center justify-between gap-2 py-2.5">
+                  <dt class="text-ink-muted">حداکثر لوریج</dt>
+                  <dd class="ltr-isolate num-tabular m-0 font-bold text-ink">{card.maxLeverage}</dd>
+                </div>
+                <div class="flex items-center justify-between gap-2 py-2.5 last:pb-0">
+                  <dt class="text-ink-muted">استاپ‌اوت</dt>
+                  <dd class="m-0">
+                    <span
+                      class:list={[
+                        'ltr-isolate num-tabular inline-flex rounded-full px-2 py-0.5 text-xs font-bold',
+                        card.stopOutStrict
+                          ? 'bg-warning-soft text-warning'
+                          : 'bg-verified-soft text-verified',
+                      ]}
+                    >
+                      {card.stopOut}
+                    </span>
+                  </dd>
+                </div>
+              </dl>
+
+              <p class="m-0 border-t border-hairline pt-3 text-xs leading-6 text-ink-muted">
+                {card.bestForFa}
+              </p>
+            </div>
+
+            <div class="mt-5 pt-1">
+              <AffiliateLink
+                slug={card.affiliateSlug}
+                placement={card.placement}
+                variant="primary"
+                class="w-full py-2.5 text-xs"
+              >
+                {card.ctaLabel}
+              </AffiliateLink>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="mt-6 flex flex-col gap-4 rounded-2xl border border-hairline bg-surface px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+      <p class="m-0 text-xs leading-6 text-ink-muted sm:text-[0.8125rem]">
+        <strong class="text-ink">یادداشت حساب نانو:</strong>{' '}
+        حساب قدیمی <span class="ltr-isolate font-bold text-ink">Nano MT4</span> دیگر برای افتتاح جدید ارائه نمی‌شود؛ جایگزین فعال آن برای معاملات سنتی، حساب <span class="ltr-isolate font-bold text-ink">Micro MT4</span> است.
+      </p>
+      <a
+        href="/guides/alpari-accounts"
+        class="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-brand px-5 py-2.5 text-xs font-bold text-ink-on-dark no-underline transition-colors hover:bg-brand-hover sm:text-sm"
+      >
+        <span>مشاهده جدول کامل و حساب‌یاب سریع</span>
+        <span aria-hidden="true">←</span>
+      </a>
+    </div>
+  </div>
+</section>

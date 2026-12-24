@@ -84,15 +84,93 @@ const layoutProps = {
   sources: entry.data.sources,
   discrepancyNotes: entry.data.discrepancyNotes ?? [],
   aiAssisted: entry.data.aiAssisted,
-  showAffiliateDisclosure: entry.data.hasAffiliateLinks,
   faqs: entry.data.faqs ?? [],
   noindex: entry.data.noindex,
   relatedLinks,
 };
 const isAccountsLanding = isDecisionLanding && entry.id === 'alpari-accounts';
+const isRegulationLanding = isDecisionLanding && entry.id === 'alpari-regulation-credibility';
+const isGoldLanding = isDecisionLanding && entry.id === 'alpari-gold-xauusd-spread';
+const isSpreadsLanding = isDecisionLanding && entry.id === 'alpari-spreads-commissions';
+const isFundingLanding = isDecisionLanding && entry.id === 'alpari-deposit-withdrawal';
+
 const activeAccountsCount = alpariData.accounts.filter((a) => a.status === 'active').length;
 const microAcc = alpariData.accounts.find((a) => a.id === 'micro-mt4');
 const proAcc = alpariData.accounts.find((a) => a.id === 'pro-ecn-mt4-mt5');
+
+type HeroCardItem = {
+  label: string;
+  valuePrefix?: string;
+  valueLtr?: string;
+  valueSuffix?: string;
+  value?: string;
+  sub: string;
+  tone?: 'cta' | 'warning' | 'caution' | 'ink';
+};
+type HeroConfig = {
+  cardTitle: string;
+  primaryAnchor: { href: string; label: string };
+  secondaryAffiliate?: { slug: 'signup' | 'standard' | 'ecn' | 'pro-ecn'; placement: string; label: string };
+  items: HeroCardItem[];
+};
+
+const heroConfigMap: Record<string, HeroConfig> = {
+  'alpari-regulation-credibility': {
+    cardTitle: 'وضعیت رگولاتوری و حقوقی در یک نگاه',
+    primaryAnchor: { href: '#regulation-timeline', label: 'مشاهده خط زمانی اسناد' },
+    secondaryAffiliate: { slug: 'signup', placement: 'guide-regulation-hero', label: 'افتتاح حساب در آلپاری' },
+    items: [
+      { label: 'نهاد حقوقی', valueLtr: alpariData.regulation.operatingEntity, sub: `ثبت \u2066${alpariData.regulation.incorporationNumber}\u2069` },
+      { label: 'مجوز اعلامی', valueLtr: `MISA · ${alpariData.regulation.licenseNumber}`, sub: 'ساختار آفشور', tone: 'caution' },
+      { label: 'فایننشال کامیشن', value: 'لغوشده', sub: 'بدون بیمه ۲۰ هزار یورویی', tone: 'warning' },
+      { label: 'کاربران ایرانی', value: 'پذیرش فعال', sub: 'خارج از فهرست ممنوعه', tone: 'cta' },
+    ],
+  },
+  'alpari-gold-xauusd-spread': {
+    cardTitle: 'خلاصه اسپرد طلا (XAUUSD) در ۱ لات',
+    primaryAnchor: { href: '#gold-spread-matrix', label: 'جدول هزینه طلا' },
+    secondaryAffiliate: { slug: 'pro-ecn', placement: 'guide-gold-spread-hero', label: 'افتتاح حساب Pro ECN' },
+    items: [
+      { label: 'حساب Pro ECN', valueLtr: '9.08', valueSuffix: 'پوینت', sub: '+ کمیسیون \u2066$18\u2069 در میلیون', tone: 'cta' },
+      { label: 'حساب ECN MT4', valueLtr: '31.9', valueSuffix: 'پوینت', sub: 'بدون کمیسیون' },
+      { label: 'حساب Standard', valueLtr: '35.9', valueSuffix: 'پوینت', sub: 'بدون کمیسیون (\u2066MT4/MT5\u2069)' },
+      { label: 'سقف DMR آخر هفته', valueLtr: '1:100', sub: '۳ ساعت پایانی جمعه', tone: 'caution' },
+    ],
+  },
+  'alpari-spreads-commissions': {
+    cardTitle: 'خلاصه ساختار هزینه‌های آلپاری',
+    primaryAnchor: { href: '#spreads-matrix', label: 'جدول اسپرد ۱۱ نماد' },
+    secondaryAffiliate: { slug: 'signup', placement: 'guide-spreads-hero', label: 'افتتاح حساب در آلپاری' },
+    items: [
+      { label: 'کمترین اسپرد خام', valuePrefix: 'از', valueLtr: '0.0', valueSuffix: 'پیپ', sub: 'حساب \u2066Pro ECN\u2069', tone: 'cta' },
+      { label: 'کمیسیون فارکس Pro ECN', valueLtr: '$5', valueSuffix: 'هر لات', sub: '\u2066$2.5\u2069 در هر سمت' },
+      { label: 'حساب‌های بدون کمیسیون', value: '۴ حساب', sub: '\u2066Micro\u2069، \u2066Standard\u2069 و \u2066ECN\u2069', tone: 'ink' },
+      { label: 'عدم فعالیت (۳ ماه)', valueLtr: '$10', valueSuffix: 'ماهانه', sub: 'تا صفر شدن موجودی', tone: 'warning' },
+    ],
+  },
+  'alpari-deposit-withdrawal': {
+    cardTitle: 'خلاصه واریز و برداشت آلپاری',
+    primaryAnchor: { href: '#funding-matrix', label: 'مقایسه تتر و تاپ‌چنج' },
+    secondaryAffiliate: { slug: 'signup', placement: 'guide-funding-hero', label: 'افتتاح حساب در آلپاری' },
+    items: [
+      { label: 'حداقل شارژ حساب', valueLtr: `$${microAcc?.minDepositUsd ?? 30} – $${proAcc?.minDepositUsd ?? 500}`, sub: 'میکرو تا \u2066Pro ECN\u2069' },
+      { label: 'کارمزد آلپاری (کریپتو)', valueLtr: `${alpariData.fundingAndWithdrawals.crypto.alpariFeePercent}%`, sub: 'به‌جز کارمزد شبکه', tone: 'cta' },
+      { label: 'برداشت TC Pay', value: 'رایگان', sub: 'نیاز به تست \u2066$10\u2069 اولیه', tone: 'cta' },
+      { label: 'تراکنش زیر \u2066$30\u2069', valueLtr: `$${alpariData.fundingAndWithdrawals.crypto.lowTransactionFeeUsd}`, valueSuffix: 'کارمزد', sub: 'قانون تراکنش خرد', tone: 'caution' },
+    ],
+  },
+};
+
+const activeHeroConfig =
+  isRegulationLanding || isGoldLanding || isSpreadsLanding || isFundingLanding
+    ? heroConfigMap[entry.id]
+    : undefined;
+const toneClassMap = {
+  cta: 'text-cta',
+  warning: 'text-warning',
+  caution: 'text-caution',
+  ink: 'text-ink',
+};
 ---
 
 {
@@ -110,6 +188,22 @@ const proAcc = alpariData.accounts.find((a) => a.id === 'pro-ecn-mt4-mt5');
           >
             افتتاح حساب در آلپاری
           </AffiliateLink>
+        </div>
+      )}
+      {activeHeroConfig && (
+        <div slot="hero-actions" class="flex flex-wrap items-center gap-3">
+          <a href={activeHeroConfig.primaryAnchor.href} class="btn-emerald">
+            {activeHeroConfig.primaryAnchor.label}
+          </a>
+          {activeHeroConfig.secondaryAffiliate && (
+            <AffiliateLink
+              slug={activeHeroConfig.secondaryAffiliate.slug}
+              placement={activeHeroConfig.secondaryAffiliate.placement}
+              variant="secondary"
+            >
+              {activeHeroConfig.secondaryAffiliate.label}
+            </AffiliateLink>
+          )}
         </div>
       )}
       {isAccountsLanding && (
@@ -161,6 +255,33 @@ const proAcc = alpariData.accounts.find((a) => a.id === 'pro-ecn-mt4-mt5');
                 </span>
               </dd>
             </div>
+          </dl>
+        </div>
+      )}
+      {activeHeroConfig && (
+        <div
+          slot="hero-aside"
+          class="rounded-2xl border border-hairline bg-surface p-4 shadow-[0_2px_12px_rgba(15,23,42,0.05)] sm:p-5"
+        >
+          <p class="m-0 mb-3 text-xs font-bold text-brand">{activeHeroConfig.cardTitle}</p>
+          <dl class="m-0 grid grid-cols-2 gap-2.5">
+            {activeHeroConfig.items.map((item) => (
+              <div class="rounded-xl bg-surface-alt px-3 py-2.5">
+                <dt class="text-[0.7rem] font-medium text-ink-muted">{item.label}</dt>
+                <dd class="m-0 mt-0.5">
+                  <span class:list={['block text-sm font-extrabold', toneClassMap[item.tone ?? 'ink']]}>
+                    {item.valuePrefix && <>{item.valuePrefix}{' '}</>}
+                    {item.valueLtr ? (
+                      <span class="ltr-isolate num-tabular">{item.valueLtr}</span>
+                    ) : (
+                      item.value
+                    )}
+                    {item.valueSuffix && <>{' '}{item.valueSuffix}</>}
+                  </span>
+                  <span class="mt-0.5 block text-[0.7rem] font-medium text-ink-muted">{item.sub}</span>
+                </dd>
+              </div>
+            ))}
           </dl>
         </div>
       )}

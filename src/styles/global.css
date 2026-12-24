@@ -135,12 +135,82 @@
   border-block-end: 1px solid var(--color-hairline);
 }
 
+.band-dark-hero {
+  background-color: var(--color-dark);
+  background-image:
+    radial-gradient(58% 82% at 14% 0%, rgba(14, 116, 144, 0.28), transparent 68%),
+    radial-gradient(48% 72% at 88% 12%, rgba(4, 120, 87, 0.24), transparent 65%),
+    linear-gradient(180deg, #0B1220 0%, var(--color-dark) 58%, #111C31 100%);
+  color: var(--color-ink-on-dark);
+  border-block-end: 1px solid var(--color-hairline-dark);
+}
+
+.band-dark-hero-grid {
+  background-image:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
 .band-dark-closing {
   background:
     radial-gradient(55% 75% at 15% 0%, rgba(11, 59, 91, 0.35), transparent 70%),
     radial-gradient(45% 65% at 85% 100%, rgba(4, 120, 87, 0.16), transparent 65%),
     var(--color-dark);
   color: var(--color-ink-on-dark);
+}
+
+/* Zero-JS Categorized Desktop Dropdown Navigation */
+.nav-group {
+  position: relative;
+}
+
+.nav-group-chevron {
+  transition: transform 160ms ease;
+}
+
+.nav-dropdown {
+  position: absolute;
+  inset-block-start: calc(100% + 0.55rem);
+  inset-inline-start: 0;
+  z-index: 50;
+  inline-size: 21.5rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-4px);
+}
+
+.nav-dropdown-end {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+}
+
+.nav-dropdown::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 100%;
+  block-size: 0.7rem;
+}
+
+.nav-group:hover > .nav-dropdown,
+.nav-group:focus-within > .nav-dropdown {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.nav-group:hover .nav-group-chevron,
+.nav-group:focus-within .nav-group-chevron {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-dropdown {
+    transition: opacity 150ms ease, transform 150ms ease, visibility 150ms ease;
+  }
 }
 
 /* Action Buttons & Semantic Badges */
@@ -289,6 +359,7 @@
 .faq-item {
   border-block-end: 1px solid var(--color-hairline);
   padding-block: 1rem;
+  interpolate-size: allow-keywords;
 }
 
 .faq-item:first-of-type {
@@ -323,6 +394,22 @@
 
 .faq-item[open] summary {
   margin-block-end: 0.65rem;
+}
+
+.faq-item::details-content {
+  overflow: clip;
+  contain: layout;
+}
+
+.faq-item:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq-item::details-content {
+    transition: block-size 220ms ease, content-visibility 220ms ease;
+    transition-behavior: allow-discrete;
+  }
 }
 
 /* Zero-JS Mobile Navigation (<details>) */

@@ -20,6 +20,7 @@ export interface AccountFinderInput {
 export interface ContractSpecSample {
   ticker: string;
   contractSize?: number;
+  minimumVolume?: number;
   lotNote?: string;
   minSpreadPoints: number | null;
   displayValue?: string;

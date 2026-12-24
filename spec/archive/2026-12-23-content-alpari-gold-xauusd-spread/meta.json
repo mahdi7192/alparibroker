@@ -1,0 +1,62 @@
+{
+  "id": "content-alpari-gold-xauusd-spread",
+  "track": "content",
+  "changeType": "new-article",
+  "stage": "archived",
+  "priority": 2,
+  "projectStageAtCreation": "greenfield",
+  "route": "/guides/alpari-gold-xauusd-spread",
+  "title": "new-article: اسپرد طلا در آلپاری",
+  "dependsOnFacts": [
+    "accounts",
+    "operations.leverageDmr",
+    "tradingLimitsAndProtections.maxVolumeLimits"
+  ],
+  "blockers": [],
+  "humanGate": "auto-after-maker-checker",
+  "verification": {
+    "automatedPassed": true,
+    "independentVerifierPassed": true,
+    "verifierSummary": "Layer 1 (astro check, build, seo:audit, spec:validate: 0 errors/warnings, 0 KB JS) + Layer 2 fresh-context independent verifier (8d49c385) APPROVED."
+  },
+  "createdAt": "2026-12-23",
+  "updatedAt": "2026-12-23",
+  "history": [
+    {
+      "stage": "discovered",
+      "date": "2026-12-23",
+      "note": "Created via spec:new (content/new-article)"
+    },
+    {
+      "stage": "researched",
+      "date": "2026-12-23",
+      "note": "Completed SERP audit and XAUUSD official specs"
+    },
+    {
+      "stage": "brief-ready",
+      "date": "2026-12-23",
+      "note": "Completed SEO brief, Information Gain, Asset Manifest, and Internal Link Delta"
+    },
+    {
+      "stage": "producing",
+      "date": "2026-12-23",
+      "note": "Authored GoldSpreadComparison.astro and alpari-gold-xauusd-spread.mdx (draft: true)"
+    },
+    {
+      "stage": "verifying",
+      "date": "2026-12-23",
+      "note": "Passed Layer 1 build/audit and Layer 2 independent verification"
+    },
+    {
+      "stage": "ready-to-publish",
+      "date": "2026-12-23",
+      "note": "Independent Maker-Checker APPROVED on live dist build"
+    },
+    {
+      "stage": "archived",
+      "date": "2026-12-23",
+      "note": "Archived and synced to spec/truth/"
+    }
+  ],
+  "archivedAt": "2026-12-23"
+}

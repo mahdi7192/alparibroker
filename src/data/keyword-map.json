@@ -245,7 +245,7 @@
         "اسپرد طلا در آلپاری",
         "ماشین‌حساب اسپرد و کمیسیون آلپاری"
       ],
-      "status": "planned"
+      "status": "live"
     },
     {
       "route": "/guides/alpari-gold-xauusd-spread",
@@ -263,7 +263,7 @@
         "اسپرد و کمیسیون آلپاری",
         "ماشین‌حساب اسپرد و کمیسیون آلپاری"
       ],
-      "status": "planned"
+      "status": "live"
     },
     {
       "route": "/guides/alpari-swap-overnight-fees",
@@ -297,7 +297,7 @@
         "بروکر آلپاری",
         "ثبت‌نام در آلپاری"
       ],
-      "status": "planned"
+      "status": "live"
     },
     {
       "route": "/guides/alpari-registration",
@@ -315,7 +315,7 @@
         "ورود به کابین شخصی آلپاری",
         "آدرس جدید و ورود به آلپاری با نت‌ملی"
       ],
-      "status": "planned"
+      "status": "live"
     },
     {
       "route": "/guides/alpari-kyc-verification",
@@ -349,7 +349,7 @@
         "شارژ حساب آلپاری با تتر",
         "واریز و برداشت ریالی آلپاری"
       ],
-      "status": "planned"
+      "status": "live"
     },
     {
       "route": "/guides/alpari-usdt-deposit",
@@ -402,7 +402,7 @@
         "ورود به کابین شخصی آلپاری",
         "ثبت‌نام در آلپاری"
       ],
-      "status": "planned"
+      "status": "live"
     },
     {
       "route": "/guides/alpari-cabinet-login",
@@ -524,7 +524,7 @@
         "حساب ECN آلپاری",
         "تفاوت حساب ECN و Pro ECN آلپاری"
       ],
-      "status": "planned"
+      "status": "live"
     },
     {
       "route": "/comparisons/ecn-vs-pro-ecn",

@@ -2,7 +2,6 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AffiliateLink from '../../components/AffiliateLink.astro';
-import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
 import alpariData from '../../data/alpari.json';
 import { CLUSTER_META, SITE, normalizeCanonicalUrl } from '../../data/site';
 import type { ClusterId } from '../../data/site';
@@ -375,10 +374,6 @@ const UPCOMING_HIGHLIGHTS: Record<Exclude<ClusterId, 'comparisons'>, string[]> =
             );
           })
         }
-      </div>
-
-      <div class="mt-8">
-        <AffiliateDisclosure />
       </div>
     </div>
   </section>

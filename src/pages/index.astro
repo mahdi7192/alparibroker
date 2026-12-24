@@ -1,29 +1,17 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AffiliateLink from '../components/AffiliateLink.astro';
-import AffiliateDisclosure from '../components/AffiliateDisclosure.astro';
-import type { AffiliateSlug } from '../components/AffiliateLink.astro';
+import HomeDarkHero from '../components/home/HomeDarkHero.astro';
+import HomeVerdictBand from '../components/home/HomeVerdictBand.astro';
+import HomeAccountsStrip from '../components/home/HomeAccountsStrip.astro';
+import HomeTopicDirectory from '../components/home/HomeTopicDirectory.astro';
+import type { FaqSchemaItem } from '../components/JsonLd.astro';
 import alpariData from '../data/alpari.json';
-import { formatIsoDate, formatJalaliMonthYear, toPersianDigits } from '../lib/format';
+import { formatJalaliMonthYear, toPersianDigits } from '../lib/format';
 
+const activeAccountsCount = alpariData.accounts.filter((a) => a.status === 'active').length;
 const title = 'بروکر آلپاری برای ایرانیان: مقایسه حساب‌ها و شرایط ۱۴۰۵';
-const description =
-  'بررسی دقیق بروکر آلپاری برای معامله‌گران ایرانی در ۱۴۰۵: مقایسه ۵ حساب فعال، اسپرد و کمیسیون، شارژ با تتر و تاپ‌چنج، احراز هویت و وضعیت رگولاتوری MISA.';
-
-const {
-  meta,
-  regulation,
-  sources,
-  operations,
-  onboardingAndKyc,
-  fundingAndWithdrawals,
-} = alpariData;
-
-const lastVerifiedIso = formatIsoDate(meta.lastVerified);
-const lastVerifiedJalali = formatJalaliMonthYear(meta.lastVerified);
-const misaSealJalali = formatJalaliMonthYear(regulation.licenseCertificatePdf.officialSealDate);
-const bccNoticeJalali = formatJalaliMonthYear(regulation.centralBankWarning.publishedDate);
-const finCommJalali = formatJalaliMonthYear(regulation.financialCommission.effectiveDate);
+const description = `بررسی دقیق بروکر آلپاری برای معامله‌گران ایرانی در ۱۴۰۵: مقایسه ${toPersianDigits(activeAccountsCount)} حساب فعال، اسپرد و کمیسیون طلا و فارکس، شارژ با تتر و تاپ‌چنج، احراز هویت و رگولاتوری MISA.`;
 
 const getAccount = (id: string) => {
   const found = alpariData.accounts.find((a) => a.id === id);
@@ -35,637 +23,62 @@ const microAccount = getAccount('micro-mt4');
 const standardMt4 = getAccount('standard-mt4');
 const ecnAccount = getAccount('ecn-mt4');
 const proEcnAccount = getAccount('pro-ecn-mt4-mt5');
+const { regulation, onboardingAndKyc, fundingAndWithdrawals } = alpariData;
+const finCommJalali = formatJalaliMonthYear(regulation.financialCommission.effectiveDate);
 
-const extractNumber = (value: string): string => {
-  const match = /\d+(?:\.\d+)?/.exec(value);
-  return match ? match[0] : value;
-};
-
-const officialTelegramHandle = `@${operations.supportChannels.officialPersianTelegramChannel
-  .replace(/^https?:\/\/t\.me\//i, '')
-  .replace(/\/+$/, '')}`;
-
-interface HomeAccountCard {
-  id: string;
-  nameFa: string;
-  nameEn: string;
-  platforms: string;
-  badgeText: string;
-  badgeTone: 'gold' | 'brand' | 'neutral';
-  featured?: boolean;
-  minDepositUsd: number;
-  spreadNum: string;
-  commissionShort: string;
-  maxLeverage: string;
-  stopOut: string;
-  stopOutStrict?: boolean;
-  bestForFa: string;
-  affiliateSlug: AffiliateSlug;
-  placement: string;
-  ctaLabel: string;
-}
-
-const accountCards: HomeAccountCard[] = [
+const homeFaqs: FaqSchemaItem[] = [
   {
-    id: 'micro',
-    nameFa: 'میکرو MT4',
-    nameEn: 'Micro MT4',
-    platforms: microAccount.platforms.join(' / '),
-    badgeText: 'شروع با سرمایه کم',
-    badgeTone: 'neutral',
-    minDepositUsd: Number(microAccount.minDepositUsd),
-    spreadNum: extractNumber(microAccount.spreadFrom),
-    commissionShort: 'بدون کمیسیون',
-    maxLeverage: microAccount.maxLeverage,
-    stopOut: microAccount.stopOut,
-    bestForFa: 'مناسب برای مبتدی‌ها و تمرین روی حساب سنتی با ریسک خرد (بدون سواپ‌فری).',
-    affiliateSlug: microAccount.affiliateSlug as AffiliateSlug,
-    placement: 'home-card-micro',
-    ctaLabel: 'افتتاح حساب Micro',
+    question: 'آیا بروکر آلپاری همچنان به کاربران ایرانی خدمات می‌دهد؟',
+    answer: `بله؛ نام ایران در فهرست کشورهای غیرمجاز وب‌سایت آلپاری نیست و کاربران ایرانی می‌توانند با کارت ملی، گذرنامه یا گواهینامه احراز هویت کنند. بررسی مدارک معمولاً حدود ${toPersianDigits(onboardingAndKyc.typicalVerificationMinutes)} دقیقه (و حداکثر ${toPersianDigits(onboardingAndKyc.maxVerificationHours)} ساعت) زمان می‌برد.`,
   },
   {
-    id: 'standard',
-    nameFa: 'استاندارد MT4 / MT5',
-    nameEn: 'Standard MT4 / MT5',
-    platforms: 'MT4 / MT5',
-    badgeText: 'محبوب‌ترین',
-    badgeTone: 'gold',
-    featured: true,
-    minDepositUsd: Number(standardMt4.minDepositUsd),
-    spreadNum: extractNumber(standardMt4.spreadFrom),
-    commissionShort: 'بدون کمیسیون',
-    maxLeverage: standardMt4.maxLeverage,
-    stopOut: standardMt4.stopOut,
-    bestForFa: 'مناسب برای شروع جدی، معاملات روزانه و دریافت بالاترین امتیاز Alpari Rewards.',
-    affiliateSlug: standardMt4.affiliateSlug as AffiliateSlug,
-    placement: 'home-card-standard',
-    ctaLabel: 'افتتاح حساب Standard',
+    question: 'حداقل واریز برای شروع معامله در آلپاری چقدر است؟',
+    answer: `حداقل واریز رسمی برای حساب سنتی Micro برابر $${microAccount.minDepositUsd}، برای حساب Standard برابر $${standardMt4.minDepositUsd}، برای حساب ECN برابر $${ecnAccount.minDepositUsd} و برای حساب Pro ECN برابر $${proEcnAccount.minDepositUsd} است. توجه کنید که در تراکنش‌های کریپتو زیر $${fundingAndWithdrawals.crypto.lowTransactionThresholdUsd}، کارمزد ثابت $${fundingAndWithdrawals.crypto.lowTransactionFeeUsd} اعمال می‌شود.`,
   },
   {
-    id: 'ecn',
-    nameFa: 'حساب ECN MT4',
-    nameEn: 'ECN MT4',
-    platforms: ecnAccount.platforms.join(' / '),
-    badgeText: 'اسپرد کمتر بدون کمیسیون',
-    badgeTone: 'brand',
-    minDepositUsd: Number(ecnAccount.minDepositUsd),
-    spreadNum: extractNumber(ecnAccount.spreadFrom),
-    commissionShort: 'بدون کمیسیون',
-    maxLeverage: ecnAccount.maxLeverage,
-    stopOut: ecnAccount.stopOut,
-    bestForFa: 'مناسب برای تریدرهای فعال MT4 که اسپرد پایین‌تر بدون کمیسیون جدا می‌خواهند.',
-    affiliateSlug: ecnAccount.affiliateSlug as AffiliateSlug,
-    placement: 'home-card-ecn',
-    ctaLabel: 'افتتاح حساب ECN',
+    question: 'بهترین روش واریز و برداشت در آلپاری برای ایرانیان کدام است؟',
+    answer: `تتر (USDT) و سایر رمزارزهای پشتیبانی‌شده با کارمزد ${fundingAndWithdrawals.crypto.alpariFeePercent}% از سمت آلپاری (برای مبالغ $${fundingAndWithdrawals.crypto.lowTransactionThresholdUsd} و بالاتر؛ فقط کارمزد شبکه) و همچنین تاپ‌چنج (TC Pay) رایج‌ترین مسیرها هستند. برای برداشت با TC Pay بدون سابقه شارژ قبلی، یک واریز آزمایشی $${fundingAndWithdrawals.tcPay.firstTimeTestDepositUsd} مورد نیاز است.`,
   },
   {
-    id: 'pro-ecn',
-    nameFa: 'حساب Pro ECN',
-    nameEn: 'Pro ECN MT4 / MT5',
-    platforms: proEcnAccount.platforms.join(' / '),
-    badgeText: 'اسپرد خام و حرفه‌ای',
-    badgeTone: 'brand',
-    minDepositUsd: Number(proEcnAccount.minDepositUsd),
-    spreadNum: extractNumber(proEcnAccount.spreadFrom),
-    commissionShort: 'فارکس $5/لات رفت‌وبرگشت',
-    maxLeverage: proEcnAccount.maxLeverage,
-    stopOut: proEcnAccount.stopOut,
-    stopOutStrict: true,
-    bestForFa: 'مناسب برای اسکالپ، معاملات پرتکرار طلا و فارکس و دسترسی به CFD سهام در MT5.',
-    affiliateSlug: proEcnAccount.affiliateSlug as AffiliateSlug,
-    placement: 'home-card-pro-ecn',
-    ctaLabel: 'افتتاح حساب Pro ECN',
+    question: 'وضعیت رگولاتوری آلپاری و بیمه فایننشال کامیشن چگونه است؟',
+    answer: `آلپاری تحت شرکت ${regulation.operatingEntity} با مجوز آفشور MISA (شماره ${regulation.licenseNumber}) در موالی کوموروس فعالیت می‌کند و بانک مرکزی کوموروس صلاحیت MISA را رد کرده است. همچنین عضویت آلپاری در Financial Commission از ${finCommJalali} لغو شده و پوشش جبران خسارت ۲۰ هزار یورویی دیگر فعال نیست.`,
   },
-];
-
-const quickChips = [
-  { label: 'حساب‌یاب سریع', href: '/guides/alpari-accounts#account-finder' },
-  { label: 'شروع با', amount: `$${microAccount.minDepositUsd}`, href: '/guides/alpari-accounts#account-cards' },
-  { label: 'واریز تتر و تاپ‌چنج', href: '#iran-rails' },
-  { label: 'اعتبار و رگولاتوری', href: '#regulation' },
+  {
+    question: 'حساب نانو آلپاری چه شد و کدام حساب جایگزین آن است؟',
+    answer: `حساب قدیمی Nano MT4 دیگر برای افتتاح حساب جدید در آلپاری ارائه نمی‌شود. جایگزین رسمی و فعال آلپاری برای معاملات سنتی و شروع با سرمایه خرد، حساب Micro MT4 با حداقل واریز $${microAccount.minDepositUsd} است.`,
+  },
 ];
 ---
 
-<BaseLayout title={title} description={description}>
-  <section class="band-light-hero">
-    <div class="mx-auto grid max-w-[75rem] grid-cols-1 items-center gap-8 px-5 py-10 sm:px-6 sm:py-14 lg:grid-cols-12 lg:gap-10 lg:py-16">
-      <div class="space-y-5 lg:col-span-7">
-        <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-hairline bg-surface px-3.5 py-1.5 text-xs text-ink-muted shadow-2xs">
-          <span aria-hidden="true" class="inline-block h-2 w-2 rounded-full bg-cta"></span>
-          <span>
-            اطلاعات به‌روز{' '}
-            <time datetime={lastVerifiedIso} class="font-bold text-ink">
-              {lastVerifiedJalali}
-            </time>
-            {' '}· مطابق مشخصات رسمی آلپاری
-          </span>
-        </div>
+<BaseLayout title={title} description={description} faqs={homeFaqs}>
+  <HomeDarkHero />
+  <HomeVerdictBand />
+  <HomeAccountsStrip />
+  <HomeTopicDirectory />
 
-        <h1 class="m-0 text-[clamp(1.85rem,3.4vw,2.85rem)] font-extrabold leading-[1.26] text-ink">
-          بروکر آلپاری برای ایرانیان: مقایسه حساب‌ها، هزینه‌ها و شرایط ۱۴۰۵
-        </h1>
-
-        <p class="m-0 max-w-[58ch] text-base leading-[1.85] text-ink-muted sm:text-[1.05rem]">
-          پیش از افتتاح حساب یا واریز سرمایه، تفاوت واقعی حساب‌های Standard، ECN، Pro ECN و Micro را
-          در کنار هزینه‌های معاملاتی، روش‌های شارژ تتری و تاپ‌چنج و جزئیات رگولاتوری آفشور ببینید.
-        </p>
-
-        <div class="flex flex-wrap items-center gap-3 pt-1">
-          <a href="/guides/alpari-accounts#account-finder" class="btn-emerald">
-            انتخاب بهترین حساب
-          </a>
-          <AffiliateLink slug="signup" placement="home-hero" variant="secondary">
-            افتتاح حساب در آلپاری
-          </AffiliateLink>
-        </div>
-
-        <nav aria-label="دسترسی سریع به موضوعات" class="flex flex-wrap items-center gap-2 pt-1">
-          {
-            quickChips.map((chip) => (
-              <a
-                href={chip.href}
-                class="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-surface px-3.5 py-1.5 text-xs font-semibold text-brand no-underline transition-colors hover:border-brand hover:bg-brand-soft"
-              >
-                <span>{chip.label}</span>
-                {chip.amount && <span class="ltr-isolate num-tabular font-bold">{chip.amount}</span>}
-              </a>
-            ))
-          }
-        </nav>
-      </div>
-
-      <aside
-        aria-label="آلپاری در یک نگاه"
-        class="rounded-2xl border border-hairline bg-surface p-5 shadow-sm sm:p-6 lg:col-span-5"
-      >
-        <div class="mb-4 flex items-center justify-between gap-3 border-b border-hairline pb-3.5">
-          <h2 class="m-0 text-base font-extrabold text-ink">آلپاری در یک نگاه</h2>
-          <span class="inline-flex items-center gap-1.5 rounded-full bg-verified-soft px-2.5 py-0.5 text-xs font-bold text-verified">
-            <span aria-hidden="true" class="inline-block h-1.5 w-1.5 rounded-full bg-verified"></span>
-            <span>{regulation.restrictedCountries.iranRestricted ? 'محدود برای ایران' : 'پذیرش ایران فعال'}</span>
-          </span>
-        </div>
-
-        <dl class="m-0 divide-y divide-hairline text-sm">
-          <div class="flex flex-col gap-1 py-3 first:pt-0 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-            <dt class="shrink-0 text-xs font-bold text-ink-muted">شروع واریز</dt>
-            <dd class="m-0 text-ink sm:text-end">
-              <span class="ltr-isolate num-tabular font-bold">${microAccount.minDepositUsd}</span>{' '}
-              <span class="text-xs text-ink-muted">(میکرو)</span> ·{' '}
-              <span class="ltr-isolate num-tabular font-bold">${standardMt4.minDepositUsd}</span>{' '}
-              <span class="text-xs text-ink-muted">(استاندارد)</span>
-            </dd>
-          </div>
-          <div class="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-            <dt class="shrink-0 text-xs font-bold text-ink-muted">کمترین اسپرد</dt>
-            <dd class="m-0 text-ink sm:text-end">
-              از <span class="ltr-isolate num-tabular font-bold">{extractNumber(proEcnAccount.spreadFrom)}</span> پیپ{' '}
-              <span class="text-xs text-ink-muted">(<span class="ltr-isolate">Pro ECN</span>)</span> · بدون کمیسیون از{' '}
-              <span class="ltr-isolate num-tabular font-bold">{extractNumber(ecnAccount.spreadFrom)}</span> پیپ
-            </dd>
-          </div>
-          <div class="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-            <dt class="shrink-0 text-xs font-bold text-ink-muted">شارژ و برداشت</dt>
-            <dd class="m-0 text-ink sm:text-end">
-              تتر (کارمزد <span class="ltr-isolate num-tabular font-bold text-verified">{fundingAndWithdrawals.crypto.alpariFeePercent}%</span> آلپاری) و تاپ‌چنج
-            </dd>
-          </div>
-          <div class="flex flex-col gap-1 py-3 last:pb-0 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-            <dt class="shrink-0 text-xs font-bold text-ink-muted">پذیرش ایرانیان</dt>
-            <dd class="m-0 text-ink sm:text-end">
-              فعال · احراز هویت با کارت ملی/پاسپورت (~{toPersianDigits(onboardingAndKyc.typicalVerificationMinutes)} دقیقه · مجوز آفشور <span class="ltr-isolate font-semibold">MISA</span>)
-            </dd>
-          </div>
-        </dl>
-
-        <div class="mt-4 border-t border-hairline pt-3.5 text-end">
-          <a
-            href="/guides/alpari-accounts"
-            class="inline-flex items-center gap-1.5 text-xs font-bold text-brand no-underline transition-colors hover:text-cta"
-          >
-            <span>مقایسه کامل حساب‌ها و حساب‌یاب سریع</span>
-            <span aria-hidden="true">←</span>
-          </a>
-        </div>
-      </aside>
-    </div>
-  </section>
-
-  <section aria-labelledby="accounts-heading" class="border-b border-hairline bg-canvas py-14 sm:py-18">
+  <section aria-labelledby="home-faq-heading" class="border-b border-hairline bg-surface-alt py-14 sm:py-18">
     <div class="mx-auto max-w-[75rem] px-5 sm:px-6">
-      <div class="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div class="max-w-[62ch] space-y-2">
-          <p class="m-0 text-xs font-bold text-brand">مقایسه سریع حساب‌های فعال</p>
-          <h2 id="accounts-heading" class="m-0 text-[clamp(1.35rem,1.9vw+0.65rem,1.95rem)] font-bold leading-[1.35] text-ink">
-            ۴ گروه حساب فعال آلپاری در یک نگاه
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+        <div class="space-y-3 lg:col-span-4">
+          <p class="m-0 text-xs font-bold text-brand">پاسخ کوتاه به پرتکرارترین ابهام‌ها</p>
+          <h2 id="home-faq-heading" class="m-0 text-[clamp(1.35rem,1.9vw+0.65rem,1.95rem)] font-bold leading-[1.35] text-ink">
+            پرسش‌های کلیدی درباره بروکر آلپاری
           </h2>
           <p class="m-0 text-sm leading-[1.85] text-ink-muted">
-            مقایسه حداقل واریز، اسپرد، کمیسیون، لوریج و استاپ‌اوت تمامی حساب‌های قابل افتتاح آلپاری در پلتفرم‌های MT4 و MT5.
+            پاسخ‌های کوتاه و مستند برای تصمیم‌گیری سریع پیش از افتتاح حساب یا واریز وجه.
           </p>
         </div>
-        <a
-          href="/guides/alpari-accounts#account-finder"
-          class="inline-flex shrink-0 items-center gap-1.5 text-sm font-bold text-brand no-underline transition-colors hover:text-cta"
-        >
-          <span>کدام حساب مناسب من است؟</span>
-          <span aria-hidden="true">←</span>
-        </a>
-      </div>
 
-      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {
-          accountCards.map((card) => (
-            <article
-              class:list={[
-                'flex flex-col justify-between rounded-2xl border bg-surface p-5 transition-colors',
-                card.featured
-                  ? 'border-brand/40 shadow-sm ring-1 ring-brand/10'
-                  : 'border-hairline hover:border-hairline-strong',
-              ]}
-            >
-              <div class="space-y-4">
-                <div class="flex items-start justify-between gap-2 md:min-h-[4.25rem]">
-                  <div>
-                    <h3 class="m-0 text-base font-extrabold text-ink">{card.nameFa}</h3>
-                    <p class="ltr-isolate m-0 mt-0.5 text-xs font-medium text-ink-muted">{card.platforms}</p>
-                  </div>
-                  <span
-                    class:list={[
-                      card.badgeTone === 'gold'
-                        ? 'badge-gold shrink-0'
-                        : card.badgeTone === 'brand'
-                          ? 'inline-flex shrink-0 rounded-full bg-brand-soft px-2.5 py-0.5 text-[0.7rem] font-bold text-brand'
-                          : 'inline-flex shrink-0 rounded-full bg-surface-alt px-2.5 py-0.5 text-[0.7rem] font-bold text-ink-muted',
-                    ]}
-                  >
-                    {card.badgeText}
-                  </span>
-                </div>
-
-                <div class="rounded-xl bg-surface-alt px-3.5 py-3">
-                  <p class="m-0 text-[0.72rem] font-semibold text-ink-muted">حداقل واریز</p>
-                  <p class="ltr-isolate num-tabular m-0 mt-0.5 text-2xl font-extrabold leading-tight text-ink">
-                    ${card.minDepositUsd}
-                  </p>
-                </div>
-
-                <dl class="m-0 divide-y divide-hairline text-xs">
-                  <div class="flex items-center justify-between gap-2 py-2.5 first:pt-0">
-                    <dt class="text-ink-muted">کمترین اسپرد</dt>
-                    <dd class="m-0 font-bold text-ink">
-                      از <span class="ltr-isolate num-tabular">{card.spreadNum}</span> پیپ
-                    </dd>
-                  </div>
-                  <div class="flex items-center justify-between gap-2 py-2.5">
-                    <dt class="text-ink-muted">کمیسیون</dt>
-                    <dd class="m-0 font-semibold text-ink text-end">
-                      {card.id === 'pro-ecn' ? (
-                        <>
-                          فارکس <span class="ltr-isolate num-tabular font-bold">$5</span> هر لات
-                        </>
-                      ) : (
-                        card.commissionShort
-                      )}
-                    </dd>
-                  </div>
-                  <div class="flex items-center justify-between gap-2 py-2.5">
-                    <dt class="text-ink-muted">حداکثر لوریج</dt>
-                    <dd class="ltr-isolate num-tabular m-0 font-bold text-ink">{card.maxLeverage}</dd>
-                  </div>
-                  <div class="flex items-center justify-between gap-2 py-2.5 last:pb-0">
-                    <dt class="text-ink-muted">استاپ‌اوت</dt>
-                    <dd class="m-0">
-                      <span
-                        class:list={[
-                          'ltr-isolate num-tabular inline-flex rounded-full px-2 py-0.5 text-xs font-bold',
-                          card.stopOutStrict
-                            ? 'bg-warning-soft text-warning'
-                            : 'bg-verified-soft text-verified',
-                        ]}
-                      >
-                        {card.stopOut}
-                      </span>
-                    </dd>
-                  </div>
-                </dl>
-
-                <p class="m-0 border-t border-hairline pt-3 text-xs leading-6 text-ink-muted">
-                  {card.bestForFa}
-                </p>
-              </div>
-
-              <div class="mt-5 pt-1">
-                <AffiliateLink
-                  slug={card.affiliateSlug}
-                  placement={card.placement}
-                  variant="primary"
-                  class="w-full py-2.5 text-xs"
-                >
-                  {card.ctaLabel}
-                </AffiliateLink>
-              </div>
-            </article>
-          ))
-        }
-      </div>
-
-      <div class="mt-6 flex flex-col gap-4 rounded-2xl border border-hairline bg-surface-alt px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
-        <p class="m-0 text-xs leading-6 text-ink-muted sm:text-[0.8125rem]">
-          <strong class="text-ink">یادداشت حساب نانو:</strong>{' '}
-          حساب قدیمی <span class="ltr-isolate font-bold text-ink">Nano MT4</span> دیگر برای افتتاح حساب جدید ارائه نمی‌شود؛ جایگزین فعال آن برای معاملات سنتی، حساب <span class="ltr-isolate font-bold text-ink">Micro MT4</span> است.
-        </p>
-        <a
-          href="/guides/alpari-accounts"
-          class="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-brand px-5 py-2.5 text-xs font-bold text-ink-on-dark no-underline transition-colors hover:bg-brand-hover sm:text-sm"
-        >
-          <span>مقایسه کامل و حساب‌یاب سریع آلپاری</span>
-          <span aria-hidden="true">←</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section aria-labelledby="hub-heading" class="border-b border-hairline bg-surface-alt py-14 sm:py-18">
-    <div class="mx-auto max-w-[75rem] px-5 sm:px-6">
-      <div class="mb-8 max-w-[62ch] space-y-2">
-        <p class="m-0 text-xs font-bold text-brand">مسیر تصمیم‌گیری و آموزش</p>
-        <h2 id="hub-heading" class="m-0 text-[clamp(1.35rem,1.9vw+0.65rem,1.95rem)] font-bold leading-[1.35] text-ink">
-          راهنماها و مقایسه‌های کاربردی آلپاری
-        </h2>
-        <p class="m-0 text-sm leading-[1.85] text-ink-muted">
-          موضوعی را انتخاب کنید که بیشترین تأثیر را روی انتخاب حساب، هزینه معاملات و مدیریت سرمایه شما دارد.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-        <a
-          href="/guides/alpari-accounts"
-          class="group flex flex-col justify-between rounded-2xl border border-hairline bg-surface p-5 no-underline transition-colors hover:border-brand"
-        >
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="inline-flex rounded-full bg-verified-soft px-2.5 py-0.5 text-xs font-bold text-verified">
-                منتشرشده
-              </span>
-              <span class="text-xs font-semibold text-ink-muted">حساب‌یاب + جدول کامل</span>
-            </div>
-            <h3 class="m-0 text-base font-extrabold text-ink transition-colors group-hover:text-brand">
-              انواع حساب‌های آلپاری
-            </h3>
-            <p class="m-0 text-sm leading-7 text-ink-muted">
-              انتخاب سریع بهترین حساب بر اساس سرمایه و سبک معامله، مقایسه هزینه واقعی EURUSD و جزئیات ۵ حساب فعال.
-            </p>
-          </div>
-          <span class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-brand group-hover:text-cta">
-            <span>مشاهده راهنما و حساب‌یاب</span>
-            <span aria-hidden="true">←</span>
-          </span>
-        </a>
-
-        <a
-          href="/guides"
-          class="group flex flex-col justify-between rounded-2xl border border-hairline bg-surface p-5 no-underline transition-colors hover:border-brand"
-        >
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="inline-flex rounded-full bg-verified-soft px-2.5 py-0.5 text-xs font-bold text-verified">
-                منتشرشده
-              </span>
-              <span class="text-xs font-semibold text-ink-muted">فهرست آموزش‌ها</span>
-            </div>
-            <h3 class="m-0 text-base font-extrabold text-ink transition-colors group-hover:text-brand">
-              همه راهنماهای آلپاری
-            </h3>
-            <p class="m-0 text-sm leading-7 text-ink-muted">
-              مرور یکپارچه راهنماهای انتخاب حساب، اسپرد و کمیسیون، احراز هویت، واریز و برداشت، متاتریدر و پاداش‌ها.
-            </p>
-          </div>
-          <span class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-brand group-hover:text-cta">
-            <span>رفتن به بخش راهنماها</span>
-            <span aria-hidden="true">←</span>
-          </span>
-        </a>
-
-        <a
-          href="/comparisons"
-          class="group flex flex-col justify-between rounded-2xl border border-hairline bg-surface p-5 no-underline transition-colors hover:border-brand"
-        >
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="inline-flex rounded-full bg-verified-soft px-2.5 py-0.5 text-xs font-bold text-verified">
-                منتشرشده
-              </span>
-              <span class="text-xs font-semibold text-ink-muted">حساب و بروکر</span>
-            </div>
-            <h3 class="m-0 text-base font-extrabold text-ink transition-colors group-hover:text-brand">
-              مقایسه حساب‌ها و بروکرها
-            </h3>
-            <p class="m-0 text-sm leading-7 text-ink-muted">
-              بررسی تفاوت Standard، ECN و Pro ECN در کنار نقشه مقایسه آلپاری با آمارکتس، لایت فایننس و روبوفارکس.
-            </p>
-          </div>
-          <span class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-brand group-hover:text-cta">
-            <span>مشاهده بخش مقایسه‌ها</span>
-            <span aria-hidden="true">←</span>
-          </span>
-        </a>
-
-        <div class="flex flex-col justify-between rounded-2xl border border-hairline bg-surface/80 p-5">
-          <div class="space-y-2.5">
-            <span class="inline-flex rounded-full bg-surface-alt px-2.5 py-0.5 text-xs font-bold text-ink-muted">
-              در حال آماده‌سازی
-            </span>
-            <h3 class="m-0 text-base font-bold text-ink">اسپرد و کمیسیون طلا و فارکس</h3>
-            <p class="m-0 text-sm leading-7 text-ink-muted">
-              محاسبه هزینه واقعی معامله <span class="ltr-isolate font-medium">XAUUSD</span> و جفت‌ارزهای اصلی، تفاوت کمیسیون در MT4/MT5 و قواعد سواپ.
-            </p>
-          </div>
+        <div class="rounded-2xl border border-hairline bg-surface px-5 py-2 sm:px-6 lg:col-span-8">
+          {
+            homeFaqs.map((faq) => (
+              <details class="faq-item">
+                <summary class="text-sm text-ink sm:text-base">{faq.question}</summary>
+                <p class="m-0 text-sm leading-[1.85] text-ink-muted">{faq.answer}</p>
+              </details>
+            ))
+          }
         </div>
-
-        <div class="flex flex-col justify-between rounded-2xl border border-hairline bg-surface/80 p-5">
-          <div class="space-y-2.5">
-            <span class="inline-flex rounded-full bg-surface-alt px-2.5 py-0.5 text-xs font-bold text-ink-muted">
-              در حال آماده‌سازی
-            </span>
-            <h3 class="m-0 text-base font-bold text-ink">واریز و برداشت ریالی و تتری</h3>
-            <p class="m-0 text-sm leading-7 text-ink-muted">
-              آموزش گام‌به‌گام شارژ با تتر و تاپ‌چنج، سقف‌های تراکنش، زمان پردازش و نکات جلوگیری از کارمزد اضافه.
-            </p>
-          </div>
-        </div>
-
-        <div class="flex flex-col justify-between rounded-2xl border border-hairline bg-surface/80 p-5">
-          <div class="space-y-2.5">
-            <span class="inline-flex rounded-full bg-surface-alt px-2.5 py-0.5 text-xs font-bold text-ink-muted">
-              در حال آماده‌سازی
-            </span>
-            <h3 class="m-0 text-base font-bold text-ink">کش‌بک و Alpari Rewards</h3>
-            <p class="m-0 text-sm leading-7 text-ink-muted">
-              نحوه دریافت و نقد کردن امتیازهای <span class="ltr-isolate font-medium">Alpari Rewards</span>، قوانین بونوس خوش‌آمدگویی و پنجره ۷۲ ساعته کد معرف.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section aria-label="واریز، برداشت و رگولاتوری آلپاری" class="border-b border-hairline bg-canvas py-14 sm:py-18">
-    <div class="mx-auto max-w-[75rem] px-5 sm:px-6">
-      <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
-        <div
-          id="iran-rails"
-          class="scroll-mt-24 flex flex-col justify-between rounded-2xl border border-hairline bg-surface-alt p-6 sm:p-7"
-        >
-          <div class="space-y-5">
-            <div class="space-y-1.5">
-              <p class="m-0 text-xs font-bold text-brand">شرایط عملی کاربران ایران</p>
-              <h2 class="m-0 text-[clamp(1.25rem,1.6vw+0.55rem,1.65rem)] font-bold leading-[1.35] text-ink">
-                شارژ، برداشت و احراز هویت ایرانیان
-              </h2>
-            </div>
-
-            <dl class="m-0 divide-y divide-hairline rounded-xl border border-hairline bg-surface px-4 text-sm sm:px-5">
-              <div class="py-3.5">
-                <dt class="flex flex-wrap items-center justify-between gap-2 font-bold text-ink">
-                  <span>تتر و رمزارزها ({fundingAndWithdrawals.crypto.supportedCoins.join(' / ')})</span>
-                  <span class="inline-flex rounded-full bg-verified-soft px-2.5 py-0.5 text-xs font-bold text-verified">
-                    کارمزد آلپاری <span class="ltr-isolate num-tabular ms-1">{fundingAndWithdrawals.crypto.alpariFeePercent}%</span>
-                  </span>
-                </dt>
-                <dd class="m-0 mt-1.5 text-xs leading-6 text-ink-muted sm:text-[0.8125rem]">
-                  واریز و برداشت تتر با کارمزد ۰٪ از سمت آلپاری (تنها کارمزد شبکه بلاک‌چین بر عهده کاربر است).
-                  پردازش حدود {toPersianDigits(fundingAndWithdrawals.crypto.processingTimeHours)} ساعت، حداقل تراکنش{' '}
-                  <span class="ltr-isolate num-tabular font-bold text-ink">${fundingAndWithdrawals.crypto.minTransactionUsd}</span>،
-                  سقف واریز{' '}
-                  <span class="ltr-isolate num-tabular font-bold text-ink">${fundingAndWithdrawals.crypto.maxDepositPerTxUsd.toLocaleString('en-US')}</span>{' '}
-                  و سقف برداشت{' '}
-                  <span class="ltr-isolate num-tabular font-bold text-ink">${fundingAndWithdrawals.crypto.maxWithdrawalPerTxUsd.toLocaleString('en-US')}</span>.
-                </dd>
-              </div>
-
-              <div class="py-3.5">
-                <dt class="font-bold text-ink">تاپ‌چنج (<span class="ltr-isolate">TC Pay</span>) و قانون حلقه بسته</dt>
-                <dd class="m-0 mt-1.5 text-xs leading-6 text-ink-muted sm:text-[0.8125rem]">
-                  برداشت از طریق <span class="ltr-isolate font-semibold text-ink">TC Pay</span> از سمت آلپاری رایگان است؛
-                  اگر سابقه واریز قبلی با تاپ‌چنج نداشته باشید، یک واریز آزمایشی{' '}
-                  <span class="ltr-isolate num-tabular font-bold text-ink">${fundingAndWithdrawals.tcPay.firstTimeTestDepositUsd}</span>{' '}
-                  برای فعال‌سازی برداشت لازم است. پرداخت شخص ثالث مجاز نیست.
-                </dd>
-              </div>
-
-              <div class="py-3.5">
-                <dt class="flex flex-wrap items-center justify-between gap-2 font-bold text-ink">
-                  <span>احراز هویت با کارت ملی یا پاسپورت</span>
-                  <span class="text-xs font-bold text-brand">
-                    معمولاً ~{toPersianDigits(onboardingAndKyc.typicalVerificationMinutes)} دقیقه
-                  </span>
-                </dt>
-                <dd class="m-0 mt-1.5 text-xs leading-6 text-ink-muted sm:text-[0.8125rem]">
-                  احراز هویت پیش از واریز وجه اجباری است (حداقل سن {toPersianDigits(onboardingAndKyc.minimumAge)} سال).
-                  مدارک پذیرفته‌شده: {onboardingAndKyc.acceptedIdentityDocumentsFa.join('، ')} (در ساعات شلوغ حداکثر{' '}
-                  {toPersianDigits(onboardingAndKyc.maxVerificationHours)} ساعت).
-                </dd>
-              </div>
-
-              <div class="py-3.5">
-                <dt class="font-bold text-ink">پشتیبانی فارسی و هزینه‌های جانبی</dt>
-                <dd class="m-0 mt-1.5 text-xs leading-6 text-ink-muted sm:text-[0.8125rem]">
-                  پشتیبانی فارسی از طریق تیکت، واتساپ و کانال رسمی تلگرام{' '}
-                  <span class="ltr-isolate font-semibold text-ink">{officialTelegramHandle}</span> فعال است.
-                  پس از {toPersianDigits(fundingAndWithdrawals.nonTradingFees.inactivityTriggerMonths)} ماه بدون معامله،
-                  کارمزد عدم فعالیت{' '}
-                  <span class="ltr-isolate num-tabular font-bold text-ink">${fundingAndWithdrawals.nonTradingFees.inactivityFeeAmount}</span>{' '}
-                  ماهانه و در برداشت بدون معامله کارمزد{' '}
-                  <span class="ltr-isolate num-tabular font-bold text-ink">{fundingAndWithdrawals.nonTradingFees.noTradingWithdrawalFeePercent}%</span>{' '}
-                  اعمال می‌شود.
-                </dd>
-              </div>
-            </dl>
-          </div>
-        </div>
-
-        <div
-          id="regulation"
-          class="scroll-mt-24 flex flex-col justify-between rounded-2xl border border-hairline bg-surface-alt p-6 sm:p-7"
-        >
-          <div class="space-y-5">
-            <div class="space-y-2">
-              <p class="m-0 text-xs font-bold text-brand">شفافیت حقوقی و ریسک</p>
-              <h2 class="m-0 text-[clamp(1.25rem,1.6vw+0.55rem,1.65rem)] font-bold leading-[1.35] text-ink">
-                اعتبار و رگولاتوری بدون تعارف
-              </h2>
-              <div class="flex flex-wrap items-center gap-2 pt-0.5">
-                <span class="inline-flex rounded-full bg-caution-soft px-2.5 py-0.5 text-xs font-bold text-caution">
-                  مجوز آفشور MISA (غیرسطح‌یک)
-                </span>
-                <span class="inline-flex rounded-full bg-warning-soft px-2.5 py-0.5 text-xs font-bold text-warning">
-                  خروج از Financial Commission
-                </span>
-              </div>
-            </div>
-
-            <div class="space-y-3 rounded-xl border border-hairline bg-surface p-4 text-xs leading-7 text-ink-muted sm:p-5 sm:text-[0.8125rem]">
-              <p class="m-0">
-                <strong class="text-ink">شرکت و مجوز آفشور:</strong>{' '}
-                خدمات بین‌المللی آلپاری تحت نام{' '}
-                <span class="ltr-isolate font-bold text-ink">{regulation.operatingEntity}</span>{' '}
-                (شماره ثبت <span class="ltr-isolate num-tabular font-semibold text-ink">{regulation.incorporationNumber}</span>)
-                با مجوز <span class="ltr-isolate font-bold text-ink">MISA</span> به شماره{' '}
-                <span class="ltr-isolate num-tabular font-bold text-ink">{regulation.licenseNumber}</span>{' '}
-                در جزیره موالی کوموروس ارائه می‌شود. این ساختار یک رگولاتوری آفشور است و بانک مرکزی کوموروس (BCC) در{' '}
-                {bccNoticeJalali} اعلام کرده که MISA صلاحیت صدور مجوز بانکی و مالی در این کشور را ندارد.
-              </p>
-
-              <p class="m-0 border-t border-hairline pt-3">
-                <strong class="text-ink">پایان عضویت فایننشال کامیشن:</strong>{' '}
-                عضویت آلپاری در <span class="ltr-isolate font-semibold text-ink">Financial Commission</span> از{' '}
-                <time datetime={regulation.financialCommission.effectiveDate} class="font-bold text-ink">
-                  {finCommJalali}
-                </time>{' '}
-                به‌صورت داوطلبانه لغو شده و
-                پوشش صندوق جبران خسارت ۲۰ هزار یورویی برای شکایات جدید دیگر برقرار نیست.
-              </p>
-
-              <p class="m-0 border-t border-hairline pt-3">
-                <strong class="text-ink">نکته عملی برای مدیریت ریسک:</strong>{' '}
-                سابقه طولانی آلپاری و پذیرش رسمی کاربران ایرانی مزیت مهمی است، اما به‌دلیل ماهیت آفشور مجوز و نبود صندوق جبران خسارت،
-                تنها بخشی از سرمایه قابل‌تحمل ریسک خود را در حساب کارگزاری نگهداری کنید.
-              </p>
-            </div>
-          </div>
-
-          <div class="mt-5 space-y-2 border-t border-hairline pt-4">
-            <p class="m-0 text-xs font-bold text-ink">اسناد رسمی قابل بررسی مستقیم:</p>
-            <ul class="m-0 list-none space-y-2 p-0 text-xs">
-              <li>
-                <a
-                  href={sources['alpari-misa-license-pdf'].url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1.5 font-bold text-brand underline decoration-hairline-strong underline-offset-4 transition-colors hover:text-cta hover:decoration-cta"
-                >
-                  <span>فایل PDF رسمی گواهی مجوز MISA به نام Parlance Trading Ltd (مهر {misaSealJalali})</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href={sources['fincomm-withdrawal'].url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1.5 font-bold text-brand underline decoration-hairline-strong underline-offset-4 transition-colors hover:text-cta hover:decoration-cta"
-                >
-                  <span>اطلاعیه رسمی Financial Commission درباره لغو عضویت آلپاری</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="mt-8">
-        <AffiliateDisclosure />
       </div>
     </div>
   </section>
@@ -686,10 +99,10 @@ const quickChips = [
           افتتاح حساب در آلپاری
         </AffiliateLink>
         <a
-          href="/guides/alpari-accounts"
+          href="/guides/alpari-accounts#account-finder"
           class="inline-flex items-center justify-center rounded-full border border-hairline-dark px-5 py-3 text-sm font-bold text-ink-on-dark no-underline transition-colors hover:bg-dark-surface"
         >
-          حساب‌یاب و مقایسه حساب‌ها
+          شروع با حساب‌یاب سریع
         </a>
       </div>
     </div>

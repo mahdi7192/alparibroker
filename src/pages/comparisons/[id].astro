@@ -4,8 +4,10 @@ import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import DecisionLandingLayout from '../../layouts/DecisionLandingLayout.astro';
+import AffiliateLink from '../../components/AffiliateLink.astro';
 import type { RelatedArticleLink } from '../../layouts/ArticleLayout.astro';
 import { CLUSTER_META, SITE } from '../../data/site';
+import { getAlpariAccount, getAccountContractSpecs } from '../../lib/alpari-math';
 
 interface Props {
   entry: CollectionEntry<'comparisons'>;
@@ -76,16 +78,74 @@ const layoutProps = {
   sources: entry.data.sources,
   discrepancyNotes: entry.data.discrepancyNotes ?? [],
   aiAssisted: entry.data.aiAssisted,
-  showAffiliateDisclosure: entry.data.hasAffiliateLinks,
   faqs: entry.data.faqs ?? [],
   noindex: entry.data.noindex,
   relatedLinks,
 };
+const isStandardVsEcn = isDecisionLanding && entry.id === 'standard-vs-ecn';
+const stdAcc = getAlpariAccount('standard-mt4');
+const ecnAcc = getAlpariAccount('ecn-mt4');
+const stdEurPts = getAccountContractSpecs('standard-mt4').EURUSD.minSpreadPoints ?? 16.5;
+const ecnEurPts = getAccountContractSpecs('ecn-mt4').EURUSD.minSpreadPoints ?? 8.54;
 ---
 
 {
   isDecisionLanding ? (
     <DecisionLandingLayout {...layoutProps}>
+      {isStandardVsEcn && (
+        <div slot="hero-actions" class="flex flex-wrap items-center gap-3">
+          <a href="#std-vs-ecn-table" class="btn-emerald">
+            جدول مقایسه عددی
+          </a>
+          <AffiliateLink slug="ecn" placement="comparison-std-ecn-hero" variant="secondary">
+            افتتاح حساب ECN آلپاری
+          </AffiliateLink>
+        </div>
+      )}
+      {isStandardVsEcn && (
+        <div
+          slot="hero-aside"
+          class="rounded-2xl border border-hairline bg-surface p-4 shadow-[0_2px_12px_rgba(15,23,42,0.05)] sm:p-5"
+        >
+          <p class="m-0 mb-3 text-xs font-bold text-brand">مقایسه سریع Standard در برابر ECN</p>
+          <dl class="m-0 grid grid-cols-2 gap-2.5">
+            <div class="rounded-xl bg-surface-alt px-3 py-2.5">
+              <dt class="text-[0.7rem] font-medium text-ink-muted">حداقل واریز</dt>
+              <dd class="m-0 mt-0.5">
+                <span class="ltr-isolate num-tabular block text-sm font-extrabold text-ink">
+                  ${stdAcc.minDepositUsd} vs ${ecnAcc.minDepositUsd}
+                </span>
+                <span class="mt-0.5 block text-[0.7rem] font-medium text-ink-muted">استاندارد ارزان‌تر</span>
+              </dd>
+            </div>
+            <div class="rounded-xl bg-surface-alt px-3 py-2.5">
+              <dt class="text-[0.7rem] font-medium text-ink-muted">اسپرد جدول EURUSD</dt>
+              <dd class="m-0 mt-0.5">
+                <span class="ltr-isolate num-tabular block text-sm font-extrabold text-cta">
+                  {stdEurPts} vs {ecnEurPts}
+                </span>
+                <span class="mt-0.5 block text-[0.7rem] font-medium text-ink-muted">پوینت (ECN نصف)</span>
+              </dd>
+            </div>
+            <div class="rounded-xl bg-surface-alt px-3 py-2.5">
+              <dt class="text-[0.7rem] font-medium text-ink-muted">استاپ‌اوت و کمیسیون</dt>
+              <dd class="m-0 mt-0.5">
+                <span class="ltr-isolate num-tabular block text-sm font-extrabold text-verified">
+                  {stdAcc.stopOut} · $0
+                </span>
+                <span class="mt-0.5 block text-[0.7rem] font-medium text-ink-muted">در هر دو یکسان</span>
+              </dd>
+            </div>
+            <div class="rounded-xl bg-surface-alt px-3 py-2.5">
+              <dt class="text-[0.7rem] font-medium text-ink-muted">پلتفرم پشتیبانی‌شده</dt>
+              <dd class="m-0 mt-0.5">
+                <span class="ltr-isolate block text-sm font-extrabold text-caution">MT4/5 vs MT4</span>
+                <span class="mt-0.5 block text-[0.7rem] font-medium text-ink-muted">ECN فقط متاتریدر ۴</span>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      )}
       <Content />
     </DecisionLandingLayout>
   ) : (

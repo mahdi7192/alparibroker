@@ -1,0 +1,172 @@
+---
+import {
+  getProEcnContractSpecs,
+  getAccountContractSpecs,
+  getProEcnFxPerSideUsd,
+  getProEcnFxRoundTurnUsd,
+  getProEcnMetalsPerMillionUsd,
+} from '../lib/alpari-math';
+
+const proMt5 = getProEcnContractSpecs().MT5;
+const stdMt4 = getAccountContractSpecs('standard-mt4');
+const ecnMt4 = getAccountContractSpecs('ecn-mt4');
+
+const fxSide = getProEcnFxPerSideUsd();
+const fxRt = getProEcnFxRoundTurnUsd();
+const metalsMillion = getProEcnMetalsPerMillionUsd();
+
+const SYMBOL_LABELS: Record<string, { labelFa: string; category: string }> = {
+  EURUSD: { labelFa: 'یورو / دلار', category: 'فارکس' },
+  GBPUSD: { labelFa: 'پوند / دلار', category: 'فارکس' },
+  USDJPY: { labelFa: 'دلار / ین', category: 'فارکس' },
+  XAUUSD: { labelFa: 'طلا / دلار', category: 'فلزات' },
+  XAGUSD: { labelFa: 'نقره / دلار', category: 'فلزات' },
+  NAS100: { labelFa: 'شاخص نزدک ۱۰۰', category: 'شاخص' },
+  US30: { labelFa: 'شاخص داوجونز', category: 'شاخص' },
+  US500: { labelFa: 'شاخص S&P 500', category: 'شاخص' },
+  WTI: { labelFa: 'نفت خام آمریکا', category: 'انرژی' },
+  BRN: { labelFa: 'نفت برنت', category: 'انرژی' },
+  BITCOIN: { labelFa: 'بیت‌کوین / دلار', category: 'رمزارز' },
+};
+
+const mt5Rows = Object.entries(proMt5).map(([key, spec]) => ({
+  key,
+  labelFa: SYMBOL_LABELS[key]?.labelFa ?? key,
+  category: SYMBOL_LABELS[key]?.category ?? 'سایر',
+  ...spec,
+}));
+---
+
+<div id="spreads-matrix" class="not-prose my-7 space-y-6 scroll-mt-24">
+  <div class="overflow-hidden rounded-2xl border border-hairline bg-surface">
+    <div class="border-b border-hairline bg-surface-alt px-5 py-3.5">
+      <p class="m-0 text-xs font-bold text-brand">حداقل اسپرد ۱۱ نماد پرمعامله روی Pro ECN MT5 (جدول مشخصات قراردادها)</p>
+    </div>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">نماد</th>
+            <th scope="col">دسته</th>
+            <th scope="col">حداقل اسپرد (پوینت)</th>
+            <th scope="col">اندازه قرارداد</th>
+            <th scope="col">حداقل حجم</th>
+            <th scope="col">روزهای سواپ‌فری</th>
+            <th scope="col">کارمزد روزانه پس از معافیت</th>
+          </tr>
+        </thead>
+        <tbody class="text-sm">
+          {
+            mt5Rows.map((row) => (
+              <tr>
+                <td class="whitespace-nowrap">
+                  <strong class="ltr-isolate font-bold text-ink">{row.ticker}</strong>
+                  <span class="ms-2 text-xs text-ink-muted">{row.labelFa}</span>
+                </td>
+                <td class="whitespace-nowrap">
+                  <span class="inline-flex rounded-full bg-surface-alt px-2.5 py-0.5 text-xs font-semibold text-ink-muted">
+                    {row.category}
+                  </span>
+                </td>
+                <td class="ltr-isolate num-tabular whitespace-nowrap font-extrabold text-cta">
+                  {row.minSpreadPoints}
+                </td>
+                <td class="ltr-isolate num-tabular whitespace-nowrap text-xs text-ink">
+                  {row.contractSize?.toLocaleString('en-US') ?? '—'}
+                </td>
+                <td class="ltr-isolate num-tabular whitespace-nowrap text-xs text-ink">
+                  {row.minimumVolume ?? '0.01'}
+                </td>
+                <td class="whitespace-nowrap text-xs text-ink-muted">
+                  {row.swapFreeDays
+                    ? row.swapFreeDays.replace('Enhanced', 'Gold+')
+                    : '—'}
+                </td>
+                <td class="ltr-isolate num-tabular whitespace-nowrap text-xs font-semibold text-ink">
+                  {typeof row.swapFreeDailyFee === 'number' ? row.swapFreeDailyFee : '—'}
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+    <div class="rounded-2xl border border-hairline bg-surface p-5">
+      <p class="m-0 text-xs font-bold text-brand">مقایسه ۳ نماد مرجع (Standard در برابر ECN و Pro ECN)</p>
+      <div class="mt-3 table-scroll">
+        <table class="data-table text-xs sm:text-sm">
+          <thead>
+            <tr>
+              <th scope="col">نماد</th>
+              <th scope="col">Standard</th>
+              <th scope="col">ECN MT4</th>
+              <th scope="col">Pro ECN MT5</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="ltr-isolate font-bold text-ink">EURUSD</td>
+              <td class="ltr-isolate num-tabular">{stdMt4.EURUSD.minSpreadPoints}</td>
+              <td class="ltr-isolate num-tabular">{ecnMt4.EURUSD.minSpreadPoints}</td>
+              <td class="ltr-isolate num-tabular font-bold text-cta">{proMt5.EURUSD.minSpreadPoints}</td>
+            </tr>
+            <tr>
+              <td class="ltr-isolate font-bold text-ink">XAUUSD</td>
+              <td class="ltr-isolate num-tabular">{stdMt4.XAUUSD.minSpreadPoints}</td>
+              <td class="ltr-isolate num-tabular">{ecnMt4.XAUUSD.minSpreadPoints}</td>
+              <td class="ltr-isolate num-tabular font-bold text-cta">{proMt5.XAUUSD.minSpreadPoints}</td>
+            </tr>
+            <tr>
+              <td class="ltr-isolate font-bold text-ink">BITCOIN</td>
+              <td class="ltr-isolate num-tabular">{stdMt4.BITCOIN.minSpreadPoints}</td>
+              <td class="ltr-isolate num-tabular">{ecnMt4.BITCOIN.minSpreadPoints}</td>
+              <td class="ltr-isolate num-tabular font-bold text-cta">{proMt5.BITCOIN.minSpreadPoints}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="rounded-2xl border border-hairline bg-surface p-5">
+      <p class="m-0 text-xs font-bold text-brand">خلاصه جدول کمیسیون Pro ECN (تنها حساب کمیسیون‌دار)</p>
+      <ul class="m-0 mt-3 list-none space-y-2 p-0 text-xs leading-6 text-ink sm:text-[0.83rem]">
+        <li class="flex items-center justify-between gap-2 border-b border-hairline pb-2">
+          <span class="text-ink-muted">جفت‌ارزهای فارکس</span>
+          <span class="font-bold text-ink">
+            <span class="ltr-isolate num-tabular">${fxSide}</span> هر سمت (<span class="ltr-isolate num-tabular">${fxRt}</span> رفت‌وبرگشت)
+          </span>
+        </li>
+        <li class="flex items-center justify-between gap-2 border-b border-hairline pb-2">
+          <span class="text-ink-muted">فلزات نقدی (طلا و نقره)</span>
+          <span class="font-bold text-ink">
+            <span class="ltr-isolate num-tabular">${metalsMillion}</span> به‌ازای هر ۱ میلیون نوشنال*
+          </span>
+        </li>
+        <li class="flex items-center justify-between gap-2 border-b border-hairline pb-2">
+          <span class="text-ink-muted">شاخص‌ها، شاخص طلا و کالاها</span>
+          <span class="font-bold text-ink">
+            <span class="ltr-isolate num-tabular">$25</span> به‌ازای هر ۱ میلیون نوشنال
+          </span>
+        </li>
+        <li class="flex items-center justify-between gap-2 border-b border-hairline pb-2">
+          <span class="text-ink-muted">رمزارزها (Crypto CFD)</span>
+          <span class="font-bold text-ink">
+            <span class="ltr-isolate num-tabular">0.03%</span> ارزش معامله
+          </span>
+        </li>
+        <li class="flex items-center justify-between gap-2">
+          <span class="text-ink-muted">سهام و ETF (فقط MT5)</span>
+          <span class="font-bold text-ink">
+            سهام <span class="ltr-isolate num-tabular">$0.02</span> · ETF <span class="ltr-isolate num-tabular">$0.01</span> · امارات <span class="ltr-isolate num-tabular">0.04%</span>
+          </span>
+        </li>
+      </ul>
+      <p class="m-0 mt-3 text-[0.75rem] leading-5 text-caution">
+        * در راهنمای رسمی آلپاری برای فلزات، یک‌طرفه یا رفت‌وبرگشت بودن نرخ <span class="ltr-isolate num-tabular font-bold">${metalsMillion}</span> در میلیون صریحاً ذکر نشده است.
+      </p>
+    </div>
+  </div>
+</div>

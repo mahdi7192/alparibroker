@@ -1,0 +1,210 @@
+---
+import {
+  getAlpariAccount,
+  getAccountContractSpecs,
+} from '../lib/alpari-math';
+import { toPersianDigits } from '../lib/format';
+
+const stdMt4 = getAlpariAccount('standard-mt4');
+const ecnMt4 = getAlpariAccount('ecn-mt4');
+
+const stdSpecs = getAccountContractSpecs('standard-mt4');
+const ecnSpecs = getAccountContractSpecs('ecn-mt4');
+
+const stdEur = stdSpecs.EURUSD.minSpreadPoints ?? 16.5;
+const ecnEur = ecnSpecs.EURUSD.minSpreadPoints ?? 8.54;
+const eurSaveUsd = Number((stdEur - ecnEur).toFixed(2));
+const eurSavePct = Math.round((eurSaveUsd / stdEur) * 100);
+
+const stdGold = stdSpecs.XAUUSD.minSpreadPoints ?? 35.9;
+const ecnGold = ecnSpecs.XAUUSD.minSpreadPoints ?? 31.9;
+const goldSaveUsd = Number((stdGold - ecnGold).toFixed(2));
+const goldSavePct = Math.round((goldSaveUsd / stdGold) * 100);
+
+const stdBtc = stdSpecs.BITCOIN.minSpreadPoints ?? 6190;
+const ecnBtc = ecnSpecs.BITCOIN.minSpreadPoints ?? 3730;
+
+const rows = [
+  {
+    metric: 'حداقل واریز',
+    std: `$${stdMt4.minDepositUsd}`,
+    ecn: `$${ecnMt4.minDepositUsd}`,
+    winner: 'std',
+    isNumeric: true,
+  },
+  {
+    metric: 'پلتفرم‌های معاملاتی',
+    std: 'MT4 و MT5',
+    ecn: 'فقط MT4',
+    winner: 'std',
+    isNumeric: false,
+  },
+  {
+    metric: 'حداقل اسپرد اعلامی',
+    std: `از \u20661.2\u2069 پیپ`,
+    ecn: `از \u20660.8\u2069 پیپ`,
+    winner: 'ecn',
+    isNumeric: false,
+  },
+  {
+    metric: 'اسپرد جدول EURUSD (۱ لات)',
+    std: `\u2066${stdEur}\u2069 پوینت (\u2066$${stdEur.toFixed(2)}\u2069)`,
+    ecn: `\u2066${ecnEur}\u2069 پوینت (\u2066$${ecnEur.toFixed(2)}\u2069)`,
+    winner: 'ecn',
+    isNumeric: false,
+  },
+  {
+    metric: 'اسپرد جدول XAUUSD (۱ لات)',
+    std: `\u2066${stdGold}\u2069 پوینت (\u2066$${stdGold.toFixed(2)}\u2069)`,
+    ecn: `\u2066${ecnGold}\u2069 پوینت (\u2066$${ecnGold.toFixed(2)}\u2069)`,
+    winner: 'ecn',
+    isNumeric: false,
+  },
+  {
+    metric: 'اسپرد جدول BITCOIN',
+    std: `\u2066${stdBtc}\u2069 پوینت (بدون کمیسیون)`,
+    ecn: `\u2066${ecnBtc}\u2069 پوینت (بدون کمیسیون)`,
+    winner: 'ecn',
+    isNumeric: false,
+  },
+  {
+    metric: 'کمیسیون معاملاتی',
+    std: stdMt4.commission,
+    ecn: ecnMt4.commission,
+    winner: 'tie',
+    isNumeric: false,
+  },
+  {
+    metric: 'نوع اجرای سفارش',
+    std: stdMt4.executionType,
+    ecn: ecnMt4.executionType,
+    winner: 'tie',
+    isNumeric: false,
+  },
+  {
+    metric: 'سقف لوریج شناور',
+    std: stdMt4.maxLeverage,
+    ecn: ecnMt4.maxLeverage,
+    winner: 'tie',
+    isNumeric: true,
+  },
+  {
+    metric: 'کال‌مارجین / استاپ‌اوت',
+    std: `${stdMt4.marginCall} / ${stdMt4.stopOut}`,
+    ecn: `${ecnMt4.marginCall} / ${ecnMt4.stopOut}`,
+    winner: 'tie',
+    isNumeric: true,
+  },
+  {
+    metric: 'حساب اسلامی (فارکس و طلا)',
+    std: `${toPersianDigits(stdMt4.swapFreeAllowance?.fxGoldNormalDays ?? 3)} روز عادی (تا ${toPersianDigits(stdMt4.swapFreeAllowance?.fxGoldEnhancedDays ?? 30)} روز)`,
+    ecn: `${toPersianDigits(ecnMt4.swapFreeAllowance?.fxGoldNormalDays ?? 3)} روز عادی (تا ${toPersianDigits(ecnMt4.swapFreeAllowance?.fxGoldEnhancedDays ?? 30)} روز)`,
+    winner: 'tie',
+    isNumeric: false,
+  },
+  {
+    metric: 'امتیاز Alpari Rewards',
+    std: 'بالاترین نرخ امتیاز در هر لات',
+    ecn: 'مشمول (نرخ کمتر از استاندارد)',
+    winner: 'std',
+    isNumeric: false,
+  },
+] as const;
+---
+
+<div id="std-vs-ecn-table" class="not-prose my-7 space-y-6 scroll-mt-24">
+  <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+    <div class="rounded-2xl border border-hairline bg-surface p-5">
+      <div class="flex items-center justify-between gap-2">
+        <p class="m-0 text-xs font-bold text-brand">صرفه‌جویی ۱ لات <span class="ltr-isolate">EURUSD</span></p>
+        <span class="inline-flex rounded-full bg-verified-soft px-2.5 py-0.5 text-xs font-bold text-verified">
+          {toPersianDigits(eurSavePct)}٪ ارزان‌تر در ECN
+        </span>
+      </div>
+      <div class="mt-4 space-y-3">
+        <div>
+          <div class="flex justify-between text-xs">
+            <span class="font-bold text-ink">Standard</span>
+            <span class="ltr-isolate num-tabular font-bold text-ink">${stdEur.toFixed(2)}</span>
+          </div>
+          <div class="mt-1 h-2.5 rounded-full bg-surface-alt">
+            <div class="h-full w-full rounded-full bg-brand" />
+          </div>
+        </div>
+        <div>
+          <div class="flex justify-between text-xs">
+            <span class="font-bold text-ink">ECN MT4</span>
+            <span class="ltr-isolate num-tabular font-bold text-cta">${ecnEur.toFixed(2)}</span>
+          </div>
+          <div class="mt-1 h-2.5 rounded-full bg-surface-alt">
+            <div class="h-full rounded-full bg-cta" style={`width: ${Math.round((ecnEur / stdEur) * 100)}%`} />
+          </div>
+        </div>
+      </div>
+      <p class="m-0 mt-3 text-xs text-ink-muted">
+        اختلاف در هر لات: <span class="ltr-isolate num-tabular font-bold text-cta">${eurSaveUsd.toFixed(2)}</span> (در ۲۰ لات معادل <span class="ltr-isolate num-tabular font-bold text-ink">${(eurSaveUsd * 20).toFixed(2)}</span>).
+      </p>
+    </div>
+
+    <div class="rounded-2xl border border-hairline bg-surface p-5">
+      <div class="flex items-center justify-between gap-2">
+        <p class="m-0 text-xs font-bold text-brand">صرفه‌جویی ۱ لات طلا (<span class="ltr-isolate">XAUUSD</span>)</p>
+        <span class="inline-flex rounded-full bg-verified-soft px-2.5 py-0.5 text-xs font-bold text-verified">
+          {toPersianDigits(goldSavePct)}٪ ارزان‌تر در ECN
+        </span>
+      </div>
+      <div class="mt-4 space-y-3">
+        <div>
+          <div class="flex justify-between text-xs">
+            <span class="font-bold text-ink">Standard</span>
+            <span class="ltr-isolate num-tabular font-bold text-ink">${stdGold.toFixed(2)}</span>
+          </div>
+          <div class="mt-1 h-2.5 rounded-full bg-surface-alt">
+            <div class="h-full w-full rounded-full bg-brand" />
+          </div>
+        </div>
+        <div>
+          <div class="flex justify-between text-xs">
+            <span class="font-bold text-ink">ECN MT4</span>
+            <span class="ltr-isolate num-tabular font-bold text-cta">${ecnGold.toFixed(2)}</span>
+          </div>
+          <div class="mt-1 h-2.5 rounded-full bg-surface-alt">
+            <div class="h-full rounded-full bg-cta" style={`width: ${Math.round((ecnGold / stdGold) * 100)}%`} />
+          </div>
+        </div>
+      </div>
+      <p class="m-0 mt-3 text-xs text-ink-muted">
+        اختلاف در هر لات طلا: <span class="ltr-isolate num-tabular font-bold text-cta">${goldSaveUsd.toFixed(2)}</span> (هر دو حساب بدون کمیسیون).
+      </p>
+    </div>
+  </div>
+
+  <div class="overflow-hidden rounded-2xl border border-hairline bg-surface">
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">معیار مقایسه</th>
+            <th scope="col">حساب Standard (MT4 / MT5)</th>
+            <th scope="col">حساب ECN MT4</th>
+          </tr>
+        </thead>
+        <tbody class="text-sm">
+          {
+            rows.map((row) => (
+              <tr>
+                <th scope="row" class="whitespace-nowrap font-bold text-ink">{row.metric}</th>
+                <td class:list={['num-tabular whitespace-nowrap', row.winner === 'std' ? 'bg-brand-soft/45 font-bold text-brand' : 'text-ink']}>
+                  <span class={row.isNumeric ? 'ltr-isolate num-tabular' : ''}>{row.std}</span>
+                </td>
+                <td class:list={['num-tabular whitespace-nowrap', row.winner === 'ecn' ? 'bg-cta-soft/55 font-bold text-cta' : 'text-ink']}>
+                  <span class={row.isNumeric ? 'ltr-isolate num-tabular' : ''}>{row.ecn}</span>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

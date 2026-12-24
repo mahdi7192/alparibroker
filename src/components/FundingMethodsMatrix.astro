@@ -1,0 +1,143 @@
+---
+import alpari from '../data/alpari.json';
+import { getAlpariAccount } from '../lib/alpari-math';
+import { toPersianDigits } from '../lib/format';
+
+const { fundingAndWithdrawals } = alpari;
+const { crypto, tcPay, nonTradingFees, backOfficeHours } = fundingAndWithdrawals;
+
+const accountMinimums = [
+  { nameFa: 'میکرو MT4 (حساب سنتی)', minDepositUsd: getAlpariAccount('micro-mt4').minDepositUsd, platformsLabel: 'MT4', note: 'حساب سنتی (معادل 3,000 سنت روی MT4)' },
+  { nameFa: 'استاندارد (MT4 و MT5)', minDepositUsd: getAlpariAccount('standard-mt4').minDepositUsd, platformsLabel: 'MT4 / MT5', note: 'شروع بدون کمیسیون روی MT4 و MT5' },
+  { nameFa: 'حساب ECN MT4', minDepositUsd: getAlpariAccount('ecn-mt4').minDepositUsd, platformsLabel: 'MT4', note: 'اسپرد کمتر بدون کمیسیون (فقط MT4)' },
+  { nameFa: 'حساب Pro ECN (MT4 / MT5)', minDepositUsd: getAlpariAccount('pro-ecn-mt4-mt5').minDepositUsd, platformsLabel: 'MT4 / MT5', note: 'اسپرد خام از 0.0 پیپ روی MT4 و MT5' },
+];
+---
+
+<div id="funding-matrix" class="not-prose my-7 space-y-6 scroll-mt-24">
+  <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+    <article class="rounded-2xl border border-brand/30 bg-surface p-5 sm:p-6">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="m-0 text-base font-extrabold text-ink">ارز دیجیتال (تتر و کریپتو)</h3>
+        <span class="inline-flex rounded-full bg-verified-soft px-2.5 py-0.5 text-xs font-bold text-verified">
+          کارمزد آلپاری <span class="ltr-isolate num-tabular ms-1">{crypto.alpariFeePercent}%</span>
+        </span>
+      </div>
+      <dl class="m-0 mt-4 divide-y divide-hairline text-xs sm:text-[0.84rem]">
+        <div class="flex items-center justify-between gap-3 py-2.5">
+          <dt class="text-ink-muted">رمزارزهای پشتیبانی‌شده</dt>
+          <dd class="ltr-isolate m-0 font-bold text-ink">{crypto.supportedCoins.join(' · ')}</dd>
+        </div>
+        <div class="flex items-center justify-between gap-3 py-2.5">
+          <dt class="text-ink-muted">حداقل تراکنش درگاه</dt>
+          <dd class="ltr-isolate num-tabular m-0 font-bold text-ink">${crypto.minTransactionUsd}</dd>
+        </div>
+        <div class="flex items-center justify-between gap-3 py-2.5">
+          <dt class="text-ink-muted">سقف هر تراکنش (واریز / برداشت)</dt>
+          <dd class="ltr-isolate num-tabular m-0 font-bold text-ink">
+            ${crypto.maxDepositPerTxUsd.toLocaleString('en-US')} / ${crypto.maxWithdrawalPerTxUsd.toLocaleString('en-US')}
+          </dd>
+        </div>
+        <div class="flex items-center justify-between gap-3 py-2.5">
+          <dt class="text-ink-muted">زمان پردازش برداشت</dt>
+          <dd class="m-0 font-bold text-ink">
+            {toPersianDigits(crypto.withdrawalProcessingMinutes)} دقیقه تا {toPersianDigits(crypto.processingTimeHours)} ساعت
+          </dd>
+        </div>
+        <div class="flex items-center justify-between gap-3 pt-2.5">
+          <dt class="text-ink-muted">قانون کیف پول</dt>
+          <dd class="m-0 font-bold text-caution">اتصال ۱ آدرس (پین + تماس تلفنی)</dd>
+        </div>
+      </dl>
+    </article>
+
+    <article class="rounded-2xl border border-hairline bg-surface p-5 sm:p-6">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="m-0 text-base font-extrabold text-ink">تاپ‌چنج (<span class="ltr-isolate">TC Pay</span>)</h3>
+        <span class="inline-flex rounded-full bg-verified-soft px-2.5 py-0.5 text-xs font-bold text-verified">
+          برداشت رایگان
+        </span>
+      </div>
+      <dl class="m-0 mt-4 divide-y divide-hairline text-xs sm:text-[0.84rem]">
+        <div class="flex items-center justify-between gap-3 py-2.5">
+          <dt class="text-ink-muted">کاربرد اصلی</dt>
+          <dd class="m-0 font-bold text-ink">شارژ و برداشت دلاری/ریالی</dd>
+        </div>
+        <div class="flex items-center justify-between gap-3 py-2.5">
+          <dt class="text-ink-muted">کارمزد برداشت آلپاری</dt>
+          <dd class="m-0 font-bold text-verified">رایگان (<span class="ltr-isolate">Free</span>)</dd>
+        </div>
+        <div class="flex items-center justify-between gap-3 py-2.5">
+          <dt class="text-ink-muted">شرط اولین برداشت</dt>
+          <dd class="m-0 font-bold text-caution">
+            واریز آزمایشی <span class="ltr-isolate num-tabular">${tcPay.firstTimeTestDepositUsd}</span>
+          </dd>
+        </div>
+        <div class="flex items-center justify-between gap-3 py-2.5">
+          <dt class="text-ink-muted">قانون برداشت</dt>
+          <dd class="m-0 font-bold text-ink">حلقه بسته (<span class="ltr-isolate">Closed Loop</span>)</dd>
+        </div>
+        <div class="flex items-center justify-between gap-3 pt-2.5">
+          <dt class="text-ink-muted">ساعات بک‌آفیس</dt>
+          <dd class="m-0 text-end text-xs font-semibold text-ink">
+            <span class="ltr-isolate num-tabular block">Mon–Fri {backOfficeHours.monFri}</span>
+            <span class="ltr-isolate num-tabular block text-[0.72rem] text-ink-muted">Sun {backOfficeHours.sunday}</span>
+          </dd>
+        </div>
+      </dl>
+    </article>
+  </div>
+
+  <div class="overflow-hidden rounded-2xl border border-hairline bg-surface">
+    <div class="border-b border-hairline bg-surface-alt px-5 py-3.5">
+      <p class="m-0 text-xs font-bold text-brand">تفکیک حداقل واریز هر حساب در آلپاری (متفاوت از کف <span class="ltr-isolate num-tabular">$10</span> درگاه)</p>
+    </div>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">رده حساب</th>
+            <th scope="col">حداقل شارژ حساب</th>
+            <th scope="col">پلتفرم</th>
+            <th scope="col">توضیح کاربردی</th>
+          </tr>
+        </thead>
+        <tbody class="text-sm">
+          {
+            accountMinimums.map(({ nameFa, minDepositUsd, platformsLabel, note }) => (
+              <tr>
+                <td class="whitespace-nowrap font-bold text-ink">{nameFa}</td>
+                <td class="ltr-isolate num-tabular whitespace-nowrap font-extrabold text-brand">
+                  ${minDepositUsd}
+                </td>
+                <td class="ltr-isolate whitespace-nowrap text-xs font-semibold text-ink-muted">
+                  {platformsLabel}
+                </td>
+                <td class="text-xs leading-6 text-ink-muted sm:text-sm">{note}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+    <div class="rounded-2xl border border-caution/30 bg-caution-soft/55 p-4">
+      <p class="m-0 text-xs font-bold text-caution">قانون کارمزد تراکنش خرد (زیر <span class="ltr-isolate num-tabular">${crypto.lowTransactionThresholdUsd}</span>)</p>
+      <p class="m-0 mt-1.5 text-xs leading-6 text-ink sm:text-[0.83rem]">
+        برای واریز یا برداشت کمتر از <span class="ltr-isolate num-tabular font-bold">${crypto.lowTransactionThresholdUsd}</span>، کارمزد ثابت{' '}
+        <span class="ltr-isolate num-tabular font-bold">${crypto.lowTransactionFeeUsd}</span> اعمال می‌شود (در واریز از مبلغ کسر شده و در برداشت باید{' '}
+        <span class="ltr-isolate num-tabular font-bold">${crypto.lowTransactionFeeUsd}</span> مارجین آزاد اضافه داشته باشید).
+      </p>
+    </div>
+    <div class="rounded-2xl border border-warning/25 bg-warning-soft/55 p-4">
+      <p class="m-0 text-xs font-bold text-warning">کارمزدهای غیرمعاملاتی</p>
+      <p class="m-0 mt-1.5 text-xs leading-6 text-ink sm:text-[0.83rem]">
+        پس از {toPersianDigits(nonTradingFees.inactivityTriggerMonths)} ماه بدون معامله، کارمزد ماهانه{' '}
+        <span class="ltr-isolate num-tabular font-bold">${nonTradingFees.inactivityFeeAmount}</span> کسر می‌شود و در برداشت بدون انجام معامله، احتمال کسر هزینه بانکی یا{' '}
+        <span class="ltr-isolate num-tabular font-bold">{nonTradingFees.noTradingWithdrawalFeePercent}%</span> وجود دارد.
+      </p>
+    </div>
+  </div>
+</div>

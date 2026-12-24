@@ -1,7 +1,7 @@
-# DESIGN.md — Visual & UX Design System (v2)
+# DESIGN.md — Visual & UX Design System (v2.1)
 
-> **Status:** Approved & Finalized (Design System v2 — Owner Approved `2026-12-23`)
-> **Direction:** Direction A — **Fintech Precision Editorial** *(Wise × Stripe Light × BrokerChooser × Modern Nobitex)*
+> **Status:** Approved & Finalized (Design System v2.1 — Owner Approved `2026-12-24`)
+> **Direction:** Direction A — **Fintech Precision Editorial** *(Wise × Stripe Light × BrokerChooser × Modern Nobitex)* with a **Dark Flagship Homepage Hero (`#0F172A`)** exclusive to `/`
 > **Fonts:** Self-hosted Variable `Vazirmatn` (`Vazirmatn-Arabic-VF.woff2`, `45.2 KB`) + Variable Basic-Latin `Inter` (`Inter-Latin-VF.woff2`, `47.1 KB`) — **92.3 KB total in 2 files** (`<= 120 KB` cap)
 > **Hard Guardrails:** `0 KB` default client JS (`client:visible` / `client:idle` only for tools), `CLS = 0`, Lighthouse 98–100, WCAG 2.1 AA/AAA, 100% logical RTL CSS (`ms-*`/`me-*`/`ps-*`/`pe-*`/`border-s-*`/`text-start`).
 
@@ -27,14 +27,14 @@
 
 ## 2. Color Tokens (Direction A — WCAG 2.1 Verified)
 
-Light-first editorial architecture: pure `#FFFFFF` cards over `#F4F6F8` alternating bands and `#F0F6FA` architectural hero wash, institutional Navy-Teal `#0B3B5B` structure, Deep Emerald `#047857` primary CTAs, and Deep Slate `#0F172A` reserved **surgically** for bottom closing CTA bands only.
+Light-first editorial architecture across interior guides and comparison landings (`#FFFFFF` cards over `#F4F6F8` alternating bands and `#F0F6FA` hero wash), paired with a commanding **Deep Slate `#0F172A` flagship hero** exclusive to the homepage (`/`) plus surgical `#0F172A` closing CTA bands. Institutional Navy-Teal `#0B3B5B` structure and Deep Emerald `#047857` primary CTAs.
 
 | Token (`@theme`) | Hex / Value | Usage | WCAG 2.1 Contrast |
 | :--- | :--- | :--- | :--- |
 | `--color-canvas` / `--color-surface` | `#FFFFFF` | Primary page canvas & elevated cards | `ink`: `17.85:1` (AAA) |
 | `--color-surface-alt` | `#F4F6F8` | Alternating landing bands, article masthead, subtle boxes | `ink`: `16.4:1` (AAA) |
 | `--color-hero-wash` | `#F0F6FA` | Light architectural split hero wash | `ink`: `16.3:1` (AAA) |
-| `--color-dark` | `#0F172A` | Surgical bottom closing CTA band only | White text: `17.85:1` (AAA) |
+| `--color-dark` | `#0F172A` | Homepage flagship dark hero (`.band-dark-hero`) & surgical closing CTA bands | White text: `17.85:1` (AAA) |
 | `--color-dark-surface` | `#1E293B` | Elevated card inside dark closing band | White text: `14.6:1` (AAA) |
 | `--color-ink` | `#0F172A` | Primary headings & body ink | `17.85:1` (AAA on white) |
 | `--color-ink-muted` | `#475569` | Secondary prose, captions, metadata, table headers | `7.58:1` (AAA on white) |
@@ -54,9 +54,10 @@ Light-first editorial architecture: pure `#FFFFFF` cards over `#F4F6F8` alternat
 ## 3. Page Archetypes & Core Layouts (`max-w-[75rem]`)
 
 - **Unified Spine (`max-w-[75rem]`):** Sticky header (`rgba(255,255,255,0.97)` frosted opacity so KPIs never bleed through), content bands, and 12-col footer align on the exact `1200px` outer grid.
-- **Sticky Navigation (`BaseLayout.astro`):** Clean 2-tone `BrandMark` + `راهنمای آلپاری` (no defensive subtitle), 3 live nav links (`حساب‌ها`, `راهنماها`, `مقایسه‌ها`), and 1 internal decision CTA pill (`مقایسه حساب‌ها` -> `/guides/alpari-accounts` — never `/go/*` in global chrome so trust pages stay affiliate-free).
-- **`DecisionLandingLayout.astro` (`archetype: 'decision-landing'`):** Full-bleed `max-w-[75rem]` layout for flagship pillar & comparison landings — Light split hero (`.band-light-hero`), clean Jalali freshness chip (`به‌روزرسانی دی ۱۴۰۵`), optional horizontal section-jump strip (NO 4-col sidebar TOC), full-width tables/widgets without clipping, 1-line `<AffiliateDisclosure />`, collapsed `<SourcesBox />` drawer, and full JSON-LD `@graph`.
-- **`ArticleLayout.astro` (`archetype: 'tactical-guide'`):** Compact light `#F4F6F8` masthead (never heavy dark mobile slab), slim H2-only sticky desktop TOC, Jalali display dates, breakout-safe tables, 1-line `<AffiliateDisclosure />`, and collapsed `<SourcesBox />` drawer.
+- **Sticky Navigation (`BaseLayout.astro`):** Clean 2-tone `BrandMark` + `آلپاری بروکر` (no defensive subtitle), 4 zero-JS categorized dropdown groups (`حساب‌های آلپاری`, `اسپرد و هزینه‌ها`, `ثبت‌نام و واریز`, `اعتبار و مقایسه`), and 1 internal tool CTA pill (`حساب‌یاب سریع` -> `/guides/alpari-accounts#account-finder` — never `/go/*` in global chrome so trust pages stay affiliate-free).
+- **Homepage Flagship Portal (`src/pages/index.astro`):** Distinct from interior decision landings — opens with `.band-dark-hero` (`#0F172A`) + live telemetry panel, followed by an honest Pros/Caveats verdict band, compact 4-account showcase, 4-pillar topic directory covering all live flagship pages, native `<details>` FAQ accordion, and closing CTA band.
+- **`DecisionLandingLayout.astro` (`archetype: 'decision-landing'`):** Full-bleed `max-w-[75rem]` layout for flagship pillar & comparison landings — Light split hero (`.band-light-hero`), clean Jalali freshness chip (`به‌روزرسانی دی ۱۴۰۵`), optional horizontal section-jump strip (NO 4-col sidebar TOC), full-width tables/widgets without clipping, collapsed `<SourcesBox />` drawer, and full JSON-LD `@graph`.
+- **`ArticleLayout.astro` (`archetype: 'tactical-guide'`):** Compact light `#F4F6F8` masthead (never heavy dark mobile slab), slim H2-only sticky desktop TOC, Jalali display dates, breakout-safe tables, and collapsed `<SourcesBox />` drawer.
 - **No Default Essay Mold (Per-Page Importance Rule):** Before authoring any new page or refresh, explicitly choose `archetype` based on search intent and commercial importance:
   - **High-importance pillar & comparison pages** (`decision-landing`): design custom visual bands, comparison cards, static/interactive data bars, zero-dependency interactive widgets (when helpful and verified), and matched contextual CTAs.
   - **Calculator / utility pages** (`tool-hub` — Wave 2): tool-first viewport #1 above benchmarks and FAQs.
@@ -67,7 +68,7 @@ Light-first editorial architecture: pure `#FFFFFF` cards over `#F4F6F8` alternat
 
 ## 4. BrandMark, Trust Components & Conversion Rules
 
-- **Approved BrandMark (`BrandMark.astro` & `public/favicon.svg` — Framed Prism Peaks):** Owner-preferred Deep Slate `#0F172A` rounded-square badge (matched to Direction A `--color-ink`/`--color-dark`) housing 3 stacked faceted tricolor zigzag peaks (green `#00C820`/`#00FF27`, violet `#5D00AD`/`#8A1CFF`, orange `#C83E00`/`#FF5900`) — sharp at `16px` favicon and `28–34px` header. Paired strictly with our independent Persian brand title «راهنمای آلپاری» and mandatory `SITE.disclaimer` in every footer (never hotlink external broker images).
+- **Approved BrandMark (`BrandMark.astro` & `public/favicon.svg` — Framed Prism Peaks):** Owner-preferred Deep Slate `#0F172A` rounded-square badge (matched to Direction A `--color-ink`/`--color-dark`) housing 3 stacked faceted tricolor zigzag peaks (green `#00C820`/`#00FF27`, violet `#5D00AD`/`#8A1CFF`, orange `#C83E00`/`#FF5900`) — sharp at `16px` favicon and `28–34px` header. Paired strictly with our independent Persian brand title «آلپاری بروکر» and mandatory `SITE.disclaimer` in every footer (never hotlink external broker images).
 - **Collapsed `SourcesBox.astro`:** Native `<details>` drawer (`منابع رسمی این صفحه (دی ۱۴۰۵ · N منبع)`) keeping every clickable primary `<a>` link in static SSR DOM (100% `seo-audit.mjs` citation parity) + subtle footer links to `/editorial-policy` and `/contact#report-error`. Full AI/methodology statement lives once on `/editorial-policy`.
-- **Compact `AffiliateDisclosure.astro`:** Calm 1-line bar linking to `/affiliate-disclosure`.
-- **Footer (`BaseLayout.astro`):** 12-col aligned `#F4F6F8` footer with ONE dignified `SITE.disclaimer` and the 4 trust links (`/about`, `/editorial-policy`, `/affiliate-disclosure`, `/contact`).
+- **Single-Page Disclosure Rule:** Keep affiliate/financial transparency consolidated solely on `/affiliate-disclosure` (linked subtly as «شفافیت و قوانین» in the footer) — do NOT repeat 1-line affiliate disclosure banners on the homepage, articles, or hub pages.
+- **Footer (`BaseLayout.astro`):** 12-col aligned 4-column `#F4F6F8` footer (Brand intro | حساب‌ها و هزینه‌ها | شروع، واریز و اعتبار | درباره آلپاری بروکر with the 4 trust routes) plus ONE dignified `SITE.disclaimer`.

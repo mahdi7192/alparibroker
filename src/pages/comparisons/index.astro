@@ -2,7 +2,6 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AffiliateLink from '../../components/AffiliateLink.astro';
-import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
 import alpariData from '../../data/alpari.json';
 import { SITE, normalizeCanonicalUrl } from '../../data/site';
 import { formatIsoDate, formatJalaliMonthYear, toPersianDigits } from '../../lib/format';
@@ -95,6 +94,7 @@ const formatSpecPoints = (account: AccountEntry, symbol: 'EURUSD' | 'XAUUSD'): S
   return { value: directSym?.displayValue ?? '—' };
 };
 
+const hasStandardVsEcn = publishedComparisons.some((entry) => entry.id === 'standard-vs-ecn');
 const { regulation, fundingAndWithdrawals } = alpariData;
 
 const brokerComparisonPreviews = [
@@ -276,11 +276,24 @@ const brokerComparisonPreviews = [
             <div class="space-y-3">
               <div class="flex items-center justify-between gap-2">
                 <span class="ltr-isolate text-xs font-bold text-brand">Standard vs ECN</span>
-                <span class="inline-flex rounded-full bg-surface-alt px-2.5 py-0.5 text-xs font-bold text-ink-muted">
-                  در حال آماده‌سازی
+                <span
+                  class:list={[
+                    'inline-flex rounded-full px-2.5 py-0.5 text-xs font-bold',
+                    hasStandardVsEcn ? 'bg-verified-soft text-verified' : 'bg-surface-alt text-ink-muted',
+                  ]}
+                >
+                  {hasStandardVsEcn ? 'منتشرشده' : 'در حال آماده‌سازی'}
                 </span>
               </div>
-              <h3 class="m-0 text-lg font-extrabold text-ink">مقایسه حساب Standard و ECN آلپاری</h3>
+              <h3 class="m-0 text-lg font-extrabold text-ink">
+                {hasStandardVsEcn ? (
+                  <a href="/comparisons/standard-vs-ecn" class="text-ink no-underline hover:text-brand">
+                    مقایسه حساب Standard و ECN آلپاری
+                  </a>
+                ) : (
+                  'مقایسه حساب Standard و ECN آلپاری'
+                )}
+              </h3>
               <p class="m-0 text-sm leading-7 text-ink-muted">
                 هر دو بدون کمیسیون و با استاپ‌اوت <span class="ltr-isolate num-tabular font-bold text-ink">{standardMt4.stopOut}</span> هستند؛
                 اما <span class="ltr-isolate font-semibold text-ink">Standard</span> با{' '}
@@ -292,10 +305,10 @@ const brokerComparisonPreviews = [
             </div>
             <div class="mt-4 border-t border-hairline pt-3.5">
               <a
-                href="/guides/alpari-accounts"
+                href={hasStandardVsEcn ? '/comparisons/standard-vs-ecn' : '/guides/alpari-accounts'}
                 class="inline-flex items-center gap-1.5 text-xs font-bold text-brand no-underline hover:text-cta"
               >
-                <span>مقایسه عددی این دو حساب در راهنمای حساب‌ها</span>
+                <span>{hasStandardVsEcn ? 'مطالعه مقایسه کامل Standard و ECN' : 'مقایسه عددی این دو حساب در راهنمای حساب‌ها'}</span>
                 <span aria-hidden="true">←</span>
               </a>
             </div>
@@ -550,8 +563,6 @@ const brokerComparisonPreviews = [
           </p>
         </div>
       </div>
-
-      <AffiliateDisclosure />
     </div>
   </section>
 

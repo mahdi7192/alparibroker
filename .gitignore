@@ -1,6 +1,7 @@
 # Build outputs & Astro generated files
 dist/
 .astro/
+exports/
 
 # Dependencies
 node_modules/
