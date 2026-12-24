@@ -417,6 +417,7 @@ th.ltr-isolate {
   padding-inline: 0.9rem;
   border-block-end: 1px solid var(--color-hairline);
   vertical-align: middle;
+  text-align: start;
 }
 
 .data-table th {
