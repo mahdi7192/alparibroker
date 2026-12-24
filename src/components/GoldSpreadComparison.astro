@@ -117,41 +117,41 @@ const proScenarios = goldPrices.map((price) => {
         <tbody class="text-sm">
           <tr>
             <td class="whitespace-nowrap font-bold text-ink">Standard (MT4 / MT5)</td>
-            <td class="ltr-isolate whitespace-nowrap text-xs font-semibold text-ink">XAUUSD / XAUUSD_i</td>
+            <td class="whitespace-nowrap text-xs font-semibold text-ink"><span class="ltr-isolate">XAUUSD / XAUUSD_i</span></td>
             <td class="whitespace-nowrap text-xs"><span class="ltr-isolate num-tabular font-semibold">100</span> اونس</td>
             <td class="whitespace-nowrap"><span class="ltr-isolate num-tabular font-bold text-ink">{stdPts}</span> پوینت</td>
             <td class="whitespace-nowrap text-xs font-semibold text-verified">بدون کمیسیون</td>
             <td class="whitespace-nowrap text-xs">۳ روز (۳۰ روز <span class="ltr-isolate font-semibold">Gold+</span>)</td>
-            <td class="ltr-isolate num-tabular whitespace-nowrap font-bold text-ink">${stdMt4.minDepositUsd}</td>
+            <td class="whitespace-nowrap font-bold text-ink"><span class="ltr-isolate num-tabular">${stdMt4.minDepositUsd}</span></td>
           </tr>
           <tr>
             <td class="whitespace-nowrap font-bold text-ink">ECN MT4</td>
-            <td class="ltr-isolate whitespace-nowrap text-xs font-semibold text-ink">{ecnGold.ticker}</td>
+            <td class="whitespace-nowrap text-xs font-semibold text-ink"><span class="ltr-isolate">{ecnGold.ticker}</span></td>
             <td class="whitespace-nowrap text-xs"><span class="ltr-isolate num-tabular font-semibold">100</span> اونس</td>
             <td class="whitespace-nowrap"><span class="ltr-isolate num-tabular font-bold text-ink">{ecnPts}</span> پوینت</td>
             <td class="whitespace-nowrap text-xs font-semibold text-verified">بدون کمیسیون</td>
             <td class="whitespace-nowrap text-xs">۳ روز (۳۰ روز <span class="ltr-isolate font-semibold">Gold+</span>)</td>
-            <td class="ltr-isolate num-tabular whitespace-nowrap font-bold text-ink">${ecnMt4.minDepositUsd}</td>
+            <td class="whitespace-nowrap font-bold text-ink"><span class="ltr-isolate num-tabular">${ecnMt4.minDepositUsd}</span></td>
           </tr>
           <tr class="bg-cta-soft/35">
             <td class="whitespace-nowrap font-bold text-ink">Pro ECN (MT4 / MT5)</td>
-            <td class="ltr-isolate whitespace-nowrap text-xs font-semibold text-ink">{proGoldMt5.ticker}</td>
+            <td class="whitespace-nowrap text-xs font-semibold text-ink"><span class="ltr-isolate">{proGoldMt5.ticker}</span></td>
             <td class="whitespace-nowrap text-xs"><span class="ltr-isolate num-tabular font-semibold">{proGoldMt5.contractSize}</span> اونس</td>
             <td class="whitespace-nowrap"><span class="ltr-isolate num-tabular font-bold text-cta">{proPts}</span> پوینت</td>
             <td class="whitespace-nowrap text-xs font-semibold text-ink">
               <span class="ltr-isolate num-tabular font-bold">${ratePerMillion}</span> / میلیون نوشنال
             </td>
             <td class="whitespace-nowrap text-xs">۳ روز (۳۰ روز <span class="ltr-isolate font-semibold">Gold+</span>)</td>
-            <td class="ltr-isolate num-tabular whitespace-nowrap font-bold text-ink">${proEcn.minDepositUsd}</td>
+            <td class="whitespace-nowrap font-bold text-ink"><span class="ltr-isolate num-tabular">${proEcn.minDepositUsd}</span></td>
           </tr>
           <tr>
             <td class="whitespace-nowrap font-bold text-ink">Micro MT4 (سنتی)</td>
-            <td class="ltr-isolate whitespace-nowrap text-xs font-semibold text-ink">{microGold.ticker}</td>
+            <td class="whitespace-nowrap text-xs font-semibold text-ink"><span class="ltr-isolate">{microGold.ticker}</span></td>
             <td class="whitespace-nowrap text-xs"><span class="ltr-isolate num-tabular font-semibold">{microGold.contractSize}</span> اونس</td>
             <td class="whitespace-nowrap text-xs text-ink-muted"><span class="ltr-isolate">—</span> (فقط در ترمینال)</td>
             <td class="whitespace-nowrap text-xs font-semibold text-verified">بدون کمیسیون</td>
             <td class="whitespace-nowrap text-xs font-semibold text-warning">ندارد</td>
-            <td class="ltr-isolate num-tabular whitespace-nowrap font-bold text-ink">${microMt4.minDepositUsd}</td>
+            <td class="whitespace-nowrap font-bold text-ink"><span class="ltr-isolate num-tabular">${microMt4.minDepositUsd}</span></td>
           </tr>
         </tbody>
       </table>
@@ -179,8 +179,8 @@ const proScenarios = goldPrices.map((price) => {
             {
               proScenarios.map((row) => (
                 <tr>
-                  <td class="ltr-isolate num-tabular whitespace-nowrap font-bold text-ink">${row.price.toLocaleString('en-US')}</td>
-                  <td class="ltr-isolate num-tabular whitespace-nowrap text-ink-muted">${row.notional.toLocaleString('en-US')}</td>
+                  <td class="whitespace-nowrap font-bold text-ink"><span class="ltr-isolate num-tabular">${row.price.toLocaleString('en-US')}</span></td>
+                  <td class="whitespace-nowrap text-ink-muted"><span class="ltr-isolate num-tabular">${row.notional.toLocaleString('en-US')}</span></td>
                   <td class="whitespace-nowrap">
                     <span class="ltr-isolate num-tabular font-extrabold text-cta">${row.oneSideTotal.toFixed(2)}</span>
                     <span class="ms-1 text-xs text-ink-muted">(کمیسیون <span class="ltr-isolate num-tabular">${row.oneSideComm.toFixed(2)}</span>)</span>

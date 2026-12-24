@@ -68,22 +68,22 @@ const mt5Rows = Object.entries(proMt5).map(([key, spec]) => ({
                     {row.category}
                   </span>
                 </td>
-                <td class="ltr-isolate num-tabular whitespace-nowrap font-extrabold text-cta">
-                  {row.minSpreadPoints}
+                <td class="whitespace-nowrap font-extrabold text-cta">
+                  <span class="ltr-isolate num-tabular">{row.minSpreadPoints}</span>
                 </td>
-                <td class="ltr-isolate num-tabular whitespace-nowrap text-xs text-ink">
-                  {row.contractSize?.toLocaleString('en-US') ?? '—'}
+                <td class="whitespace-nowrap text-xs text-ink">
+                  <span class="ltr-isolate num-tabular">{row.contractSize?.toLocaleString('en-US') ?? '—'}</span>
                 </td>
-                <td class="ltr-isolate num-tabular whitespace-nowrap text-xs text-ink">
-                  {row.minimumVolume ?? '0.01'}
+                <td class="whitespace-nowrap text-xs text-ink">
+                  <span class="ltr-isolate num-tabular">{row.minimumVolume ?? '0.01'}</span>
                 </td>
                 <td class="whitespace-nowrap text-xs text-ink-muted">
                   {row.swapFreeDays
                     ? row.swapFreeDays.replace('Enhanced', 'Gold+')
                     : '—'}
                 </td>
-                <td class="ltr-isolate num-tabular whitespace-nowrap text-xs font-semibold text-ink">
-                  {typeof row.swapFreeDailyFee === 'number' ? row.swapFreeDailyFee : '—'}
+                <td class="whitespace-nowrap text-xs font-semibold text-ink">
+                  <span class="ltr-isolate num-tabular">{typeof row.swapFreeDailyFee === 'number' ? row.swapFreeDailyFee : '—'}</span>
                 </td>
               </tr>
             ))
@@ -108,22 +108,22 @@ const mt5Rows = Object.entries(proMt5).map(([key, spec]) => ({
           </thead>
           <tbody>
             <tr>
-              <td class="ltr-isolate font-bold text-ink">EURUSD</td>
-              <td class="ltr-isolate num-tabular">{stdMt4.EURUSD.minSpreadPoints}</td>
-              <td class="ltr-isolate num-tabular">{ecnMt4.EURUSD.minSpreadPoints}</td>
-              <td class="ltr-isolate num-tabular font-bold text-cta">{proMt5.EURUSD.minSpreadPoints}</td>
+              <td class="font-bold text-ink"><span class="ltr-isolate">EURUSD</span></td>
+              <td><span class="ltr-isolate num-tabular">{stdMt4.EURUSD.minSpreadPoints}</span></td>
+              <td><span class="ltr-isolate num-tabular">{ecnMt4.EURUSD.minSpreadPoints}</span></td>
+              <td class="font-bold text-cta"><span class="ltr-isolate num-tabular">{proMt5.EURUSD.minSpreadPoints}</span></td>
             </tr>
             <tr>
-              <td class="ltr-isolate font-bold text-ink">XAUUSD</td>
-              <td class="ltr-isolate num-tabular">{stdMt4.XAUUSD.minSpreadPoints}</td>
-              <td class="ltr-isolate num-tabular">{ecnMt4.XAUUSD.minSpreadPoints}</td>
-              <td class="ltr-isolate num-tabular font-bold text-cta">{proMt5.XAUUSD.minSpreadPoints}</td>
+              <td class="font-bold text-ink"><span class="ltr-isolate">XAUUSD</span></td>
+              <td><span class="ltr-isolate num-tabular">{stdMt4.XAUUSD.minSpreadPoints}</span></td>
+              <td><span class="ltr-isolate num-tabular">{ecnMt4.XAUUSD.minSpreadPoints}</span></td>
+              <td class="font-bold text-cta"><span class="ltr-isolate num-tabular">{proMt5.XAUUSD.minSpreadPoints}</span></td>
             </tr>
             <tr>
-              <td class="ltr-isolate font-bold text-ink">BITCOIN</td>
-              <td class="ltr-isolate num-tabular">{stdMt4.BITCOIN.minSpreadPoints}</td>
-              <td class="ltr-isolate num-tabular">{ecnMt4.BITCOIN.minSpreadPoints}</td>
-              <td class="ltr-isolate num-tabular font-bold text-cta">{proMt5.BITCOIN.minSpreadPoints}</td>
+              <td class="font-bold text-ink"><span class="ltr-isolate">BITCOIN</span></td>
+              <td><span class="ltr-isolate num-tabular">{stdMt4.BITCOIN.minSpreadPoints}</span></td>
+              <td><span class="ltr-isolate num-tabular">{ecnMt4.BITCOIN.minSpreadPoints}</span></td>
+              <td class="font-bold text-cta"><span class="ltr-isolate num-tabular">{proMt5.BITCOIN.minSpreadPoints}</span></td>
             </tr>
           </tbody>
         </table>

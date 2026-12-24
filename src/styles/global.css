@@ -121,12 +121,6 @@
   display: inline-block;
 }
 
-td.ltr-isolate,
-th.ltr-isolate {
-  display: table-cell;
-  text-align: right;
-}
-
 .num-tabular {
   font-variant-numeric: tabular-nums;
 }
@@ -418,6 +412,12 @@ th.ltr-isolate {
   border-block-end: 1px solid var(--color-hairline);
   vertical-align: middle;
   text-align: start;
+}
+
+.data-table td.ltr-isolate,
+.data-table th.ltr-isolate {
+  display: table-cell;
+  text-align: right;
 }
 
 .data-table th {
