@@ -1,37 +1,37 @@
 {
   "meta": {
     "subIdParam": "sub_id",
-    "status": "TODO_CONFIGURE",
-    "notes": "Replace REPLACE_WITH_NEW_REFERRAL_URL with verified referral destination URLs before going live."
+    "status": "ACTIVE",
+    "notes": "Configured with verified Alpari referral URL (Referral=70214, sub_id prefix: irads)."
   },
   "links": {
     "signup": {
-      "targetUrl": "REPLACE_WITH_NEW_REFERRAL_URL",
-      "defaultSubId": "ab_signup",
+      "targetUrl": "https://alpari.com/register/open-account?Referral=70214&sub_id=irads",
+      "defaultSubId": "irads_ab_signup",
       "subIdPattern": "{defaultSubId}_{placement}",
       "labelFa": "ثبت‌نام و افتتاح حساب در آلپاری"
     },
     "standard": {
-      "targetUrl": "REPLACE_WITH_NEW_REFERRAL_URL",
-      "defaultSubId": "ab_standard",
+      "targetUrl": "https://alpari.com/register/open-account?Referral=70214&sub_id=irads",
+      "defaultSubId": "irads_ab_standard",
       "subIdPattern": "{defaultSubId}_{placement}",
       "labelFa": "مشاهده و افتتاح حساب استاندارد آلپاری"
     },
     "ecn": {
-      "targetUrl": "REPLACE_WITH_NEW_REFERRAL_URL",
-      "defaultSubId": "ab_ecn",
+      "targetUrl": "https://alpari.com/register/open-account?Referral=70214&sub_id=irads",
+      "defaultSubId": "irads_ab_ecn",
       "subIdPattern": "{defaultSubId}_{placement}",
       "labelFa": "مشاهده و افتتاح حساب ECN آلپاری"
     },
     "pro-ecn": {
-      "targetUrl": "REPLACE_WITH_NEW_REFERRAL_URL",
-      "defaultSubId": "ab_pro_ecn",
+      "targetUrl": "https://alpari.com/register/open-account?Referral=70214&sub_id=irads",
+      "defaultSubId": "irads_ab_pro_ecn",
       "subIdPattern": "{defaultSubId}_{placement}",
       "labelFa": "مشاهده و افتتاح حساب Pro ECN آلپاری"
     },
     "cashback": {
-      "targetUrl": "REPLACE_WITH_NEW_REFERRAL_URL",
-      "defaultSubId": "ab_cashback",
+      "targetUrl": "https://alpari.com/register/open-account?Referral=70214&sub_id=irads",
+      "defaultSubId": "irads_ab_cashback",
       "subIdPattern": "{defaultSubId}_{placement}",
       "labelFa": "بررسی طرح ریبیت و کش‌بک آلپاری"
     }
