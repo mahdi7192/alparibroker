@@ -74,7 +74,7 @@ const initialGoldNotional =
                   <span class="calc-pill-label flex min-h-11 items-center justify-between gap-2 rounded-xl border border-hairline-strong bg-surface px-3 py-2 text-xs font-bold text-ink transition-colors hover:border-brand hover:bg-brand-soft">
                     <span>{sym.labelFa}</span>
                     {!isCustom && (
-                      <span class="ltr-isolate text-[0.68rem] font-semibold opacity-80">
+                      <span class="ltr-isolate text-[0.68rem] font-semibold">
                         {sym.shortLabel}
                       </span>
                     )}
@@ -430,9 +430,9 @@ const initialGoldNotional =
                 <div class="flex flex-wrap items-start justify-between gap-2">
                   <div class="space-y-1">
                     <div class="flex flex-wrap items-center gap-2">
-                      <h3 class="m-0 text-sm font-extrabold text-ink sm:text-[0.95rem]">
+                      <h2 class="m-0 text-sm font-extrabold text-ink sm:text-[0.95rem]">
                         {row.account.nameFa}
-                      </h3>
+                      </h2>
                       <span
                         data-badge-lowest
                         hidden={!row.isLowest}
