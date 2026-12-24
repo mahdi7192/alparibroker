@@ -38,6 +38,7 @@ const toIsoString = (value?: Date | string) => {
 
 const publishedIso = toIsoString(pubDate);
 const modifiedIso = toIsoString(updatedDate);
+const gscVerification = String(import.meta.env.GSC_VERIFICATION ?? '').trim();
 ---
 
 <meta charset="utf-8" />
@@ -45,6 +46,7 @@ const modifiedIso = toIsoString(updatedDate);
 <title>{title}</title>
 <meta name="description" content={description} />
 <meta name="robots" content={robotsContent} />
+{gscVerification && <meta name="google-site-verification" content={gscVerification} />}
 
 {!noindex && <link rel="canonical" href={canonicalUrl} />}
 {!noindex && <link rel="alternate" hreflang={SITE.hreflang} href={canonicalUrl} />}

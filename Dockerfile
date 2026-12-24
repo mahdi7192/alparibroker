@@ -8,6 +8,10 @@ COPY package.json pnpm-lock.yaml ./
 RUN pnpm install --frozen-lockfile
 
 COPY . .
+ARG SITE_URL=https://alparibroker.com
+ARG GSC_VERIFICATION=""
+ENV SITE_URL=$SITE_URL
+ENV GSC_VERIFICATION=$GSC_VERIFICATION
 RUN pnpm build
 
 # Stage 2: Serve static dist/ with NGINX on port 80
