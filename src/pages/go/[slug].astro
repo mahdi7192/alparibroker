@@ -1,20 +1,22 @@
 ---
+import '../../styles/global.css';
+import BrandMark from '../../components/BrandMark.astro';
+import Icon from '../../components/Icon.astro';
 import affiliateData from '../../data/affiliate.json';
 import { SITE } from '../../data/site';
 
 export function getStaticPaths() {
   return Object.entries(affiliateData.links).map(([slug, entry]) => ({
     params: { slug },
-    props: { slug, entry },
+    props: { entry },
   }));
 }
 
 interface Props {
-  slug: string;
   entry: (typeof affiliateData.links)[keyof typeof affiliateData.links];
 }
 
-const { slug, entry } = Astro.props;
+const { entry } = Astro.props;
 const isConfigured = /^https?:\/\//i.test(entry.targetUrl);
 const subIdParam = affiliateData.meta.subIdParam;
 ---
@@ -25,38 +27,142 @@ const subIdParam = affiliateData.meta.subIdParam;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#111113" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="preload"
+      href="/fonts/Vazirmatn-Arabic-VF.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="preload"
+      href="/fonts/Inter-Latin-VF.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
     <title>{entry.labelFa} | {SITE.shortName}</title>
-    {isConfigured && <meta http-equiv="refresh" content={`0;url=${entry.targetUrl}`} />}
+    {isConfigured && <meta http-equiv="refresh" content={`1;url=${entry.targetUrl}`} />}
   </head>
-  <body>
-    <main>
-      <h1>{entry.labelFa}</h1>
-      {
-        isConfigured ? (
-          <div>
-            <p>در حال انتقال به صفحه مقصد... لطفاً چند لحظه صبر کنید.</p>
-            <p>
-              <a id="redirect-fallback" href={entry.targetUrl} rel="nofollow sponsored noopener">
-                در صورت عدم انتقال خودکار، اینجا کلیک کنید
-              </a>
-            </p>
+  <body class="bg-dark text-ink-on-dark min-h-screen flex flex-col">
+    <main class="relative flex-1 flex items-center justify-center px-4 py-12 overflow-hidden">
+      <div
+        class="pointer-events-none absolute inset-x-0 bottom-0 h-56 opacity-[0.045]"
+        aria-hidden="true"
+      >
+        <svg viewBox="0 0 1440 260" fill="none" class="h-full w-full" preserveAspectRatio="none">
+          <polygon points="0,260 260,110 470,210 720,70 960,200 1210,120 1440,260" fill="#FFFFFF" />
+          <polygon points="0,260 190,170 420,235 680,125 910,225 1160,165 1440,260" fill="#FFFFFF" />
+        </svg>
+      </div>
+
+      <section
+        class="relative z-10 w-full max-w-[30rem] overflow-hidden rounded-2xl border border-white/10 bg-dark-surface shadow-2xl"
+      >
+        <div class="prism-bar" aria-hidden="true"></div>
+
+        <div class="p-6 sm:p-8 text-center">
+          <div class="flex items-center justify-center gap-2.5 mb-6">
+            <BrandMark size={34} />
+            <div class="text-start leading-tight">
+              <div class="text-sm font-bold text-ink-on-dark">{SITE.shortName}</div>
+              <div class="text-[0.72rem] text-muted-on-dark">مرجع مستقل آموزشی و مقایسه</div>
+            </div>
           </div>
-        ) : (
-          <div>
-            <p>
-              مسیر ارجاع داخلی <code>/go/{slug}</code> فعال است، اما لینک مقصد هنوز در{' '}
-              <code>src/data/affiliate.json</code> تنظیم نشده است.
-            </p>
-            <p>
-              <a href="/">بازگشت به صفحه اصلی</a>
-            </p>
-          </div>
-        )
-      }
-      <footer>
-        <p>{SITE.disclaimer}</p>
-      </footer>
+
+          {
+            isConfigured ? (
+              <div>
+                <div class="inline-flex items-center gap-2 rounded-full border border-[#4ADE80]/25 bg-[#4ADE80]/10 px-3 py-1 text-xs font-bold text-[#4ADE80] mb-4">
+                  <span class="h-1.5 w-1.5 rounded-full bg-[#4ADE80]" aria-hidden="true"></span>
+                  <span>انتقال امن به مقصد</span>
+                </div>
+
+                <h1 class="text-xl sm:text-2xl font-extrabold text-ink-on-dark leading-snug mb-3">
+                  {entry.labelFa}
+                </h1>
+                <p class="text-sm text-muted-on-dark leading-7 mb-6">
+                  در حال انتقال به صفحه مقصد در وب‌سایت رسمی کارگزاری آلپاری هستیم. لطفاً چند لحظه
+                  صبر کنید.
+                </p>
+
+                <div
+                  class="relative h-1.5 w-full overflow-hidden rounded-full bg-white/10 mb-6"
+                  aria-hidden="true"
+                >
+                  <div class="redirect-bar absolute inset-y-0 start-0 w-1/2 rounded-full bg-cta"></div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                  <a
+                    id="redirect-fallback"
+                    href={entry.targetUrl}
+                    rel="nofollow sponsored noopener"
+                    class="btn-primary w-full sm:w-auto"
+                  >
+                    <span>ادامه به صفحه مقصد</span>
+                    <Icon name="arrow-left" size={16} />
+                  </a>
+                  <a href="/" class="btn-dark-secondary w-full sm:w-auto">
+                    بازگشت به سایت
+                  </a>
+                </div>
+              </div>
+            ) : (
+              <div>
+                <div class="inline-flex items-center gap-2 rounded-full border border-[#FBBF24]/25 bg-[#FBBF24]/10 px-3 py-1 text-xs font-bold text-[#FCD34D] mb-4">
+                  <Icon name="clock" size={14} />
+                  <span>به‌زودی فعال می‌شود</span>
+                </div>
+
+                <h1 class="text-xl sm:text-2xl font-extrabold text-ink-on-dark leading-snug mb-3">
+                  {entry.labelFa}
+                </h1>
+                <p class="text-sm text-muted-on-dark leading-7 mb-6">
+                  لینک مستقیم این مسیر در حال نهایی‌سازی است. فعلاً می‌توانید مشخصات کامل حساب‌ها،
+                  اسپردها و مراحل ثبت‌نام را در راهنماهای مستقل ما بررسی کنید.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                  <a href="/guides/alpari-accounts" class="btn-primary w-full sm:w-auto">
+                    <span>مقایسه حساب‌های آلپاری</span>
+                    <Icon name="arrow-left" size={16} />
+                  </a>
+                  <a href="/" class="btn-dark-secondary w-full sm:w-auto">
+                    بازگشت به صفحه اصلی
+                  </a>
+                </div>
+              </div>
+            )
+          }
+        </div>
+      </section>
     </main>
+
+    <footer class="relative z-10 border-t border-white/10 px-4 py-5">
+      <p class="mx-auto max-w-[46rem] text-center text-xs leading-6 text-muted-on-dark">
+        {SITE.disclaimer}
+      </p>
+    </footer>
+
+    <style>
+      @keyframes redirect-slide {
+        0% {
+          transform: translateX(100%);
+        }
+        100% {
+          transform: translateX(-200%);
+        }
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .redirect-bar {
+          animation: redirect-slide 1.2s ease-in-out infinite;
+        }
+      }
+    </style>
 
     {
       isConfigured && (
