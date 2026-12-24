@@ -1,0 +1,1299 @@
+---
+import {
+  DEFAULT_CALC_INPUT,
+  buildSpreadCalcPayload,
+  computeInitialGoldCalcRows,
+  type CalcSymbolId,
+} from '../lib/alpari-math';
+import { toPersianDigits } from '../lib/format';
+
+const payload = buildSpreadCalcPayload();
+const initial = computeInitialGoldCalcRows(payload);
+const safePayloadJson = JSON.stringify(payload).replace(/<\//g, '<\\/');
+
+const SYMBOL_ORDER: CalcSymbolId[] = ['XAUUSD', 'EURUSD', 'GBPUSD', 'USDJPY', 'CUSTOM'];
+const LOT_PRESETS = [0.01, 0.1, 0.5, 1];
+const TRADE_PRESETS = [1, 10, 20, 50];
+const GOLD_PRICE_PRESETS = [2500, 3000, 3500, 4000];
+
+const fmtUsd = (val: number): string =>
+  `$${val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+const initialGoldNotional =
+  DEFAULT_CALC_INPUT.price * payload.symbols.XAUUSD.contractSize * DEFAULT_CALC_INPUT.lots;
+---
+
+<section
+  id="calculator"
+  class="not-prose scroll-mt-24 overflow-hidden rounded-3xl border border-hairline-strong/80 bg-surface shadow-[0_18px_50px_-28px_rgba(15,23,42,0.18)]"
+  data-spread-calc
+  aria-label="ماشین‌حساب تعاملی اسپرد و کمیسیون آلپاری"
+>
+  <div class="grid grid-cols-1 lg:grid-cols-12">
+    <!-- Controls Panel -->
+    <form
+      id="spread-calc-form"
+      class="flex flex-col gap-5 border-b border-hairline bg-surface-alt/80 p-5 sm:p-6 lg:col-span-5 lg:border-b-0 lg:border-e"
+      aria-labelledby="calc-controls-heading"
+      novalidate
+    >
+      <div class="space-y-1">
+        <p id="calc-controls-heading" class="m-0 text-xs font-extrabold text-brand">
+          تنظیمات معامله · محاسبه آنی
+        </p>
+        <p class="m-0 text-xs leading-6 text-ink-muted">
+          نماد و حجم را انتخاب کنید تا هزینه واقعی هر معامله در ۳ حساب فعال مقایسه شود.
+        </p>
+      </div>
+
+      <!-- 1. Symbol Selector (native radio group) -->
+      <fieldset class="m-0 border-0 p-0">
+        <legend class="mb-2 text-xs font-bold text-ink sm:text-[0.8125rem]">
+          ۱. نماد معاملاتی
+        </legend>
+        <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2">
+          {
+            SYMBOL_ORDER.map((symId) => {
+              const sym = payload.symbols[symId];
+              const isDefault = symId === DEFAULT_CALC_INPUT.symbol;
+              const isCustom = symId === 'CUSTOM';
+              return (
+                <label
+                  class:list={[
+                    'relative cursor-pointer select-none',
+                    isCustom && 'col-span-2 sm:col-span-2 lg:col-span-2',
+                  ]}
+                >
+                  <input
+                    type="radio"
+                    name="calc_symbol"
+                    value={symId}
+                    checked={isDefault}
+                    class="calc-vh calc-pill-input"
+                  />
+                  <span class="calc-pill-label flex min-h-11 items-center justify-between gap-2 rounded-xl border border-hairline-strong bg-surface px-3 py-2 text-xs font-bold text-ink transition-colors hover:border-brand hover:bg-brand-soft">
+                    <span>{sym.labelFa}</span>
+                    {!isCustom && (
+                      <span class="ltr-isolate text-[0.68rem] font-semibold opacity-80">
+                        {sym.shortLabel}
+                      </span>
+                    )}
+                  </span>
+                </label>
+              );
+            })
+          }
+        </div>
+        <p data-symbol-note class="m-0 mt-2 text-[0.75rem] leading-5 text-ink-muted">
+          {payload.symbols.XAUUSD.noteFa}
+        </p>
+      </fieldset>
+
+      <!-- 2. Custom Asset Class (only when CUSTOM selected) -->
+      <div data-custom-panel hidden class="space-y-3 rounded-2xl border border-brand/20 bg-surface p-3.5">
+        <div class="space-y-1">
+          <label for="calc-asset-class" class="block text-xs font-bold text-ink">
+            دسته دارایی (برای فرمول کمیسیون <span class="ltr-isolate">Pro ECN</span>)
+          </label>
+          <select
+            id="calc-asset-class"
+            name="calc_asset_class"
+            aria-invalid="false"
+            class="min-h-11 w-full rounded-xl border border-hairline-strong bg-canvas px-3 py-2 text-sm font-medium text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand"
+          >
+            <option value="forex">{`فارکس (\u2066$${payload.rates.fxRoundTurnUsd}\u2069 رفت‌وبرگشت / لات)`}</option>
+            <option value="metals">{`فلزات (\u2066$${payload.rates.metalsPerMillionUsd}\u2069 / میلیون نوشنال)`}</option>
+            <option value="indices" selected>{`شاخص و کالا (\u2066$${payload.rates.indicesPerMillionUsd}\u2069 / میلیون نوشنال)`}</option>
+            <option value="crypto">{`رمزارز (\u2066${payload.rates.cryptoPercent}%\u2069 نوشنال)`}</option>
+            <option value="stock">{`سهام جهانی MT5 (\u2066$${payload.rates.stockPerShareUsd}\u2069 / سهم)`}</option>
+            <option value="uae-stock">{`سهام امارات MT5 (\u2066${payload.rates.uaeStockPercent}%\u2069 نوشنال)`}</option>
+            <option value="etf">{`صندوق ETF در MT5 (\u2066$${payload.rates.etfPerShareUsd}\u2069 / سهم)`}</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div data-custom-notional-wrap class="col-span-2 space-y-1">
+            <label for="calc-custom-notional" class="block text-xs font-bold text-ink">
+              ارزش اسمی هر معامله (دلار)
+            </label>
+            <input
+              id="calc-custom-notional"
+              name="calc_custom_notional"
+              type="text"
+              inputmode="decimal"
+              value="100000"
+              dir="ltr"
+              aria-invalid="false"
+              data-error="err-custom-notional"
+              autocomplete="off"
+              autocorrect="off"
+              spellcheck="false"
+              class="num-tabular min-h-11 w-full rounded-xl border border-hairline-strong bg-canvas px-3 py-2 text-base font-bold text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand"
+            />
+            <span id="err-custom-notional" class="calc-error-msg">
+              ارزش اسمی باید عددی بزرگ‌تر از صفر باشد.
+            </span>
+          </div>
+
+          <div class="col-span-2 space-y-1">
+            <label for="calc-custom-point-usd" class="block text-xs font-bold text-ink">
+              ارزش دلاری هر ۱ پوینت در ۱ لات (<span class="ltr-isolate">USD</span>)
+            </label>
+            <input
+              id="calc-custom-point-usd"
+              name="calc_custom_point_usd"
+              type="text"
+              inputmode="decimal"
+              value="1"
+              dir="ltr"
+              aria-invalid="false"
+              data-error="err-custom-point"
+              autocomplete="off"
+              autocorrect="off"
+              spellcheck="false"
+              class="num-tabular min-h-11 w-full rounded-xl border border-hairline-strong bg-canvas px-3 py-2 text-base font-bold text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand"
+            />
+            <span id="err-custom-point" class="calc-error-msg">
+              ارزش هر پوینت باید عدد مثبت باشد.
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Lot Size & Monthly Trades -->
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div class="space-y-1.5">
+          <label for="calc-lots" class="block text-xs font-bold text-ink sm:text-[0.8125rem]" data-lots-label>
+            ۲. حجم معامله (لات)
+          </label>
+          <input
+            id="calc-lots"
+            name="calc_lots"
+            type="text"
+            inputmode="decimal"
+            value={String(DEFAULT_CALC_INPUT.lots)}
+            dir="ltr"
+            aria-invalid="false"
+            aria-describedby="lots-hint"
+            data-error="err-lots"
+            autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
+            class="num-tabular min-h-11 w-full rounded-xl border border-hairline-strong bg-surface px-3.5 py-2 text-base font-extrabold text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand"
+          />
+          <span id="lots-hint" class="sr-only">حداقل حجم 0.01 لات</span>
+          <span id="err-lots" class="calc-error-msg">
+            حجم معامله باید بین ۰.۰۱ تا ۱۰۰۰ لات باشد.
+          </span>
+          <div class="flex flex-wrap gap-1.5 pt-0.5">
+            {
+              LOT_PRESETS.map((preset) => (
+                <button
+                  type="button"
+                  data-preset-target="calc-lots"
+                  data-preset-value={String(preset)}
+                  class="ltr-isolate num-tabular cursor-pointer rounded-full border border-hairline-strong bg-surface px-2.5 py-1 text-[0.72rem] font-bold text-ink-muted transition-colors hover:border-brand hover:bg-brand-soft hover:text-brand"
+                >
+                  {preset}
+                </button>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="calc-trades" class="block text-xs font-bold text-ink sm:text-[0.8125rem]">
+            ۳. تعداد معامله در ماه
+          </label>
+          <input
+            id="calc-trades"
+            name="calc_trades"
+            type="text"
+            inputmode="numeric"
+            value={String(DEFAULT_CALC_INPUT.tradesPerMonth)}
+            dir="ltr"
+            aria-invalid="false"
+            data-error="err-trades"
+            autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
+            class="num-tabular min-h-11 w-full rounded-xl border border-hairline-strong bg-surface px-3.5 py-2 text-base font-extrabold text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand"
+          />
+          <span id="err-trades" class="calc-error-msg">
+            تعداد معاملات باید بین ۱ تا ۱۰,۰۰۰ باشد.
+          </span>
+          <div class="flex flex-wrap gap-1.5 pt-0.5">
+            {
+              TRADE_PRESETS.map((preset) => (
+                <button
+                  type="button"
+                  data-preset-target="calc-trades"
+                  data-preset-value={String(preset)}
+                  class="ltr-isolate num-tabular cursor-pointer rounded-full border border-hairline-strong bg-surface px-2.5 py-1 text-[0.72rem] font-bold text-ink-muted transition-colors hover:border-brand hover:bg-brand-soft hover:text-brand"
+                >
+                  {preset}
+                </button>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Contextual Price Input (XAUUSD / USDJPY) -->
+      <div data-price-panel class="space-y-1.5">
+        <div class="flex items-baseline justify-between gap-2">
+          <label for="calc-price" class="block text-xs font-bold text-ink sm:text-[0.8125rem]" data-price-label>
+            ۴. قیمت اونس طلا (دلار)
+          </label>
+          <span class="text-[0.72rem] text-ink-muted">
+            ارزش اسمی: <strong data-notional-display class="ltr-isolate num-tabular text-ink">{fmtUsd(initialGoldNotional)}</strong>
+          </span>
+        </div>
+        <input
+          id="calc-price"
+          name="calc_price"
+          type="text"
+          inputmode="decimal"
+          value={String(DEFAULT_CALC_INPUT.price)}
+          dir="ltr"
+          aria-invalid="false"
+          data-error="err-price"
+          autocomplete="off"
+          autocorrect="off"
+          spellcheck="false"
+          class="num-tabular min-h-11 w-full rounded-xl border border-hairline-strong bg-surface px-3.5 py-2 text-base font-extrabold text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand"
+        />
+        <span id="err-price" class="calc-error-msg">
+          قیمت واردشده باید بزرگ‌تر از صفر باشد.
+        </span>
+        <div data-price-presets class="flex flex-wrap gap-1.5 pt-0.5">
+          {
+            GOLD_PRICE_PRESETS.map((preset) => (
+              <button
+                type="button"
+                data-preset-target="calc-price"
+                data-preset-value={String(preset)}
+                class="ltr-isolate num-tabular cursor-pointer rounded-full border border-hairline-strong bg-surface px-2.5 py-1 text-[0.72rem] font-bold text-ink-muted transition-colors hover:border-brand hover:bg-brand-soft hover:text-brand"
+              >
+                ${preset.toLocaleString('en-US')}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- 5. Dynamic Metals / Indices Notional Basis Toggle -->
+      <fieldset data-metals-basis-panel class="m-0 rounded-2xl border border-caution/25 bg-caution-soft/55 p-3.5">
+        <legend data-basis-legend class="px-1 text-[0.75rem] font-bold text-caution">
+          مبنای محاسبه نرخ فلزات (<span class="ltr-isolate num-tabular">${payload.rates.metalsPerMillionUsd}/M</span>)
+        </legend>
+        <div class="mt-1 grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <label class="cursor-pointer">
+            <input type="radio" name="metals_basis" value="round-turn" checked class="calc-vh calc-pill-input-caution" />
+            <span class="calc-pill-label flex min-h-11 flex-col items-center justify-center rounded-xl border border-caution/30 bg-surface px-2.5 py-1.5 text-center text-[0.74rem] font-bold leading-5 text-ink transition-colors hover:border-caution">
+              <span>حالت الف: کل رفت‌وبرگشت</span>
+              <span data-basis-rt-rate class="ltr-isolate num-tabular text-[0.7rem] opacity-85">
+                ${payload.rates.metalsPerMillionUsd} / 1M
+              </span>
+            </span>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="metals_basis" value="per-side" class="calc-vh calc-pill-input-caution" />
+            <span class="calc-pill-label flex min-h-11 flex-col items-center justify-center rounded-xl border border-caution/30 bg-surface px-2.5 py-1.5 text-center text-[0.74rem] font-bold leading-5 text-ink transition-colors hover:border-caution">
+              <span>حالت ب: هر سمت (×۲)</span>
+              <span data-basis-ps-rate class="ltr-isolate num-tabular text-[0.7rem] opacity-85">
+                ${payload.rates.metalsPerMillionUsd * 2} / 1M
+              </span>
+            </span>
+          </label>
+        </div>
+        <p data-basis-note class="m-0 mt-2 text-[0.7rem] leading-5 text-ink">
+          مستندات عمومی آلپاری یک‌طرفه یا رفت‌وبرگشت بودن نرخ فلزات را صریحاً ذکر نکرده‌اند؛ هر دو سناریو در کارت نتیجه نمایش داده می‌شود.
+        </p>
+      </fieldset>
+
+      <!-- 6. Live Terminal Spread Override -->
+      <details data-spread-override-drawer class="rounded-2xl border border-hairline bg-surface">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-2 px-3.5 py-3 text-xs font-bold text-ink">
+          <span>ویرایش اسپرد زنده ترمینال (پوینت)</span>
+          <span class="text-[0.7rem] font-semibold text-brand" data-spread-mode-badge>کف رسمی جدول</span>
+        </summary>
+        <div class="space-y-3 border-t border-hairline p-3.5">
+          <p class="m-0 text-[0.72rem] leading-5 text-ink-muted">
+            اگر در <span class="ltr-isolate font-semibold">MT4 / MT5</span> اسپرد لحظه‌ای دیگری می‌بینید، عدد پوینت را وارد کنید:
+          </p>
+          <div class="grid grid-cols-3 gap-2">
+            <div class="space-y-1">
+              <label for="spread-std" class="block text-[0.7rem] font-bold text-ink">Standard</label>
+              <input
+                id="spread-std"
+                type="text"
+                inputmode="decimal"
+                value={String(payload.symbols.XAUUSD.minSpreadPts.standard ?? '')}
+                placeholder="—"
+                dir="ltr"
+                aria-invalid="false"
+                data-error="err-spread-std"
+                autocomplete="off"
+                class="num-tabular min-h-10 w-full rounded-lg border border-hairline-strong bg-canvas px-2.5 py-1.5 text-sm font-bold text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand"
+              />
+            </div>
+            <div class="space-y-1">
+              <label for="spread-ecn" class="block text-[0.7rem] font-bold text-ink">ECN MT4</label>
+              <input
+                id="spread-ecn"
+                type="text"
+                inputmode="decimal"
+                value={String(payload.symbols.XAUUSD.minSpreadPts.ecn ?? '')}
+                placeholder="—"
+                dir="ltr"
+                aria-invalid="false"
+                data-error="err-spread-ecn"
+                autocomplete="off"
+                class="num-tabular min-h-10 w-full rounded-lg border border-hairline-strong bg-canvas px-2.5 py-1.5 text-sm font-bold text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand"
+              />
+            </div>
+            <div class="space-y-1">
+              <label for="spread-pro" class="block text-[0.7rem] font-bold text-ink">Pro ECN</label>
+              <input
+                id="spread-pro"
+                type="text"
+                inputmode="decimal"
+                value={String(payload.symbols.XAUUSD.minSpreadPts.proEcn ?? '')}
+                placeholder="—"
+                dir="ltr"
+                aria-invalid="false"
+                data-error="err-spread-pro"
+                autocomplete="off"
+                class="num-tabular min-h-10 w-full rounded-lg border border-hairline-strong bg-canvas px-2.5 py-1.5 text-sm font-bold text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand"
+              />
+            </div>
+          </div>
+          <span id="err-spread-std" class="calc-error-msg">اسپرد نباید منفی باشد.</span>
+          <span id="err-spread-ecn" class="calc-error-msg">اسپرد نباید منفی باشد.</span>
+          <span id="err-spread-pro" class="calc-error-msg">اسپرد نباید منفی باشد.</span>
+          <button
+            type="button"
+            data-reset-spreads
+            class="cursor-pointer rounded-full border border-hairline-strong bg-surface-alt px-3 py-1.5 text-[0.72rem] font-bold text-brand transition-colors hover:bg-brand-soft"
+          >
+            بازگشت به کف رسمی جدول
+          </button>
+        </div>
+      </details>
+
+      <div class="calc-vh" aria-live="polite" data-error-announcer></div>
+    </form>
+
+    <!-- Results Deck -->
+    <div
+      class="flex min-h-[34rem] flex-col justify-between gap-5 bg-surface p-5 sm:p-6 lg:col-span-7 lg:p-7"
+      aria-live="polite"
+    >
+      <div class="space-y-4">
+        <!-- Winner Summary Banner -->
+        <div class="rounded-2xl border border-cta/25 bg-cta-soft/65 p-4 sm:p-5">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="space-y-1">
+              <p class="m-0 text-[0.72rem] font-extrabold text-cta">کم‌هزینه‌ترین حساب بر اساس ورودی شما</p>
+              <p class="m-0 text-lg font-extrabold text-ink sm:text-xl" data-winner-name>
+                {initial.winner.account.nameFa}
+              </p>
+              <p class="m-0 text-xs leading-6 text-ink-muted" data-winner-summary>
+                صرفه‌جویی{' '}
+                <strong class="ltr-isolate num-tabular text-cta">{fmtUsd(initial.winner.savingsVsHighestUsd)}</strong>{' '}
+                در هر معامله نسبت به گران‌ترین گزینه (<strong class="ltr-isolate num-tabular text-ink">{fmtUsd(initial.winner.savingsVsHighestMonthlyUsd)}</strong> در ماه).
+              </p>
+            </div>
+            <div class="text-start sm:text-end">
+              <span class="block text-[0.7rem] font-semibold text-ink-muted">هزینه کل هر معامله</span>
+              <span class="ltr-isolate num-tabular text-2xl font-extrabold text-cta sm:text-3xl" data-winner-total>
+                {fmtUsd(initial.winner.totalUsd ?? 0)}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Account Stacked Bar Cards -->
+        <div class="space-y-3" data-results-list>
+          {
+            initial.rows.map((row) => (
+              <article
+                data-account-card={row.account.id}
+                class:list={[
+                  'rounded-2xl border p-4 transition-colors',
+                  row.isLowest
+                    ? 'border-cta/40 bg-cta-soft/25 shadow-[0_6px_18px_-14px_rgba(4,120,87,0.45)]'
+                    : 'border-hairline bg-surface-alt/40',
+                ]}
+              >
+                <div class="flex flex-wrap items-start justify-between gap-2">
+                  <div class="space-y-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h3 class="m-0 text-sm font-extrabold text-ink sm:text-[0.95rem]">
+                        {row.account.nameFa}
+                      </h3>
+                      <span
+                        data-badge-lowest
+                        hidden={!row.isLowest}
+                        class="rounded-full bg-cta px-2 py-0.5 text-[0.66rem] font-bold text-ink-on-dark"
+                      >
+                        کمترین هزینه
+                      </span>
+                      {row.account.stopOutCaution && (
+                        <span class="rounded-full bg-warning-soft px-2 py-0.5 text-[0.66rem] font-bold text-warning">
+                          استاپ‌اوت <span class="ltr-isolate num-tabular">{row.account.stopOut}</span>
+                        </span>
+                      )}
+                    </div>
+                    <p class="m-0 text-[0.72rem] text-ink-muted">
+                      حداقل واریز <span class="ltr-isolate num-tabular font-bold text-ink">${row.account.minDepositUsd}</span>
+                      {' · '}لوریج تا <span class="ltr-isolate num-tabular font-semibold text-ink">{row.account.maxLeverage}</span>
+                      {' · '}استاپ‌اوت <span class="ltr-isolate num-tabular font-semibold text-ink">{row.account.stopOut}</span>
+                    </p>
+                  </div>
+
+                  <div class="text-end">
+                    <span
+                      data-card-total
+                      class:list={[
+                        'ltr-isolate num-tabular block text-lg font-extrabold sm:text-xl',
+                        row.isLowest ? 'text-cta' : 'text-ink',
+                      ]}
+                    >
+                      {row.totalUsd !== null ? fmtUsd(row.totalUsd) : 'نیاز به اسپرد'}
+                    </span>
+                    <span data-card-monthly class="block text-[0.72rem] font-semibold text-ink-muted">
+                      {row.monthlyUsd !== null ? (
+                        <>
+                          ماهانه: <span class="ltr-isolate num-tabular">{fmtUsd(row.monthlyUsd)}</span>
+                        </>
+                      ) : (
+                        'اسپرد ترمینال را وارد کنید'
+                      )}
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Stacked bar -->
+                <div class="mt-3 flex h-3 w-full overflow-hidden rounded-full border border-hairline/80 bg-surface" aria-hidden="true">
+                  <div
+                    data-bar-spread
+                    class="calc-bar h-full bg-brand"
+                    style={`width: ${row.spreadBarPct}%`}
+                  ></div>
+                  <div
+                    data-bar-comm
+                    class="calc-bar h-full bg-cta"
+                    style={`width: ${row.commissionBarPct}%`}
+                  ></div>
+                </div>
+
+                <div class="mt-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs text-ink-muted">
+                  <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+                    <span>
+                      اسپرد:{' '}
+                      <strong data-card-spread class="font-bold text-ink">
+                        {row.spreadPts !== null && row.spreadUsd !== null ? (
+                          <>
+                            <span class="ltr-isolate num-tabular">{row.spreadPts} pts</span>{' '}
+                            (<span class="ltr-isolate num-tabular">{fmtUsd(row.spreadUsd)}</span>)
+                          </>
+                        ) : (
+                          'وارد نشده'
+                        )}
+                      </strong>
+                    </span>
+                    <span>
+                      کمیسیون:{' '}
+                      <strong data-card-comm class="font-bold text-ink">
+                        {row.commissionUsd === 0 ? (
+                          <>
+                            <span class="ltr-isolate num-tabular">$0.00</span> (رایگان)
+                          </>
+                        ) : (
+                          <span class="ltr-isolate num-tabular">{fmtUsd(row.commissionUsd)}</span>
+                        )}
+                      </strong>
+                    </span>
+                  </div>
+                  <span
+                    data-card-alt-note
+                    hidden={row.account.id !== 'pro-ecn'}
+                    class="text-[0.7rem] font-semibold text-caution"
+                  >
+                    {row.altTotalUsd !== null && row.altCommissionUsd !== null ? (
+                      <>
+                        سناریوی دیگر (هر سمت ×۲):{' '}
+                        <span class="ltr-isolate num-tabular">{fmtUsd(row.altTotalUsd)}</span>{' '}
+                        (کمیسیون <span class="ltr-isolate num-tabular">{fmtUsd(row.altCommissionUsd)}</span>)
+                      </>
+                    ) : null}
+                  </span>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+
+        <!-- Legend -->
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[0.74rem] text-ink-muted">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="h-2.5 w-2.5 rounded-full bg-brand" aria-hidden="true"></span>
+            <span>هزینه اسپرد</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="h-2.5 w-2.5 rounded-full bg-cta" aria-hidden="true"></span>
+            <span>کمیسیون معاملاتی (فقط <span class="ltr-isolate">Pro ECN</span>)</span>
+          </span>
+          <span data-summary-trades-label>
+            برآورد ماهانه بر پایه <strong class="font-bold text-ink">{toPersianDigits(DEFAULT_CALC_INPUT.tradesPerMonth)}</strong> معامله
+          </span>
+        </div>
+
+        <!-- Micro MT4 honest note -->
+        <p class="m-0 rounded-xl border border-hairline bg-surface-alt/75 px-3.5 py-2.5 text-[0.74rem] leading-6 text-ink-muted">
+          <strong class="font-bold text-ink">یادداشت حساب <span class="ltr-isolate">Micro MT4</span>: </strong>
+          {payload.microNoteFa}
+        </p>
+      </div>
+
+      <!-- Contextual CTA synced to lowest-cost account -->
+      <div class="flex flex-wrap items-center gap-3 border-t border-hairline pt-4">
+        <a
+          data-calc-cta
+          href={initial.winner.account.ctaHref}
+          rel="nofollow sponsored noopener"
+          target="_blank"
+          class="btn-emerald flex-1 sm:flex-none"
+        >
+          {initial.winner.account.ctaLabelFa}
+        </a>
+        <a href="/guides/alpari-accounts#account-finder" class="btn-outline flex-1 sm:flex-none">
+          حساب‌یاب سریع آلپاری
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script type="application/json" data-calc-payload set:html={safePayloadJson}></script>
+</section>
+
+<style>
+  .calc-vh {
+    position: absolute;
+    clip-path: inset(50%);
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    white-space: nowrap;
+  }
+
+  .calc-pill-input:checked + .calc-pill-label,
+  .calc-pill-input:checked:hover + .calc-pill-label,
+  .calc-pill-input:checked:focus-visible + .calc-pill-label {
+    border-color: var(--color-brand);
+    background-color: var(--color-brand);
+    color: var(--color-ink-on-dark);
+  }
+
+  .calc-pill-input:focus-visible + .calc-pill-label {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  .calc-pill-input-caution:checked + .calc-pill-label,
+  .calc-pill-input-caution:checked:hover + .calc-pill-label,
+  .calc-pill-input-caution:checked:focus-visible + .calc-pill-label {
+    border-color: var(--color-caution);
+    background-color: var(--color-caution);
+    color: var(--color-ink-on-dark);
+  }
+
+  .calc-pill-input-caution:focus-visible + .calc-pill-label {
+    outline: 2px solid var(--color-caution);
+    outline-offset: 2px;
+  }
+
+  .calc-error-msg {
+    display: none;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--color-warning);
+  }
+
+  input[aria-invalid='true'] {
+    border-color: var(--color-warning);
+    background-color: var(--color-warning-soft);
+  }
+
+  input[aria-invalid='true'] + .calc-error-msg,
+  input[aria-invalid='true'] + .sr-only + .calc-error-msg {
+    display: block;
+  }
+
+  details[data-spread-override-drawer] > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .calc-bar {
+      transition: width 180ms ease;
+    }
+  }
+</style>
+
+<script>
+  type SymbolId = 'XAUUSD' | 'EURUSD' | 'GBPUSD' | 'USDJPY' | 'CUSTOM';
+  type CustomAsset = 'forex' | 'metals' | 'indices' | 'crypto' | 'stock' | 'uae-stock' | 'etf';
+  type MetalsBasis = 'round-turn' | 'per-side';
+
+  interface SymbolSpec {
+    id: SymbolId;
+    labelFa: string;
+    shortLabel: string;
+    assetClass: CustomAsset;
+    contractSize: number;
+    pointUsdPerLot: number | null;
+    minSpreadPts: {
+      standard: number | null;
+      ecn: number | null;
+      proEcn: number | null;
+    };
+    needsPrice: boolean;
+    defaultPrice: number;
+    priceLabelFa?: string;
+    pricePresets?: number[];
+    hasFullOfficialSpreads: boolean;
+    noteFa: string;
+  }
+
+  interface AccountMeta {
+    id: 'standard' | 'ecn' | 'pro-ecn';
+    nameFa: string;
+    shortName: string;
+    platformsLabel: string;
+    minDepositUsd: number;
+    maxLeverage: string;
+    marginCall: string;
+    stopOut: string;
+    stopOutCaution: boolean;
+    commissionZero: boolean;
+    ctaHref: string;
+    ctaLabelFa: string;
+  }
+
+  interface CalcPayload {
+    rates: {
+      fxPerSideUsd: number;
+      fxRoundTurnUsd: number;
+      metalsPerMillionUsd: number;
+      indicesPerMillionUsd: number;
+      cryptoPercent: number;
+      stockPerShareUsd: number;
+      uaeStockPercent: number;
+      etfPerShareUsd: number;
+    };
+    symbols: Record<SymbolId, SymbolSpec>;
+    accounts: AccountMeta[];
+  }
+
+  const PERSIAN_DIGIT_MAP: Record<string, string> = {
+    '۰': '0',
+    '۱': '1',
+    '۲': '2',
+    '۳': '3',
+    '۴': '4',
+    '۵': '5',
+    '۶': '6',
+    '۷': '7',
+    '۸': '8',
+    '۹': '9',
+    '٠': '0',
+    '١': '1',
+    '٢': '2',
+    '٣': '3',
+    '٤': '4',
+    '٥': '5',
+    '٦': '6',
+    '٧': '7',
+    '٨': '8',
+    '٩': '9',
+    '٫': '.',
+    '٬': '',
+    ',': '',
+    '،': '',
+  };
+
+  const toAsciiNumStr = (raw: string): string =>
+    raw
+      .trim()
+      .replace(/[۰-۹٠-٩٫٬,،]/g, (ch) => PERSIAN_DIGIT_MAP[ch] ?? ch)
+      .replace(/\s+/g, '');
+
+  const toFaDigits = (val: string | number): string =>
+    String(val).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
+
+  const fmtUsd = (val: number): string =>
+    `$${val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+  const makeLtrSpan = (text: string, extraClass = ''): HTMLSpanElement => {
+    const span = document.createElement('span');
+    span.className = `ltr-isolate num-tabular ${extraClass}`.trim();
+    span.textContent = text;
+    return span;
+  };
+
+  const parseOptionalPositive = (raw: string, allowZero = false): number | null => {
+    const clean = toAsciiNumStr(raw);
+    if (!clean) return null;
+    const n = Number(clean);
+    if (!Number.isFinite(n)) return null;
+    if (allowZero ? n < 0 : n <= 0) return null;
+    return n;
+  };
+
+  const initCalc = (root: HTMLElement): void => {
+    const payloadEl = root.querySelector<HTMLScriptElement>('script[data-calc-payload]');
+    if (!payloadEl?.textContent) return;
+
+    let payload: CalcPayload;
+    try {
+      payload = JSON.parse(payloadEl.textContent) as CalcPayload;
+    } catch {
+      return;
+    }
+
+    const form = root.querySelector<HTMLFormElement>('#spread-calc-form');
+    if (!form) return;
+
+    const lotsInput = form.querySelector<HTMLInputElement>('#calc-lots')!;
+    const lotsLabel = form.querySelector<HTMLLabelElement>('[data-lots-label]')!;
+    const lotsErrorEl = form.querySelector<HTMLElement>('#err-lots')!;
+    const tradesInput = form.querySelector<HTMLInputElement>('#calc-trades')!;
+    const pricePanel = form.querySelector<HTMLElement>('[data-price-panel]')!;
+    const priceLabel = form.querySelector<HTMLLabelElement>('[data-price-label]')!;
+    const priceInput = form.querySelector<HTMLInputElement>('#calc-price')!;
+    const pricePresetsEl = form.querySelector<HTMLElement>('[data-price-presets]')!;
+    const notionalDisplay = form.querySelector<HTMLElement>('[data-notional-display]')!;
+    const customPanel = form.querySelector<HTMLElement>('[data-custom-panel]')!;
+    const customAssetSelect = form.querySelector<HTMLSelectElement>('#calc-asset-class')!;
+    const customNotionalWrap = form.querySelector<HTMLElement>('[data-custom-notional-wrap]')!;
+    const customNotionalInput = form.querySelector<HTMLInputElement>('#calc-custom-notional')!;
+    const customPointInput = form.querySelector<HTMLInputElement>('#calc-custom-point-usd')!;
+    const metalsBasisPanel = form.querySelector<HTMLFieldSetElement>('[data-metals-basis-panel]')!;
+    const basisLegend = form.querySelector<HTMLElement>('[data-basis-legend]')!;
+    const basisRtRate = form.querySelector<HTMLElement>('[data-basis-rt-rate]')!;
+    const basisPsRate = form.querySelector<HTMLElement>('[data-basis-ps-rate]')!;
+    const basisNote = form.querySelector<HTMLElement>('[data-basis-note]')!;
+    const symbolNoteEl = form.querySelector<HTMLElement>('[data-symbol-note]')!;
+    const spreadDrawer = form.querySelector<HTMLDetailsElement>('[data-spread-override-drawer]')!;
+    const spreadModeBadge = form.querySelector<HTMLElement>('[data-spread-mode-badge]')!;
+    const spreadStdInput = form.querySelector<HTMLInputElement>('#spread-std')!;
+    const spreadEcnInput = form.querySelector<HTMLInputElement>('#spread-ecn')!;
+    const spreadProInput = form.querySelector<HTMLInputElement>('#spread-pro')!;
+    const resetSpreadsBtn = form.querySelector<HTMLButtonElement>('[data-reset-spreads]')!;
+    const announcer = form.querySelector<HTMLElement>('[data-error-announcer]')!;
+
+    const winnerNameEl = root.querySelector<HTMLElement>('[data-winner-name]')!;
+    const winnerSummaryEl = root.querySelector<HTMLElement>('[data-winner-summary]')!;
+    const winnerTotalEl = root.querySelector<HTMLElement>('[data-winner-total]')!;
+    const summaryTradesEl = root.querySelector<HTMLElement>('[data-summary-trades-label]')!;
+    const ctaEl = root.querySelector<HTMLAnchorElement>('[data-calc-cta]')!;
+
+    let currentSymbol: SymbolId = 'XAUUSD';
+    let currentMetalsBasis: MetalsBasis = 'round-turn';
+    let customSpreadEdited = false;
+    let drawerAutoOpened = false;
+    let announceTimer: ReturnType<typeof setTimeout> | undefined;
+
+    const setFieldError = (input: HTMLInputElement, isInvalid: boolean, announce = false): void => {
+      const errorId = input.dataset.error;
+      input.setAttribute('aria-invalid', isInvalid ? 'true' : 'false');
+      if (errorId) {
+        const ids = (input.getAttribute('aria-describedby') || '')
+          .split(/\s+/)
+          .filter((id) => id && id !== errorId);
+        if (isInvalid) ids.push(errorId);
+        if (ids.length) input.setAttribute('aria-describedby', ids.join(' '));
+        else input.removeAttribute('aria-describedby');
+
+        if (isInvalid && announce) {
+          const msgEl = document.getElementById(errorId);
+          if (msgEl) {
+            if (announceTimer) clearTimeout(announceTimer);
+            announcer.textContent = '';
+            announceTimer = setTimeout(() => {
+              announcer.textContent = msgEl.textContent?.trim() ?? '';
+            }, 400);
+          }
+        }
+      }
+    };
+
+    const syncPricePresets = (spec: SymbolSpec): void => {
+      pricePresetsEl.textContent = '';
+      if (!spec.pricePresets?.length) return;
+      spec.pricePresets.forEach((p) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.presetTarget = 'calc-price';
+        btn.dataset.presetValue = String(p);
+        btn.className =
+          'ltr-isolate num-tabular cursor-pointer rounded-full border border-hairline-strong bg-surface px-2.5 py-1 text-[0.72rem] font-bold text-ink-muted transition-colors hover:border-brand hover:bg-brand-soft hover:text-brand';
+        btn.textContent = spec.id === 'XAUUSD' ? `$${p.toLocaleString('en-US')}` : String(p);
+        pricePresetsEl.append(btn);
+      });
+    };
+
+    const syncBasisCopy = (isIndices: boolean): void => {
+      const rate = isIndices ? payload.rates.indicesPerMillionUsd : payload.rates.metalsPerMillionUsd;
+      const marketName = isIndices ? 'شاخص و کالا' : 'فلزات';
+      basisLegend.textContent = '';
+      basisLegend.append(`مبنای محاسبه نرخ ${marketName} (`, makeLtrSpan(`$${rate}/M`), ')');
+      basisRtRate.textContent = `$${rate} / 1M`;
+      basisPsRate.textContent = `$${rate * 2} / 1M`;
+      basisNote.textContent = isIndices
+        ? 'برای شاخص‌ها و کالاها، نرخ نوشنال را می‌توانید در دو حالت کل رفت‌وبرگشت یا دوطرفه مقایسه کنید.'
+        : 'مستندات عمومی آلپاری یک‌طرفه یا رفت‌وبرگشت بودن نرخ فلزات را صریحاً ذکر نکرده‌اند؛ هر دو سناریو در کارت نتیجه نمایش داده می‌شود.';
+    };
+
+    const syncCustomAssetVisibility = (): void => {
+      const isCustom = currentSymbol === 'CUSTOM';
+      const customAsset = customAssetSelect.value as CustomAsset;
+      const isShare = isCustom && (customAsset === 'stock' || customAsset === 'etf');
+      lotsLabel.textContent = isShare ? '۲. تعداد سهم' : '۲. حجم معامله (لات)';
+      lotsErrorEl.textContent = isShare
+        ? 'تعداد سهم باید بین ۱ تا ۲,۰۰۰ باشد.'
+        : 'حجم معامله باید بین ۰.۰۱ تا ۱,۰۰۰ لات باشد.';
+
+      const showNotional =
+        isCustom &&
+        (customAsset === 'metals' ||
+          customAsset === 'indices' ||
+          customAsset === 'crypto' ||
+          customAsset === 'uae-stock');
+      customNotionalWrap.hidden = !showNotional;
+
+      const isIndicesMode = isCustom && customAsset === 'indices';
+      const isMetalsMode = currentSymbol === 'XAUUSD' || (isCustom && customAsset === 'metals');
+      metalsBasisPanel.hidden = !(isMetalsMode || isIndicesMode);
+      if (!metalsBasisPanel.hidden) {
+        syncBasisCopy(isIndicesMode);
+      }
+    };
+
+    const applySymbolDefaults = (symId: SymbolId): void => {
+      currentSymbol = symId;
+      customSpreadEdited = false;
+      const spec = payload.symbols[symId];
+      symbolNoteEl.textContent = spec.noteFa;
+
+      const isCustom = symId === 'CUSTOM';
+      customPanel.hidden = !isCustom;
+      pricePanel.hidden = !spec.needsPrice;
+
+      if (spec.needsPrice) {
+        priceLabel.textContent = `۴. ${spec.priceLabelFa ?? 'قیمت'}`;
+        priceInput.value = String(spec.defaultPrice);
+        syncPricePresets(spec);
+      }
+
+      spreadStdInput.value =
+        spec.minSpreadPts.standard !== null ? String(spec.minSpreadPts.standard) : '';
+      spreadEcnInput.value = spec.minSpreadPts.ecn !== null ? String(spec.minSpreadPts.ecn) : '';
+      spreadProInput.value =
+        spec.minSpreadPts.proEcn !== null ? String(spec.minSpreadPts.proEcn) : '';
+
+      if (!spec.hasFullOfficialSpreads) {
+        spreadDrawer.open = true;
+        drawerAutoOpened = true;
+      } else if (drawerAutoOpened) {
+        spreadDrawer.open = false;
+        drawerAutoOpened = false;
+      }
+
+      syncCustomAssetVisibility();
+      render();
+    };
+
+    const validateAndRead = (announceField?: HTMLInputElement) => {
+      const isShare =
+        currentSymbol === 'CUSTOM' &&
+        (customAssetSelect.value === 'stock' || customAssetSelect.value === 'etf');
+      const minVol = isShare ? 1 : 0.01;
+      const maxVol = isShare ? 2000 : 1000;
+
+      const lotsVal = parseOptionalPositive(lotsInput.value, false);
+      const lotsInvalid = lotsVal === null || lotsVal < minVol || lotsVal > maxVol;
+      if (announceField === lotsInput || !lotsInvalid) {
+        setFieldError(lotsInput, lotsInvalid, announceField === lotsInput);
+      }
+
+      const tradesVal = parseOptionalPositive(tradesInput.value, false);
+      const tradesInvalid = tradesVal === null || tradesVal < 1 || tradesVal > 10000;
+      if (announceField === tradesInput || !tradesInvalid) {
+        setFieldError(tradesInput, tradesInvalid, announceField === tradesInput);
+      }
+
+      const priceVal = parseOptionalPositive(priceInput.value, false);
+      const priceInvalid = !pricePanel.hidden && priceVal === null;
+      if (announceField === priceInput || !priceInvalid) {
+        setFieldError(priceInput, priceInvalid, announceField === priceInput);
+      }
+
+      const customNotionalVal = parseOptionalPositive(customNotionalInput.value, false);
+      const customNotionalInvalid = !customNotionalWrap.hidden && customNotionalVal === null;
+      if (announceField === customNotionalInput || !customNotionalInvalid) {
+        setFieldError(customNotionalInput, customNotionalInvalid, announceField === customNotionalInput);
+      }
+
+      const customPointVal = parseOptionalPositive(customPointInput.value, false);
+      const customPointInvalid = !customPanel.hidden && customPointVal === null;
+      if (announceField === customPointInput || !customPointInvalid) {
+        setFieldError(customPointInput, customPointInvalid, announceField === customPointInput);
+      }
+
+      const checkSpread = (inp: HTMLInputElement): number | null => {
+        const clean = toAsciiNumStr(inp.value);
+        if (!clean) {
+          setFieldError(inp, false);
+          return null;
+        }
+        const n = Number(clean);
+        const bad = !Number.isFinite(n) || n < 0;
+        if (announceField === inp || !bad) {
+          setFieldError(inp, bad, announceField === inp);
+        }
+        return bad ? null : n;
+      };
+
+      const spStd = checkSpread(spreadStdInput);
+      const spEcn = checkSpread(spreadEcnInput);
+      const spPro = checkSpread(spreadProInput);
+
+      return {
+        lots: lotsInvalid ? (isShare ? 1 : 0.1) : lotsVal,
+        trades: tradesInvalid ? 20 : Math.round(tradesVal),
+        price: priceVal ?? payload.symbols[currentSymbol].defaultPrice,
+        customNotional: customNotionalVal ?? 100000,
+        customPointUsd: customPointVal ?? 1,
+        spreads: { standard: spStd, ecn: spEcn, proEcn: spPro },
+      };
+    };
+
+    const computeProCommission = (
+      lots: number,
+      price: number,
+      customNotional: number,
+    ): { active: number; alt: number | null; altLabelPrefix: string } => {
+      const r = payload.rates;
+      const spec = payload.symbols[currentSymbol];
+      const activeAsset: CustomAsset =
+        currentSymbol === 'CUSTOM' ? (customAssetSelect.value as CustomAsset) : spec.assetClass;
+
+      if (activeAsset === 'forex') {
+        return { active: r.fxRoundTurnUsd * lots, alt: null, altLabelPrefix: '' };
+      }
+
+      if (activeAsset === 'metals') {
+        const notional =
+          currentSymbol === 'CUSTOM' ? customNotional : price * spec.contractSize * lots;
+        const oneWay = (notional / 1_000_000) * r.metalsPerMillionUsd;
+        const twoWay = oneWay * 2;
+        if (currentMetalsBasis === 'per-side') {
+          return {
+            active: twoWay,
+            alt: oneWay,
+            altLabelPrefix: 'سناریوی دیگر (کل رفت‌وبرگشت)',
+          };
+        }
+        return {
+          active: oneWay,
+          alt: twoWay,
+          altLabelPrefix: 'سناریوی دیگر (هر سمت ×۲)',
+        };
+      }
+
+      if (activeAsset === 'indices') {
+        const oneWay = (customNotional / 1_000_000) * r.indicesPerMillionUsd;
+        const twoWay = oneWay * 2;
+        if (currentMetalsBasis === 'per-side') {
+          return {
+            active: twoWay,
+            alt: oneWay,
+            altLabelPrefix: 'سناریوی دیگر (کل رفت‌وبرگشت)',
+          };
+        }
+        return {
+          active: oneWay,
+          alt: twoWay,
+          altLabelPrefix: 'سناریوی دیگر (هر سمت ×۲)',
+        };
+      }
+
+      if (activeAsset === 'crypto') {
+        const comm = customNotional * (r.cryptoPercent / 100);
+        return {
+          active: comm,
+          alt: comm * 2,
+          altLabelPrefix: 'در صورت محاسبه دوطرفه (ورود + خروج)',
+        };
+      }
+
+      if (activeAsset === 'uae-stock') {
+        const comm = customNotional * (r.uaeStockPercent / 100);
+        return {
+          active: comm,
+          alt: comm * 2,
+          altLabelPrefix: 'در صورت محاسبه دوطرفه (ورود + خروج)',
+        };
+      }
+
+      if (activeAsset === 'stock') {
+        return {
+          active: r.stockPerShareUsd * 2 * lots,
+          alt: r.stockPerShareUsd * lots,
+          altLabelPrefix: 'فقط یک سمت (ورود)',
+        };
+      }
+
+      return {
+        active: r.etfPerShareUsd * 2 * lots,
+        alt: r.etfPerShareUsd * lots,
+        altLabelPrefix: 'فقط یک سمت (ورود)',
+      };
+    };
+
+    const render = (announceField?: HTMLInputElement): void => {
+      const vals = validateAndRead(announceField);
+      const spec = payload.symbols[currentSymbol];
+
+      let pointUsdPerLot = vals.customPointUsd;
+      if (currentSymbol !== 'CUSTOM') {
+        pointUsdPerLot = spec.pointUsdPerLot ?? 100 / vals.price;
+      }
+
+      if (currentSymbol === 'XAUUSD') {
+        notionalDisplay.textContent = fmtUsd(vals.price * spec.contractSize * vals.lots);
+      } else if (currentSymbol === 'USDJPY') {
+        notionalDisplay.textContent = fmtUsd(spec.contractSize * vals.lots);
+      }
+
+      const isOfficialMode = spec.hasFullOfficialSpreads && !customSpreadEdited;
+      spreadModeBadge.textContent = isOfficialMode ? 'کف رسمی جدول' : 'اسپرد دلخواه ترمینال';
+
+      const proCommInfo = computeProCommission(vals.lots, vals.price, vals.customNotional);
+
+      const rows = payload.accounts.map((account) => {
+        const spreadPts =
+          account.id === 'standard'
+            ? vals.spreads.standard
+            : account.id === 'ecn'
+              ? vals.spreads.ecn
+              : vals.spreads.proEcn;
+        const spreadUsd = spreadPts !== null ? spreadPts * pointUsdPerLot * vals.lots : null;
+        const commissionUsd = account.id === 'pro-ecn' ? proCommInfo.active : 0;
+        const totalUsd = spreadUsd !== null ? spreadUsd + commissionUsd : null;
+        const monthlyUsd = totalUsd !== null ? totalUsd * vals.trades : null;
+        return { account, spreadPts, spreadUsd, commissionUsd, totalUsd, monthlyUsd };
+      });
+
+      const validTotals = rows.filter((r) => r.totalUsd !== null).map((r) => r.totalUsd!);
+      const maxTotal = Math.max(...validTotals, 0.01);
+      const minTotal = validTotals.length ? Math.min(...validTotals) : null;
+      const comparableCount = validTotals.length;
+
+      rows.forEach((row) => {
+        const card = root.querySelector<HTMLElement>(`[data-account-card="${row.account.id}"]`);
+        if (!card) return;
+        const isLowest =
+          minTotal !== null && row.totalUsd !== null && Math.abs(row.totalUsd - minTotal) < 0.0001;
+
+        card.classList.toggle('border-cta/40', isLowest);
+        card.classList.toggle('bg-cta-soft/25', isLowest);
+        card.classList.toggle('shadow-[0_6px_18px_-14px_rgba(4,120,87,0.45)]', isLowest);
+        card.classList.toggle('border-hairline', !isLowest);
+        card.classList.toggle('bg-surface-alt/40', !isLowest);
+
+        const badgeLowest = card.querySelector<HTMLElement>('[data-badge-lowest]');
+        if (badgeLowest) badgeLowest.hidden = !isLowest || comparableCount < 2;
+
+        const totalEl = card.querySelector<HTMLElement>('[data-card-total]')!;
+        totalEl.textContent = row.totalUsd !== null ? fmtUsd(row.totalUsd) : 'نیاز به اسپرد';
+        totalEl.classList.toggle('text-cta', isLowest && row.totalUsd !== null);
+        totalEl.classList.toggle('text-ink', !(isLowest && row.totalUsd !== null));
+
+        const monthlyEl = card.querySelector<HTMLElement>('[data-card-monthly]')!;
+        monthlyEl.textContent = '';
+        if (row.monthlyUsd !== null) {
+          monthlyEl.append('ماهانه: ', makeLtrSpan(fmtUsd(row.monthlyUsd)));
+        } else {
+          monthlyEl.textContent = 'اسپرد ترمینال را وارد کنید';
+        }
+
+        const spreadBar = card.querySelector<HTMLElement>('[data-bar-spread]')!;
+        const commBar = card.querySelector<HTMLElement>('[data-bar-comm]')!;
+        spreadBar.style.width =
+          row.spreadUsd !== null ? `${Math.round((row.spreadUsd / maxTotal) * 1000) / 10}%` : '0%';
+        commBar.style.width = `${Math.round((row.commissionUsd / maxTotal) * 1000) / 10}%`;
+
+        const spreadText = card.querySelector<HTMLElement>('[data-card-spread]')!;
+        spreadText.textContent = '';
+        if (row.spreadPts !== null && row.spreadUsd !== null) {
+          spreadText.append(
+            makeLtrSpan(`${row.spreadPts} pts`),
+            ' (',
+            makeLtrSpan(fmtUsd(row.spreadUsd)),
+            ')',
+          );
+        } else {
+          spreadText.textContent = 'وارد نشده';
+        }
+
+        const commText = card.querySelector<HTMLElement>('[data-card-comm]')!;
+        commText.textContent = '';
+        if (row.commissionUsd === 0) {
+          commText.append(makeLtrSpan('$0.00'), ' (رایگان)');
+        } else {
+          commText.append(makeLtrSpan(fmtUsd(row.commissionUsd)));
+        }
+
+        const altNote = card.querySelector<HTMLElement>('[data-card-alt-note]');
+        if (altNote) {
+          altNote.textContent = '';
+          if (row.account.id === 'pro-ecn' && proCommInfo.alt !== null && row.spreadUsd !== null) {
+            altNote.hidden = false;
+            altNote.append(
+              `${proCommInfo.altLabelPrefix}: `,
+              makeLtrSpan(fmtUsd(row.spreadUsd + proCommInfo.alt)),
+              ' (کمیسیون ',
+              makeLtrSpan(fmtUsd(proCommInfo.alt)),
+              ')',
+            );
+          } else {
+            altNote.hidden = true;
+          }
+        }
+      });
+
+      summaryTradesEl.textContent = '';
+      summaryTradesEl.append('برآورد ماهانه بر پایه ');
+      const strongTrades = document.createElement('strong');
+      strongTrades.className = 'font-bold text-ink';
+      strongTrades.textContent = toFaDigits(vals.trades);
+      summaryTradesEl.append(strongTrades, ' معامله');
+
+      const winnerRow =
+        rows.find(
+          (r) =>
+            minTotal !== null && r.totalUsd !== null && Math.abs(r.totalUsd - minTotal) < 0.0001,
+        ) ?? rows[rows.length - 1];
+
+      if (winnerRow.totalUsd !== null) {
+        winnerNameEl.textContent = winnerRow.account.nameFa;
+        winnerTotalEl.textContent = fmtUsd(winnerRow.totalUsd);
+        winnerSummaryEl.textContent = '';
+        if (comparableCount >= 2) {
+          const diff = Math.max(0, maxTotal - winnerRow.totalUsd);
+          winnerSummaryEl.append('صرفه‌جویی ');
+          const dEl = document.createElement('strong');
+          dEl.className = 'ltr-isolate num-tabular text-cta';
+          dEl.textContent = fmtUsd(diff);
+          winnerSummaryEl.append(dEl, ' در هر معامله نسبت به گران‌ترین گزینه (');
+          const mEl = document.createElement('strong');
+          mEl.className = 'ltr-isolate num-tabular text-ink';
+          mEl.textContent = fmtUsd(diff * vals.trades);
+          winnerSummaryEl.append(mEl, ' در ماه).');
+        } else {
+          winnerSummaryEl.textContent =
+            'برای مقایسه با حساب‌های Standard و ECN، اسپرد زنده ترمینال آن‌ها را در بخش «ویرایش اسپرد زنده» وارد کنید.';
+        }
+        ctaEl.href = winnerRow.account.ctaHref;
+        ctaEl.textContent = winnerRow.account.ctaLabelFa;
+      } else {
+        winnerNameEl.textContent = 'اسپرد زنده را وارد کنید';
+        winnerTotalEl.textContent = '—';
+        winnerSummaryEl.textContent =
+          'حداقل اسپرد یک حساب را در کادر «ویرایش اسپرد زنده ترمینال» وارد کنید تا مقایسه محاسبه شود.';
+      }
+    };
+
+    form.addEventListener('submit', (e) => e.preventDefault());
+
+    spreadDrawer.addEventListener('toggle', () => {
+      if (spreadDrawer.open && payload.symbols[currentSymbol].hasFullOfficialSpreads) {
+        drawerAutoOpened = false;
+      }
+    });
+
+    form.addEventListener('change', (e) => {
+      const target = e.target as HTMLInputElement | HTMLSelectElement;
+      if (target.name === 'calc_symbol') {
+        applySymbolDefaults(target.value as SymbolId);
+      } else if (target.name === 'metals_basis') {
+        currentMetalsBasis = target.value as MetalsBasis;
+        render();
+      } else if (target.id === 'calc-asset-class') {
+        syncCustomAssetVisibility();
+        render();
+      }
+    });
+
+    form.addEventListener('input', (e) => {
+      const target = e.target as HTMLInputElement;
+      if (
+        target === spreadStdInput ||
+        target === spreadEcnInput ||
+        target === spreadProInput
+      ) {
+        customSpreadEdited = true;
+      }
+      render();
+    });
+
+    form.addEventListener(
+      'blur',
+      (e) => {
+        const target = e.target as HTMLElement;
+        if (target instanceof HTMLInputElement && target.type === 'text') {
+          render(target);
+        }
+      },
+      true,
+    );
+
+    root.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>(
+        'button[data-preset-target]',
+      );
+      if (!btn) return;
+      const targetInput = form.querySelector<HTMLInputElement>(`#${btn.dataset.presetTarget}`);
+      if (!targetInput || !btn.dataset.presetValue) return;
+      targetInput.value = btn.dataset.presetValue;
+      setFieldError(targetInput, false);
+      render();
+    });
+
+    resetSpreadsBtn.addEventListener('click', () => {
+      const spec = payload.symbols[currentSymbol];
+      customSpreadEdited = false;
+      spreadStdInput.value =
+        spec.minSpreadPts.standard !== null ? String(spec.minSpreadPts.standard) : '';
+      spreadEcnInput.value = spec.minSpreadPts.ecn !== null ? String(spec.minSpreadPts.ecn) : '';
+      spreadProInput.value =
+        spec.minSpreadPts.proEcn !== null ? String(spec.minSpreadPts.proEcn) : '';
+      setFieldError(spreadStdInput, false);
+      setFieldError(spreadEcnInput, false);
+      setFieldError(spreadProInput, false);
+      render();
+    });
+
+    render();
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-spread-calc]').forEach(initCalc);
+</script>

@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "1.0.0",
-    "updatedAt": "2026-12-23",
+    "updatedAt": "2026-12-24",
     "notes": "Machine-readable anti-cannibalization registry for all 42 planned and live routes. Validated by scripts/seo-audit.mjs."
   },
   "routes": [
@@ -607,7 +607,7 @@
         "اسپرد طلا در آلپاری",
         "کمیسیون Pro ECN آلپاری"
       ],
-      "status": "planned"
+      "status": "live"
     },
     {
       "route": "/tools/account-selector",

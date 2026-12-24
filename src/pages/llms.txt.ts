@@ -109,6 +109,9 @@ export const GET: APIRoute = async ({ site }) => {
     `- Affiliate Disclosure: ${normalizeCanonicalUrl('/affiliate-disclosure', origin)}`,
     `- Contact & Error Reporting: ${normalizeCanonicalUrl('/contact', origin)}`,
     '',
+    '## Live Interactive Tools',
+    `- [ماشین‌حساب اسپرد و کمیسیون آلپاری](${normalizeCanonicalUrl('/tools/spread-commission-calculator', origin)}): Interactive comparison of total trading cost (spread + Pro ECN commission) across Standard, ECN MT4, and Pro ECN using official Alpari contract specifications (includes custom live MT4/MT5 spread override and both metals $18/M scenarios).`,
+    '',
     '## Published Guides',
     ...(guides.length > 0
       ? guides.map(

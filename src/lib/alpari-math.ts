@@ -597,3 +597,366 @@ export function buildFinderPayload(): CompactFinderPayload {
 
   return { profiles, copies, map };
 }
+
+export type CalcSymbolId = 'XAUUSD' | 'EURUSD' | 'GBPUSD' | 'USDJPY' | 'CUSTOM';
+export type CustomAssetClass = 'forex' | 'metals' | 'indices' | 'crypto' | 'stock' | 'uae-stock' | 'etf';
+export type MetalsCommissionBasis = 'round-turn' | 'per-side';
+
+export interface CalcSymbolSpec {
+  id: CalcSymbolId;
+  labelFa: string;
+  shortLabel: string;
+  assetClass: CustomAssetClass;
+  contractSize: number;
+  pointUsdPerLot: number | null;
+  minSpreadPts: {
+    standard: number | null;
+    ecn: number | null;
+    proEcn: number | null;
+  };
+  needsPrice: boolean;
+  defaultPrice: number;
+  priceLabelFa?: string;
+  pricePresets?: number[];
+  hasFullOfficialSpreads: boolean;
+  noteFa: string;
+}
+
+export interface CalcAccountMeta {
+  id: 'standard' | 'ecn' | 'pro-ecn';
+  nameFa: string;
+  shortName: string;
+  platformsLabel: string;
+  minDepositUsd: number;
+  maxLeverage: string;
+  marginCall: string;
+  stopOut: string;
+  stopOutCaution: boolean;
+  commissionZero: boolean;
+  ctaHref: string;
+  ctaLabelFa: string;
+}
+
+export interface SpreadCalcPayload {
+  rates: {
+    fxPerSideUsd: number;
+    fxRoundTurnUsd: number;
+    metalsPerMillionUsd: number;
+    indicesPerMillionUsd: number;
+    cryptoPercent: number;
+    stockPerShareUsd: number;
+    uaeStockPercent: number;
+    etfPerShareUsd: number;
+  };
+  symbols: Record<CalcSymbolId, CalcSymbolSpec>;
+  accounts: CalcAccountMeta[];
+  microNoteFa: string;
+  proEcnChargingNoteFa: string;
+  metalsDiscrepancyNoteFa: string;
+}
+
+export function getProEcnIndicesPerMillionUsd(): number {
+  const proEcn = getAlpariAccount('pro-ecn-mt4-mt5');
+  const raw = proEcn.commissionBreakdown?.indicesGoldIndexCommoditiesCrossesCfds ?? '';
+  const match = /\$(\d+(?:\.\d+)?)/i.exec(raw);
+  return match ? Number.parseFloat(match[1]) : 25;
+}
+
+export function getProEcnCryptoPercent(): number {
+  const proEcn = getAlpariAccount('pro-ecn-mt4-mt5');
+  const raw = proEcn.commissionBreakdown?.cryptoCfds ?? '';
+  const match = /(\d+(?:\.\d+)?)%/i.exec(raw);
+  return match ? Number.parseFloat(match[1]) : 0.03;
+}
+
+export function getProEcnStockPerShareUsd(): number {
+  const proEcn = getAlpariAccount('pro-ecn-mt4-mt5');
+  const raw = proEcn.commissionBreakdown?.stockCfdsMt5Only ?? '';
+  const match = /\$(\d+(?:\.\d+)?)/i.exec(raw);
+  return match ? Number.parseFloat(match[1]) : 0.02;
+}
+
+export function getProEcnUaeStockPercent(): number {
+  const proEcn = getAlpariAccount('pro-ecn-mt4-mt5');
+  const raw = proEcn.commissionBreakdown?.uaeStockCfdsMt5Only ?? '';
+  const match = /(\d+(?:\.\d+)?)%/i.exec(raw);
+  return match ? Number.parseFloat(match[1]) : 0.04;
+}
+
+export function getProEcnEtfPerShareUsd(): number {
+  const proEcn = getAlpariAccount('pro-ecn-mt4-mt5');
+  const raw = proEcn.commissionBreakdown?.etfCfdsMt5Only ?? '';
+  const match = /\$(\d+(?:\.\d+)?)/i.exec(raw);
+  return match ? Number.parseFloat(match[1]) : 0.01;
+}
+
+export function buildSpreadCalcPayload(): SpreadCalcPayload {
+  const stdMt4 = getAlpariAccount('standard-mt4');
+  const ecnMt4 = getAlpariAccount('ecn-mt4');
+  const proEcn = getAlpariAccount('pro-ecn-mt4-mt5');
+  const microMt4 = getAlpariAccount('micro-mt4');
+
+  const stdSpecs = getAccountContractSpecs('standard-mt4');
+  const ecnSpecs = getAccountContractSpecs('ecn-mt4');
+  const proMt5Specs = getProEcnContractSpecs().MT5;
+
+  const numericMin = (val: number | string): number =>
+    typeof val === 'number' ? val : Number.parseFloat(String(val)) || 0;
+
+  const rates = {
+    fxPerSideUsd: getProEcnFxPerSideUsd(),
+    fxRoundTurnUsd: getProEcnFxRoundTurnUsd(),
+    metalsPerMillionUsd: getProEcnMetalsPerMillionUsd(),
+    indicesPerMillionUsd: getProEcnIndicesPerMillionUsd(),
+    cryptoPercent: getProEcnCryptoPercent(),
+    stockPerShareUsd: getProEcnStockPerShareUsd(),
+    uaeStockPercent: getProEcnUaeStockPercent(),
+    etfPerShareUsd: getProEcnEtfPerShareUsd(),
+  };
+
+  const symbols: Record<CalcSymbolId, CalcSymbolSpec> = {
+    XAUUSD: {
+      id: 'XAUUSD',
+      labelFa: 'طلا / اونس',
+      shortLabel: 'XAUUSD',
+      assetClass: 'metals',
+      contractSize: proMt5Specs.XAUUSD?.contractSize ?? 100,
+      pointUsdPerLot: 1,
+      minSpreadPts: {
+        standard: stdSpecs.XAUUSD?.minSpreadPoints ?? null,
+        ecn: ecnSpecs.XAUUSD?.minSpreadPoints ?? null,
+        proEcn: proMt5Specs.XAUUSD?.minSpreadPoints ?? null,
+      },
+      needsPrice: true,
+      defaultPrice: 3000,
+      priceLabelFa: 'قیمت اونس طلا (دلار)',
+      pricePresets: [2500, 3000, 3500, 4000],
+      hasFullOfficialSpreads: true,
+      noteFa: isolateDollar(
+        'در ۱ لات استاندارد طلا (۱۰۰ اونس)، هر ۱ پوینت ($0.01) برابر $1.00 هزینه است.',
+      ),
+    },
+    EURUSD: {
+      id: 'EURUSD',
+      labelFa: 'یورو / دلار',
+      shortLabel: 'EURUSD',
+      assetClass: 'forex',
+      contractSize: proMt5Specs.EURUSD?.contractSize ?? 100000,
+      pointUsdPerLot: EURUSD_STANDARD_LOT_POINT_USD,
+      minSpreadPts: {
+        standard: stdSpecs.EURUSD?.minSpreadPoints ?? null,
+        ecn: ecnSpecs.EURUSD?.minSpreadPoints ?? null,
+        proEcn: proMt5Specs.EURUSD?.minSpreadPoints ?? null,
+      },
+      needsPrice: false,
+      defaultPrice: 1.1,
+      hasFullOfficialSpreads: true,
+      noteFa: isolateDollar(
+        'در ۱ لات استاندارد فارکس (۱۰۰,۰۰۰ واحد)، هر ۱ پوینت برابر $1.00 و هر ۱۰ پوینت (۱ پیپ) برابر $10.00 است.',
+      ),
+    },
+    GBPUSD: {
+      id: 'GBPUSD',
+      labelFa: 'پوند / دلار',
+      shortLabel: 'GBPUSD',
+      assetClass: 'forex',
+      contractSize: proMt5Specs.GBPUSD?.contractSize ?? 100000,
+      pointUsdPerLot: 1,
+      minSpreadPts: {
+        standard: null,
+        ecn: null,
+        proEcn: proMt5Specs.GBPUSD?.minSpreadPoints ?? null,
+      },
+      needsPrice: false,
+      defaultPrice: 1.27,
+      hasFullOfficialSpreads: false,
+      noteFa:
+        'کف رسمی \u2066GBPUSD\u2069 در جدول مرجع فقط برای \u2066Pro ECN MT5\u2069 ثبت شده است؛ برای \u2066Standard\u2069 و \u2066ECN\u2069 اسپرد زنده ترمینال را وارد کنید.',
+    },
+    USDJPY: {
+      id: 'USDJPY',
+      labelFa: 'دلار / ین',
+      shortLabel: 'USDJPY',
+      assetClass: 'forex',
+      contractSize: proMt5Specs.USDJPY?.contractSize ?? 100000,
+      pointUsdPerLot: null,
+      minSpreadPts: {
+        standard: null,
+        ecn: null,
+        proEcn: proMt5Specs.USDJPY?.minSpreadPoints ?? null,
+      },
+      needsPrice: true,
+      defaultPrice: 155,
+      priceLabelFa: 'نرخ فعلی USDJPY',
+      pricePresets: [145, 150, 155, 160],
+      hasFullOfficialSpreads: false,
+      noteFa:
+        'ارزش هر پوینت در ۱ لات \u2066USDJPY\u2069 برابر ۱۰۰ ین تقسیم بر نرخ لحظه‌ای جفت‌ارز است.',
+    },
+    CUSTOM: {
+      id: 'CUSTOM',
+      labelFa: 'سفارشی / سایر بازارها',
+      shortLabel: 'دلخواه',
+      assetClass: 'indices',
+      contractSize: 1,
+      pointUsdPerLot: 1,
+      minSpreadPts: { standard: null, ecn: null, proEcn: null },
+      needsPrice: false,
+      defaultPrice: 100000,
+      hasFullOfficialSpreads: false,
+      noteFa:
+        'اسپرد زنده متاتریدر و ارزش دلاری هر پوینت را برای هر نماد (شاخص، نفت، رمزارز، سهام یا ETF) وارد کنید.',
+    },
+  };
+
+  const accounts: CalcAccountMeta[] = [
+    {
+      id: 'standard',
+      nameFa: 'استاندارد (MT4 / MT5)',
+      shortName: 'Standard',
+      platformsLabel: 'MT4 / MT5',
+      minDepositUsd: numericMin(stdMt4.minDepositUsd),
+      maxLeverage: stdMt4.maxLeverage,
+      marginCall: stdMt4.marginCall,
+      stopOut: stdMt4.stopOut,
+      stopOutCaution: false,
+      commissionZero: true,
+      ctaHref: `/go/${stdMt4.affiliateSlug}?src=spread-calculator`,
+      ctaLabelFa: 'افتتاح حساب Standard آلپاری',
+    },
+    {
+      id: 'ecn',
+      nameFa: 'حساب ECN MT4',
+      shortName: 'ECN MT4',
+      platformsLabel: 'MT4',
+      minDepositUsd: numericMin(ecnMt4.minDepositUsd),
+      maxLeverage: ecnMt4.maxLeverage,
+      marginCall: ecnMt4.marginCall,
+      stopOut: ecnMt4.stopOut,
+      stopOutCaution: false,
+      commissionZero: true,
+      ctaHref: `/go/${ecnMt4.affiliateSlug}?src=spread-calculator`,
+      ctaLabelFa: 'افتتاح حساب ECN آلپاری',
+    },
+    {
+      id: 'pro-ecn',
+      nameFa: 'حساب Pro ECN (MT4 / MT5)',
+      shortName: 'Pro ECN',
+      platformsLabel: 'MT4 / MT5',
+      minDepositUsd: numericMin(proEcn.minDepositUsd),
+      maxLeverage: proEcn.maxLeverage,
+      marginCall: proEcn.marginCall,
+      stopOut: proEcn.stopOut,
+      stopOutCaution: true,
+      commissionZero: false,
+      ctaHref: `/go/${proEcn.affiliateSlug}?src=spread-calculator`,
+      ctaLabelFa: 'افتتاح حساب Pro ECN آلپاری',
+    },
+  ];
+
+  const microGoldContract = getAccountContractSpecs('micro-mt4').XAUUSD?.contractSize ?? 1;
+  const microEurContract = getAccountContractSpecs('micro-mt4').EURUSD?.contractSize ?? 1000;
+
+  return {
+    rates,
+    symbols,
+    accounts,
+    microNoteFa: isolateDollar(
+      `حساب سنتی \u2066Micro MT4\u2069 (شروع از $${numericMin(microMt4.minDepositUsd)}) بدون کمیسیون است؛ اندازه ۱ لات طلا در آن ${toPersianDigits(microGoldContract)} اونس و ۱ لات \u2066EURUSD\u2069 معادل ${toPersianDigits(microEurContract.toLocaleString('en-US'))} واحد است. چون کف اسپرد این حساب در جدول رسمی با خط تیره (—) ثبت شده، هزینه دقیق آن باید مستقیماً در ترمینال \u2066MT4\u2069 بررسی شود.`,
+    ),
+    proEcnChargingNoteFa: proEcn.commissionBreakdown?.chargingDifferenceFa ?? '',
+    metalsDiscrepancyNoteFa: isolateDollar(
+      proEcn.commissionBreakdown?.metalsCfdsBasisNoteFa ?? '',
+    ),
+  };
+}
+
+export interface SpreadCalcAccountResult {
+  account: CalcAccountMeta;
+  spreadPts: number | null;
+  spreadUsd: number | null;
+  commissionUsd: number;
+  totalUsd: number | null;
+  monthlyUsd: number | null;
+  altTotalUsd: number | null;
+  altCommissionUsd: number | null;
+  spreadBarPct: number;
+  commissionBarPct: number;
+  isLowest: boolean;
+  savingsVsHighestUsd: number;
+  savingsVsHighestMonthlyUsd: number;
+}
+
+export const DEFAULT_CALC_INPUT = {
+  symbol: 'XAUUSD' as CalcSymbolId,
+  lots: 0.1,
+  tradesPerMonth: 20,
+  price: 3000,
+  metalsBasis: 'round-turn' as MetalsCommissionBasis,
+};
+
+export function computeInitialGoldCalcRows(payload: SpreadCalcPayload): {
+  rows: SpreadCalcAccountResult[];
+  winner: SpreadCalcAccountResult;
+  highest: SpreadCalcAccountResult;
+} {
+  const { symbol, lots, tradesPerMonth, price, metalsBasis } = DEFAULT_CALC_INPUT;
+  const spec = payload.symbols[symbol];
+  const pointUsd = spec.pointUsdPerLot ?? 1;
+  const notional = price * spec.contractSize * lots;
+  const oneWayMetalsComm = (notional / 1_000_000) * payload.rates.metalsPerMillionUsd;
+  const roundTurnMetalsComm = oneWayMetalsComm * 2;
+  const activeProComm = metalsBasis === 'per-side' ? roundTurnMetalsComm : oneWayMetalsComm;
+  const altProComm = metalsBasis === 'per-side' ? oneWayMetalsComm : roundTurnMetalsComm;
+
+  const baseRows = payload.accounts.map((account) => {
+    const spreadPts =
+      account.id === 'standard'
+        ? spec.minSpreadPts.standard
+        : account.id === 'ecn'
+          ? spec.minSpreadPts.ecn
+          : spec.minSpreadPts.proEcn;
+    const spreadUsd = spreadPts !== null ? spreadPts * pointUsd * lots : null;
+    const commissionUsd = account.id === 'pro-ecn' ? activeProComm : 0;
+    const totalUsd = spreadUsd !== null ? spreadUsd + commissionUsd : null;
+    const monthlyUsd = totalUsd !== null ? totalUsd * tradesPerMonth : null;
+    const altCommissionUsd = account.id === 'pro-ecn' ? altProComm : null;
+    const altTotalUsd =
+      account.id === 'pro-ecn' && spreadUsd !== null ? spreadUsd + altProComm : null;
+
+    return {
+      account,
+      spreadPts,
+      spreadUsd,
+      commissionUsd,
+      totalUsd,
+      monthlyUsd,
+      altTotalUsd,
+      altCommissionUsd,
+      spreadBarPct: 0,
+      commissionBarPct: 0,
+      isLowest: false,
+      savingsVsHighestUsd: 0,
+      savingsVsHighestMonthlyUsd: 0,
+    };
+  });
+
+  const maxTotal = Math.max(...baseRows.map((r) => r.totalUsd ?? 0), 0.01);
+  const minTotal = Math.min(...baseRows.map((r) => r.totalUsd ?? Number.POSITIVE_INFINITY));
+
+  const rows = baseRows.map((row) => ({
+    ...row,
+    spreadBarPct: row.spreadUsd !== null ? Math.round((row.spreadUsd / maxTotal) * 1000) / 10 : 0,
+    commissionBarPct: Math.round((row.commissionUsd / maxTotal) * 1000) / 10,
+    isLowest: row.totalUsd !== null && Math.abs(row.totalUsd - minTotal) < 0.0001,
+    savingsVsHighestUsd: row.totalUsd !== null ? Math.max(0, maxTotal - row.totalUsd) : 0,
+    savingsVsHighestMonthlyUsd:
+      row.totalUsd !== null ? Math.max(0, maxTotal - row.totalUsd) * tradesPerMonth : 0,
+  }));
+
+  const winner = rows.find((r) => r.isLowest) ?? rows[rows.length - 1];
+  const highest = rows.reduce((acc, cur) => ((cur.totalUsd ?? 0) > (acc.totalUsd ?? 0) ? cur : acc), rows[0]);
+
+  return { rows, winner, highest };
+}
+

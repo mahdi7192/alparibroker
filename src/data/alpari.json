@@ -373,6 +373,15 @@
       "language": "fa",
       "status": "verified",
       "lastChecked": "2026-12-23"
+    },
+    "alpari-en-fees": {
+      "tier": "official-legal-en",
+      "titleFa": "صفحه رسمی هزینه‌ها، اسپردها و کمیسیون‌های وب‌سایت انگلیسی آلپاری",
+      "url": "https://alpari.com/en/trading-terms/fees/",
+      "language": "en",
+      "status": "verified",
+      "lastChecked": "2026-12-24",
+      "noteFa": "تأییدکننده کمیسیون ۲.۵ دلار در هر لات فارکس، ۰.۰۲ دلار هر سهم CFD سهام، اسپرد از ۰.۰ پیپ و بدون کمیسیون بودن حساب‌های Standard MT4/MT5 و ECN MT4 (برای نرخ‌های غیرفارکس، مرکز راهنما و جدول Contract Specifications مرجع اصلی هستند)."
     }
   },
   "regulation": {

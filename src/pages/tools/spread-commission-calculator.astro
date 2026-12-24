@@ -1,0 +1,420 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SpreadCommissionCalculator from '../../components/SpreadCommissionCalculator.astro';
+import SourcesBox from '../../components/SourcesBox.astro';
+import type { SourceBoxItem } from '../../components/SourcesBox.astro';
+import type { FaqSchemaItem } from '../../components/JsonLd.astro';
+import alpariData from '../../data/alpari.json';
+import {
+  getAlpariAccount,
+  getProEcnEtfPerShareUsd,
+  getProEcnFxPerSideUsd,
+  getProEcnFxRoundTurnUsd,
+  getProEcnIndicesPerMillionUsd,
+  getProEcnMetalsPerMillionUsd,
+  getProEcnStockPerShareUsd,
+  getProEcnUaeStockPercent,
+  getProEcnCryptoPercent,
+} from '../../lib/alpari-math';
+import { formatIsoDate, formatJalaliMonthYear, toPersianDigits } from '../../lib/format';
+
+const title = 'ماشین‌حساب اسپرد و کمیسیون آلپاری: محاسبه هزینه هر لات';
+const description =
+  'محاسبه آنلاین اسپرد، کمیسیون و هزینه کل هر معامله در حساب‌های Standard، ECN و Pro ECN آلپاری برای طلا (XAUUSD)، فارکس و اسپرد دلخواه متاتریدر.';
+
+const lastVerifiedIso = formatIsoDate(alpariData.meta.lastVerified);
+const lastVerifiedJalali = formatJalaliMonthYear(lastVerifiedIso);
+
+const proEcn = getAlpariAccount('pro-ecn-mt4-mt5');
+const fxSide = getProEcnFxPerSideUsd();
+const fxRt = getProEcnFxRoundTurnUsd();
+const metalsMillion = getProEcnMetalsPerMillionUsd();
+const indicesMillion = getProEcnIndicesPerMillionUsd();
+const cryptoPct = getProEcnCryptoPercent();
+const stockShare = getProEcnStockPerShareUsd();
+const uaePct = getProEcnUaeStockPercent();
+const etfShare = getProEcnEtfPerShareUsd();
+
+const breadcrumbs = [
+  { name: 'صفحه اصلی', item: '/' },
+  { name: 'راهنماها', item: '/guides' },
+  { name: 'ماشین‌حساب اسپرد و کمیسیون آلپاری', item: '/tools/spread-commission-calculator' },
+];
+
+const faqs: FaqSchemaItem[] = [
+  {
+    question: 'کمیسیون ۱ لات طلا (XAUUSD) در حساب Pro ECN آلپاری چقدر است؟',
+    answer: `نرخ رسمی فلزات نقدی در Pro ECN برابر $${metalsMillion} به‌ازای هر ۱ میلیون دلار ارزش اسمی معامله‌شده است (نه ۳۶ دلار ثابت در هر لات). برای ۱ لات طلا (۱۰۰ اونس) در قیمت $3,000، ارزش اسمی معامله $300,000 است و بسته به یک‌طرفه یا رفت‌وبرگشت بودن اعمال آن، کمیسیون برابر $5.40 یا $10.80 می‌شود.`,
+  },
+  {
+    question: 'کدام حساب‌های آلپاری در ماشین‌حساب بدون کمیسیون هستند؟',
+    answer:
+      'چهار حساب Micro MT4، Standard MT4، Standard MT5 و ECN MT4 در تمامی بازارهای ارائه‌شده بدون کمیسیون معاملاتی هستند و هزینه معامله فقط در اسپرد محاسبه می‌شود. تنها حساب کمیسیون‌دار آلپاری، Pro ECN است.',
+  },
+  {
+    question: 'چرا زمان کسر کمیسیون در Pro ECN MT4 و MT5 متفاوت است؟',
+    answer: `در Pro ECN MT4 کل کمیسیون باز و بسته شدن معامله یکجا در لحظه باز کردن پوزیشن کسر می‌شود؛ اما در Pro ECN MT5 نیمی از کمیسیون هنگام باز شدن و نیم دوم هنگام بسته شدن معامله اعمال می‌گردد. نرخ کل هر دو پلتفرم در فارکس $${fxRt} در هر لات است.`,
+  },
+  {
+    question: 'آیا می‌توانم اسپرد لحظه‌ای متاتریدر خودم را در این ماشین‌حساب وارد کنم؟',
+    answer:
+      'بله؛ کافی است بخش «ویرایش اسپرد زنده ترمینال» را باز کنید و عدد اسپرد (به پوینت) دیده‌شده روی MT4 یا MT5 خود را وارد نمایید. همچنین در حالت «سفارشی / سایر بازارها» می‌توانید شاخص‌ها، نفت، رمزارز، سهام و ETF را محاسبه کنید.',
+  },
+];
+
+const sources: SourceBoxItem[] = [
+  {
+    title: 'صفحه رسمی هزینه‌ها، اسپردها و کمیسیون‌های وب‌سایت انگلیسی آلپاری',
+    url: 'https://alpari.com/en/trading-terms/fees/',
+    tier: 'official-legal-en',
+    verifiedDate: '2026-12-24',
+  },
+  {
+    title: 'جدول مشخصات قراردادها (Contract Specifications) وب‌سایت انگلیسی آلپاری',
+    url: 'https://alpari.com/en/trading-terms/fees/contract-specifications/',
+    tier: 'official-legal-en',
+    verifiedDate: '2026-12-18',
+  },
+  {
+    title: 'جدول زنده مشخصات قراردادها وب‌سایت فارسی آلپاری',
+    url: 'https://alpari.com/fa/trading-terms/fees/contract-specifications/',
+    tier: 'official-site-fa',
+    verifiedDate: '2026-12-18',
+  },
+  {
+    title: 'راهنمای رسمی انگلیسی آلپاری درباره جدول کمیسیون حساب Pro ECN',
+    url: 'https://alpari.com/en/help/trading-accounts/account-types-and-conditions/do-you-charge-commission-on-trading-accounts/',
+    tier: 'official-legal-en',
+    verifiedDate: '2026-12-18',
+  },
+  {
+    title: 'راهنمای رسمی فارسی آلپاری درباره جدول کمیسیون حساب Pro ECN',
+    url: 'https://alpari.com/fa/help/trading-accounts/account-types-and-conditions/do-you-charge-commission-on-trading-accounts/',
+    tier: 'official-site-fa',
+    verifiedDate: '2026-12-23',
+  },
+  {
+    title: 'صفحه رسمی مقایسه حساب‌های معاملاتی وب‌سایت انگلیسی آلپاری',
+    url: 'https://alpari.com/en/trading-accounts/',
+    tier: 'official-legal-en',
+    verifiedDate: '2026-12-18',
+  },
+  {
+    title: 'صفحه رسمی مقایسه حساب‌های معاملاتی وب‌سایت فارسی آلپاری',
+    url: 'https://alpari.com/fa/trading-accounts/',
+    tier: 'official-site-fa',
+    verifiedDate: '2026-12-18',
+  },
+];
+
+const discrepancyNotes = [
+  `هر دو نسخه فارسی و انگلیسی راهنمای کمیسیون، نرخ فلزات در Pro ECN را $${metalsMillion} به‌ازای هر ۱ میلیون دلار ارزش اسمی نوشته‌اند بدون تصریح یک‌طرفه یا رفت‌وبرگشت بودن آن؛ ماشین‌حساب هر دو سناریو را شفاف نمایش می‌دهد.`,
+  'در جدول قراردادهای Pro ECN MT4، ستون حداقل اسپرد EURUSD با خط تیره (—) ثبت شده و برای محاسبه پیش‌فرض از کف رسمی Pro ECN MT5 استفاده شده است.',
+  'در حساب Micro MT4، ستون حداقل اسپرد در جدول مشخصات قراردادها خط تیره (—) است و باید مستقیماً در ترمینال MT4 بررسی شود.',
+];
+
+interface CommissionRow {
+  market: string;
+  ratePrimary: string;
+  rateSuffix: string;
+  rateSecondary?: string;
+  rateSecondarySuffix?: string;
+  basis: string;
+  platform: string;
+}
+
+const commissionRows: CommissionRow[] = [
+  {
+    market: 'جفت‌ارزهای فارکس',
+    ratePrimary: `$${fxSide}`,
+    rateSuffix: ' هر سمت (',
+    rateSecondary: `$${fxRt}`,
+    rateSecondarySuffix: ' رفت‌وبرگشت / لات)',
+    basis: 'ثابت بر اساس لات استاندارد (۱۰۰,۰۰۰ واحد)',
+    platform: 'MT4 / MT5',
+  },
+  {
+    market: 'فلزات نقدی (XAUUSD و XAGUSD)',
+    ratePrimary: `$${metalsMillion}`,
+    rateSuffix: ' به‌ازای هر ۱ میلیون نوشنال*',
+    basis: '(قیمت × اندازه قرارداد × لات ÷ ۱,۰۰۰,۰۰۰) × نرخ',
+    platform: 'MT4 / MT5',
+  },
+  {
+    market: 'شاخص‌ها، شاخص طلا و کالاها',
+    ratePrimary: `$${indicesMillion}`,
+    rateSuffix: ' به‌ازای هر ۱ میلیون نوشنال',
+    basis: '(ارزش اسمی معامله ÷ ۱,۰۰۰,۰۰۰) × نرخ',
+    platform: 'MT4 / MT5',
+  },
+  {
+    market: 'رمزارزها (Crypto CFD)',
+    ratePrimary: `${cryptoPct}%`,
+    rateSuffix: ' ارزش اسمی معامله',
+    basis: `ارزش اسمی معامله × \u2066${(cryptoPct / 100).toFixed(4)}\u2069`,
+    platform: 'MT4 / MT5',
+  },
+  {
+    market: 'CFD سهام جهانی',
+    ratePrimary: `$${stockShare}`,
+    rateSuffix: ' هر سمت / هر سهم',
+    basis: '۱ سهم = ۱ لات',
+    platform: 'فقط MT5',
+  },
+  {
+    market: 'CFD سهام امارات',
+    ratePrimary: `${uaePct}%`,
+    rateSuffix: ' ارزش اسمی معامله',
+    basis: `ارزش اسمی معامله × \u2066${(uaePct / 100).toFixed(4)}\u2069`,
+    platform: 'فقط MT5',
+  },
+  {
+    market: 'صندوق‌های قابل معامله (ETF)',
+    ratePrimary: `$${etfShare}`,
+    rateSuffix: ' هر سمت / هر سهم',
+    basis: '۱ سهم = ۱ لات',
+    platform: 'فقط MT5',
+  },
+];
+
+const nextStepLinks = [
+  {
+    label: 'اسپرد طلا (XAUUSD) در آلپاری',
+    href: '/guides/alpari-gold-xauusd-spread',
+    desc: 'بررسی دقیق قوانین DMR، زمان‌بندی سواپ‌فری و مقایسه کامل حساب‌های مناسب ترید طلا.',
+    badge: 'تحلیل طلا',
+  },
+  {
+    label: 'جدول اسپرد و کمیسیون همه بازارها',
+    href: '/guides/alpari-spreads-commissions',
+    desc: 'حداقل اسپرد ۱۱ نماد پرمعامله، اختلاف تیتر و جدول قراردادها و کارمزدهای غیرمعاملاتی.',
+    badge: 'ماتریس ۱۱ نماد',
+  },
+  {
+    label: 'حساب‌یاب سریع و انواع حساب',
+    href: '/guides/alpari-accounts#account-finder',
+    desc: 'مقایسه ۵ حساب فعال (Micro، Standard، ECN و Pro ECN) بر اساس سرمایه و سبک معامله.',
+    badge: 'انتخاب حساب',
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  pageType="WebPage"
+  breadcrumbs={breadcrumbs}
+  faqs={faqs}
+  softwareApp={{
+    name: 'ماشین‌حساب اسپرد و کمیسیون آلپاری',
+    description,
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Web',
+  }}
+>
+  <!-- Compact Tool-First Hero -->
+  <header class="band-light-hero">
+    <div class="mx-auto max-w-[75rem] px-5 py-7 sm:px-6 sm:py-9">
+      <nav aria-label="مسیر صفحه" class="mb-3">
+        <ol class="m-0 flex flex-wrap items-center gap-1.5 list-none p-0 text-xs text-ink-muted">
+          <li>
+            <a href="/" class="text-ink-muted no-underline hover:text-brand">صفحه اصلی</a>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li>
+            <a href="/guides" class="text-ink-muted no-underline hover:text-brand">راهنماها</a>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" class="font-bold text-ink">ماشین‌حساب اسپرد و کمیسیون</li>
+        </ol>
+      </nav>
+
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div class="max-w-[50rem] space-y-2">
+          <h1 class="m-0 text-[clamp(1.6rem,2.7vw,2.35rem)] font-extrabold leading-[1.3] text-ink">
+            ماشین‌حساب اسپرد و کمیسیون آلپاری
+          </h1>
+          <p class="m-0 text-sm leading-[1.85] text-ink-muted sm:text-[0.975rem]">
+            هزینه واقعی هر معامله و برآورد ماهانه را برای حساب‌های <span class="ltr-isolate font-semibold text-ink">Standard</span>، <span class="ltr-isolate font-semibold text-ink">ECN MT4</span> و <span class="ltr-isolate font-semibold text-ink">Pro ECN</span> بر پایه مشخصات رسمی قراردادهای آلپاری محاسبه و مقایسه کنید.
+          </p>
+        </div>
+
+        <span class="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full border border-hairline-strong bg-surface px-3 py-1.5 text-xs text-ink-muted sm:self-end">
+          <span aria-hidden="true" class="inline-block h-2 w-2 rounded-full bg-cta"></span>
+          <span>به‌روزرسانی</span>
+          <time datetime={lastVerifiedIso} class="font-bold text-ink">{lastVerifiedJalali}</time>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Viewport #1 Interactive Calculator -->
+  <section class="mx-auto max-w-[75rem] px-5 pt-6 pb-12 sm:px-6 sm:pt-8 sm:pb-14">
+    <SpreadCommissionCalculator />
+  </section>
+
+  <!-- Concise Information Gain Band (correcting common Persian SERP myths) -->
+  <section class="border-y border-hairline bg-surface-alt/65 py-12 sm:py-14">
+    <div class="mx-auto max-w-[75rem] px-5 sm:px-6">
+      <div class="mb-7 max-w-[54rem] space-y-2">
+        <p class="m-0 text-xs font-bold text-brand">نکات کلیدی پیش از مقایسه ارقام</p>
+        <h2 class="m-0 text-[clamp(1.3rem,1.8vw+0.6rem,1.85rem)] font-bold leading-[1.35] text-ink">
+          چرا محاسبه دستی یا آنلاین برخی سایت‌ها دقیق نیست؟
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div class="rounded-2xl border border-hairline bg-surface p-5">
+          <p class="m-0 text-xs font-extrabold text-caution">۱. خطای ۳۶ دلار ثابت برای طلا</p>
+          <p class="m-0 mt-2 text-sm leading-7 text-ink-muted">
+            برخی سایت‌های فارسی نرخ فلزات <span class="ltr-isolate font-semibold text-ink">Pro ECN</span> را <span class="ltr-isolate num-tabular font-bold text-ink">$36</span> در هر لات می‌نویسند؛ درحالی‌که نرخ رسمی <span class="ltr-isolate num-tabular font-bold text-ink">${metalsMillion}</span> به‌ازای هر ۱ میلیون دلار ارزش اسمی است (در قیمت <span class="ltr-isolate num-tabular">$3,000</span>، ارزش ۱ لات طلا <span class="ltr-isolate num-tabular">$300,000</span> است).
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-hairline bg-surface p-5">
+          <p class="m-0 text-xs font-extrabold text-brand">۲. تفاوت تیتر سایت با جدول قراردادها</p>
+          <p class="m-0 mt-2 text-sm leading-7 text-ink-muted">
+            ارقام قدیمی مثل اسپرد <span class="ltr-isolate num-tabular">0.3</span> پیپ برای استاندارد یا <span class="ltr-isolate num-tabular">0.1</span> پیپ برای <span class="ltr-isolate">ECN</span> منقضی هستند. مبنای این ماشین‌حساب، کف رسمی جدول مشخصات قراردادهاست و امکان وارد کردن اسپرد زنده دیده‌شده در ترمینال هم فعال است.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-hairline bg-surface p-5">
+          <p class="m-0 text-xs font-extrabold text-cta">۳. تفاوت کسر کمیسیون <span class="ltr-isolate">MT4</span> و <span class="ltr-isolate">MT5</span></p>
+          <p class="m-0 mt-2 text-sm leading-7 text-ink-muted">
+            در <span class="ltr-isolate font-semibold text-ink">Pro ECN MT4</span> کل کمیسیون رفت‌وبرگشت هنگام باز شدن پوزیشن کسر می‌شود؛ اما در <span class="ltr-isolate font-semibold text-ink">Pro ECN MT5</span> نیمی در ورود و نیم دیگر هنگام خروج محاسبه می‌گردد. همچنین در <span class="ltr-isolate">Pro ECN</span> استاپ‌اوت <span class="ltr-isolate num-tabular font-bold text-warning">{proEcn.stopOut}</span> است.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7-Row Pro ECN Commission Table -->
+  <section class="mx-auto max-w-[75rem] px-5 py-12 sm:px-6 sm:py-14">
+    <div class="mb-6 max-w-[54rem] space-y-2">
+      <p class="m-0 text-xs font-bold text-brand">مرجع فرمول حساب <span class="ltr-isolate">Pro ECN</span></p>
+      <h2 id="commission-table-heading" class="m-0 text-[clamp(1.3rem,1.8vw+0.6rem,1.85rem)] font-bold leading-[1.35] text-ink">
+        جدول نرخ کمیسیون ۷ رده دارایی در حساب <span class="ltr-isolate">Pro ECN</span>
+      </h2>
+      <p class="m-0 text-sm leading-7 text-ink-muted">
+        حساب‌های <span class="ltr-isolate font-semibold text-ink">Micro MT4</span>، <span class="ltr-isolate font-semibold text-ink">Standard</span> و <span class="ltr-isolate font-semibold text-ink">ECN MT4</span> روی همه بازارها بدون کمیسیون هستند. فرمول جدول زیر فقط مربوط به <span class="ltr-isolate font-semibold text-ink">Pro ECN</span> است:
+      </p>
+    </div>
+
+    <div class="overflow-hidden rounded-2xl border border-hairline bg-surface">
+      <div
+        class="table-scroll"
+        role="region"
+        tabindex="0"
+        aria-labelledby="commission-table-heading"
+      >
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">رده دارایی</th>
+              <th scope="col">نرخ کمیسیون <span class="ltr-isolate">Pro ECN</span></th>
+              <th scope="col">روش محاسبه</th>
+              <th scope="col">پلتفرم</th>
+            </tr>
+          </thead>
+          <tbody class="text-sm">
+            {
+              commissionRows.map((row) => (
+                <tr>
+                  <th scope="row" class="whitespace-nowrap font-bold text-ink">
+                    {row.market}
+                  </th>
+                  <td class="whitespace-nowrap font-semibold text-ink">
+                    <span class="ltr-isolate num-tabular font-bold">{row.ratePrimary}</span>
+                    {row.rateSuffix}
+                    {row.rateSecondary && (
+                      <>
+                        <span class="ltr-isolate num-tabular font-bold">{row.rateSecondary}</span>
+                        {row.rateSecondarySuffix}
+                      </>
+                    )}
+                  </td>
+                  <td class="text-xs leading-6 text-ink-muted">{row.basis}</td>
+                  <td class="whitespace-nowrap">
+                    <span class="ltr-isolate inline-flex rounded-full border border-hairline bg-surface px-2.5 py-0.5 text-xs font-semibold text-ink-muted">
+                      {row.platform}
+                    </span>
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <p class="m-0 mt-3 text-xs leading-6 text-caution">
+      * در مستندات عمومی رسمی آلپاری، برای فلزات نقدی (نرخ <span class="ltr-isolate num-tabular font-bold">${metalsMillion}</span> در میلیون) یک‌طرفه یا رفت‌وبرگشت بودن صریحاً ذکر نشده است.
+    </p>
+  </section>
+
+  <!-- FAQ Accordion -->
+  <section class="border-t border-hairline bg-surface-alt/45 py-12 sm:py-14">
+    <div class="mx-auto max-w-[56rem] px-5 sm:px-6">
+      <h2 class="m-0 mb-6 text-[clamp(1.3rem,1.8vw+0.6rem,1.85rem)] font-bold leading-[1.35] text-ink">
+        پرسش‌های متداول ماشین‌حساب اسپرد و کمیسیون
+      </h2>
+      <div>
+        {
+          faqs.map((faq) => (
+            <details class="faq-item">
+              <summary class="text-sm text-ink sm:text-[0.975rem]">{faq.question}</summary>
+              <p class="m-0 text-sm leading-[1.9] text-ink-muted">{faq.answer}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Compact Next-Step Strip (Layer B) + Collapsed Sources Drawer -->
+  <section class="mx-auto max-w-[75rem] space-y-8 px-5 py-12 sm:px-6 sm:py-14">
+    <div>
+      <p class="m-0 mb-1 text-xs font-bold text-brand">گام بعدی</p>
+      <h2 class="m-0 mb-5 text-lg font-extrabold text-ink sm:text-xl">
+        ادامه بررسی هزینه‌ها و انتخاب حساب در آلپاری
+      </h2>
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+        {
+          nextStepLinks.map((item) => (
+            <a
+              href={item.href}
+              class="group flex flex-col justify-between rounded-2xl border border-hairline bg-surface p-5 no-underline transition-colors hover:border-brand"
+            >
+              <div class="space-y-2">
+                <span class="inline-flex rounded-full bg-brand-soft px-2.5 py-0.5 text-[0.7rem] font-bold text-brand">
+                  {item.badge}
+                </span>
+                <h3 class="m-0 text-sm font-extrabold text-ink transition-colors group-hover:text-brand sm:text-[0.95rem]">
+                  {item.label}
+                </h3>
+                <p class="m-0 text-xs leading-6 text-ink-muted">{item.desc}</p>
+              </div>
+              <span class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-brand transition-colors group-hover:text-cta">
+                <span>مشاهده</span>
+                <span aria-hidden="true">←</span>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-muted">
+      <span>تعداد منابع رسمی بررسی‌شده: {toPersianDigits(sources.length)} منبع</span>
+      <a href="/comparisons/standard-vs-ecn" class="font-bold text-brand no-underline hover:underline underline-offset-4">
+        مقایسه دوتایی <span class="ltr-isolate">Standard</span> و <span class="ltr-isolate">ECN MT4</span> ←
+      </a>
+    </div>
+
+    <SourcesBox
+      sources={sources}
+      lastVerified={lastVerifiedIso}
+      discrepancyNotes={discrepancyNotes}
+    />
+  </section>
+</BaseLayout>

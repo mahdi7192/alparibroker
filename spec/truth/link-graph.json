@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "1.0.0",
-    "updatedAt": "2026-12-23",
+    "updatedAt": "2026-12-24",
     "notes": "Tracks active internal links and pending inbound links waiting for planned routes to go live."
   },
   "activeLinks": [
@@ -48,7 +48,17 @@
     { "from": "/comparisons/standard-vs-ecn", "to": "/guides/alpari-gold-xauusd-spread", "anchor": "راهنمای اسپرد طلا در آلپاری", "placement": "prose" },
     { "from": "/comparisons/standard-vs-ecn", "to": "/guides/alpari-spreads-commissions", "anchor": "جدول اسپرد و کمیسیون آلپاری", "placement": "prose" },
     { "from": "/comparisons/standard-vs-ecn", "to": "/guides/alpari-accounts", "anchor": "راهنمای کامل ۵ حساب فعال آلپاری", "placement": "prose" },
-    { "from": "/comparisons/standard-vs-ecn", "to": "/guides/alpari-deposit-withdrawal", "anchor": "راهنمای واریز و برداشت آلپاری", "placement": "prose" }
+    { "from": "/comparisons/standard-vs-ecn", "to": "/guides/alpari-deposit-withdrawal", "anchor": "راهنمای واریز و برداشت آلپاری", "placement": "prose" },
+    { "from": "/", "to": "/tools/spread-commission-calculator", "anchor": "ماشین‌حساب اسپرد و کمیسیون آلپاری", "placement": "header-nav-hero-directory-footer" },
+    { "from": "/guides", "to": "/tools/spread-commission-calculator", "anchor": "ماشین‌حساب اسپرد و کمیسیون", "placement": "hub-quick-link" },
+    { "from": "/guides/alpari-accounts", "to": "/tools/spread-commission-calculator", "anchor": "ماشین‌حساب اسپرد و کمیسیون آلپاری", "placement": "prose" },
+    { "from": "/guides/alpari-gold-xauusd-spread", "to": "/tools/spread-commission-calculator", "anchor": "ماشین‌حساب اسپرد و کمیسیون طلا در آلپاری", "placement": "prose" },
+    { "from": "/guides/alpari-spreads-commissions", "to": "/tools/spread-commission-calculator", "anchor": "ماشین‌حساب آنلاین هزینه معامله در آلپاری", "placement": "prose" },
+    { "from": "/comparisons/standard-vs-ecn", "to": "/tools/spread-commission-calculator", "anchor": "ماشین‌حساب اسپرد و کمیسیون", "placement": "prose" },
+    { "from": "/tools/spread-commission-calculator", "to": "/guides/alpari-gold-xauusd-spread", "anchor": "اسپرد طلا (XAUUSD) در آلپاری", "placement": "next-step-strip" },
+    { "from": "/tools/spread-commission-calculator", "to": "/guides/alpari-spreads-commissions", "anchor": "جدول اسپرد و کمیسیون همه بازارها", "placement": "next-step-strip" },
+    { "from": "/tools/spread-commission-calculator", "to": "/guides/alpari-accounts", "anchor": "حساب‌یاب سریع و انواع حساب", "placement": "next-step-strip" },
+    { "from": "/tools/spread-commission-calculator", "to": "/comparisons/standard-vs-ecn", "anchor": "مقایسه دوتایی Standard و ECN MT4", "placement": "footer-strip" }
   ],
   "pendingLinks": [
     { "from": "/guides/alpari-accounts", "to": "/guides/alpari-micro-account", "suggestedAnchor": "راهنمای کامل حساب میکرو آلپاری" },
@@ -62,9 +72,6 @@
     { "from": "/guides/alpari-accounts", "to": "/guides/alpari-rewards-bonus", "suggestedAnchor": "جزئیات برنامه وفاداری Alpari Rewards و بونوس ALPARI500" },
     { "from": "/guides/alpari-accounts", "to": "/comparisons/ecn-vs-pro-ecn", "suggestedAnchor": "تفاوت عددی حساب ECN و Pro ECN آلپاری" },
     { "from": "/guides/alpari-accounts", "to": "/tools/account-selector", "suggestedAnchor": "ابزار انتخاب بهترین حساب آلپاری" },
-    { "from": "/guides/alpari-accounts", "to": "/tools/spread-commission-calculator", "suggestedAnchor": "ماشین‌حساب اسپرد و کمیسیون آلپاری" },
-    { "from": "/guides/alpari-gold-xauusd-spread", "to": "/tools/spread-commission-calculator", "suggestedAnchor": "ماشین‌حساب اسپرد و کمیسیون طلا در آلپاری" },
-    { "from": "/guides/alpari-spreads-commissions", "to": "/tools/spread-commission-calculator", "suggestedAnchor": "ماشین‌حساب آنلاین هزینه معامله در آلپاری" },
     { "from": "/guides/alpari-deposit-withdrawal", "to": "/guides/alpari-usdt-deposit", "suggestedAnchor": "آموزش گام‌به‌گام شارژ حساب آلپاری با تتر" },
     { "from": "/guides/alpari-deposit-withdrawal", "to": "/guides/alpari-topchange-rial", "suggestedAnchor": "آموزش واریز و برداشت ریالی با تاپ‌چنج" },
     { "from": "/guides/alpari-registration", "to": "/guides/alpari-kyc-verification", "suggestedAnchor": "راهنمای کامل احراز هویت و رفع خطاهای KYC آلپاری" },

@@ -1,0 +1,63 @@
+{
+  "id": "hybrid-spread-commission-calculator",
+  "track": "hybrid",
+  "changeType": "tool-page",
+  "stage": "archived",
+  "priority": 2,
+  "projectStageAtCreation": "greenfield",
+  "route": "/tools/spread-commission-calculator",
+  "title": "tool-page: ماشین‌حساب اسپرد و کمیسیون آلپاری",
+  "dependsOnFacts": [],
+  "blockers": [],
+  "humanGate": "auto-after-maker-checker",
+  "verification": {
+    "automatedPassed": true,
+    "independentVerifierPassed": true,
+    "verifierSummary": "Layer 1 (astro check 0 errors, build 22 pages, seo:audit 16 indexable pages, spec:validate) and Layer 2 fresh-context Maker-Checker re-verification returned PASS after fixing indices dynamic basis labels, UAE stocks 0.04% class, BiDi dollar/percent isolation, alpari-en-fees registry entry, and نیم‌فاصله/share-cap polish."
+  },
+  "createdAt": "2026-12-24",
+  "updatedAt": "2026-12-24",
+  "history": [
+    {
+      "stage": "discovered",
+      "date": "2026-12-24",
+      "note": "Created via spec:new (hybrid/tool-page)"
+    },
+    {
+      "stage": "researched",
+      "date": "2026-12-24",
+      "note": "Advanced to researched"
+    },
+    {
+      "stage": "brief-ready",
+      "date": "2026-12-24",
+      "note": "Advanced to brief-ready"
+    },
+    {
+      "stage": "designed",
+      "date": "2026-12-24",
+      "note": "Advanced to designed"
+    },
+    {
+      "stage": "producing",
+      "date": "2026-12-24",
+      "note": "Advanced to producing"
+    },
+    {
+      "stage": "verifying",
+      "date": "2026-12-24",
+      "note": "Advanced to verifying"
+    },
+    {
+      "stage": "ready-to-publish",
+      "date": "2026-12-24",
+      "note": "Advanced to ready-to-publish"
+    },
+    {
+      "stage": "archived",
+      "date": "2026-12-24",
+      "note": "Archived and synced to spec/truth/"
+    }
+  ],
+  "archivedAt": "2026-12-24"
+}

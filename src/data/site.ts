@@ -147,6 +147,11 @@ export const SITE = {
           href: '/guides/alpari-gold-xauusd-spread',
           description: 'محاسبه دقیق هزینه معامله اونس طلا و مقایسه حساب‌های مناسب طلا',
         },
+        {
+          label: 'ماشین‌حساب اسپرد و کمیسیون',
+          href: '/tools/spread-commission-calculator',
+          description: 'محاسبه آنلاین هزینه واقعی هر لات طلا، فارکس و سایر بازارها',
+        },
       ],
     },
     {
@@ -213,6 +218,7 @@ export const SITE = {
         { label: 'تفاوت Standard و ECN', href: '/comparisons/standard-vs-ecn' },
         { label: 'اسپرد و کمیسیون آلپاری', href: '/guides/alpari-spreads-commissions' },
         { label: 'اسپرد طلا (XAUUSD)', href: '/guides/alpari-gold-xauusd-spread' },
+        { label: 'ماشین‌حساب اسپرد و کمیسیون', href: '/tools/spread-commission-calculator' },
         { label: 'مقایسه با سایر بروکرها', href: '/comparisons' },
       ],
     },
