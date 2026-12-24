@@ -121,6 +121,12 @@
   display: inline-block;
 }
 
+td.ltr-isolate,
+th.ltr-isolate {
+  display: table-cell;
+  text-align: right;
+}
+
 .num-tabular {
   font-variant-numeric: tabular-nums;
 }
