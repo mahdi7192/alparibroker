@@ -1,0 +1,33 @@
+{
+  "id": "tech-alpari-violet-hybrid-editorial-visuals",
+  "track": "tech",
+  "changeType": "tech-design",
+  "stage": "archived",
+  "priority": 2,
+  "projectStageAtCreation": "greenfield",
+  "route": null,
+  "title": "Alpari Refined Violet Palette, Grid-Free Hero & Hybrid Photo+UI Visuals",
+  "dependsOnFacts": [],
+  "blockers": [],
+  "humanGate": "approved",
+  "verification": {
+    "automatedPassed": true,
+    "independentVerifierPassed": true,
+    "verifierSummary": "pnpm check, pnpm build, seo:audit, and live Chrome DevTools inspection of refined Alpari Violet palette, grid-free hero, editorial photos, and Stripe-style mini-UI cards all passed."
+  },
+  "createdAt": "2026-12-24",
+  "updatedAt": "2026-12-24",
+  "history": [
+    {
+      "stage": "verifying",
+      "date": "2026-12-24",
+      "note": "Created via spec:new (tech/tech-design)"
+    },
+    {
+      "stage": "archived",
+      "date": "2026-12-24",
+      "note": "Archived and synced to spec/truth/"
+    }
+  ],
+  "archivedAt": "2026-12-24"
+}

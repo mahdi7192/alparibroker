@@ -10,7 +10,6 @@ import TopicArtwork from '../../components/TopicArtwork.astro';
 import type { RelatedArticleLink } from '../../layouts/ArticleLayout.astro';
 import { CLUSTER_META, SITE } from '../../data/site';
 import { resolveRouteVisualId } from '../../data/visuals';
-import { getAlpariAccount, getAccountContractSpecs } from '../../lib/alpari-math';
 
 interface Props {
   entry: CollectionEntry<'comparisons'>;
@@ -87,11 +86,8 @@ const layoutProps = {
   noindex: entry.data.noindex,
   relatedLinks,
 };
+
 const isStandardVsEcn = isDecisionLanding && entry.id === 'standard-vs-ecn';
-const stdAcc = getAlpariAccount('standard-mt4');
-const ecnAcc = getAlpariAccount('ecn-mt4');
-const stdEurPts = getAccountContractSpecs('standard-mt4').EURUSD.minSpreadPoints ?? 16.5;
-const ecnEurPts = getAccountContractSpecs('ecn-mt4').EURUSD.minSpreadPoints ?? 8.54;
 ---
 
 {
@@ -99,7 +95,7 @@ const ecnEurPts = getAccountContractSpecs('ecn-mt4').EURUSD.minSpreadPoints ?? 8
     <DecisionLandingLayout {...layoutProps}>
       {isStandardVsEcn && (
         <div slot="hero-actions" class="flex flex-wrap items-center gap-3">
-          <a href="#std-vs-ecn-table" class="btn-emerald">
+          <a href="#std-vs-ecn-table" class="btn-primary">
             <Icon name="scale" size={16} />
             <span>جدول مقایسه عددی</span>
           </a>
@@ -109,63 +105,20 @@ const ecnEurPts = getAccountContractSpecs('ecn-mt4').EURUSD.minSpreadPoints ?? 8
           </AffiliateLink>
         </div>
       )}
-      {isStandardVsEcn && (
-        <div
-          slot="hero-aside"
-          class="overflow-hidden rounded-2xl border border-hairline bg-surface shadow-[0_8px_28px_-14px_rgba(15,23,42,0.12)]"
-        >
-          <div class="visual-frame aspect-[16/7] border-b border-hairline">
-            <TopicArtwork
-              visual={visualId}
-              priority="high"
-              widths={[360, 640]}
-              sizes="(max-width: 1024px) 100vw, 460px"
-            />
-          </div>
-          <div class="p-4 sm:p-5">
-            <p class="m-0 mb-3 inline-flex items-center gap-1.5 text-xs font-bold text-brand">
-              <Icon name="scale" size={14} />
-              <span>مقایسه سریع Standard در برابر ECN</span>
-            </p>
-            <dl class="m-0 grid grid-cols-2 gap-2.5">
-              <div class="rounded-xl bg-surface-alt px-3 py-2.5">
-                <dt class="text-[0.7rem] font-medium text-ink-muted">حداقل واریز</dt>
-                <dd class="m-0 mt-0.5">
-                  <span class="ltr-isolate num-tabular block text-sm font-extrabold text-ink">
-                    ${stdAcc.minDepositUsd} vs ${ecnAcc.minDepositUsd}
-                  </span>
-                  <span class="mt-0.5 block text-[0.7rem] font-medium text-ink-muted">استاندارد ارزان‌تر</span>
-                </dd>
-              </div>
-              <div class="rounded-xl bg-surface-alt px-3 py-2.5">
-                <dt class="text-[0.7rem] font-medium text-ink-muted">اسپرد جدول EURUSD</dt>
-                <dd class="m-0 mt-0.5">
-                  <span class="ltr-isolate num-tabular block text-sm font-extrabold text-cta">
-                    {stdEurPts} vs {ecnEurPts}
-                  </span>
-                  <span class="mt-0.5 block text-[0.7rem] font-medium text-ink-muted">پوینت (ECN نصف)</span>
-                </dd>
-              </div>
-              <div class="rounded-xl bg-surface-alt px-3 py-2.5">
-                <dt class="text-[0.7rem] font-medium text-ink-muted">استاپ‌اوت و کمیسیون</dt>
-                <dd class="m-0 mt-0.5">
-                  <span class="ltr-isolate num-tabular block text-sm font-extrabold text-verified">
-                    {stdAcc.stopOut} · $0
-                  </span>
-                  <span class="mt-0.5 block text-[0.7rem] font-medium text-ink-muted">در هر دو یکسان</span>
-                </dd>
-              </div>
-              <div class="rounded-xl bg-surface-alt px-3 py-2.5">
-                <dt class="text-[0.7rem] font-medium text-ink-muted">پلتفرم پشتیبانی‌شده</dt>
-                <dd class="m-0 mt-0.5">
-                  <span class="ltr-isolate block text-sm font-extrabold text-caution">MT4/5 vs MT4</span>
-                  <span class="mt-0.5 block text-[0.7rem] font-medium text-ink-muted">ECN فقط متاتریدر ۴</span>
-                </dd>
-              </div>
-            </dl>
-          </div>
-        </div>
-      )}
+
+      <div
+        slot="hero-aside"
+        class="visual-frame w-full min-w-0 rounded-2xl border border-white/10 shadow-[0_20px_48px_-24px_rgba(17,17,19,0.42)]"
+      >
+        <TopicArtwork
+          visual={visualId}
+          variant="hero"
+          priority="high"
+          widths={[400, 680]}
+          sizes="(max-width: 1024px) 100vw, 460px"
+        />
+      </div>
+
       <Content />
     </DecisionLandingLayout>
   ) : (

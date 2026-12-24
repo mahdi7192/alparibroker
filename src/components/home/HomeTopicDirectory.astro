@@ -1,8 +1,6 @@
 ---
 import Icon from '../Icon.astro';
 import type { IconName } from '../Icon.astro';
-import TopicArtwork from '../TopicArtwork.astro';
-import type { TopicVisualId } from '../../data/visuals';
 import alpariData from '../../data/alpari.json';
 import { toPersianDigits } from '../../lib/format';
 
@@ -40,7 +38,6 @@ interface DirectoryBlock {
   title: string;
   badge: string;
   icon: IconName;
-  visual: TopicVisualId;
   links: DirectoryLink[];
 }
 
@@ -50,7 +47,6 @@ const directoryBlocks: DirectoryBlock[] = [
     title: 'حساب‌های معاملاتی آلپاری',
     badge: `${toPersianDigits(activeAccountsCount)} حساب فعال`,
     icon: 'layers',
-    visual: 'accounts',
     links: [
       {
         label: 'مقایسه انواع حساب‌های آلپاری + حساب‌یاب سریع',
@@ -74,7 +70,6 @@ const directoryBlocks: DirectoryBlock[] = [
     title: 'اسپرد، کمیسیون و طلا',
     badge: 'مشخصات قراردادها',
     icon: 'coins',
-    visual: 'gold',
     links: [
       {
         label: 'جدول اسپرد و کمیسیون آلپاری',
@@ -110,7 +105,6 @@ const directoryBlocks: DirectoryBlock[] = [
     title: 'ثبت‌نام، واریز و دسترسی',
     badge: 'ویژه کاربران ایران',
     icon: 'wallet',
-    visual: 'funding',
     links: [
       {
         label: 'آموزش ثبت‌نام و احراز هویت ایرانیان',
@@ -143,7 +137,6 @@ const directoryBlocks: DirectoryBlock[] = [
     title: 'اعتبار و مقایسه بروکرها',
     badge: 'ارزیابی بی‌طرفانه',
     icon: 'shield-check',
-    visual: 'regulation',
     links: [
       {
         label: 'اعتبار و رگولاتوری آلپاری',
@@ -194,28 +187,19 @@ const directoryBlocks: DirectoryBlock[] = [
         directoryBlocks.map((block) => (
           <div class="flex flex-col overflow-hidden rounded-2xl border border-hairline bg-surface-alt/70">
             <div class="flex items-center justify-between gap-4 border-b border-hairline bg-surface p-4 sm:px-5 sm:py-4">
-              <div class="flex min-w-0 items-center gap-3">
-                <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-brand/15 bg-brand-soft text-brand">
-                  <Icon name={block.icon} size={20} />
+              <div class="flex min-w-0 items-center gap-3.5">
+                <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-dark-tile text-ink-on-dark">
+                  <Icon name={block.icon} size={19} />
                 </span>
                 <div class="min-w-0">
-                  <div class="flex flex-wrap items-center gap-2">
-                    <p class="m-0 text-[0.72rem] font-bold text-brand">{block.kicker}</p>
-                    <span class="inline-flex rounded-full border border-hairline bg-surface-alt px-2 py-0.5 text-[0.68rem] font-semibold text-ink-muted">
-                      {block.badge}
-                    </span>
-                  </div>
+                  <p class="m-0 text-[0.72rem] font-bold text-brand">{block.kicker}</p>
                   <h3 class="m-0 mt-0.5 text-base font-extrabold text-ink sm:text-lg">{block.title}</h3>
                 </div>
               </div>
 
-              <div class="visual-frame hidden h-16 w-28 shrink-0 rounded-xl border border-hairline sm:block">
-                <TopicArtwork
-                  visual={block.visual}
-                  widths={[240, 400]}
-                  sizes="112px"
-                />
-              </div>
+              <span class="inline-flex shrink-0 rounded-full border border-hairline bg-surface-alt px-2.5 py-1 text-[0.7rem] font-semibold text-ink-muted">
+                {block.badge}
+              </span>
             </div>
 
             <ul class="m-0 flex-1 list-none space-y-2.5 p-4 sm:p-5">
@@ -223,10 +207,10 @@ const directoryBlocks: DirectoryBlock[] = [
                 <li>
                   <a
                     href={item.href}
-                    class="group flex items-start justify-between gap-3 rounded-xl border border-hairline bg-surface p-4 no-underline transition-colors hover:border-brand"
+                    class="group flex items-start justify-between gap-3 rounded-xl border border-hairline bg-surface p-4 no-underline transition-colors hover:border-dark"
                   >
                     <div class="flex min-w-0 items-start gap-3">
-                      <span class="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-hairline bg-surface-alt text-brand transition-colors group-hover:border-brand/25 group-hover:bg-brand-soft">
+                      <span class="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-hairline bg-surface-alt text-ink transition-colors group-hover:border-dark group-hover:bg-dark group-hover:text-ink-on-dark">
                         <Icon name={item.icon} size={16} />
                       </span>
                       <div class="min-w-0 space-y-1">
@@ -239,7 +223,7 @@ const directoryBlocks: DirectoryBlock[] = [
                       </div>
                     </div>
                     <div class="flex shrink-0 flex-col items-end gap-2">
-                      <span class="inline-flex items-center gap-1 rounded-full bg-brand-soft px-2.5 py-0.5 text-[0.7rem] font-bold text-brand">
+                      <span class="inline-flex items-center gap-1 rounded-full border border-hairline bg-surface-alt px-2.5 py-0.5 text-[0.7rem] font-bold text-ink">
                         {item.statPrefix && <span>{item.statPrefix}</span>}
                         <span class:list={[item.statValueLtr && 'ltr-isolate num-tabular']}>
                           {item.statValue}
@@ -249,7 +233,7 @@ const directoryBlocks: DirectoryBlock[] = [
                       <Icon
                         name="arrow-left"
                         size={14}
-                        class="text-ink-muted transition-colors group-hover:text-cta"
+                        class="text-ink-muted transition-colors group-hover:text-brand"
                       />
                     </div>
                   </a>

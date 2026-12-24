@@ -2,7 +2,12 @@
 import affiliateData from '../data/affiliate.json';
 
 export type AffiliateSlug = keyof typeof affiliateData.links;
-export type AffiliateVariant = 'primary' | 'secondary' | 'dark-primary' | 'inline';
+export type AffiliateVariant =
+  | 'primary'
+  | 'secondary'
+  | 'dark-primary'
+  | 'dark-secondary'
+  | 'inline';
 
 export interface Props {
   slug: AffiliateSlug;
@@ -27,11 +32,13 @@ const VARIANT_CLASSES: Record<AffiliateVariant, string> = {
   primary:
     'inline-flex items-center justify-center gap-2 rounded-full bg-cta px-6 py-3 text-sm font-bold text-ink-on-dark no-underline transition-colors hover:bg-cta-hover focus-visible:outline-brand',
   secondary:
-    'inline-flex items-center justify-center gap-2 rounded-full border border-hairline-strong bg-surface px-6 py-3 text-sm font-bold text-ink no-underline transition-colors hover:border-brand hover:bg-surface-alt focus-visible:outline-brand',
+    'inline-flex items-center justify-center gap-2 rounded-full border border-hairline-strong bg-surface px-6 py-3 text-sm font-bold text-ink no-underline transition-colors hover:border-dark hover:bg-dark hover:text-ink-on-dark focus-visible:outline-brand',
   'dark-primary':
     'inline-flex items-center justify-center gap-2 rounded-full bg-cta px-6 py-3 text-sm font-bold text-ink-on-dark no-underline transition-colors hover:bg-cta-hover focus-visible:outline-ink-on-dark',
+  'dark-secondary':
+    'inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/[0.06] px-6 py-3 text-sm font-bold text-ink-on-dark no-underline transition-colors hover:border-white/35 hover:bg-white/[0.12] focus-visible:outline-ink-on-dark',
   inline:
-    'font-bold text-brand underline underline-offset-4 transition-colors hover:text-cta',
+    'font-bold text-brand underline underline-offset-4 transition-colors hover:text-brand-hover',
 };
 
 const resolvedClasses = [VARIANT_CLASSES[variant], className].filter(Boolean).join(' ');

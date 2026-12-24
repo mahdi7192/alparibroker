@@ -1,0 +1,31 @@
+---
+import type { TopicVisualId } from '../../data/visuals';
+import AccountsPlate from './plates/AccountsPlate.astro';
+import GoldPlate from './plates/GoldPlate.astro';
+import SpreadsPlate from './plates/SpreadsPlate.astro';
+import FundingPlate from './plates/FundingPlate.astro';
+import OnboardingPlate from './plates/OnboardingPlate.astro';
+import RegulationPlate from './plates/RegulationPlate.astro';
+import AccessPlate from './plates/AccessPlate.astro';
+import ComparisonPlate from './plates/ComparisonPlate.astro';
+
+export interface Props {
+  visual: TopicVisualId;
+  variant?: 'hero' | 'card';
+  alt?: string;
+  decorative?: boolean;
+  class?: string;
+}
+
+const { visual, variant = 'hero', alt, decorative = false, class: className = '' } = Astro.props;
+const sharedProps = { variant, alt, decorative, class: className };
+---
+
+{visual === 'accounts' && <AccountsPlate {...sharedProps} />}
+{visual === 'gold' && <GoldPlate {...sharedProps} />}
+{visual === 'spreads' && <SpreadsPlate {...sharedProps} />}
+{visual === 'funding' && <FundingPlate {...sharedProps} />}
+{visual === 'onboarding' && <OnboardingPlate {...sharedProps} />}
+{visual === 'regulation' && <RegulationPlate {...sharedProps} />}
+{visual === 'access' && <AccessPlate {...sharedProps} />}
+{visual === 'comparison' && <ComparisonPlate {...sharedProps} />}

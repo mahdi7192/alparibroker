@@ -142,7 +142,7 @@ const brokerComparisonPreviews = [
       </nav>
 
       <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
-        <div class="space-y-4 lg:col-span-7">
+        <div class="min-w-0 space-y-4 lg:col-span-7">
           <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-hairline bg-surface px-3.5 py-1.5 text-xs text-ink-muted shadow-2xs">
             <Icon name="scale" size={14} class="text-brand" />
             <span>
@@ -163,23 +163,24 @@ const brokerComparisonPreviews = [
           </p>
 
           <div class="flex flex-wrap items-center gap-3 pt-1">
-            <a href="/guides/alpari-accounts#account-finder" class="btn-emerald">
+            <a href="/guides/alpari-accounts#account-finder" class="btn-primary">
               <Icon name="sliders" size={16} />
               <span>انتخاب بهترین حساب آلپاری</span>
             </a>
-            <a href="/guides/alpari-accounts" class="btn-outline">
+            <a href="/guides/alpari-accounts" class="btn-secondary">
               <Icon name="layers" size={16} />
               <span>مقایسه کامل حساب‌ها</span>
             </a>
           </div>
         </div>
 
-        <div class="overflow-hidden rounded-2xl border border-hairline bg-surface shadow-[0_8px_28px_-14px_rgba(15,23,42,0.12)] lg:col-span-5">
-          <div class="visual-frame aspect-[16/7] border-b border-hairline">
+        <div class="min-w-0 overflow-hidden rounded-2xl border border-hairline bg-surface shadow-[0_14px_36px_-18px_rgba(17,17,19,0.18)] lg:col-span-5">
+          <div class="visual-frame w-full min-w-0 border-b border-hairline">
             <TopicArtwork
               visual="comparison"
+              variant="hero"
               priority="high"
-              widths={[360, 640]}
+              widths={[400, 680]}
               sizes="(max-width: 1024px) 100vw, 460px"
             />
           </div>
@@ -212,12 +213,12 @@ const brokerComparisonPreviews = [
 
   <section aria-labelledby="live-comparator-heading" class="border-b border-hairline bg-canvas py-14 sm:py-18">
     <div class="mx-auto max-w-[75rem] space-y-12 px-5 sm:px-6">
-      <div class="rounded-2xl border border-brand/30 bg-brand-soft/60 p-6 sm:p-7">
+      <div class="rounded-2xl border border-hairline-strong bg-surface-alt p-6 sm:p-7">
         <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div class="max-w-[62ch] space-y-2">
             <div class="flex flex-wrap items-center gap-2">
               <span class="badge-gold">ابزار مقایسه فعال</span>
-              <span class="text-xs font-bold text-brand">به‌روزرسانی {lastVerifiedJalali}</span>
+              <span class="text-xs font-bold text-ink-muted">به‌روزرسانی {lastVerifiedJalali}</span>
             </div>
             <h2 id="live-comparator-heading" class="m-0 text-xl font-extrabold leading-snug text-ink sm:text-[1.4rem]">
               مقایسه‌گر کامل و حساب‌یاب سریع حساب‌های آلپاری
@@ -231,7 +232,7 @@ const brokerComparisonPreviews = [
             </p>
           </div>
           <div class="flex shrink-0 flex-wrap items-center gap-3">
-            <a href="/guides/alpari-accounts" class="btn-emerald">
+            <a href="/guides/alpari-accounts" class="btn-secondary">
               <span>ورود به مقایسه حساب‌ها</span>
               <Icon name="arrow-left" size={15} />
             </a>

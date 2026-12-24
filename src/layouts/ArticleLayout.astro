@@ -148,8 +148,8 @@ const visualMeta = visual ? TOPIC_VISUALS[visual] : undefined;
           )
         }
 
-        <div class:list={['grid grid-cols-1 gap-7 lg:grid-cols-12 lg:items-center lg:gap-10']}>
-          <div class:list={['space-y-3.5', visualMeta ? 'lg:col-span-8' : 'max-w-[54rem] lg:col-span-10']}>
+        <div class:list={['grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-10']}>
+          <div class:list={['min-w-0 space-y-3.5', visualMeta ? 'lg:col-span-7' : 'max-w-[54rem] lg:col-span-10']}>
             <div class="flex flex-wrap items-center gap-2.5 text-xs">
               {
                 clusterLabel && (
@@ -190,13 +190,14 @@ const visualMeta = visual ? TOPIC_VISUALS[visual] : undefined;
 
           {
             visualMeta && (
-              <div class="lg:col-span-4">
-                <div class="visual-frame aspect-[16/9] rounded-2xl border border-hairline bg-surface shadow-[0_8px_24px_-12px_rgba(15,23,42,0.12)]">
+              <div class="min-w-0 lg:col-span-5">
+                <div class="visual-frame w-full min-w-0 rounded-2xl border border-white/10 shadow-[0_18px_40px_-20px_rgba(17,17,19,0.38)]">
                   <TopicArtwork
                     visual={visualMeta.id}
+                    variant="hero"
                     priority="high"
-                    widths={[360, 640]}
-                    sizes="(max-width: 1024px) 100vw, 380px"
+                    widths={[400, 680]}
+                    sizes="(max-width: 1024px) 100vw, 460px"
                   />
                 </div>
               </div>
@@ -318,7 +319,7 @@ const visualMeta = visual ? TOPIC_VISUALS[visual] : undefined;
         </div>
 
         <aside aria-label="فهرست و جزئیات صفحه" class="hidden lg:col-span-4 lg:block">
-          <div class="sticky top-24 space-y-6 rounded-2xl border border-hairline bg-surface p-5 shadow-[0_6px_22px_-16px_rgba(15,23,42,0.14)]">
+          <div class="sticky top-24 space-y-6 rounded-2xl border border-hairline bg-surface p-5 shadow-[0_6px_22px_-16px_rgba(17,17,19,0.12)]">
             {
               hasToc && (
                 <div>

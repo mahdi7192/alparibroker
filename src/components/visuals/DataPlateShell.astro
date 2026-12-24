@@ -1,0 +1,110 @@
+---
+import BrandMark from '../BrandMark.astro';
+
+export interface Props {
+  kicker: string;
+  badgeText?: string;
+  badgeTone?: 'neutral' | 'green' | 'amber' | 'violet' | 'vermilion' | 'crimson';
+  badgeLtr?: boolean;
+  accentMode?: 'prism' | 'gold' | 'green' | 'violet' | 'amber' | 'vermilion';
+  variant?: 'hero' | 'card';
+  alt?: string;
+  decorative?: boolean;
+  class?: string;
+}
+
+const {
+  kicker,
+  badgeText,
+  badgeTone = 'neutral',
+  badgeLtr = false,
+  accentMode = 'prism',
+  variant = 'hero',
+  alt,
+  decorative = false,
+  class: className = '',
+} = Astro.props;
+
+const badgeStyles: Record<NonNullable<Props['badgeTone']>, string> = {
+  neutral: 'border-white/12 bg-white/[0.06] text-[#E4E4E7]',
+  green: 'border-[#4ADE80]/30 bg-[#15803D]/20 text-[#4ADE80]',
+  amber: 'border-[#FBBF24]/30 bg-[#F59E0B]/15 text-[#FBBF24]',
+  violet: 'border-[#C084FC]/30 bg-[#7A00D8]/20 text-[#D8B4FE]',
+  vermilion: 'border-[#FF7A33]/35 bg-[#C83E00]/20 text-[#FF8A4C]',
+  crimson: 'border-[#FB7185]/35 bg-[#BE123C]/20 text-[#FDA4AF]',
+};
+
+const topBarGradient: Record<NonNullable<Props['accentMode']>, string> = {
+  prism: 'linear-gradient(90deg, #00D624 0%, #7A00D8 50%, #F25400 100%)',
+  gold: 'linear-gradient(90deg, #F59E0B 0%, #FBBF24 55%, #F25400 100%)',
+  green: 'linear-gradient(90deg, #00D624 0%, #4ADE80 65%, #7A00D8 100%)',
+  violet: 'linear-gradient(90deg, #7A00D8 0%, #A855F7 55%, #00D624 100%)',
+  amber: 'linear-gradient(90deg, #F59E0B 0%, #F25400 58%, #FB7185 100%)',
+  vermilion: 'linear-gradient(90deg, #F25400 0%, #FF7A33 55%, #7A00D8 100%)',
+};
+
+const sizeClass =
+  variant === 'card'
+    ? 'min-h-[220px] px-3.5 py-3 sm:px-4 sm:py-3.5'
+    : 'min-h-[245px] px-3.5 py-3.5 sm:px-5 sm:py-4';
+
+const hasFooter = Astro.slots.has('footer');
+---
+
+<div
+  role={decorative ? undefined : 'img'}
+  aria-label={decorative ? undefined : alt}
+  aria-hidden={decorative ? 'true' : undefined}
+  class:list={[
+    'relative flex min-h-full w-full min-w-0 flex-1 self-stretch flex-col justify-between overflow-hidden bg-[#141416] text-white select-none',
+    sizeClass,
+    className,
+  ]}
+>
+  <span
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-x-0 top-0 h-[3px]"
+    style={`background: ${topBarGradient[accentMode]};`}
+  ></span>
+
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 220 110"
+    fill="none"
+    class="pointer-events-none absolute bottom-0 inset-inline-end-0 h-24 w-48 opacity-[0.045]"
+  >
+    <polygon points="10,110 72,38 118,84 166,22 220,110" fill="#FFFFFF" />
+    <polygon points="72,38 118,84 118,110 72,110" fill="#FFFFFF" opacity="0.55" />
+    <polygon points="166,22 220,110 166,110" fill="#FFFFFF" opacity="0.4" />
+  </svg>
+
+  <div class="relative z-10 flex min-w-0 items-center justify-between gap-2 border-b border-white/10 pb-2">
+    <div class="flex min-w-0 items-center gap-2">
+      <BrandMark size={18} />
+      <span class="truncate text-[0.75rem] font-bold tracking-tight text-[#F4F4F5]">
+        {kicker}
+      </span>
+    </div>
+    {badgeText && (
+      <span
+        class:list={[
+          'shrink-0 rounded-full border px-2.5 py-0.5 text-[0.68rem] font-bold leading-tight',
+          badgeStyles[badgeTone],
+          badgeLtr && 'ltr-isolate num-tabular',
+        ]}
+      >
+        {badgeText}
+      </span>
+    )}
+  </div>
+
+  <div class="relative z-10 flex min-w-0 flex-1 flex-col justify-center py-2.5">
+    <slot />
+  </div>
+
+  {hasFooter && (
+    <div class="relative z-10 flex min-w-0 flex-wrap items-center justify-between gap-x-2.5 gap-y-1 border-t border-white/10 pt-2 text-[0.66rem] text-[#B4B4BE] sm:text-[0.68rem]">
+      <slot name="footer" />
+    </div>
+  )}
+</div>

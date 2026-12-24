@@ -11,7 +11,7 @@ description: >-
 Executes infrastructure, visual design, and interactive tool changes in alignment with Astro 7, Lighthouse 98–100, and `DESIGN.md` boundaries.
 
 ## Reference Context (Load on Demand)
-- [DESIGN.md](../../../DESIGN.md) — Visual design lock and Phase 1 tokens.
+- [DESIGN.md](../../../DESIGN.md) — Finalized v3.0 (**Obsidian Alpine Editorial**) visual system, anti-Soodup isolation, 3-Tier CTA hierarchy, and Obsidian Financial Data-Plates placement rules.
 - [docs/architecture.md](../../../docs/architecture.md) — Astro 7 stack, `src/fetch.ts` ban, `/go/[slug]`, `astro:assets`.
 - [docs/seo-playbook.md](../../../docs/seo-playbook.md) — `SoftwareApplication`, `Article`, `FAQPage`, `BreadcrumbList`, Core Web Vitals.
 
@@ -24,7 +24,8 @@ Executes infrastructure, visual design, and interactive tool changes in alignmen
 
 2. **Implementation (`implementing` / `producing`):**
    - Enforce **zero default client-side JS**; interactive calculators hydrate ONLY via `client:visible` or `client:idle`.
-   - Close every HTML tag cleanly (Astro 7 Rust compiler), maintain `lang="fa" dir="rtl"`, use logical CSS (`ms-*`, `me-*`, `ps-*`, `pe-*`), and render images via `astro:assets` with explicit `width`, `height`, and Persian `alt`.
+   - Follow `DESIGN.md` v3.0 strictly: pure matte obsidian (`#111113`/`#141416`) dark surfaces + neutral light editorial interior + Alpari Flame Vermilion (`#C83E00`) Tier-1 CTA, ZERO blue-slate dark / teal-emerald glows / background grids, MAX 1 solid primary CTA per viewport/section, and natural-height `w-full min-w-0` wrappers for SSR `TopicArtwork` Data-Plates (never rigid `aspect-*` containers that clip footers or blow out 390px mobile grids).
+   - Close every HTML tag cleanly (Astro 7 Rust compiler), maintain `lang="fa" dir="rtl"`, use logical CSS (`ms-*`, `me-*`, `ps-*`, `pe-*`), and render any raster images via `astro:assets` with explicit `width`, `height`, and Persian `alt`.
    - Route all broker CTAs exclusively through `<AffiliateLink>` -> `/go/[slug]?src=...`.
    - Never create `src/fetch.ts` or commit secrets/credentials.
 

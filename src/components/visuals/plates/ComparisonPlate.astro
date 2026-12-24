@@ -1,0 +1,119 @@
+---
+import DataPlateShell from '../DataPlateShell.astro';
+import { getAccountContractSpecs, getAlpariAccount } from '../../../lib/alpari-math';
+
+export interface Props {
+  variant?: 'hero' | 'card';
+  alt?: string;
+  decorative?: boolean;
+  class?: string;
+}
+
+const { variant = 'hero', alt, decorative = false, class: className = '' } = Astro.props;
+
+const std = getAlpariAccount('standard-mt4');
+const ecn = getAlpariAccount('ecn-mt4');
+const stdSpecs = getAccountContractSpecs('standard-mt4');
+const ecnSpecs = getAccountContractSpecs('ecn-mt4');
+
+const stdEur = stdSpecs.EURUSD?.minSpreadPoints ?? 16.5;
+const ecnEur = ecnSpecs.EURUSD?.minSpreadPoints ?? 8.54;
+const stdXau = stdSpecs.XAUUSD?.minSpreadPoints ?? 35.9;
+const ecnXau = ecnSpecs.XAUUSD?.minSpreadPoints ?? 31.9;
+---
+
+<DataPlateShell
+  kicker="مقایسه مستقیم حساب‌ها"
+  badgeText="Standard vs ECN"
+  badgeTone="neutral"
+  badgeLtr={true}
+  accentMode="prism"
+  variant={variant}
+  alt={alt}
+  decorative={decorative}
+  class={className}
+>
+  <div class="grid min-w-0 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-stretch gap-1.5 sm:gap-2">
+    <div class="flex min-w-0 flex-col justify-between rounded-xl border border-white/10 bg-[#1A1A1E] p-2.5 sm:p-3">
+      <div class="flex items-center justify-between gap-1 border-b border-white/10 pb-1.5">
+        <span class="ltr-isolate truncate text-[0.72rem] font-extrabold text-white sm:text-[0.76rem]">
+          Standard
+        </span>
+        <span class="ltr-isolate shrink-0 rounded bg-white/[0.08] px-1.5 py-0.5 text-[0.56rem] font-bold text-[#D4D4D8]">
+          MT4/5
+        </span>
+      </div>
+      <div class="mt-2 space-y-1.5 text-[0.64rem] sm:text-[0.68rem]">
+        <div class="flex items-baseline justify-between gap-1">
+          <span class="text-[#B4B4BE]">واریز</span>
+          <span class="ltr-isolate num-tabular text-[0.8rem] font-extrabold text-[#FF8A4C] sm:text-[0.86rem]">
+            ${std.minDepositUsd}
+          </span>
+        </div>
+        <div class="flex items-baseline justify-between gap-1">
+          <span class="ltr-isolate text-[#B4B4BE]">EURUSD</span>
+          <span class="ltr-isolate num-tabular whitespace-nowrap font-bold text-[#E4E4E7]">
+            {stdEur} pts
+          </span>
+        </div>
+        <div class="flex items-baseline justify-between gap-1">
+          <span class="ltr-isolate text-[#B4B4BE]">XAUUSD</span>
+          <span class="ltr-isolate num-tabular whitespace-nowrap font-semibold text-[#D4D4D8]">
+            {stdXau} pts
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-center self-center">
+      <span
+        aria-hidden="true"
+        class="ltr-isolate flex h-6 w-6 items-center justify-center rounded-full border border-[#F25400]/60 bg-[#1A1A1E] text-[0.58rem] font-extrabold text-[#FF8A4C] sm:h-7 sm:w-7 sm:text-[0.62rem]"
+      >
+        VS
+      </span>
+    </div>
+
+    <div class="flex min-w-0 flex-col justify-between rounded-xl border border-[#8A1CFF]/45 bg-[#1A1A1E] p-2.5 sm:p-3">
+      <div class="flex items-center justify-between gap-1 border-b border-white/10 pb-1.5">
+        <span class="ltr-isolate truncate text-[0.72rem] font-extrabold text-[#D8B4FE] sm:text-[0.76rem]">
+          ECN
+        </span>
+        <span class="ltr-isolate shrink-0 rounded bg-[#7A00D8]/25 px-1.5 py-0.5 text-[0.56rem] font-bold text-[#D8B4FE]">
+          MT4
+        </span>
+      </div>
+      <div class="mt-2 space-y-1.5 text-[0.64rem] sm:text-[0.68rem]">
+        <div class="flex items-baseline justify-between gap-1">
+          <span class="text-[#B4B4BE]">واریز</span>
+          <span class="ltr-isolate num-tabular text-[0.8rem] font-extrabold text-white sm:text-[0.86rem]">
+            ${ecn.minDepositUsd}
+          </span>
+        </div>
+        <div class="flex items-baseline justify-between gap-1">
+          <span class="ltr-isolate text-[#B4B4BE]">EURUSD</span>
+          <span class="ltr-isolate num-tabular whitespace-nowrap font-extrabold text-[#4ADE80]">
+            {ecnEur} pts
+          </span>
+        </div>
+        <div class="flex items-baseline justify-between gap-1">
+          <span class="ltr-isolate text-[#B4B4BE]">XAUUSD</span>
+          <span class="ltr-isolate num-tabular whitespace-nowrap font-semibold text-[#E4E4E7]">
+            {ecnXau} pts
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <Fragment slot="footer">
+    <span>مشترک در هر دو:</span>
+    <span class="inline-flex flex-wrap items-center gap-1.5 sm:gap-2">
+      <span>استاپ‌اوت <span class="ltr-isolate num-tabular font-bold text-white">{std.stopOut}</span></span>
+      <span>·</span>
+      <span>لوریج <span class="ltr-isolate num-tabular font-bold text-white">{std.maxLeverage}</span></span>
+      <span>·</span>
+      <span>کمیسیون <span class="ltr-isolate num-tabular font-bold text-[#4ADE80]">$0</span></span>
+    </span>
+  </Fragment>
+</DataPlateShell>

@@ -1,7 +1,6 @@
 ---
 import AffiliateLink from './AffiliateLink.astro';
 import type { AffiliateSlug } from './AffiliateLink.astro';
-import TopicArtwork from './TopicArtwork.astro';
 import Icon from './Icon.astro';
 
 export interface Props {
@@ -27,18 +26,10 @@ const {
 } = Astro.props;
 ---
 
-<section aria-labelledby={headingId} class="band-dark-closing relative overflow-hidden py-14 sm:py-16">
-  <div aria-hidden="true" class="dark-ambient-art dark-ambient-art-closing pointer-events-none">
-    <TopicArtwork
-      visual="hero-dark"
-      decorative={true}
-      widths={[640, 1024]}
-      sizes="(max-width: 1024px) 100vw, 1200px"
-      class="h-full w-full object-cover object-left"
-    />
-  </div>
+<section aria-labelledby={headingId} class="band-dark-closing relative overflow-hidden">
+  <div aria-hidden="true" class="prism-bar w-full"></div>
 
-  <div class="relative z-10 mx-auto flex max-w-[75rem] flex-col items-start justify-between gap-7 px-5 sm:px-6 md:flex-row md:items-center">
+  <div class="relative z-10 mx-auto flex max-w-[75rem] flex-col items-start justify-between gap-7 px-5 py-14 sm:px-6 sm:py-16 md:flex-row md:items-center">
     <div class="max-w-[58ch] space-y-2.5">
       <h2 id={headingId} class="m-0 text-[clamp(1.35rem,2vw+0.6rem,1.9rem)] font-extrabold leading-[1.35] text-ink-on-dark">
         {heading}
@@ -53,10 +44,7 @@ const {
         <span>{affiliateLabel}</span>
         <Icon name="arrow-left" size={16} />
       </AffiliateLink>
-      <a
-        href={secondaryHref}
-        class="inline-flex items-center justify-center gap-2 rounded-full border border-hairline-dark bg-white/[0.04] px-5 py-3 text-sm font-bold text-ink-on-dark no-underline transition-colors hover:border-white/30 hover:bg-dark-surface"
-      >
+      <a href={secondaryHref} class="btn-dark-secondary">
         <Icon name="sliders" size={16} />
         <span>{secondaryLabel}</span>
       </a>

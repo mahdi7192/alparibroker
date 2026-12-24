@@ -1,0 +1,95 @@
+---
+import DataPlateShell from '../DataPlateShell.astro';
+import alpariData from '../../../data/alpari.json';
+import { formatJalaliMonthYear } from '../../../lib/format';
+
+export interface Props {
+  variant?: 'hero' | 'card';
+  alt?: string;
+  decorative?: boolean;
+  class?: string;
+}
+
+const { variant = 'hero', alt, decorative = false, class: className = '' } = Astro.props;
+
+const { regulation } = alpariData;
+const bccJalali = formatJalaliMonthYear(regulation.centralBankWarning.publishedDate);
+const finCommJalali = formatJalaliMonthYear(regulation.financialCommission.effectiveDate);
+const iranAccepted = !regulation.restrictedCountries.iranRestricted;
+
+const rows = [
+  {
+    titleFa: 'مجوز آفشور کوموروس',
+    titleLtr: 'MISA',
+    detailLtr: `${regulation.operatingEntity} · ${regulation.licenseNumber}`,
+    detailFa: null,
+    status: 'آفشور',
+    dotClass: 'bg-[#FBBF24]',
+    pillClass: 'border-[#FBBF24]/30 bg-[#F59E0B]/15 text-[#FBBF24]',
+  },
+  {
+    titleFa: 'اطلاعیه بانک مرکزی کوموروس',
+    titleLtr: 'BCC',
+    detailLtr: null,
+    detailFa: `${bccJalali} · عدم تأیید صلاحیت MISA`,
+    status: 'هشدار رسمی',
+    dotClass: 'bg-[#FBBF24]',
+    pillClass: 'border-[#FBBF24]/30 bg-[#F59E0B]/15 text-[#FBBF24]',
+  },
+  {
+    titleFa: 'پوشش اختلاف',
+    titleLtr: 'Financial Commission',
+    detailLtr: null,
+    detailFa: `${finCommJalali} · بدون بیمه ۲۰ هزار یورویی`,
+    status: regulation.financialCommission.status === 'withdrawn' ? 'لغوشده' : 'فعال',
+    dotClass: 'bg-[#FB7185]',
+    pillClass: 'border-[#FB7185]/35 bg-[#BE123C]/25 text-[#FDA4AF]',
+  },
+];
+---
+
+<DataPlateShell
+  kicker="پرونده شفاف رگولاتوری"
+  badgeText="آفشور · غیر سطح ۱"
+  badgeTone="amber"
+  accentMode="amber"
+  variant={variant}
+  alt={alt}
+  decorative={decorative}
+  class={className}
+>
+  <div class="min-w-0 divide-y divide-white/10 overflow-hidden rounded-xl border border-white/10 bg-[#1A1A1E]">
+    {rows.map((row) => (
+      <div class="flex min-w-0 items-center justify-between gap-2 px-2.5 py-2 sm:px-3">
+        <div class="flex min-w-0 items-start gap-2">
+          <span aria-hidden="true" class:list={['mt-1.5 h-2 w-2 shrink-0 rounded-full', row.dotClass]}></span>
+          <div class="min-w-0">
+            <span class="block truncate text-[0.7rem] font-bold text-white sm:text-[0.72rem]">
+              {row.titleFa} <span class="ltr-isolate text-[#E4E4E7]">({row.titleLtr})</span>
+            </span>
+            <span class="mt-0.5 block truncate text-[0.62rem] text-[#B4B4BE] sm:text-[0.64rem]">
+              {row.detailLtr ? (
+                <span class="ltr-isolate num-tabular font-medium text-[#D4D4D8]">{row.detailLtr}</span>
+              ) : (
+                row.detailFa
+              )}
+            </span>
+          </div>
+        </div>
+        <span class:list={['shrink-0 rounded-full border px-2 py-0.5 text-[0.62rem] font-bold', row.pillClass]}>
+          {row.status}
+        </span>
+      </div>
+    ))}
+  </div>
+
+  <Fragment slot="footer">
+    <span class="inline-flex items-center gap-1.5">
+      <span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[#4ADE80]"></span>
+      <span>پذیرش کاربران ایران: <strong class="font-bold text-[#4ADE80]">{iranAccepted ? 'فعال' : 'محدود'}</strong></span>
+    </span>
+    <span class="ltr-isolate num-tabular font-semibold text-[#D4D4D8]">
+      Reg: {regulation.incorporationNumber}
+    </span>
+  </Fragment>
+</DataPlateShell>

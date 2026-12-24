@@ -1,0 +1,91 @@
+---
+import DataPlateShell from '../DataPlateShell.astro';
+import alpariData from '../../../data/alpari.json';
+
+export interface Props {
+  variant?: 'hero' | 'card';
+  alt?: string;
+  decorative?: boolean;
+  class?: string;
+}
+
+const { variant = 'hero', alt, decorative = false, class: className = '' } = Astro.props;
+
+const { operations } = alpariData;
+const domain = operations.officialPersianRedirectDomain;
+const live = operations.servers.live;
+const telegramHandle = `@${operations.supportChannels.officialPersianTelegramChannel
+  .replace(/^https?:\/\/t\.me\//i, '')
+  .replace(/\/+$/, '')}`;
+
+const stdServerRange =
+  live.standardMt4.length > 1
+    ? `${live.standardMt4[0]}..${live.standardMt4.length}`
+    : live.standardMt4[0];
+
+const serverNodes = [
+  { label: live.standardMt5[0], tag: 'MT5', accent: 'text-[#4ADE80]' },
+  { label: live.proEcnMt4[0], tag: 'Pro', accent: 'text-[#D8B4FE]' },
+  { label: live.ecnMt4[0], tag: 'ECN', accent: 'text-[#FF8A4C]' },
+  { label: stdServerRange, tag: 'Std', accent: 'text-[#E4E4E7]' },
+];
+---
+
+<DataPlateShell
+  kicker="توپولوژی دسترسی و سرورها"
+  badgeText="MT4 / MT5 Live"
+  badgeTone="vermilion"
+  badgeLtr={true}
+  accentMode="vermilion"
+  variant={variant}
+  alt={alt}
+  decorative={decorative}
+  class={className}
+>
+  <div class="min-w-0 space-y-1">
+    <div class="flex min-w-0 items-center justify-between gap-2 rounded-xl border border-[#4ADE80]/30 bg-[#1A1A1E] px-2.5 py-1.5 sm:px-3 sm:py-2">
+      <div class="flex min-w-0 items-center gap-2">
+        <span aria-hidden="true" class="h-2.5 w-2.5 shrink-0 rounded-full bg-[#00D624] shadow-[0_0_8px_rgba(0,214,36,0.5)]"></span>
+        <span class="truncate text-[0.68rem] font-semibold text-[#B4B4BE] sm:text-[0.7rem]">دامنه رسمی فارسی</span>
+      </div>
+      <span class="ltr-isolate shrink-0 rounded-md border border-white/10 bg-[#141416] px-2 py-0.5 text-[0.7rem] font-extrabold text-[#4ADE80] sm:text-[0.74rem]">
+        {domain}
+      </span>
+    </div>
+
+    <svg viewBox="0 0 320 14" fill="none" class="mx-auto block h-3 w-full" aria-hidden="true">
+      <path d="M160 0 V7 M82 7 H238 M82 7 V14 M238 7 V14" stroke="rgba(255,255,255,0.2)" stroke-width="1.3" stroke-dasharray="3 2" />
+      <circle cx="160" cy="7" r="2.2" fill="#FF7A33" />
+      <circle cx="82" cy="12" r="1.8" fill="#4ADE80" />
+      <circle cx="238" cy="12" r="1.8" fill="#8A1CFF" />
+    </svg>
+
+    <div class="min-w-0 rounded-xl border border-white/10 bg-[#1A1A1E] p-2 sm:p-2.5">
+      <div class="mb-1.5 flex items-center justify-between text-[0.63rem] text-[#B4B4BE] sm:text-[0.65rem]">
+        <span class="font-bold text-[#E4E4E7]">سرورهای زنده معاملاتی</span>
+        <span class="ltr-isolate font-semibold text-[#FF8A4C]">Live Endpoints</span>
+      </div>
+      <div class="grid min-w-0 grid-cols-2 gap-1.5">
+        {serverNodes.map((node) => (
+          <div class="flex min-w-0 items-center justify-between gap-1 rounded-lg border border-white/8 bg-[#141416] px-2 py-1">
+            <span class="ltr-isolate truncate text-[0.62rem] font-bold text-white sm:text-[0.64rem]">
+              {node.label}
+            </span>
+            <span class:list={['ltr-isolate shrink-0 text-[0.56rem] font-extrabold', node.accent]}>
+              {node.tag}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <Fragment slot="footer">
+    <span class="inline-flex items-center gap-1.5">
+      <span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[#FF7A33]"></span>
+      <span>پشتیبانی تلگرام:</span>
+      <span class="ltr-isolate font-bold text-white">{telegramHandle}</span>
+    </span>
+    <span>کابین + متاتریدر</span>
+  </Fragment>
+</DataPlateShell>

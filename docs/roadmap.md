@@ -21,11 +21,11 @@
 - [x] Add 4 progressive-disclosure workspace skills under `.agents/skills/` (`spec-orchestrator`, `seo-content-pipeline`, `maker-checker-verify`, `tech-spec-delivery`) and workflow docs (`docs/spec-workflow.md`) enforcing live SERP competitor analysis and 2-agent Maker-Checker verification.
 - [x] Seed the initial 3 Wave-0 Change Packets (`content-keyword-discovery-seed`, `fact-verify-alpari-core`, `tech-design-system-phase1`).
 
-## Phase 1: UX Research & Visual Design System (`DESIGN.md`)
-- [ ] Research top Persian fintech/broker UX benchmarks, mobile RTL reading ergonomics, and above-the-fold conversion patterns.
-- [ ] Select and configure Persian variable web fonts (e.g., `Vazirmatn` / tabular numbers) with zero-CLS preloading and fallback metrics.
-- [ ] Finalize `DESIGN.md` with complete color tokens, WCAG contrast ratios, RTL logical grid rules, table patterns, disclosure/source-tier styling, and CTA hierarchy.
-- [ ] Implement semantic design tokens and base layout styling in `src/styles/global.css`, `BaseLayout.astro`, `<SourcesBox />`, and `<AffiliateDisclosure />`.
+## Phase 1: UX Research & Visual Design System (`DESIGN.md` v3.0 — Completed)
+- [x] Research top fintech/broker UX benchmarks, mobile RTL reading ergonomics, and above-the-fold conversion patterns.
+- [x] Configure self-hosted variable web fonts (`Vazirmatn` + `Inter`, 92.3 KB total) with zero-CLS preloading and fallback metrics.
+- [x] Finalize `DESIGN.md` v3.0 (**Obsidian Alpine Editorial**) with exact matte obsidian + Alpari Flame Vermilion color tokens, WCAG 2.1 AA/AAA contrast ratios, anti-Soodup brand isolation, RTL logical grid rules, strict 3-Tier CTA hierarchy (MAX 1 solid primary per viewport), and SSOT Obsidian Financial Data-Plates.
+- [x] Implement semantic design tokens, Matte Obsidian Dark Hero & Closing Band, `BrandMark.astro`, `public/og-default.png`, 8 SSOT Data-Plates (`TopicArtwork` / `DataPlateShell`), and base layout styling in `src/styles/global.css`, `BaseLayout.astro`, `DecisionLandingLayout.astro`, `ArticleLayout.astro`, and `<SourcesBox />`.
 
 ## Phase 2: Pre-Publish Verification, Core Calculators & 42-Route Rollout
 - [ ] Complete Pre-Phase-2 Verification Pass: resolve all `TODO_VERIFY` markers in `src/data/alpari.json` (live `alpari.com/en/` specs incl. `Micro MT4` & `Pro ECN`, live MISA register check for `T2023236`, `banque-comores.km` notice URL, official `alpari.com/fa/` Telegram/mirror handles, IB relinking window, MT4/MT5 server list), configure live referral links in `src/data/affiliate.json`, and configure dedicated anonymous contact email in `src/data/site.ts`.

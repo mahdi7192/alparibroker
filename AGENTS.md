@@ -36,8 +36,9 @@ Run all commands from the repository root using `pnpm`:
    Query with `getCollection()`, sort explicitly, render via `render(entry)`, and route using `entry.id`.
    Close every HTML tag (Astro 7 Rust compiler), keep `compressHTML: true`, and avoid reserved `src/fetch.ts`.
 6. **Design System & Archetype-Driven UX:**
-   Follow finalized `./DESIGN.md` (v2 — Direction A: Fintech Precision Editorial, `Vazirmatn` + `Inter` variable fonts, restored Framed Prism Peaks `BrandMark.astro`).
-   Never default important pages to a dry news/essay layout: set `archetype: 'decision-landing'` for flagship pillars/comparisons (visual bands, comparison cards, data bars, lightweight Vanilla TS widgets when data is verified, contextual CTAs) and `'tactical-guide'` for narrow step-by-step guides.
+   Follow finalized `./DESIGN.md` (v3.0 — **Obsidian Alpine Editorial**: pure matte obsidian `#111113`/`#141416` homepage dark hero & closing band harmonized with Alpari's tricolor faceted peaks, crisp neutral light editorial interior, Alpari Flame Vermilion `#C83E00` actions, strict 0% Soodup blue-slate/emerald/grid overlap, `Vazirmatn` + `Inter` variable fonts, and matte obsidian `BrandMark.astro`).
+   Enforce the strict **3-Tier CTA Hierarchy** (MAX 1 solid primary CTA per viewport/section) and unified **Obsidian Financial Data-Plates** (`TopicArtwork.astro` -> `DataPlateShell.astro` / `plates/*.astro` bound live to `alpari.json`, natural-height `w-full min-w-0` wrappers with zero rigid `aspect-*` clipping, zero unrelated stock photos or AI 3D toys).
+   Never default important pages to a dry news/essay layout: set `archetype: 'decision-landing'` for flagship pillars/comparisons (visual bands, comparison cards, data bars, lightweight Vanilla TS widgets when data is verified, matched tiered CTAs) and `'tactical-guide'` for narrow step-by-step guides.
 7. **Persian RTL, Editorial Voice & Smart Internal Linking:**
    Enforce `lang="fa" dir="rtl"`, proper half-spaces (`نیم‌فاصله`), Persian punctuation (`،` `؟`), Persian numerals in prose/dates (`دی ۱۴۰۵`) and Latin tabular numerals in financial figures (`$30`, `0.0`), zero internal/defensive leaks (`alpari.json`, `SSOT`, `بدون تست لایو`, visible ISO dates), and smart non-forced internal linking (contextual in-text + compact 2–3 link «گام بعدی» strip + retroactive sync via `spec/truth/link-graph.json`).
 8. **Secrets Hygiene:**
@@ -47,8 +48,8 @@ Run all commands from the repository root using `pnpm`:
 
 Read only the specific docs needed for your current task before editing code or content:
 
-- **Visual styling, fonts, colors, layout, or conversion UX:**
-  Read `./DESIGN.md` (currently a Phase 1 stub — do not invent visual tokens while pending).
+- **Visual styling, fonts, colors, CTA hierarchy, Data-Plates, or conversion UX:**
+  Read `./DESIGN.md` (finalized v3.0 — Obsidian Alpine Editorial; authoritative tokens, anti-Soodup rules, 3-Tier CTA rules, and Data-Plate placement contract).
 - **Business scope, target audience, topic bans, disclaimer & affiliate rules:**
   Read `./docs/project-overview.md`.
 - **Directory map, Astro 7 Content Layer, SSOT schemas, `/go/[slug]` & build:**

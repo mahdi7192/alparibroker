@@ -1,0 +1,33 @@
+{
+  "id": "tech-alpari-editorial-identity-and-svg-visuals",
+  "track": "tech",
+  "changeType": "tech-design",
+  "stage": "archived",
+  "priority": 2,
+  "projectStageAtCreation": "greenfield",
+  "route": null,
+  "title": "Alpari Brand-Aligned Editorial Identity & Swiss SVG Micro-Visuals",
+  "dependsOnFacts": [],
+  "blockers": [],
+  "humanGate": "approved",
+  "verification": {
+    "automatedPassed": true,
+    "independentVerifierPassed": true,
+    "verifierSummary": "pnpm check, pnpm build (621ms, 22 pages), seo:audit, and side-by-side Chrome DevTools visual audit against panel.soodup.com all passed."
+  },
+  "createdAt": "2026-12-24",
+  "updatedAt": "2026-12-24",
+  "history": [
+    {
+      "stage": "verifying",
+      "date": "2026-12-24",
+      "note": "Created via spec:new (tech/tech-design)"
+    },
+    {
+      "stage": "archived",
+      "date": "2026-12-24",
+      "note": "Archived and synced to spec/truth/"
+    }
+  ],
+  "archivedAt": "2026-12-24"
+}

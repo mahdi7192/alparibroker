@@ -1,0 +1,38 @@
+{
+  "id": "tech-obsidian-alpine-editorial-v3",
+  "track": "tech",
+  "changeType": "tech-design",
+  "stage": "archived",
+  "priority": 2,
+  "projectStageAtCreation": "greenfield",
+  "route": null,
+  "title": "Obsidian Alpine Editorial v3.0 — Dark Hero, CTA Hierarchy & Data-Plates",
+  "dependsOnFacts": [],
+  "blockers": [],
+  "humanGate": "approved",
+  "verification": {
+    "automatedPassed": true,
+    "independentVerifierPassed": true,
+    "verifierSummary": "Passed pnpm check (0 errors), pnpm build (22 static pages, 0 KB default JS), pnpm run seo:audit, pnpm run spec:validate, and live Chrome DevTools QA across 18 desktop (1440px) & mobile (390px) views (CLS = 0.0000, 0 overflow/clipping, 1 primary CTA max per viewport, all 8 Obsidian Financial Data-Plates SSOT-verified)."
+  },
+  "createdAt": "2026-12-24",
+  "updatedAt": "2026-12-24",
+  "history": [
+    {
+      "stage": "proposed",
+      "date": "2026-12-24",
+      "note": "Created via spec:new (tech/tech-design)"
+    },
+    {
+      "stage": "verifying",
+      "date": "2026-12-24",
+      "note": "Implemented v3.0 Obsidian Alpine Editorial design system, dark hero, 3-tier CTA hierarchy, and 8 SSOT Obsidian Financial Data-Plates; passed independent Chrome QA (#16) and coordinator visual review (#17)."
+    },
+    {
+      "stage": "archived",
+      "date": "2026-12-24",
+      "note": "Archived and synced to spec/truth/"
+    }
+  ],
+  "archivedAt": "2026-12-24"
+}

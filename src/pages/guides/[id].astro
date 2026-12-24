@@ -5,13 +5,12 @@ import type { CollectionEntry } from 'astro:content';
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import DecisionLandingLayout from '../../layouts/DecisionLandingLayout.astro';
 import AffiliateLink from '../../components/AffiliateLink.astro';
+import type { AffiliateSlug } from '../../components/AffiliateLink.astro';
 import Icon from '../../components/Icon.astro';
 import TopicArtwork from '../../components/TopicArtwork.astro';
 import type { RelatedArticleLink } from '../../layouts/ArticleLayout.astro';
 import { CLUSTER_META, SITE } from '../../data/site';
 import { TOPIC_VISUALS, resolveRouteVisualId } from '../../data/visuals';
-import alpariData from '../../data/alpari.json';
-import { toPersianDigits } from '../../lib/format';
 
 interface Props {
   entry: CollectionEntry<'guides'>;
@@ -94,233 +93,73 @@ const layoutProps = {
   noindex: entry.data.noindex,
   relatedLinks,
 };
-const isAccountsLanding = isDecisionLanding && entry.id === 'alpari-accounts';
-const isRegulationLanding = isDecisionLanding && entry.id === 'alpari-regulation-credibility';
-const isGoldLanding = isDecisionLanding && entry.id === 'alpari-gold-xauusd-spread';
-const isSpreadsLanding = isDecisionLanding && entry.id === 'alpari-spreads-commissions';
-const isFundingLanding = isDecisionLanding && entry.id === 'alpari-deposit-withdrawal';
 
-const activeAccountsCount = alpariData.accounts.filter((a) => a.status === 'active').length;
-const microAcc = alpariData.accounts.find((a) => a.id === 'micro-mt4');
-const proAcc = alpariData.accounts.find((a) => a.id === 'pro-ecn-mt4-mt5');
+interface HeroActionConfig {
+  primaryAnchor: { href: string; label: string; icon?: 'sliders' };
+  secondaryAffiliate?: { slug: AffiliateSlug; placement: string; label: string };
+}
 
-type HeroCardItem = {
-  label: string;
-  valuePrefix?: string;
-  valueLtr?: string;
-  valueSuffix?: string;
-  value?: string;
-  sub: string;
-  tone?: 'cta' | 'warning' | 'caution' | 'ink';
-};
-type HeroConfig = {
-  cardTitle: string;
-  primaryAnchor: { href: string; label: string };
-  secondaryAffiliate?: { slug: 'signup' | 'standard' | 'ecn' | 'pro-ecn'; placement: string; label: string };
-  items: HeroCardItem[];
-};
-
-const heroConfigMap: Record<string, HeroConfig> = {
+const heroActionsMap: Record<string, HeroActionConfig> = {
+  'alpari-accounts': {
+    primaryAnchor: { href: '#account-finder', label: 'انتخاب بهترین حساب', icon: 'sliders' },
+    secondaryAffiliate: { slug: 'signup', placement: 'guide-alpari-accounts-hero', label: 'افتتاح حساب در آلپاری' },
+  },
   'alpari-regulation-credibility': {
-    cardTitle: 'وضعیت رگولاتوری و حقوقی در یک نگاه',
     primaryAnchor: { href: '#regulation-timeline', label: 'مشاهده خط زمانی اسناد' },
     secondaryAffiliate: { slug: 'signup', placement: 'guide-regulation-hero', label: 'افتتاح حساب در آلپاری' },
-    items: [
-      { label: 'نهاد حقوقی', valueLtr: alpariData.regulation.operatingEntity, sub: `ثبت \u2066${alpariData.regulation.incorporationNumber}\u2069` },
-      { label: 'مجوز اعلامی', valueLtr: `MISA · ${alpariData.regulation.licenseNumber}`, sub: 'ساختار آفشور', tone: 'caution' },
-      { label: 'فایننشال کامیشن', value: 'لغوشده', sub: 'بدون بیمه ۲۰ هزار یورویی', tone: 'warning' },
-      { label: 'کاربران ایرانی', value: 'پذیرش فعال', sub: 'خارج از فهرست ممنوعه', tone: 'cta' },
-    ],
   },
   'alpari-gold-xauusd-spread': {
-    cardTitle: 'خلاصه اسپرد طلا (XAUUSD) در ۱ لات',
     primaryAnchor: { href: '#gold-spread-matrix', label: 'جدول هزینه طلا' },
     secondaryAffiliate: { slug: 'pro-ecn', placement: 'guide-gold-spread-hero', label: 'افتتاح حساب Pro ECN' },
-    items: [
-      { label: 'حساب Pro ECN', valueLtr: '9.08', valueSuffix: 'پوینت', sub: '+ کمیسیون \u2066$18\u2069 در میلیون', tone: 'cta' },
-      { label: 'حساب ECN MT4', valueLtr: '31.9', valueSuffix: 'پوینت', sub: 'بدون کمیسیون' },
-      { label: 'حساب Standard', valueLtr: '35.9', valueSuffix: 'پوینت', sub: 'بدون کمیسیون (\u2066MT4/MT5\u2069)' },
-      { label: 'سقف DMR آخر هفته', valueLtr: '1:100', sub: '۳ ساعت پایانی جمعه', tone: 'caution' },
-    ],
   },
   'alpari-spreads-commissions': {
-    cardTitle: 'خلاصه ساختار هزینه‌های آلپاری',
     primaryAnchor: { href: '#spreads-matrix', label: 'جدول اسپرد ۱۱ نماد' },
     secondaryAffiliate: { slug: 'signup', placement: 'guide-spreads-hero', label: 'افتتاح حساب در آلپاری' },
-    items: [
-      { label: 'کمترین اسپرد خام', valuePrefix: 'از', valueLtr: '0.0', valueSuffix: 'پیپ', sub: 'حساب \u2066Pro ECN\u2069', tone: 'cta' },
-      { label: 'کمیسیون فارکس Pro ECN', valueLtr: '$5', valueSuffix: 'هر لات', sub: '\u2066$2.5\u2069 در هر سمت' },
-      { label: 'حساب‌های بدون کمیسیون', value: '۴ حساب', sub: '\u2066Micro\u2069، \u2066Standard\u2069 و \u2066ECN\u2069', tone: 'ink' },
-      { label: 'عدم فعالیت (۳ ماه)', valueLtr: '$10', valueSuffix: 'ماهانه', sub: 'تا صفر شدن موجودی', tone: 'warning' },
-    ],
   },
   'alpari-deposit-withdrawal': {
-    cardTitle: 'خلاصه واریز و برداشت آلپاری',
     primaryAnchor: { href: '#funding-matrix', label: 'مقایسه تتر و تاپ‌چنج' },
     secondaryAffiliate: { slug: 'signup', placement: 'guide-funding-hero', label: 'افتتاح حساب در آلپاری' },
-    items: [
-      { label: 'حداقل شارژ حساب', valueLtr: `$${microAcc?.minDepositUsd ?? 30} – $${proAcc?.minDepositUsd ?? 500}`, sub: 'میکرو تا \u2066Pro ECN\u2069' },
-      { label: 'کارمزد آلپاری (کریپتو)', valueLtr: `${alpariData.fundingAndWithdrawals.crypto.alpariFeePercent}%`, sub: 'به‌جز کارمزد شبکه', tone: 'cta' },
-      { label: 'برداشت TC Pay', value: 'رایگان', sub: 'نیاز به تست \u2066$10\u2069 اولیه', tone: 'cta' },
-      { label: 'تراکنش زیر \u2066$30\u2069', valueLtr: `$${alpariData.fundingAndWithdrawals.crypto.lowTransactionFeeUsd}`, valueSuffix: 'کارمزد', sub: 'قانون تراکنش خرد', tone: 'caution' },
-    ],
   },
 };
 
-const activeHeroConfig =
-  isRegulationLanding || isGoldLanding || isSpreadsLanding || isFundingLanding
-    ? heroConfigMap[entry.id]
-    : undefined;
-const toneClassMap = {
-  cta: 'text-cta',
-  warning: 'text-warning',
-  caution: 'text-caution',
-  ink: 'text-ink',
-};
+const activeHeroActions = isDecisionLanding ? heroActionsMap[entry.id] : undefined;
 ---
 
 {
   isDecisionLanding ? (
     <DecisionLandingLayout {...layoutProps}>
-      {isAccountsLanding && (
+      {activeHeroActions && (
         <div slot="hero-actions" class="flex flex-wrap items-center gap-3">
-          <a href="#account-finder" class="btn-emerald">
-            <Icon name="sliders" size={16} />
-            <span>انتخاب بهترین حساب</span>
+          <a href={activeHeroActions.primaryAnchor.href} class="btn-primary">
+            <Icon name={activeHeroActions.primaryAnchor.icon ?? visualMeta.icon} size={16} />
+            <span>{activeHeroActions.primaryAnchor.label}</span>
           </a>
-          <AffiliateLink
-            slug="signup"
-            placement="guide-alpari-accounts-hero"
-            variant="secondary"
-          >
-            <span>افتتاح حساب در آلپاری</span>
-            <Icon name="arrow-left" size={15} />
-          </AffiliateLink>
-        </div>
-      )}
-      {activeHeroConfig && (
-        <div slot="hero-actions" class="flex flex-wrap items-center gap-3">
-          <a href={activeHeroConfig.primaryAnchor.href} class="btn-emerald">
-            <Icon name={visualMeta.icon} size={16} />
-            <span>{activeHeroConfig.primaryAnchor.label}</span>
-          </a>
-          {activeHeroConfig.secondaryAffiliate && (
+          {activeHeroActions.secondaryAffiliate && (
             <AffiliateLink
-              slug={activeHeroConfig.secondaryAffiliate.slug}
-              placement={activeHeroConfig.secondaryAffiliate.placement}
+              slug={activeHeroActions.secondaryAffiliate.slug}
+              placement={activeHeroActions.secondaryAffiliate.placement}
               variant="secondary"
             >
-              <span>{activeHeroConfig.secondaryAffiliate.label}</span>
+              <span>{activeHeroActions.secondaryAffiliate.label}</span>
               <Icon name="arrow-left" size={15} />
             </AffiliateLink>
           )}
         </div>
       )}
-      {isAccountsLanding && (
-        <div
-          slot="hero-aside"
-          class="overflow-hidden rounded-2xl border border-hairline bg-surface shadow-[0_8px_28px_-14px_rgba(15,23,42,0.12)]"
-        >
-          <div class="visual-frame aspect-[16/7] border-b border-hairline">
-            <TopicArtwork
-              visual={visualId}
-              priority="high"
-              widths={[360, 640]}
-              sizes="(max-width: 1024px) 100vw, 460px"
-            />
-          </div>
-          <div class="p-4 sm:p-5">
-            <p class="m-0 mb-3 inline-flex items-center gap-1.5 text-xs font-bold text-brand">
-              <Icon name={visualMeta.icon} size={14} />
-              <span>خلاصه شرایط حساب‌های آلپاری</span>
-            </p>
-            <dl class="m-0 grid grid-cols-2 gap-2.5">
-              <div class="rounded-xl bg-surface-alt px-3 py-2.5">
-                <dt class="text-[0.7rem] font-medium text-ink-muted">حساب‌های فعال</dt>
-                <dd class="m-0 mt-0.5">
-                  <span class="block text-sm font-extrabold text-ink">
-                    {toPersianDigits(activeAccountsCount)} حساب
-                  </span>
-                  <span class="ltr-isolate mt-0.5 block text-[0.7rem] font-semibold text-ink-muted">
-                    MT4 / MT5
-                  </span>
-                </dd>
-              </div>
-              <div class="rounded-xl bg-surface-alt px-3 py-2.5">
-                <dt class="text-[0.7rem] font-medium text-ink-muted">بازه حداقل واریز</dt>
-                <dd class="m-0 mt-0.5">
-                  <span class="ltr-isolate num-tabular block text-sm font-extrabold text-ink">
-                    ${microAcc?.minDepositUsd ?? 30} – ${proAcc?.minDepositUsd ?? 500}
-                  </span>
-                  <span class="mt-0.5 block text-[0.7rem] font-medium text-ink-muted">
-                    میکرو تا <span class="ltr-isolate font-semibold">Pro ECN</span>
-                  </span>
-                </dd>
-              </div>
-              <div class="rounded-xl bg-surface-alt px-3 py-2.5">
-                <dt class="text-[0.7rem] font-medium text-ink-muted">کمترین اسپرد</dt>
-                <dd class="m-0 mt-0.5">
-                  <span class="num-tabular block text-sm font-extrabold text-cta">
-                    از <span class="ltr-isolate">0.0</span> پیپ
-                  </span>
-                  <span class="ltr-isolate mt-0.5 block text-[0.7rem] font-semibold text-ink-muted">
-                    Pro ECN
-                  </span>
-                </dd>
-              </div>
-              <div class="rounded-xl bg-surface-alt px-3 py-2.5">
-                <dt class="text-[0.7rem] font-medium text-ink-muted">حساب <span class="ltr-isolate">Nano</span></dt>
-                <dd class="m-0 mt-0.5">
-                  <span class="block text-sm font-extrabold text-warning">متوقف‌شده</span>
-                  <span class="mt-0.5 block text-[0.7rem] font-medium text-ink-muted">
-                    جایگزین: <span class="ltr-isolate font-semibold text-ink">Micro</span>
-                  </span>
-                </dd>
-              </div>
-            </dl>
-          </div>
-        </div>
-      )}
-      {activeHeroConfig && (
-        <div
-          slot="hero-aside"
-          class="overflow-hidden rounded-2xl border border-hairline bg-surface shadow-[0_8px_28px_-14px_rgba(15,23,42,0.12)]"
-        >
-          <div class="visual-frame aspect-[16/7] border-b border-hairline">
-            <TopicArtwork
-              visual={visualId}
-              priority="high"
-              widths={[360, 640]}
-              sizes="(max-width: 1024px) 100vw, 460px"
-            />
-          </div>
-          <div class="p-4 sm:p-5">
-            <p class="m-0 mb-3 inline-flex items-center gap-1.5 text-xs font-bold text-brand">
-              <Icon name={visualMeta.icon} size={14} />
-              <span>{activeHeroConfig.cardTitle}</span>
-            </p>
-            <dl class="m-0 grid grid-cols-2 gap-2.5">
-              {activeHeroConfig.items.map((item) => (
-                <div class="rounded-xl bg-surface-alt px-3 py-2.5">
-                  <dt class="text-[0.7rem] font-medium text-ink-muted">{item.label}</dt>
-                  <dd class="m-0 mt-0.5">
-                    <span class:list={['block text-sm font-extrabold', toneClassMap[item.tone ?? 'ink']]}>
-                      {item.valuePrefix && <>{item.valuePrefix}{' '}</>}
-                      {item.valueLtr ? (
-                        <span class="ltr-isolate num-tabular">{item.valueLtr}</span>
-                      ) : (
-                        item.value
-                      )}
-                      {item.valueSuffix && <>{' '}{item.valueSuffix}</>}
-                    </span>
-                    <span class="mt-0.5 block text-[0.7rem] font-medium text-ink-muted">{item.sub}</span>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </div>
-      )}
+
+      <div
+        slot="hero-aside"
+        class="visual-frame w-full min-w-0 rounded-2xl border border-white/10 shadow-[0_20px_48px_-24px_rgba(17,17,19,0.42)]"
+      >
+        <TopicArtwork
+          visual={visualId}
+          variant="hero"
+          priority="high"
+          widths={[400, 680]}
+          sizes="(max-width: 1024px) 100vw, 460px"
+        />
+      </div>
+
       <Content />
     </DecisionLandingLayout>
   ) : (

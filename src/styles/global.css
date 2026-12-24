@@ -46,42 +46,48 @@
   --font-sans: "Vazirmatn", "Inter", "Vazirmatn-Fallback", "Inter-Fallback", system-ui,
     -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
 
-  /* Direction A — Fintech Precision Editorial (WCAG 2.1 AA/AAA Verified) */
+  /* Obsidian Alpine Editorial (v3.0 — Alpari Logo Matte Obsidian + Flame Vermilion, WCAG 2.1 AA/AAA) */
   --color-canvas: #FFFFFF;
   --color-surface: #FFFFFF;
-  --color-surface-alt: #F4F6F8;
-  --color-hero-wash: #F0F6FA;
-  --color-dark: #0F172A;
-  --color-dark-surface: #1E293B;
+  --color-surface-alt: #F6F6F8;
+  --color-hero-wash: #F4F4F6;
+  --color-dark: #111113;
+  --color-dark-surface: #1A1A1E;
+  --color-dark-tile: #141416;
 
-  --color-ink: #0F172A;
-  --color-ink-muted: #475569;
+  --color-ink: #111113;
+  --color-ink-muted: #52525B;
   --color-ink-on-dark: #FFFFFF;
-  --color-muted-on-dark: #CBD5E1;
+  --color-muted-on-dark: #B4B4BE;
 
-  /* Brand Structure (Navy-Teal), Primary CTA (Emerald) & Semantic Accents */
-  --color-brand: #0B3B5B;
-  --color-brand-hover: #082D46;
-  --color-brand-soft: #EFF6FA;
+  /* Alpari Flame Vermilion (Logo bottom-peak facet #C83E00, surgical ~2% restraint) */
+  --color-brand: #B53700;
+  --color-brand-hover: #9A2F00;
+  --color-brand-soft: #FFF4EE;
+  --color-brand-on-dark: #FF7A33;
 
-  --color-cta: #047857;
-  --color-cta-hover: #065F46;
-  --color-cta-soft: #ECFDF5;
+  --color-cta: #C83E00;
+  --color-cta-hover: #A83300;
+  --color-cta-soft: #FFF4EE;
+
+  --color-prism-green: #00D624;
+  --color-prism-violet: #7A00D8;
+  --color-prism-orange: #F25400;
 
   --color-gold: #92400E;
   --color-gold-soft: #FEF3C7;
 
-  --color-verified: #047857;
-  --color-verified-soft: #ECFDF5;
+  --color-verified: #15803D;
+  --color-verified-soft: #F0FDF4;
   --color-caution: #92400E;
   --color-caution-soft: #FEF3C7;
   --color-warning: #BE123C;
   --color-warning-soft: #FFF1F2;
 
-  /* Hairlines & Containers */
-  --color-hairline: #E2E8F0;
-  --color-hairline-strong: #CBD5E1;
-  --color-hairline-dark: rgba(255, 255, 255, 0.14);
+  /* Neutral Stone Hairlines & Containers */
+  --color-hairline: #E4E4E7;
+  --color-hairline-strong: #D4D4D8;
+  --color-hairline-dark: rgba(255, 255, 255, 0.10);
 
   --container-reading: 52rem;
   --container-wide: 75rem;
@@ -128,91 +134,41 @@
 }
 
 .band-light-hero {
-  background:
-    radial-gradient(58% 78% at 12% 0%, rgba(11, 59, 91, 0.06), transparent 72%),
-    radial-gradient(42% 65% at 88% 12%, rgba(4, 120, 87, 0.045), transparent 68%),
-    linear-gradient(180deg, var(--color-hero-wash) 0%, #F7FAFC 68%, var(--color-canvas) 100%);
+  background: linear-gradient(180deg, var(--color-hero-wash) 0%, #FAFAFB 72%, var(--color-canvas) 100%);
   border-block-end: 1px solid var(--color-hairline);
 }
 
-/* Subtle per-topic light hero wash whispers (Direction A WCAG AAA compliant) */
-.band-light-hero.hero-theme-gold {
-  background:
-    radial-gradient(52% 76% at 14% 0%, rgba(217, 119, 6, 0.085), transparent 70%),
-    radial-gradient(42% 64% at 86% 12%, rgba(11, 59, 91, 0.055), transparent 68%),
-    linear-gradient(180deg, #FBF8F1 0%, #F8FAFC 70%, var(--color-canvas) 100%);
-}
-
+/* Pure Neutral Interior Hero Themes (zero purple wash, zero grid, WCAG AAA) */
+.band-light-hero.hero-theme-gold,
 .band-light-hero.hero-theme-funding,
-.band-light-hero.hero-theme-onboarding {
-  background:
-    radial-gradient(56% 78% at 12% 0%, rgba(4, 120, 87, 0.075), transparent 70%),
-    radial-gradient(44% 64% at 88% 12%, rgba(11, 59, 91, 0.055), transparent 68%),
-    linear-gradient(180deg, #EFF8F5 0%, #F7FAFC 70%, var(--color-canvas) 100%);
-}
-
-.band-light-hero.hero-theme-regulation {
-  background:
-    radial-gradient(56% 78% at 14% 0%, rgba(146, 64, 14, 0.065), transparent 70%),
-    radial-gradient(46% 68% at 88% 10%, rgba(11, 59, 91, 0.07), transparent 68%),
-    linear-gradient(180deg, #F5F6F8 0%, #F8FAFC 70%, var(--color-canvas) 100%);
-}
-
-.band-light-hero.hero-theme-access {
-  background:
-    radial-gradient(56% 78% at 12% 0%, rgba(14, 116, 144, 0.08), transparent 70%),
-    radial-gradient(42% 64% at 88% 12%, rgba(11, 59, 91, 0.055), transparent 68%),
-    linear-gradient(180deg, #EEF6F9 0%, #F7FAFC 70%, var(--color-canvas) 100%);
-}
-
+.band-light-hero.hero-theme-onboarding,
+.band-light-hero.hero-theme-regulation,
+.band-light-hero.hero-theme-access,
 .band-light-hero.hero-theme-comparison {
-  background:
-    radial-gradient(50% 74% at 12% 0%, rgba(4, 120, 87, 0.06), transparent 68%),
-    radial-gradient(50% 74% at 88% 0%, rgba(11, 59, 91, 0.07), transparent 68%),
-    linear-gradient(180deg, #F0F6FA 0%, #F7FAFC 70%, var(--color-canvas) 100%);
+  background: linear-gradient(180deg, var(--color-hero-wash) 0%, #FAFAFB 72%, var(--color-canvas) 100%);
 }
 
+/* Matte Obsidian Homepage Dark Hero (Alpari Logo #111113 -> #141416, zero blue-slate, zero grid) */
 .band-dark-hero {
-  background-color: var(--color-dark);
-  background-image:
-    radial-gradient(58% 82% at 14% 0%, rgba(14, 116, 144, 0.28), transparent 68%),
-    radial-gradient(48% 72% at 88% 12%, rgba(4, 120, 87, 0.24), transparent 65%),
-    linear-gradient(180deg, #0B1220 0%, var(--color-dark) 58%, #111C31 100%);
+  background: linear-gradient(180deg, var(--color-dark) 0%, var(--color-dark-tile) 100%);
   color: var(--color-ink-on-dark);
-  border-block-end: 1px solid var(--color-hairline-dark);
+  border-block-end: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.band-dark-hero-grid {
-  background-image:
-    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 40px 40px;
+/* Surgical 3-Peak Prism Accent Ribbon matching BrandMark.astro */
+.prism-bar {
+  height: 3px;
+  background: linear-gradient(90deg, #00D624 0%, #00B81D 26%, #7A00D8 52%, #F25400 78%, #FF5900 100%);
 }
 
+/* Matte Obsidian Closing CTA Band (Architectural Symmetry with Dark Hero) */
 .band-dark-closing {
-  background:
-    radial-gradient(55% 75% at 15% 0%, rgba(11, 59, 91, 0.35), transparent 70%),
-    radial-gradient(45% 65% at 85% 100%, rgba(4, 120, 87, 0.16), transparent 65%),
-    var(--color-dark);
+  background: linear-gradient(180deg, var(--color-dark) 0%, var(--color-dark-tile) 100%);
   color: var(--color-ink-on-dark);
-}
-
-/* Masked architectural glass backdrop for dark hero & closing bands (preserves >14:1 text contrast) */
-.dark-ambient-art {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  opacity: 0.42;
-  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.52) 42%, transparent 78%);
-  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.52) 42%, transparent 78%);
-}
-
-.dark-ambient-art-closing {
-  opacity: 0.34;
 }
 
 .visual-frame {
-  background-color: var(--color-hero-wash);
+  background-color: var(--color-dark-tile);
   overflow: hidden;
 }
 
@@ -334,7 +290,9 @@
   }
 }
 
-/* Action Buttons & Semantic Badges */
+/* Strict 3-Tier CTA Hierarchy & Semantic Badges */
+/* Tier 1 — Primary (Solid Alpari Flame Vermilion; .btn-emerald preserved as backward-compatible alias) */
+.btn-primary,
 .btn-emerald {
   display: inline-flex;
   align-items: center;
@@ -351,10 +309,13 @@
   transition: background-color 150ms ease, box-shadow 150ms ease;
 }
 
+.btn-primary:hover,
 .btn-emerald:hover {
   background-color: var(--color-cta-hover);
 }
 
+/* Tier 2 — Secondary on Light (Crisp Neutral Outline -> Snap-to-Obsidian Hover) */
+.btn-secondary,
 .btn-outline {
   display: inline-flex;
   align-items: center;
@@ -369,12 +330,53 @@
   font-size: 0.875rem;
   font-weight: 700;
   text-decoration: none;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.btn-secondary:hover,
+.btn-outline:hover {
+  background-color: var(--color-dark);
+  border-color: var(--color-dark);
+  color: var(--color-ink-on-dark);
+}
+
+/* Tier 2 — Secondary on Dark (Ghost-Obsidian Outline) */
+.btn-dark-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  background-color: rgba(255, 255, 255, 0.06);
+  color: var(--color-ink-on-dark);
+  padding-block: 0.7rem;
+  padding-inline: 1.4rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
   transition: background-color 150ms ease, border-color 150ms ease;
 }
 
-.btn-outline:hover {
-  background-color: var(--color-surface-alt);
-  border-color: var(--color-brand);
+.btn-dark-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+/* Tier 3 — Tertiary (Bold Text Link + Directional Arrow, Zero Pill Fill) */
+.btn-tertiary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-brand);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.btn-tertiary:hover {
+  color: var(--color-brand-hover);
 }
 
 .badge-gold {

@@ -1,0 +1,155 @@
+---
+import DataPlateShell from '../DataPlateShell.astro';
+import alpariData from '../../../data/alpari.json';
+import {
+  getAccountContractSpecs,
+  getAlpariAccount,
+  getProEcnContractSpecs,
+  getProEcnMetalsPerMillionUsd,
+} from '../../../lib/alpari-math';
+import { toPersianDigits } from '../../../lib/format';
+
+export interface Props {
+  variant?: 'hero' | 'card';
+  alt?: string;
+  decorative?: boolean;
+  class?: string;
+}
+
+const { variant = 'hero', alt, decorative = false, class: className = '' } = Astro.props;
+
+const stdAccount = getAlpariAccount('standard-mt4');
+const stdGold = getAccountContractSpecs('standard-mt4').XAUUSD;
+const ecnGold = getAccountContractSpecs('ecn-mt4').XAUUSD;
+const proGold = getProEcnContractSpecs().MT5.XAUUSD;
+
+const stdPts = stdGold?.minSpreadPoints ?? 35.9;
+const ecnPts = ecnGold?.minSpreadPoints ?? 31.9;
+const proPts = proGold?.minSpreadPoints ?? 9.08;
+const contractOz = proGold?.contractSize ?? 100;
+const metalsCommPerMillion = getProEcnMetalsPerMillionUsd();
+const maxPts = Math.max(stdPts, ecnPts, proPts, 1);
+
+const weekendDmrCapMatch = /(1:\d+)/.exec(alpariData.operations.leverageDmr.weekendHolidayCloseWindow);
+const weekendDmrCap = weekendDmrCapMatch ? weekendDmrCapMatch[1] : '1:100';
+const swapNormal = toPersianDigits(stdAccount.swapFreeAllowance?.fxGoldNormalDays ?? 3);
+const swapEnhanced = toPersianDigits(stdAccount.swapFreeAllowance?.fxGoldEnhancedDays ?? 30);
+
+const bars = [
+  {
+    label: 'Pro ECN',
+    pts: proPts,
+    pct: Math.round((proPts / maxPts) * 100),
+    barColor: 'linear-gradient(90deg, #F59E0B 0%, #FBBF24 100%)',
+    meta: `+ $${metalsCommPerMillion}/M`,
+    highlight: true,
+  },
+  {
+    label: 'ECN MT4',
+    pts: ecnPts,
+    pct: Math.round((ecnPts / maxPts) * 100),
+    barColor: 'linear-gradient(90deg, #5D00AD 0%, #8A1CFF 100%)',
+    meta: '$0',
+    highlight: false,
+  },
+  {
+    label: 'Standard',
+    pts: stdPts,
+    pct: Math.round((stdPts / maxPts) * 100),
+    barColor: 'linear-gradient(90deg, #52525B 0%, #71717A 100%)',
+    meta: '$0',
+    highlight: false,
+  },
+];
+---
+
+<DataPlateShell
+  kicker="اسپرد اونس طلا"
+  badgeText={`XAUUSD · ${contractOz} oz`}
+  badgeTone="amber"
+  badgeLtr={true}
+  accentMode="gold"
+  variant={variant}
+  alt={alt}
+  decorative={decorative}
+  class={className}
+>
+  <div class="min-w-0 space-y-2.5">
+    <div class="rounded-xl border border-[#F59E0B]/20 bg-[#1A1A1E] px-2.5 py-1.5 sm:px-3 sm:py-2">
+      <div class="mb-1 flex items-center justify-between text-[0.63rem] text-[#B4B4BE]">
+        <span class="ltr-isolate font-bold text-[#FBBF24]">XAU / USD</span>
+        <span>باند اسپرد <span class="ltr-isolate font-semibold text-[#E4E4E7]">Ask / Bid</span></span>
+      </div>
+      <svg viewBox="0 0 320 44" fill="none" class="h-8 w-full sm:h-9" aria-hidden="true">
+        <defs>
+          <linearGradient id={`goldBandGrad-${variant}`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.32" />
+            <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.04" />
+          </linearGradient>
+        </defs>
+        <line x1="0" y1="12" x2="320" y2="12" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 4" />
+        <line x1="0" y1="32" x2="320" y2="32" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 4" />
+        <polygon
+          points="0,28 46,24 92,26 138,16 184,20 232,12 276,14 312,8 312,18 276,24 232,22 184,30 138,26 92,36 46,34 0,38"
+          fill={`url(#goldBandGrad-${variant})`}
+        />
+        <polyline
+          points="0,28 46,24 92,26 138,16 184,20 232,12 276,14 312,8"
+          stroke="#FBBF24"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <polyline
+          points="0,38 46,34 92,36 138,26 184,30 232,22 276,24 312,18"
+          stroke="#B45309"
+          stroke-width="1.4"
+          stroke-dasharray="3 2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <circle cx="312" cy="8" r="5" fill="#F59E0B" opacity="0.25" />
+        <circle cx="312" cy="8" r="2.5" fill="#FBBF24" />
+      </svg>
+    </div>
+
+    <div class="space-y-1.5">
+      {bars.map((bar) => (
+        <div class="flex min-w-0 items-center gap-2 text-[0.66rem] sm:text-[0.7rem]">
+          <span
+            class:list={[
+              'ltr-isolate w-[3.9rem] shrink-0 font-bold sm:w-[4.4rem]',
+              bar.highlight ? 'text-[#FBBF24]' : 'text-[#E4E4E7]',
+            ]}
+          >
+            {bar.label}
+          </span>
+          <div class="h-2.5 min-w-0 flex-1 overflow-hidden rounded-full bg-white/[0.08]">
+            <span
+              aria-hidden="true"
+              class="block h-full rounded-full"
+              style={`width: ${bar.pct}%; background: ${bar.barColor};`}
+            ></span>
+          </div>
+          <span class="ltr-isolate num-tabular shrink-0 whitespace-nowrap text-end font-bold text-white">
+            {bar.pts} <span class="text-[0.6rem] font-normal text-[#B4B4BE]">pts</span>
+            <span class:list={['ms-1 text-[0.6rem] font-semibold', bar.highlight ? 'text-[#FBBF24]' : 'text-[#94A3B8]']}>
+              ({bar.meta})
+            </span>
+          </span>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <Fragment slot="footer">
+    <span class="inline-flex items-center gap-1.5">
+      <span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[#FBBF24]"></span>
+      <span>
+        سقف <span class="ltr-isolate font-semibold text-[#E4E4E7]">DMR</span> آخر هفته:{' '}
+        <span class="ltr-isolate num-tabular font-bold text-[#FBBF24]">{weekendDmrCap}</span>
+      </span>
+    </span>
+    <span>سواپ‌فری {swapNormal} تا {swapEnhanced} روز</span>
+  </Fragment>
+</DataPlateShell>

@@ -8,6 +8,8 @@ lastVerified: 2026-12-24
 
 # Editorial visual identity, Nano Banana topic artwork & zero-JS SVG icon system
 
+> **Superseded (Visual Artwork):** All 3D/raster topic artworks in this spec are retired and superseded by [tech-obsidian-alpine-editorial-v3.spec.md](./tech-obsidian-alpine-editorial-v3.spec.md) (`DESIGN.md` v3.0 — **Obsidian Financial Data-Plates**). Only `src/components/Icon.astro` (zero-JS SVG icon system) remains active.
+
 - **تغییر بایگانی‌شده:** `tech-visual-identity-icons`
 - **تاریخ بایگانی:** `2026-12-24`
 

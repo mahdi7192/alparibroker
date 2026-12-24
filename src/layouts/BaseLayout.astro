@@ -164,7 +164,7 @@ const isGroupActive = (group: (typeof SITE.navGroups)[number]): boolean => activ
 
                     <div
                       class:list={[
-                        'nav-dropdown rounded-2xl border border-hairline-strong bg-surface p-2 shadow-[0_18px_40px_-14px_rgba(15,23,42,0.18)]',
+                        'nav-dropdown rounded-2xl border border-hairline-strong bg-surface p-2 shadow-[0_18px_40px_-14px_rgba(17,17,19,0.16)]',
                         alignEnd && 'nav-dropdown-end',
                       ]}
                     >
@@ -189,7 +189,7 @@ const isGroupActive = (group: (typeof SITE.navGroups)[number]): boolean => activ
                                     'mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-colors',
                                     subExact
                                       ? 'border-brand/20 bg-surface text-brand'
-                                      : 'border-hairline bg-surface-alt text-brand group-hover/item:border-brand/25 group-hover/item:bg-brand-soft',
+                                      : 'border-hairline bg-surface-alt text-ink group-hover/item:border-dark group-hover/item:bg-dark group-hover/item:text-ink-on-dark',
                                   ]}
                                 >
                                   <Icon name={subIcon} size={16} />
@@ -224,7 +224,7 @@ const isGroupActive = (group: (typeof SITE.navGroups)[number]): boolean => activ
         <div class="hidden items-center lg:flex">
           <a
             href={SITE.headerCta.href}
-            class="inline-flex items-center justify-center gap-1.5 rounded-full bg-cta px-4 py-2 text-xs font-bold text-ink-on-dark no-underline transition-colors hover:bg-cta-hover"
+            class="inline-flex items-center justify-center gap-1.5 rounded-full border border-dark/15 bg-surface-alt px-4 py-2 text-xs font-bold text-ink no-underline transition-colors hover:border-dark hover:bg-dark hover:text-ink-on-dark"
           >
             <Icon name="sliders" size={14} />
             <span>{SITE.headerCta.label}</span>
@@ -286,7 +286,7 @@ const isGroupActive = (group: (typeof SITE.navGroups)[number]): boolean => activ
             <div class="mt-4 space-y-2 border-t border-hairline pt-3.5">
               <a
                 href={SITE.headerCta.href}
-                class="flex min-h-10 items-center justify-center gap-1.5 rounded-full bg-cta px-4 py-2.5 text-xs font-bold text-ink-on-dark no-underline transition-colors hover:bg-cta-hover"
+                class="flex min-h-10 items-center justify-center gap-1.5 rounded-full border border-dark/15 bg-surface-alt px-4 py-2.5 text-xs font-bold text-ink no-underline transition-colors hover:border-dark hover:bg-dark hover:text-ink-on-dark"
               >
                 <Icon name="sliders" size={14} />
                 <span>{SITE.headerCta.label}</span>

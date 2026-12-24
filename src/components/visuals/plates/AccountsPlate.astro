@@ -1,0 +1,124 @@
+---
+import DataPlateShell from '../DataPlateShell.astro';
+import alpariData from '../../../data/alpari.json';
+import { getAlpariAccount } from '../../../lib/alpari-math';
+import { toPersianDigits } from '../../../lib/format';
+
+export interface Props {
+  variant?: 'hero' | 'card';
+  alt?: string;
+  decorative?: boolean;
+  class?: string;
+}
+
+const { variant = 'hero', alt, decorative = false, class: className = '' } = Astro.props;
+
+const activeCount = alpariData.accounts.filter((a) => a.status === 'active').length;
+const micro = getAlpariAccount('micro-mt4');
+const std = getAlpariAccount('standard-mt4');
+const ecn = getAlpariAccount('ecn-mt4');
+const pro = getAlpariAccount('pro-ecn-mt4-mt5');
+const nano = getAlpariAccount('nano-mt4');
+
+const extractSpread = (raw: string): string => /\d+(?:\.\d+)?/.exec(raw)?.[0] ?? raw;
+
+const tiers = [
+  {
+    name: 'Micro',
+    deposit: `$${micro.minDepositUsd}`,
+    spread: extractSpread(micro.spreadFrom),
+    platform: 'MT4',
+    heightPct: 36,
+    barBg: 'linear-gradient(180deg, #71717A 0%, #3F3F46 100%)',
+    accentText: 'text-[#D4D4D8]',
+    featured: false,
+  },
+  {
+    name: 'Standard',
+    deposit: `$${std.minDepositUsd}`,
+    spread: extractSpread(std.spreadFrom),
+    platform: 'MT4/5',
+    heightPct: 56,
+    barBg: 'linear-gradient(180deg, #FF5900 0%, #C83E00 100%)',
+    accentText: 'text-[#FF8A4C]',
+    featured: true,
+  },
+  {
+    name: 'ECN',
+    deposit: `$${ecn.minDepositUsd}`,
+    spread: extractSpread(ecn.spreadFrom),
+    platform: 'MT4',
+    heightPct: 78,
+    barBg: 'linear-gradient(180deg, #8A1CFF 0%, #5D00AD 100%)',
+    accentText: 'text-[#D8B4FE]',
+    featured: false,
+  },
+  {
+    name: 'Pro ECN',
+    deposit: `$${pro.minDepositUsd}`,
+    spread: extractSpread(pro.spreadFrom),
+    platform: 'MT4/5',
+    heightPct: 100,
+    barBg: 'linear-gradient(180deg, #00E626 0%, #00A81C 100%)',
+    accentText: 'text-[#4ADE80]',
+    featured: false,
+  },
+];
+---
+
+<DataPlateShell
+  kicker="رده‌بندی حساب‌های آلپاری"
+  badgeText={`${toPersianDigits(activeCount)} حساب فعال`}
+  badgeTone="neutral"
+  accentMode="prism"
+  variant={variant}
+  alt={alt}
+  decorative={decorative}
+  class={className}
+>
+  <div class="grid min-w-0 grid-cols-4 items-end gap-1.5 sm:gap-2.5">
+    {tiers.map((tier) => (
+      <div
+        class:list={[
+          'flex min-w-0 flex-col items-center rounded-xl border px-1 py-1.5 sm:px-2 sm:py-2',
+          tier.featured
+            ? 'border-[#F25400]/55 bg-[#F25400]/[0.09]'
+            : 'border-white/10 bg-[#1A1A1E]',
+        ]}
+      >
+        <span class:list={['ltr-isolate num-tabular text-[0.74rem] font-extrabold sm:text-[0.84rem]', tier.accentText]}>
+          {tier.deposit}
+        </span>
+
+        <div class="my-1.5 flex h-11 w-full items-end justify-center sm:h-13">
+          <span
+            aria-hidden="true"
+            class="block w-full max-w-[2rem] rounded-t-md"
+            style={`height: ${tier.heightPct}%; background: ${tier.barBg};`}
+          ></span>
+        </div>
+
+        <span class="ltr-isolate whitespace-nowrap text-[0.64rem] font-bold text-white sm:text-[0.72rem]">
+          {tier.name}
+        </span>
+        <span class="mt-0.5 whitespace-nowrap text-[0.6rem] text-[#B4B4BE] sm:text-[0.62rem]">
+          <span class="ltr-isolate num-tabular font-semibold text-[#E4E4E7]">{tier.spread}</span> پیپ
+        </span>
+      </div>
+    ))}
+  </div>
+
+  <Fragment slot="footer">
+    <span class="inline-flex items-center gap-1.5">
+      <span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[#FB7185]"></span>
+      <span>
+        حساب <span class="ltr-isolate font-semibold text-[#E4E4E7]">Nano</span>{' '}
+        {nano.status === 'discontinued' ? 'متوقف' : 'فعال'} ← جایگزین:{' '}
+        <span class="ltr-isolate font-semibold text-white">Micro</span>
+      </span>
+    </span>
+    <span class="ltr-isolate num-tabular font-semibold text-[#E4E4E7]">
+      Max {std.maxLeverage}
+    </span>
+  </Fragment>
+</DataPlateShell>

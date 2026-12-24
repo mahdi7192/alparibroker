@@ -127,10 +127,10 @@ const cards: AccountCard[] = [
     {cards.map((card) => (
       <article
         class:list={[
-          'flex flex-col justify-between rounded-2xl border bg-surface p-5 sm:p-6 transition-shadow',
+          'flex flex-col justify-between rounded-2xl border bg-surface p-5 sm:p-6 transition-colors',
           card.popular
-            ? 'border-brand/40 shadow-[0_6px_22px_rgba(11,59,91,0.08)] ring-1 ring-brand/10'
-            : 'border-hairline shadow-[0_1px_3px_rgba(15,23,42,0.04)]',
+            ? 'border-cta/45 shadow-sm ring-1 ring-cta/15'
+            : 'border-hairline hover:border-hairline-strong',
         ]}
       >
         <div>
@@ -237,7 +237,7 @@ const cards: AccountCard[] = [
           <AffiliateLink
             slug={card.affiliateSlug}
             placement={card.placement}
-            variant="primary"
+            variant={card.popular ? 'primary' : 'secondary'}
             class="w-full"
           >
             {card.ctaLabelFa}

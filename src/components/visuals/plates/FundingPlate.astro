@@ -1,0 +1,89 @@
+---
+import DataPlateShell from '../DataPlateShell.astro';
+import alpariData from '../../../data/alpari.json';
+import { toPersianDigits } from '../../../lib/format';
+
+export interface Props {
+  variant?: 'hero' | 'card';
+  alt?: string;
+  decorative?: boolean;
+  class?: string;
+}
+
+const { variant = 'hero', alt, decorative = false, class: className = '' } = Astro.props;
+
+const { crypto, tcPay, closedLoopPolicy } = alpariData.fundingAndWithdrawals;
+const coinsLabel = crypto.supportedCoins.join(' · ');
+const minMinutes = toPersianDigits(crypto.withdrawalProcessingMinutes);
+const maxMinutes = toPersianDigits(crypto.processingTimeHours * 60);
+const maxWithdrawK = Math.round(crypto.maxWithdrawalPerTxUsd / 1000);
+---
+
+<DataPlateShell
+  kicker="ریل‌های واریز و برداشت"
+  badgeText={`${toPersianDigits(crypto.alpariFeePercent)}٪ کارمزد آلپاری`}
+  badgeTone="green"
+  accentMode="green"
+  variant={variant}
+  alt={alt}
+  decorative={decorative}
+  class={className}
+>
+  <div class="space-y-2">
+    <div class="min-w-0 rounded-xl border border-[#4ADE80]/30 bg-[#1A1A1E] p-2.5">
+      <div class="flex min-w-0 items-center justify-between gap-2">
+        <div class="flex min-w-0 items-center gap-2">
+          <span aria-hidden="true" class="h-2.5 w-2.5 shrink-0 rounded-full bg-[#00D624] shadow-[0_0_8px_rgba(0,214,36,0.55)]"></span>
+          <span class="ltr-isolate truncate text-[0.7rem] font-extrabold text-white sm:text-[0.74rem]">{coinsLabel}</span>
+        </div>
+        <span class="shrink-0 rounded-full bg-[#15803D]/25 px-2 py-0.5 text-[0.62rem] font-bold text-[#4ADE80]">
+          {minMinutes} تا {maxMinutes} دقیقه
+        </span>
+      </div>
+
+      <svg viewBox="0 0 300 12" fill="none" class="my-1.5 h-2.5 w-full" aria-hidden="true">
+        <line x1="8" y1="6" x2="292" y2="6" stroke="rgba(74,222,128,0.28)" stroke-width="1.5" stroke-dasharray="4 3" />
+        <circle cx="8" cy="6" r="2.8" fill="#4ADE80" />
+        <circle cx="150" cy="6" r="2.2" fill="#4ADE80" opacity="0.6" />
+        <circle cx="292" cy="6" r="2.8" fill="#00D624" />
+      </svg>
+
+      <div class="flex flex-wrap items-center justify-between gap-1 text-[0.63rem] sm:text-[0.66rem]">
+        <span class="rounded-md bg-white/[0.06] px-1.5 py-0.5 text-[#E4E4E7]">
+          <span class="ltr-isolate num-tabular font-bold text-[#4ADE80]">≥ ${crypto.lowTransactionThresholdUsd}</span> رایگان
+        </span>
+        <span class="rounded-md bg-[#F59E0B]/15 px-1.5 py-0.5 text-[#FBBF24]">
+          زیر <span class="ltr-isolate num-tabular font-bold">${crypto.lowTransactionThresholdUsd}</span>: <span class="ltr-isolate num-tabular font-bold">${crypto.lowTransactionFeeUsd}</span>
+        </span>
+        <span class="ltr-isolate num-tabular text-[#B4B4BE]">
+          Max ${maxWithdrawK}K
+        </span>
+      </div>
+    </div>
+
+    <div class="min-w-0 rounded-xl border border-white/10 bg-[#1A1A1E] p-2.5">
+      <div class="flex min-w-0 items-center justify-between gap-2">
+        <div class="flex min-w-0 items-center gap-2">
+          <span aria-hidden="true" class="h-2.5 w-2.5 shrink-0 rounded-full bg-[#FF7A33]"></span>
+          <span class="truncate text-[0.72rem] font-extrabold text-white sm:text-[0.74rem]">
+            <span class="ltr-isolate">TC Pay</span> (تاپ‌چنج)
+          </span>
+        </div>
+        <span class="shrink-0 rounded-full bg-white/[0.07] px-2 py-0.5 text-[0.62rem] font-bold text-[#E4E4E7]">
+          {tcPay.withdrawalFee === 'Free' ? 'برداشت رایگان' : tcPay.withdrawalFee}
+        </span>
+      </div>
+      <div class="mt-1.5 flex items-center justify-between gap-2 text-[0.64rem] text-[#B4B4BE] sm:text-[0.66rem]">
+        <span>فعال‌سازی اولین برداشت با واریز آزمایشی</span>
+        <span class="ltr-isolate num-tabular shrink-0 font-bold text-[#FF8A4C]">
+          ${tcPay.firstTimeTestDepositUsd}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <Fragment slot="footer">
+    <span>{closedLoopPolicy ? 'قانون حلقه بسته (هم‌روش)' : 'برداشت آزاد'}</span>
+    <span>بدون پرداخت شخص ثالث · اتصال امن کیف پول</span>
+  </Fragment>
+</DataPlateShell>

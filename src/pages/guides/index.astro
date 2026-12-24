@@ -23,6 +23,10 @@ const publishedGuides = (
   await getCollection('guides', ({ data }) => !data.draft && !data.noindex)
 ).sort((a, b) => b.data.updatedDate.getTime() - a.data.updatedDate.getTime());
 
+const featuredGuide =
+  publishedGuides.find((entry) => entry.id === 'alpari-accounts') ?? publishedGuides[0];
+const gridGuides = publishedGuides.filter((entry) => entry.id !== featuredGuide?.id);
+
 const canonicalUrl = normalizeCanonicalUrl('/guides', Astro.site);
 const origin = new URL(canonicalUrl).origin;
 
@@ -191,99 +195,158 @@ const UPCOMING_HIGHLIGHTS: Record<Exclude<ClusterId, 'comparisons'>, string[]> =
       </div>
 
       {
-        publishedGuides.length > 0 ? (
-          <div class="grid grid-cols-1 gap-5">
-            {publishedGuides.map((entry, index) => {
-              const cluster = CLUSTER_META[entry.data.cluster];
-              const isPrimaryFeatured = index === 0;
-              const visualId = resolveRouteVisualId(entry.id, entry.data.cluster);
+        featuredGuide ? (
+          <div class="space-y-8">
+            {(() => {
+              const cluster = CLUSTER_META[featuredGuide.data.cluster];
+              const visualId = resolveRouteVisualId(featuredGuide.id, featuredGuide.data.cluster);
               const visualMeta = TOPIC_VISUALS[visualId];
               return (
-                <article
-                  class:list={[
-                    'overflow-hidden rounded-2xl border bg-surface transition-colors',
-                    isPrimaryFeatured
-                      ? 'border-brand/35 shadow-sm'
-                      : 'border-hairline hover:border-brand/40',
-                  ]}
-                >
-                  <div class="grid grid-cols-1 lg:grid-cols-12">
-                    <a
-                      href={`/guides/${entry.id}`}
-                      tabindex="-1"
-                      aria-hidden="true"
-                      class="visual-frame block aspect-[16/9] border-b border-hairline lg:col-span-3 lg:aspect-auto lg:min-h-full lg:border-b-0 lg:border-e"
-                    >
-                      <TopicArtwork
-                        visual={visualId}
-                        priority={index === 0 ? 'high' : 'default'}
-                        widths={[320, 540]}
-                        sizes="(max-width: 1024px) 100vw, 280px"
-                      />
-                    </a>
-
-                    <div class="flex flex-col justify-between gap-5 p-5 sm:p-6 lg:col-span-9 lg:flex-row lg:items-center">
-                      <div class="min-w-0 flex-1 space-y-3">
+                <article class="overflow-hidden rounded-2xl border border-hairline-strong bg-surface shadow-sm">
+                  <div class="grid grid-cols-1 items-center lg:grid-cols-12">
+                    <div class="flex min-w-0 flex-col justify-between gap-5 p-6 sm:p-8 lg:col-span-7">
+                      <div class="space-y-3.5">
                         <div class="flex flex-wrap items-center gap-2">
-                          {isPrimaryFeatured && <span class="badge-gold">راهنمای کلیدی</span>}
+                          <span class="badge-gold">راهنمای کلیدی</span>
                           <span class:list={['inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold', visualMeta.badgeClass]}>
                             <Icon name={visualMeta.icon} size={13} />
-                            <span>{cluster?.shortLabel ?? entry.data.cluster}</span>
+                            <span>{cluster?.shortLabel ?? featuredGuide.data.cluster}</span>
                           </span>
                           <span class="inline-flex items-center gap-1 text-xs text-ink-muted">
                             <Icon name="clock" size={12} />
                             <span>به‌روزرسانی</span>
-                            <time datetime={formatIsoDate(entry.data.lastVerified)} class="font-semibold text-ink">
-                              {formatJalaliMonthYear(entry.data.lastVerified)}
+                            <time datetime={formatIsoDate(featuredGuide.data.lastVerified)} class="font-semibold text-ink">
+                              {formatJalaliMonthYear(featuredGuide.data.lastVerified)}
                             </time>
                           </span>
                         </div>
 
-                        <h3 class="m-0 text-xl font-extrabold leading-snug text-ink sm:text-[1.3rem]">
+                        <h3 class="m-0 text-xl font-extrabold leading-snug text-ink sm:text-[1.45rem]">
                           <a
-                            href={`/guides/${entry.id}`}
+                            href={`/guides/${featuredGuide.id}`}
                             class="text-ink no-underline transition-colors hover:text-brand"
                           >
-                            {entry.data.title}
+                            {featuredGuide.data.title}
                           </a>
                         </h3>
 
-                        <p class="m-0 max-w-[64ch] text-sm leading-[1.85] text-ink-muted sm:text-[0.95rem]">
-                          {entry.data.description}
+                        <p class="m-0 max-w-[60ch] text-sm leading-[1.85] text-ink-muted sm:text-[0.95rem]">
+                          {featuredGuide.data.description}
                         </p>
 
-                        {entry.id === 'alpari-accounts' && (
+                        {featuredGuide.id === 'alpari-accounts' && (
                           <div class="flex flex-wrap items-center gap-2 pt-1 text-xs">
-                            <span class="rounded-full bg-surface-alt px-3 py-1 font-semibold text-ink">
+                            <span class="rounded-full border border-hairline bg-surface-alt px-3 py-1 font-semibold text-ink">
                               شامل حساب‌یاب سریع
                             </span>
-                            <span class="rounded-full bg-surface-alt px-3 py-1 font-semibold text-ink">
+                            <span class="rounded-full border border-hairline bg-surface-alt px-3 py-1 font-semibold text-ink">
                               {toPersianDigits(activeAccounts.length)} حساب فعال
                             </span>
-                            <span class="rounded-full bg-surface-alt px-3 py-1 font-semibold text-ink">
+                            <span class="rounded-full border border-hairline bg-surface-alt px-3 py-1 font-semibold text-ink">
                               مقایسه هزینه واقعی <span class="ltr-isolate">EURUSD</span>
                             </span>
                           </div>
                         )}
                       </div>
 
-                      <div class="flex shrink-0 flex-wrap items-center gap-2.5 lg:flex-col lg:items-stretch">
-                        <a href={`/guides/${entry.id}`} class="btn-emerald">
-                          <span>مطالعه راهنما</span>
+                      <div class="flex flex-wrap items-center gap-3 pt-1">
+                        <a href={`/guides/${featuredGuide.id}`} class="btn-primary">
+                          <span>مطالعه راهنمای جامع</span>
                           <Icon name="arrow-left" size={15} />
                         </a>
-                        {entry.id === 'alpari-accounts' && (
-                          <a href="/guides/alpari-accounts#account-finder" class="btn-outline">
+                        {featuredGuide.id === 'alpari-accounts' && (
+                          <a href="/guides/alpari-accounts#account-finder" class="btn-secondary">
                             <Icon name="sliders" size={15} />
                             <span>حساب‌یاب سریع</span>
                           </a>
                         )}
                       </div>
                     </div>
+
+                    <div class="min-w-0 p-4 pt-0 sm:p-6 sm:pt-0 lg:col-span-5 lg:p-6 lg:ps-0">
+                      <a
+                        href={`/guides/${featuredGuide.id}`}
+                        tabindex="-1"
+                        aria-hidden="true"
+                        class="visual-frame block w-full min-w-0 rounded-xl border border-white/10"
+                      >
+                        <TopicArtwork
+                          visual={visualId}
+                          variant="hero"
+                          priority="high"
+                          widths={[400, 680]}
+                          sizes="(max-width: 1024px) 100vw, 460px"
+                        />
+                      </a>
+                    </div>
                   </div>
                 </article>
               );
-            })}
+            })()}
+
+            {gridGuides.length > 0 && (
+              <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+                {gridGuides.map((entry) => {
+                  const cluster = CLUSTER_META[entry.data.cluster];
+                  const visualId = resolveRouteVisualId(entry.id, entry.data.cluster);
+                  const visualMeta = TOPIC_VISUALS[visualId];
+                  return (
+                    <article class="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-hairline bg-surface transition-colors hover:border-dark/40">
+                      <a
+                        href={`/guides/${entry.id}`}
+                        tabindex="-1"
+                        aria-hidden="true"
+                        class="visual-frame flex w-full min-w-0 border-b border-hairline md:min-h-[305px]"
+                      >
+                        <TopicArtwork
+                          visual={visualId}
+                          variant="card"
+                          widths={[380, 640]}
+                          sizes="(max-width: 768px) 100vw, 540px"
+                        />
+                      </a>
+
+                      <div class="flex flex-1 flex-col justify-between gap-5 p-5 sm:p-6">
+                        <div class="space-y-3">
+                          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <span class:list={['inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-bold', visualMeta.badgeClass]}>
+                              <Icon name={visualMeta.icon} size={13} />
+                              <span>{cluster?.shortLabel ?? entry.data.cluster}</span>
+                            </span>
+                            <span class="inline-flex items-center gap-1 text-ink-muted">
+                              <Icon name="clock" size={12} />
+                              <time datetime={formatIsoDate(entry.data.lastVerified)} class="font-semibold text-ink">
+                                {formatJalaliMonthYear(entry.data.lastVerified)}
+                              </time>
+                            </span>
+                          </div>
+
+                          <h3 class="m-0 text-lg font-extrabold leading-snug text-ink sm:text-[1.18rem]">
+                            <a
+                              href={`/guides/${entry.id}`}
+                              class="text-ink no-underline transition-colors group-hover:text-brand"
+                            >
+                              {entry.data.title}
+                            </a>
+                          </h3>
+
+                          <p class="m-0 text-sm leading-[1.85] text-ink-muted">
+                            {entry.data.description}
+                          </p>
+                        </div>
+
+                        <div class="border-t border-hairline pt-4">
+                          <a href={`/guides/${entry.id}`} class="btn-tertiary text-sm">
+                            <span>مطالعه راهنما</span>
+                            <Icon name="arrow-left" size={15} />
+                          </a>
+                        </div>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
           </div>
         ) : (
           <div class="rounded-2xl border border-hairline bg-surface-alt p-6 text-sm text-ink-muted">

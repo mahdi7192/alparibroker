@@ -8,6 +8,8 @@ lastVerified: 2026-12-23
 
 # Design System v2, Variable Fonts, Core Layouts & Components
 
+> **Superseded (Visual Tokens & Hero):** Visual tokens, palette, CTA hierarchy, and Dark Hero rules in this spec are superseded by [tech-obsidian-alpine-editorial-v3.spec.md](./tech-obsidian-alpine-editorial-v3.spec.md) and `DESIGN.md` v3.0 (**Obsidian Alpine Editorial**). Variable fonts (`Vazirmatn` + `Inter`) and core layout archetypes remain active.
+
 - **تغییر بایگانی‌شده:** `tech-design-system-v2-and-landing-layouts`
 - **تاریخ بایگانی:** `2026-12-23`
 

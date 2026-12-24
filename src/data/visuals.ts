@@ -1,14 +1,4 @@
-import type { ImageMetadata } from 'astro';
 import type { IconName } from '../components/Icon.astro';
-import heroAmbientDark from '../assets/visuals/hero-ambient-dark.jpg';
-import visualAccounts from '../assets/visuals/visual-accounts.jpg';
-import visualGoldSpreads from '../assets/visuals/visual-gold-spreads.jpg';
-import visualSpreads from '../assets/visuals/visual-spreads.jpg';
-import visualFunding from '../assets/visuals/visual-funding.jpg';
-import visualOnboarding from '../assets/visuals/visual-onboarding.jpg';
-import visualRegulation from '../assets/visuals/visual-regulation.jpg';
-import visualAccess from '../assets/visuals/visual-access.jpg';
-import visualComparison from '../assets/visuals/visual-comparison.jpg';
 
 export type TopicVisualId =
   | 'accounts'
@@ -18,12 +8,13 @@ export type TopicVisualId =
   | 'onboarding'
   | 'regulation'
   | 'access'
-  | 'comparison'
-  | 'hero-dark';
+  | 'comparison';
+
+export type TopicVisualKind = 'data-plate';
 
 export interface TopicVisualMeta {
   id: TopicVisualId;
-  image: ImageMetadata;
+  kind: TopicVisualKind;
   alt: string;
   icon: IconName;
   heroThemeClass: string;
@@ -33,74 +24,66 @@ export interface TopicVisualMeta {
 export const TOPIC_VISUALS: Record<TopicVisualId, TopicVisualMeta> = {
   accounts: {
     id: 'accounts',
-    image: visualAccounts,
-    alt: 'تصویرسازی سه‌بعدی کارت‌های انواع حساب‌های معاملاتی آلپاری از Micro تا Pro ECN',
+    kind: 'data-plate',
+    alt: 'نمودار رده‌بندی حساب‌های معاملاتی آلپاری از Micro و Standard تا ECN و Pro ECN با حداقل واریز و اسپرد رسمی',
     icon: 'layers',
     heroThemeClass: 'hero-theme-accounts',
     badgeClass: 'bg-brand-soft text-brand',
   },
   gold: {
     id: 'gold',
-    image: visualGoldSpreads,
-    alt: 'تصویرسازی شمش طلا همراه با کولیس دقیق برای سنجش اسپرد طلا (XAUUSD)',
+    kind: 'data-plate',
+    alt: 'نمودار مقایسه اسپرد طلا (XAUUSD) در حساب‌های Pro ECN، ECN و Standard آلپاری همراه با سقف لوریج DMR آخر هفته',
     icon: 'coins',
     heroThemeClass: 'hero-theme-gold',
     badgeClass: 'bg-gold-soft text-gold',
   },
   spreads: {
     id: 'spreads',
-    image: visualSpreads,
-    alt: 'تصویرسازی ماشین‌حساب مالی و کندل‌های معاملاتی برای محاسبه اسپرد و کمیسیون',
+    kind: 'data-plate',
+    alt: 'نمودار تفکیک هزینه کل هر لات EURUSD در آلپاری شامل اسپرد خام و کمیسیون رفت‌وبرگشت حساب Pro ECN',
     icon: 'bar-chart',
     heroThemeClass: 'hero-theme-spreads',
     badgeClass: 'bg-brand-soft text-brand',
   },
   funding: {
     id: 'funding',
-    image: visualFunding,
-    alt: 'تصویرسازی کیف پول مالی با کارت و فلش‌های انتقال برای واریز و برداشت',
+    kind: 'data-plate',
+    alt: 'نمودار دو مسیر واریز و برداشت آلپاری شامل رمزارزها با کارمزد صفر درصد و برداشت رایگان TC Pay تاپ‌چنج',
     icon: 'wallet',
     heroThemeClass: 'hero-theme-funding',
     badgeClass: 'bg-verified-soft text-verified',
   },
   onboarding: {
     id: 'onboarding',
-    image: visualOnboarding,
-    alt: 'تصویرسازی پوشه مدارک، کارت شناسایی و نشان تأیید برای ثبت‌نام و احراز هویت',
+    kind: 'data-plate',
+    alt: 'مراحل سه‌گانه ثبت‌نام و احراز هویت سریع کاربران ایرانی در آلپاری با کارت ملی یا گذرنامه',
     icon: 'user-check',
     heroThemeClass: 'hero-theme-onboarding',
     badgeClass: 'bg-verified-soft text-verified',
   },
   regulation: {
     id: 'regulation',
-    image: visualRegulation,
-    alt: 'تصویرسازی پرونده حقوقی مهرشده و ذره‌بین بررسی برای شفافیت رگولاتوری آلپاری',
+    kind: 'data-plate',
+    alt: 'جدول شفاف وضعیت رگولاتوری آلپاری شامل مجوز آفشور MISA، اطلاعیه بانک مرکزی کوموروس و خروج از فایننشال کامیشن',
     icon: 'shield-check',
     heroThemeClass: 'hero-theme-regulation',
     badgeClass: 'bg-caution-soft text-caution',
   },
   access: {
     id: 'access',
-    image: visualAccess,
-    alt: 'تصویرسازی اتصال دسکتاپ و موبایل به پلتفرم‌های معاملاتی متاتریدر آلپاری',
+    kind: 'data-plate',
+    alt: 'توپولوژی دسترسی رسمی به دامنه فارسی آلپاری، سرورهای زنده متاتریدر ۴ و ۵ و کانال رسمی پشتیبانی تلگرام',
     icon: 'globe',
     heroThemeClass: 'hero-theme-access',
     badgeClass: 'bg-brand-soft text-brand',
   },
   comparison: {
     id: 'comparison',
-    image: visualComparison,
-    alt: 'تصویرسازی ترازوی متوازن برای مقایسه بی‌طرفانه حساب‌ها و بروکرها',
+    kind: 'data-plate',
+    alt: 'کارت مقایسه مستقیم حساب Standard و ECN آلپاری از نظر حداقل واریز، اسپرد EURUSD و طلا و پلتفرم',
     icon: 'scale',
     heroThemeClass: 'hero-theme-comparison',
-    badgeClass: 'bg-brand-soft text-brand',
-  },
-  'hero-dark': {
-    id: 'hero-dark',
-    image: heroAmbientDark,
-    alt: '',
-    icon: 'compass',
-    heroThemeClass: '',
     badgeClass: 'bg-brand-soft text-brand',
   },
 };
