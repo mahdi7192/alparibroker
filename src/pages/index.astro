@@ -10,8 +10,8 @@ import alpariData from '../data/alpari.json';
 import { formatJalaliMonthYear, toPersianDigits } from '../lib/format';
 
 const activeAccountsCount = alpariData.accounts.filter((a) => a.status === 'active').length;
-const title = 'بروکر آلپاری برای ایرانیان: مقایسه حساب‌ها و شرایط ۱۴۰۵';
-const description = `بررسی دقیق بروکر آلپاری برای معامله‌گران ایرانی در ۱۴۰۵: مقایسه ${toPersianDigits(activeAccountsCount)} حساب فعال، اسپرد و کمیسیون طلا و فارکس، شارژ با تتر و تاپ‌چنج، احراز هویت و رگولاتوری MISA.`;
+const title = 'بروکر آلپاری برای ایرانیان: بررسی جامع و شرایط ۱۴۰۵';
+const description = `بررسی جامع و مستقل بروکر آلپاری برای معامله‌گران ایرانی در ۱۴۰۵: خلاصه ${toPersianDigits(activeAccountsCount)} حساب فعال، هزینه‌های معاملاتی، شارژ با تتر و تاپ‌چنج، احراز هویت و وضعیت رگولاتوری MISA.`;
 
 const getAccount = (id: string) => {
   const found = alpariData.accounts.find((a) => a.id === id);
