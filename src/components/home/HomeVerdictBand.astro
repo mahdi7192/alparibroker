@@ -1,4 +1,5 @@
 ---
+import Icon from '../Icon.astro';
 import alpariData from '../../data/alpari.json';
 import { formatJalaliMonthYear, toPersianDigits } from '../../lib/format';
 
@@ -31,7 +32,10 @@ const officialTelegramHandle = `@${operations.supportChannels.officialPersianTel
 <section aria-labelledby="verdict-heading" class="border-b border-hairline bg-canvas py-14 sm:py-18">
   <div class="mx-auto max-w-[75rem] px-5 sm:px-6">
     <div class="mb-8 max-w-[64ch] space-y-2">
-      <p class="m-0 text-xs font-bold text-brand">ارزیابی بی‌تعارف بروکر</p>
+      <p class="m-0 inline-flex items-center gap-1.5 text-xs font-bold text-brand">
+        <Icon name="scale" size={14} />
+        <span>ارزیابی بی‌تعارف بروکر</span>
+      </p>
       <h2 id="verdict-heading" class="m-0 text-[clamp(1.35rem,1.9vw+0.65rem,1.95rem)] font-bold leading-[1.35] text-ink">
         آلپاری برای معامله‌گران ایرانی چه مزایا و محدودیت‌هایی دارد؟
       </h2>
@@ -44,42 +48,61 @@ const officialTelegramHandle = `@${operations.supportChannels.officialPersianTel
       <div class="flex flex-col justify-between rounded-2xl border border-hairline bg-surface p-6 shadow-2xs sm:p-7">
         <div class="space-y-4">
           <div class="flex items-center justify-between gap-3 border-b border-hairline pb-3.5">
-            <h3 class="m-0 text-base font-extrabold text-ink">نقاط قوت عملی برای کاربران ایران</h3>
-            <span class="inline-flex rounded-full bg-verified-soft px-2.5 py-0.5 text-xs font-bold text-verified">
+            <h3 class="m-0 inline-flex items-center gap-2.5 text-base font-extrabold text-ink">
+              <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-verified-soft text-verified">
+                <Icon name="check-circle" size={18} />
+              </span>
+              <span>نقاط قوت عملی برای کاربران ایران</span>
+            </h3>
+            <span class="inline-flex shrink-0 rounded-full bg-verified-soft px-2.5 py-0.5 text-xs font-bold text-verified">
               مزیت‌های کلیدی
             </span>
           </div>
 
           <ul class="m-0 divide-y divide-hairline list-none p-0 text-sm leading-7 text-ink-muted">
-            <li class="py-3 first:pt-0">
-              <strong class="text-ink">پذیرش رسمی ایران و احراز هویت سریع:</strong>{' '}
-              ایران در فهرست کشورهای غیرمجاز آلپاری نیست و تأیید هویت با {onboardingAndKyc.acceptedIdentityDocumentsFa.slice(0, 2).join(' یا ')}{' '}
-              معمولاً حدود {toPersianDigits(onboardingAndKyc.typicalVerificationMinutes)} دقیقه زمان می‌برد.
+            <li class="flex items-start gap-2.5 py-3 first:pt-0">
+              <Icon name="check-circle" size={16} class="mt-1.5 text-verified" />
+              <span>
+                <strong class="text-ink">پذیرش رسمی ایران و احراز هویت سریع:</strong>{' '}
+                ایران در فهرست کشورهای غیرمجاز آلپاری نیست و تأیید هویت با {onboardingAndKyc.acceptedIdentityDocumentsFa.slice(0, 2).join(' یا ')}{' '}
+                معمولاً حدود {toPersianDigits(onboardingAndKyc.typicalVerificationMinutes)} دقیقه زمان می‌برد.
+              </span>
             </li>
-            <li class="py-3">
-              <strong class="text-ink">شارژ و برداشت تتر و تاپ‌چنج بدون کارمزد بروکر:</strong>{' '}
-              کارمزد آلپاری برای رمزارزها ({fundingAndWithdrawals.crypto.supportedCoins.join(' / ')}) در تراکنش‌های{' '}
-              <span class="ltr-isolate num-tabular font-semibold text-ink">${fundingAndWithdrawals.crypto.lowTransactionThresholdUsd}</span>{' '}
-              و بالاتر برابر <span class="ltr-isolate num-tabular font-bold text-verified">{fundingAndWithdrawals.crypto.alpariFeePercent}%</span> است و برداشت با <span class="ltr-isolate font-semibold text-ink">TC Pay</span> رایگان اعلام شده است.
+            <li class="flex items-start gap-2.5 py-3">
+              <Icon name="check-circle" size={16} class="mt-1.5 text-verified" />
+              <span>
+                <strong class="text-ink">شارژ و برداشت تتر و تاپ‌چنج بدون کارمزد بروکر:</strong>{' '}
+                کارمزد آلپاری برای رمزارزها (<span class="ltr-isolate font-medium text-ink">{fundingAndWithdrawals.crypto.supportedCoins.join(' / ')}</span>) در تراکنش‌های{' '}
+                <span class="ltr-isolate num-tabular font-semibold text-ink">${fundingAndWithdrawals.crypto.lowTransactionThresholdUsd}</span>{' '}
+                و بالاتر برابر <span class="ltr-isolate num-tabular font-bold text-verified">{fundingAndWithdrawals.crypto.alpariFeePercent}%</span> است و برداشت با <span class="ltr-isolate font-semibold text-ink">TC Pay</span> رایگان اعلام شده است.
+              </span>
             </li>
-            <li class="py-3">
-              <strong class="text-ink">پوشش کامل حساب‌ها از مبتدی تا حرفه‌ای:</strong>{' '}
-              شروع از حساب سنتی <span class="ltr-isolate font-semibold text-ink">Micro</span> (<span class="ltr-isolate num-tabular font-semibold text-ink">${microAccount.minDepositUsd}</span>) تا حساب‌های <span class="ltr-isolate font-semibold text-ink">Standard</span>، <span class="ltr-isolate font-semibold text-ink">ECN</span> بدون کمیسیون و <span class="ltr-isolate font-semibold text-ink">Pro ECN</span> با اسپرد خام روی <span class="ltr-isolate">MT4/MT5</span>.
+            <li class="flex items-start gap-2.5 py-3">
+              <Icon name="check-circle" size={16} class="mt-1.5 text-verified" />
+              <span>
+                <strong class="text-ink">پوشش کامل حساب‌ها از مبتدی تا حرفه‌ای:</strong>{' '}
+                شروع از حساب سنتی <span class="ltr-isolate font-semibold text-ink">Micro</span> (<span class="ltr-isolate num-tabular font-semibold text-ink">${microAccount.minDepositUsd}</span>) تا حساب‌های <span class="ltr-isolate font-semibold text-ink">Standard</span>، <span class="ltr-isolate font-semibold text-ink">ECN</span> بدون کمیسیون و <span class="ltr-isolate font-semibold text-ink">Pro ECN</span> با اسپرد خام روی <span class="ltr-isolate">MT4/MT5</span>.
+              </span>
             </li>
-            <li class="py-3 last:pb-0">
-              <strong class="text-ink">پشتیبانی و کانال‌های رسمی فارسی:</strong>{' '}
-              پاسخ‌گویی فارسی از طریق تیکت، واتساپ و کانال رسمی تلگرام{' '}
-              <span class="ltr-isolate font-semibold text-ink">{officialTelegramHandle}</span> همراه با برنامه پاداش <span class="ltr-isolate">Alpari Rewards</span>.
+            <li class="flex items-start gap-2.5 py-3 last:pb-0">
+              <Icon name="check-circle" size={16} class="mt-1.5 text-verified" />
+              <span>
+                <strong class="text-ink">پشتیبانی و کانال‌های رسمی فارسی:</strong>{' '}
+                پاسخ‌گویی فارسی از طریق تیکت، واتساپ و کانال رسمی تلگرام{' '}
+                <span class="ltr-isolate font-semibold text-ink">{officialTelegramHandle}</span> همراه با برنامه پاداش <span class="ltr-isolate">Alpari Rewards</span>.
+              </span>
             </li>
           </ul>
         </div>
 
         <div class="mt-5 flex flex-wrap items-center gap-4 border-t border-hairline pt-4 text-xs font-bold">
-          <a href="/guides/alpari-registration" class="text-brand no-underline transition-colors hover:text-cta">
-            راهنمای ثبت‌نام و احراز هویت ←
+          <a href="/guides/alpari-registration" class="inline-flex items-center gap-1.5 text-brand no-underline transition-colors hover:text-cta">
+            <span>راهنمای ثبت‌نام و احراز هویت</span>
+            <Icon name="arrow-left" size={13} />
           </a>
-          <a href="/guides/alpari-deposit-withdrawal" class="text-brand no-underline transition-colors hover:text-cta">
-            جزئیات واریز تتر و تاپ‌چنج ←
+          <a href="/guides/alpari-deposit-withdrawal" class="inline-flex items-center gap-1.5 text-brand no-underline transition-colors hover:text-cta">
+            <span>جزئیات واریز تتر و تاپ‌چنج</span>
+            <Icon name="arrow-left" size={13} />
           </a>
         </div>
       </div>
@@ -87,32 +110,49 @@ const officialTelegramHandle = `@${operations.supportChannels.officialPersianTel
       <div class="flex flex-col justify-between rounded-2xl border border-hairline bg-surface-alt p-6 sm:p-7">
         <div class="space-y-4">
           <div class="flex items-center justify-between gap-3 border-b border-hairline pb-3.5">
-            <h3 class="m-0 text-base font-extrabold text-ink">محدودیت‌ها و ریسک‌های مهم پیش از واریز</h3>
-            <span class="inline-flex rounded-full bg-caution-soft px-2.5 py-0.5 text-xs font-bold text-caution">
+            <h3 class="m-0 inline-flex items-center gap-2.5 text-base font-extrabold text-ink">
+              <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-caution-soft text-caution">
+                <Icon name="shield-alert" size={18} />
+              </span>
+              <span>محدودیت‌ها و ریسک‌های مهم پیش از واریز</span>
+            </h3>
+            <span class="inline-flex shrink-0 rounded-full bg-caution-soft px-2.5 py-0.5 text-xs font-bold text-caution">
               شفافیت حقوقی
             </span>
           </div>
 
           <ul class="m-0 divide-y divide-hairline list-none p-0 text-sm leading-7 text-ink-muted">
-            <li class="py-3 first:pt-0">
-              <strong class="text-ink">مجوز آفشور MISA (غیرسطح‌یک):</strong>{' '}
-              خدمات تحت شرکت <span class="ltr-isolate font-semibold text-ink">{regulation.operatingEntity}</span> (مجوز{' '}
-              <span class="ltr-isolate num-tabular font-semibold text-ink">{regulation.licenseNumber}</span>) در موالی کوموروس ارائه می‌شود و بانک مرکزی کوموروس (BCC) در {bccNoticeJalali} صلاحیت MISA را رد کرده است.
+            <li class="flex items-start gap-2.5 py-3 first:pt-0">
+              <Icon name="alert-triangle" size={16} class="mt-1.5 text-caution" />
+              <span>
+                <strong class="text-ink">مجوز آفشور MISA (غیرسطح‌یک):</strong>{' '}
+                خدمات تحت شرکت <span class="ltr-isolate font-semibold text-ink">{regulation.operatingEntity}</span> (مجوز{' '}
+                <span class="ltr-isolate num-tabular font-semibold text-ink">{regulation.licenseNumber}</span>) در موالی کوموروس ارائه می‌شود و بانک مرکزی کوموروس (BCC) در {bccNoticeJalali} صلاحیت MISA را رد کرده است.
+              </span>
             </li>
-            <li class="py-3">
-              <strong class="text-ink">پایان عضویت Financial Commission:</strong>{' '}
-              عضویت آلپاری از {finCommJalali} لغو شده و پوشش صندوق جبران خسارت ۲۰ هزار یورویی برای شکایات جدید دیگر برقرار نیست.
+            <li class="flex items-start gap-2.5 py-3">
+              <Icon name="alert-triangle" size={16} class="mt-1.5 text-caution" />
+              <span>
+                <strong class="text-ink">پایان عضویت Financial Commission:</strong>{' '}
+                عضویت آلپاری از {finCommJalali} لغو شده و پوشش صندوق جبران خسارت ۲۰ هزار یورویی برای شکایات جدید دیگر برقرار نیست.
+              </span>
             </li>
-            <li class="py-3">
-              <strong class="text-ink">استاپ‌اوت سخت‌تر Pro ECN و محدودیت Micro:</strong>{' '}
-              استاپ‌اوت در <span class="ltr-isolate font-semibold text-ink">Pro ECN</span> برابر{' '}
-              <span class="ltr-isolate num-tabular font-bold text-warning">{proEcnAccount.stopOut}</span> است؛ حساب <span class="ltr-isolate font-semibold text-ink">Micro</span> سواپ‌فری و امتیاز وفاداری ندارد و حساب قدیمی <span class="ltr-isolate font-semibold text-ink">Nano</span> متوقف شده است.
+            <li class="flex items-start gap-2.5 py-3">
+              <Icon name="alert-triangle" size={16} class="mt-1.5 text-caution" />
+              <span>
+                <strong class="text-ink">استاپ‌اوت سخت‌تر Pro ECN و محدودیت Micro:</strong>{' '}
+                استاپ‌اوت در <span class="ltr-isolate font-semibold text-ink">Pro ECN</span> برابر{' '}
+                <span class="ltr-isolate num-tabular font-bold text-warning">{proEcnAccount.stopOut}</span> است؛ حساب <span class="ltr-isolate font-semibold text-ink">Micro</span> سواپ‌فری و امتیاز وفاداری ندارد و حساب قدیمی <span class="ltr-isolate font-semibold text-ink">Nano</span> متوقف شده است.
+              </span>
             </li>
-            <li class="py-3 last:pb-0">
-              <strong class="text-ink">کارمزدهای غیرمعاملاتی قابل پیشگیری:</strong>{' '}
-              تراکنش‌های زیر <span class="ltr-isolate num-tabular font-semibold text-ink">${fundingAndWithdrawals.crypto.lowTransactionThresholdUsd}</span> شامل کارمزد{' '}
-              <span class="ltr-isolate num-tabular font-semibold text-ink">${fundingAndWithdrawals.crypto.lowTransactionFeeUsd}</span> و حساب غیرفعال بیش از {toPersianDigits(fundingAndWithdrawals.nonTradingFees.inactivityTriggerMonths)} ماه شامل کارمزد ماهانه{' '}
-              <span class="ltr-isolate num-tabular font-semibold text-ink">${fundingAndWithdrawals.nonTradingFees.inactivityFeeAmount}</span> است.
+            <li class="flex items-start gap-2.5 py-3 last:pb-0">
+              <Icon name="alert-triangle" size={16} class="mt-1.5 text-caution" />
+              <span>
+                <strong class="text-ink">کارمزدهای غیرمعاملاتی قابل پیشگیری:</strong>{' '}
+                تراکنش‌های زیر <span class="ltr-isolate num-tabular font-semibold text-ink">${fundingAndWithdrawals.crypto.lowTransactionThresholdUsd}</span> شامل کارمزد{' '}
+                <span class="ltr-isolate num-tabular font-semibold text-ink">${fundingAndWithdrawals.crypto.lowTransactionFeeUsd}</span> و حساب غیرفعال بیش از {toPersianDigits(fundingAndWithdrawals.nonTradingFees.inactivityTriggerMonths)} ماه شامل کارمزد ماهانه{' '}
+                <span class="ltr-isolate num-tabular font-semibold text-ink">${fundingAndWithdrawals.nonTradingFees.inactivityFeeAmount}</span> است.
+              </span>
             </li>
           </ul>
         </div>
@@ -121,9 +161,10 @@ const officialTelegramHandle = `@${operations.supportChannels.officialPersianTel
           <div class="flex flex-wrap items-center justify-between gap-2">
             <a
               href="/guides/alpari-regulation-credibility"
-              class="font-bold text-brand no-underline transition-colors hover:text-cta"
+              class="inline-flex items-center gap-1.5 font-bold text-brand no-underline transition-colors hover:text-cta"
             >
-              بررسی کامل اعتبار و رگولاتوری آلپاری ←
+              <span>بررسی کامل اعتبار و رگولاتوری آلپاری</span>
+              <Icon name="arrow-left" size={13} />
             </a>
             <span class="text-ink-muted">اسناد مستقیم:</span>
           </div>
@@ -132,17 +173,19 @@ const officialTelegramHandle = `@${operations.supportChannels.officialPersianTel
               href={sources['alpari-misa-license-pdf'].url}
               target="_blank"
               rel="noopener noreferrer"
-              class="font-semibold text-ink-muted underline decoration-hairline-strong underline-offset-4 transition-colors hover:text-brand"
+              class="inline-flex items-center gap-1 font-semibold text-ink-muted underline decoration-hairline-strong underline-offset-4 transition-colors hover:text-brand"
             >
-              گواهی PDF مجوز MISA ({misaSealJalali}) ↗
+              <span>گواهی PDF مجوز MISA ({misaSealJalali})</span>
+              <Icon name="external-link" size={12} />
             </a>
             <a
               href={sources['fincomm-withdrawal'].url}
               target="_blank"
               rel="noopener noreferrer"
-              class="font-semibold text-ink-muted underline decoration-hairline-strong underline-offset-4 transition-colors hover:text-brand"
+              class="inline-flex items-center gap-1 font-semibold text-ink-muted underline decoration-hairline-strong underline-offset-4 transition-colors hover:text-brand"
             >
-              اطلاعیه خروج از Financial Commission ↗
+              <span>اطلاعیه خروج از Financial Commission</span>
+              <Icon name="external-link" size={12} />
             </a>
           </div>
         </div>

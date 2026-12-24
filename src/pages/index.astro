@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import AffiliateLink from '../components/AffiliateLink.astro';
+import ClosingCtaBand from '../components/ClosingCtaBand.astro';
 import HomeDarkHero from '../components/home/HomeDarkHero.astro';
 import HomeVerdictBand from '../components/home/HomeVerdictBand.astro';
 import HomeAccountsStrip from '../components/home/HomeAccountsStrip.astro';
@@ -83,28 +83,12 @@ const homeFaqs: FaqSchemaItem[] = [
     </div>
   </section>
 
-  <section aria-labelledby="cta-heading" class="band-dark-closing py-14 sm:py-18">
-    <div class="mx-auto flex max-w-[75rem] flex-col items-start justify-between gap-7 px-5 sm:px-6 md:flex-row md:items-center">
-      <div class="max-w-[58ch] space-y-2.5">
-        <h2 id="cta-heading" class="m-0 text-[clamp(1.35rem,2vw+0.6rem,1.9rem)] font-extrabold leading-[1.35] text-ink-on-dark">
-          آماده انتخاب حساب در آلپاری هستید؟
-        </h2>
-        <p class="m-0 text-sm leading-[1.85] text-muted-on-dark sm:text-[0.95rem]">
-          اگر هنوز بین حساب Standard، ECN و Pro ECN مطمئن نیستید، در کمتر از یک دقیقه با حساب‌یاب سریع بهترین گزینه را پیدا کنید و سپس حساب خود را باز کنید.
-        </p>
-      </div>
-
-      <div class="flex shrink-0 flex-wrap items-center gap-3">
-        <AffiliateLink slug="signup" placement="home-closing" variant="dark-primary">
-          افتتاح حساب در آلپاری
-        </AffiliateLink>
-        <a
-          href="/guides/alpari-accounts#account-finder"
-          class="inline-flex items-center justify-center rounded-full border border-hairline-dark px-5 py-3 text-sm font-bold text-ink-on-dark no-underline transition-colors hover:bg-dark-surface"
-        >
-          شروع با حساب‌یاب سریع
-        </a>
-      </div>
-    </div>
-  </section>
+  <ClosingCtaBand
+    headingId="cta-heading"
+    heading="آماده انتخاب حساب در آلپاری هستید؟"
+    description="اگر هنوز بین حساب Standard، ECN و Pro ECN مطمئن نیستید، در کمتر از یک دقیقه با حساب‌یاب سریع بهترین گزینه را پیدا کنید و سپس حساب خود را باز کنید."
+    affiliatePlacement="home-closing"
+    secondaryHref="/guides/alpari-accounts#account-finder"
+    secondaryLabel="شروع با حساب‌یاب سریع"
+  />
 </BaseLayout>

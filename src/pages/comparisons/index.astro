@@ -1,7 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import AffiliateLink from '../../components/AffiliateLink.astro';
+import ClosingCtaBand from '../../components/ClosingCtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import TopicArtwork from '../../components/TopicArtwork.astro';
 import alpariData from '../../data/alpari.json';
 import { SITE, normalizeCanonicalUrl } from '../../data/site';
 import { formatIsoDate, formatJalaliMonthYear, toPersianDigits } from '../../lib/format';
@@ -125,7 +127,7 @@ const brokerComparisonPreviews = [
   breadcrumbs={breadcrumbs}
   extraNodes={[collectionNode]}
 >
-  <header class="band-light-hero">
+  <header class="band-light-hero hero-theme-comparison">
     <div class="mx-auto max-w-[75rem] px-5 py-10 sm:px-6 sm:py-14">
       <nav aria-label="مسیر صفحه" class="mb-4">
         <ol class="m-0 flex list-none flex-wrap items-center gap-2 p-0 text-xs text-ink-muted sm:text-[0.8125rem]">
@@ -139,10 +141,10 @@ const brokerComparisonPreviews = [
         </ol>
       </nav>
 
-      <div class="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-10">
-        <div class="space-y-4 lg:col-span-8">
+      <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+        <div class="space-y-4 lg:col-span-7">
           <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-hairline bg-surface px-3.5 py-1.5 text-xs text-ink-muted shadow-2xs">
-            <span aria-hidden="true" class="inline-block h-2 w-2 rounded-full bg-cta"></span>
+            <Icon name="scale" size={14} class="text-brand" />
             <span>
               به‌روزرسانی{' '}
               <time datetime={lastVerifiedIso} class="font-bold text-ink">
@@ -162,36 +164,48 @@ const brokerComparisonPreviews = [
 
           <div class="flex flex-wrap items-center gap-3 pt-1">
             <a href="/guides/alpari-accounts#account-finder" class="btn-emerald">
-              انتخاب بهترین حساب آلپاری
+              <Icon name="sliders" size={16} />
+              <span>انتخاب بهترین حساب آلپاری</span>
             </a>
             <a href="/guides/alpari-accounts" class="btn-outline">
-              مقایسه کامل حساب‌ها
+              <Icon name="layers" size={16} />
+              <span>مقایسه کامل حساب‌ها</span>
             </a>
           </div>
         </div>
 
-        <dl class="m-0 divide-y divide-hairline rounded-2xl border border-hairline bg-surface p-5 text-xs shadow-2xs lg:col-span-4 sm:text-[0.8125rem]">
-          <div class="flex items-center justify-between gap-4 py-2.5 first:pt-0">
-            <dt class="text-ink-muted">مقایسه‌گر فعال فعلی</dt>
-            <dd class="m-0 font-bold text-verified">حساب‌های آلپاری ({toPersianDigits(activeAccounts.length)} حساب)</dd>
+        <div class="overflow-hidden rounded-2xl border border-hairline bg-surface shadow-[0_8px_28px_-14px_rgba(15,23,42,0.12)] lg:col-span-5">
+          <div class="visual-frame aspect-[16/7] border-b border-hairline">
+            <TopicArtwork
+              visual="comparison"
+              priority="high"
+              widths={[360, 640]}
+              sizes="(max-width: 1024px) 100vw, 460px"
+            />
           </div>
-          <div class="flex items-center justify-between gap-4 py-2.5">
-            <dt class="text-ink-muted">مقایسه‌های اختصاصی</dt>
-            <dd class="m-0 font-bold text-ink">
-              {publishedComparisons.length > 0
-                ? `${toPersianDigits(publishedComparisons.length)} مقایسه منتشرشده`
-                : '۵ مقایسه در حال آماده‌سازی'}
-            </dd>
-          </div>
-          <div class="flex items-center justify-between gap-4 py-2.5 last:pb-0">
-            <dt class="text-ink-muted">تازه‌ترین بررسی مشخصات</dt>
-            <dd class="m-0">
-              <time datetime={lastVerifiedIso} class="font-bold text-ink">
-                {lastVerifiedJalali}
-              </time>
-            </dd>
-          </div>
-        </dl>
+          <dl class="m-0 divide-y divide-hairline p-5 text-xs sm:text-[0.8125rem]">
+            <div class="flex items-center justify-between gap-4 py-2.5 first:pt-0">
+              <dt class="text-ink-muted">مقایسه‌گر فعال فعلی</dt>
+              <dd class="m-0 font-bold text-verified">حساب‌های آلپاری ({toPersianDigits(activeAccounts.length)} حساب)</dd>
+            </div>
+            <div class="flex items-center justify-between gap-4 py-2.5">
+              <dt class="text-ink-muted">مقایسه‌های اختصاصی</dt>
+              <dd class="m-0 font-bold text-ink">
+                {publishedComparisons.length > 0
+                  ? `${toPersianDigits(publishedComparisons.length)} مقایسه منتشرشده`
+                  : '۵ مقایسه در حال آماده‌سازی'}
+              </dd>
+            </div>
+            <div class="flex items-center justify-between gap-4 py-2.5 last:pb-0">
+              <dt class="text-ink-muted">تازه‌ترین بررسی مشخصات</dt>
+              <dd class="m-0">
+                <time datetime={lastVerifiedIso} class="font-bold text-ink">
+                  {lastVerifiedJalali}
+                </time>
+              </dd>
+            </div>
+          </dl>
+        </div>
       </div>
     </div>
   </header>
@@ -219,7 +233,7 @@ const brokerComparisonPreviews = [
           <div class="flex shrink-0 flex-wrap items-center gap-3">
             <a href="/guides/alpari-accounts" class="btn-emerald">
               <span>ورود به مقایسه حساب‌ها</span>
-              <span aria-hidden="true">←</span>
+              <Icon name="arrow-left" size={15} />
             </a>
           </div>
         </div>
@@ -538,16 +552,26 @@ const brokerComparisonPreviews = [
       </div>
 
       <div class="grid grid-cols-1 gap-4 pt-2 lg:grid-cols-3">
-        <div class="rounded-2xl border border-hairline bg-surface p-5 space-y-2">
-          <p class="m-0 text-xs font-bold text-brand">معیار ۱</p>
+        <div class="rounded-2xl border border-hairline bg-surface p-5 space-y-2.5">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand">
+              <Icon name="bar-chart" size={16} />
+            </span>
+            <p class="m-0 text-xs font-bold text-brand">معیار ۱</p>
+          </div>
           <h3 class="m-0 text-base font-bold text-ink">هزینه کل هر لات، نه تیتر تبلیغاتی</h3>
           <p class="m-0 text-xs leading-6 text-ink-muted sm:text-[0.8125rem]">
             اسپرد واقعی جفت‌ارزها و طلا را همراه با کمیسیون رفت‌وبرگشت و محدودیت روزهای سواپ‌فری کنار هم می‌گذاریم.
           </p>
         </div>
 
-        <div class="rounded-2xl border border-hairline bg-surface p-5 space-y-2">
-          <p class="m-0 text-xs font-bold text-brand">معیار ۲</p>
+        <div class="rounded-2xl border border-hairline bg-surface p-5 space-y-2.5">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-verified-soft text-verified">
+              <Icon name="wallet" size={16} />
+            </span>
+            <p class="m-0 text-xs font-bold text-verified">معیار ۲</p>
+          </div>
           <h3 class="m-0 text-base font-bold text-ink">ریل‌های مالی ایرانیان و هزینه‌های پنهان</h3>
           <p class="m-0 text-xs leading-6 text-ink-muted sm:text-[0.8125rem]">
             شارژ با تتر (کارمزد <span class="ltr-isolate num-tabular font-bold text-ink">{fundingAndWithdrawals.crypto.alpariFeePercent}%</span> آلپاری) و تاپ‌چنج را در کنار کارمزد عدم فعالیت{' '}
@@ -555,8 +579,13 @@ const brokerComparisonPreviews = [
           </p>
         </div>
 
-        <div class="rounded-2xl border border-hairline bg-surface p-5 space-y-2">
-          <p class="m-0 text-xs font-bold text-brand">معیار ۳</p>
+        <div class="rounded-2xl border border-hairline bg-surface p-5 space-y-2.5">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-caution-soft text-caution">
+              <Icon name="shield-check" size={16} />
+            </span>
+            <p class="m-0 text-xs font-bold text-caution">معیار ۳</p>
+          </div>
           <h3 class="m-0 text-base font-bold text-ink">شفافیت رگولاتوری و ایمنی سرمایه</h3>
           <p class="m-0 text-xs leading-6 text-ink-muted sm:text-[0.8125rem]">
             مجوز آفشور <span class="ltr-isolate font-semibold text-ink">MISA</span> (<span class="ltr-isolate num-tabular font-semibold text-ink">{regulation.licenseNumber}</span>) و خروج آلپاری از Financial Commission در {finCommJalali} را صادقانه با رقبای فعال در ایران مقایسه می‌کنیم.
@@ -566,27 +595,12 @@ const brokerComparisonPreviews = [
     </div>
   </section>
 
-  <section aria-labelledby="comparisons-cta-heading" class="band-dark-closing py-14 sm:py-16">
-    <div class="mx-auto flex max-w-[75rem] flex-col items-start justify-between gap-7 px-5 sm:px-6 md:flex-row md:items-center">
-      <div class="max-w-[58ch] space-y-2.5">
-        <h2 id="comparisons-cta-heading" class="m-0 text-[clamp(1.35rem,2vw+0.6rem,1.9rem)] font-extrabold leading-[1.35] text-ink-on-dark">
-          می‌خواهید همین حالا بهترین حساب آلپاری را انتخاب کنید؟
-        </h2>
-        <p class="m-0 text-sm leading-[1.85] text-muted-on-dark sm:text-[0.95rem]">
-          در صفحه مقایسه حساب‌ها با حساب‌یاب سریع گزینه متناسب با سرمایه و سبک معامله خود را ببینید یا مستقیماً افتتاح حساب را شروع کنید.
-        </p>
-      </div>
-      <div class="flex shrink-0 flex-wrap items-center gap-3">
-        <AffiliateLink slug="signup" placement="comparisons-hub-footer" variant="dark-primary">
-          افتتاح حساب در آلپاری
-        </AffiliateLink>
-        <a
-          href="/guides/alpari-accounts"
-          class="inline-flex items-center justify-center rounded-full border border-hairline-dark px-5 py-3 text-sm font-bold text-ink-on-dark no-underline transition-colors hover:bg-dark-surface"
-        >
-          حساب‌یاب و مقایسه حساب‌ها
-        </a>
-      </div>
-    </div>
-  </section>
+  <ClosingCtaBand
+    headingId="comparisons-cta-heading"
+    heading="می‌خواهید همین حالا بهترین حساب آلپاری را انتخاب کنید؟"
+    description="در صفحه مقایسه حساب‌ها با حساب‌یاب سریع گزینه متناسب با سرمایه و سبک معامله خود را ببینید یا مستقیماً افتتاح حساب را شروع کنید."
+    affiliatePlacement="comparisons-hub-footer"
+    secondaryHref="/guides/alpari-accounts"
+    secondaryLabel="حساب‌یاب و مقایسه حساب‌ها"
+  />
 </BaseLayout>

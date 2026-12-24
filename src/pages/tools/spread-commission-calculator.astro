@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import type { IconName } from '../../components/Icon.astro';
 import SpreadCommissionCalculator from '../../components/SpreadCommissionCalculator.astro';
 import SourcesBox from '../../components/SourcesBox.astro';
 import type { SourceBoxItem } from '../../components/SourcesBox.astro';
@@ -177,24 +179,27 @@ const commissionRows: CommissionRow[] = [
   },
 ];
 
-const nextStepLinks = [
+const nextStepLinks: Array<{ label: string; href: string; desc: string; badge: string; icon: IconName }> = [
   {
     label: 'اسپرد طلا (XAUUSD) در آلپاری',
     href: '/guides/alpari-gold-xauusd-spread',
     desc: 'بررسی دقیق قوانین DMR، زمان‌بندی سواپ‌فری و مقایسه کامل حساب‌های مناسب ترید طلا.',
     badge: 'تحلیل طلا',
+    icon: 'coins',
   },
   {
     label: 'جدول اسپرد و کمیسیون همه بازارها',
     href: '/guides/alpari-spreads-commissions',
     desc: 'حداقل اسپرد ۱۱ نماد پرمعامله، اختلاف تیتر و جدول قراردادها و کارمزدهای غیرمعاملاتی.',
     badge: 'ماتریس ۱۱ نماد',
+    icon: 'bar-chart',
   },
   {
     label: 'حساب‌یاب سریع و انواع حساب',
     href: '/guides/alpari-accounts#account-finder',
     desc: 'مقایسه ۵ حساب فعال (Micro، Standard، ECN و Pro ECN) بر اساس سرمایه و سبک معامله.',
     badge: 'انتخاب حساب',
+    icon: 'sliders',
   },
 ];
 ---
@@ -213,7 +218,7 @@ const nextStepLinks = [
   }}
 >
   <!-- Compact Tool-First Hero -->
-  <header class="band-light-hero">
+  <header class="band-light-hero hero-theme-spreads">
     <div class="mx-auto max-w-[75rem] px-5 py-7 sm:px-6 sm:py-9">
       <nav aria-label="مسیر صفحه" class="mb-3">
         <ol class="m-0 flex flex-wrap items-center gap-1.5 list-none p-0 text-xs text-ink-muted">
@@ -231,8 +236,11 @@ const nextStepLinks = [
 
       <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div class="max-w-[50rem] space-y-2">
-          <h1 class="m-0 text-[clamp(1.6rem,2.7vw,2.35rem)] font-extrabold leading-[1.3] text-ink">
-            ماشین‌حساب اسپرد و کمیسیون آلپاری
+          <h1 class="m-0 flex items-center gap-2.5 text-[clamp(1.6rem,2.7vw,2.35rem)] font-extrabold leading-[1.3] text-ink">
+            <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-brand/15 bg-brand-soft text-brand">
+              <Icon name="calculator" size={21} />
+            </span>
+            <span>ماشین‌حساب اسپرد و کمیسیون آلپاری</span>
           </h1>
           <p class="m-0 text-sm leading-[1.85] text-ink-muted sm:text-[0.975rem]">
             هزینه واقعی هر معامله و برآورد ماهانه را برای حساب‌های <span class="ltr-isolate font-semibold text-ink">Standard</span>، <span class="ltr-isolate font-semibold text-ink">ECN MT4</span> و <span class="ltr-isolate font-semibold text-ink">Pro ECN</span> بر پایه مشخصات رسمی قراردادهای آلپاری محاسبه و مقایسه کنید.
@@ -240,7 +248,7 @@ const nextStepLinks = [
         </div>
 
         <span class="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full border border-hairline-strong bg-surface px-3 py-1.5 text-xs text-ink-muted sm:self-end">
-          <span aria-hidden="true" class="inline-block h-2 w-2 rounded-full bg-cta"></span>
+          <Icon name="clock" size={13} class="text-cta" />
           <span>به‌روزرسانی</span>
           <time datetime={lastVerifiedIso} class="font-bold text-ink">{lastVerifiedJalali}</time>
         </span>
@@ -257,7 +265,10 @@ const nextStepLinks = [
   <section class="border-y border-hairline bg-surface-alt/65 py-12 sm:py-14">
     <div class="mx-auto max-w-[75rem] px-5 sm:px-6">
       <div class="mb-7 max-w-[54rem] space-y-2">
-        <p class="m-0 text-xs font-bold text-brand">نکات کلیدی پیش از مقایسه ارقام</p>
+        <p class="m-0 inline-flex items-center gap-1.5 text-xs font-bold text-brand">
+          <Icon name="info" size={14} />
+          <span>نکات کلیدی پیش از مقایسه ارقام</span>
+        </p>
         <h2 class="m-0 text-[clamp(1.3rem,1.8vw+0.6rem,1.85rem)] font-bold leading-[1.35] text-ink">
           چرا محاسبه دستی یا آنلاین برخی سایت‌ها دقیق نیست؟
         </h2>
@@ -265,21 +276,30 @@ const nextStepLinks = [
 
       <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
         <div class="rounded-2xl border border-hairline bg-surface p-5">
-          <p class="m-0 text-xs font-extrabold text-caution">۱. خطای ۳۶ دلار ثابت برای طلا</p>
+          <p class="m-0 inline-flex items-center gap-1.5 text-xs font-extrabold text-caution">
+            <Icon name="alert-triangle" size={15} />
+            <span>۱. خطای ۳۶ دلار ثابت برای طلا</span>
+          </p>
           <p class="m-0 mt-2 text-sm leading-7 text-ink-muted">
             برخی سایت‌های فارسی نرخ فلزات <span class="ltr-isolate font-semibold text-ink">Pro ECN</span> را <span class="ltr-isolate num-tabular font-bold text-ink">$36</span> در هر لات می‌نویسند؛ درحالی‌که نرخ رسمی <span class="ltr-isolate num-tabular font-bold text-ink">${metalsMillion}</span> به‌ازای هر ۱ میلیون دلار ارزش اسمی است (در قیمت <span class="ltr-isolate num-tabular">$3,000</span>، ارزش ۱ لات طلا <span class="ltr-isolate num-tabular">$300,000</span> است).
           </p>
         </div>
 
         <div class="rounded-2xl border border-hairline bg-surface p-5">
-          <p class="m-0 text-xs font-extrabold text-brand">۲. تفاوت تیتر سایت با جدول قراردادها</p>
+          <p class="m-0 inline-flex items-center gap-1.5 text-xs font-extrabold text-brand">
+            <Icon name="bar-chart" size={15} />
+            <span>۲. تفاوت تیتر سایت با جدول قراردادها</span>
+          </p>
           <p class="m-0 mt-2 text-sm leading-7 text-ink-muted">
             ارقام قدیمی مثل اسپرد <span class="ltr-isolate num-tabular">0.3</span> پیپ برای استاندارد یا <span class="ltr-isolate num-tabular">0.1</span> پیپ برای <span class="ltr-isolate">ECN</span> منقضی هستند. مبنای این ماشین‌حساب، کف رسمی جدول مشخصات قراردادهاست و امکان وارد کردن اسپرد زنده دیده‌شده در ترمینال هم فعال است.
           </p>
         </div>
 
         <div class="rounded-2xl border border-hairline bg-surface p-5">
-          <p class="m-0 text-xs font-extrabold text-cta">۳. تفاوت کسر کمیسیون <span class="ltr-isolate">MT4</span> و <span class="ltr-isolate">MT5</span></p>
+          <p class="m-0 inline-flex items-center gap-1.5 text-xs font-extrabold text-cta">
+            <Icon name="zap" size={15} />
+            <span>۳. تفاوت کسر کمیسیون <span class="ltr-isolate">MT4</span> و <span class="ltr-isolate">MT5</span></span>
+          </p>
           <p class="m-0 mt-2 text-sm leading-7 text-ink-muted">
             در <span class="ltr-isolate font-semibold text-ink">Pro ECN MT4</span> کل کمیسیون رفت‌وبرگشت هنگام باز شدن پوزیشن کسر می‌شود؛ اما در <span class="ltr-isolate font-semibold text-ink">Pro ECN MT5</span> نیمی در ورود و نیم دیگر هنگام خروج محاسبه می‌گردد. همچنین در <span class="ltr-isolate">Pro ECN</span> استاپ‌اوت <span class="ltr-isolate num-tabular font-bold text-warning">{proEcn.stopOut}</span> است.
           </p>
@@ -386,8 +406,9 @@ const nextStepLinks = [
               class="group flex flex-col justify-between rounded-2xl border border-hairline bg-surface p-5 no-underline transition-colors hover:border-brand"
             >
               <div class="space-y-2">
-                <span class="inline-flex rounded-full bg-brand-soft px-2.5 py-0.5 text-[0.7rem] font-bold text-brand">
-                  {item.badge}
+                <span class="inline-flex items-center gap-1 rounded-full bg-brand-soft px-2.5 py-0.5 text-[0.7rem] font-bold text-brand">
+                  <Icon name={item.icon} size={13} />
+                  <span>{item.badge}</span>
                 </span>
                 <h3 class="m-0 text-sm font-extrabold text-ink transition-colors group-hover:text-brand sm:text-[0.95rem]">
                   {item.label}
@@ -396,7 +417,7 @@ const nextStepLinks = [
               </div>
               <span class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-brand transition-colors group-hover:text-cta">
                 <span>مشاهده</span>
-                <span aria-hidden="true">←</span>
+                <Icon name="arrow-left" size={13} />
               </span>
             </a>
           ))

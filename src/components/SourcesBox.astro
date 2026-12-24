@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import { SITE } from '../data/site';
 import { formatIsoDate, formatJalaliMonthYear, toPersianDigits } from '../lib/format';
 
@@ -38,6 +39,7 @@ const sourceCountFa = toPersianDigits(sources.length);
   <details class="sources-drawer">
     <summary id="sources-transparency-heading" class="text-sm sm:text-[0.9375rem]">
       <span class="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <Icon name="file-text" size={17} class="text-brand" />
         <span>منابع رسمی این صفحه</span>
         <span class="text-xs font-medium text-ink-muted">
           (<time datetime={lastVerifiedIso}>{lastVerifiedJalali}</time> · {sourceCountFa} منبع)
@@ -68,9 +70,10 @@ const sourceCountFa = toPersianDigits(sources.length);
                           href={source.url}
                           rel="noopener noreferrer"
                           target="_blank"
-                          class="font-bold text-ink underline decoration-hairline-strong underline-offset-4 transition-colors hover:text-brand hover:decoration-brand"
+                          class="inline-flex items-center gap-1 font-bold text-ink underline decoration-hairline-strong underline-offset-4 transition-colors hover:text-brand hover:decoration-brand"
                         >
-                          {source.title}
+                          <span>{source.title}</span>
+                          <Icon name="external-link" size={12} class="opacity-70" />
                         </a>
                         <span class="inline-flex rounded-full border border-hairline bg-surface px-2 py-0.5 text-[0.6875rem] font-medium text-ink-muted">
                           {tierLabel}
@@ -104,8 +107,9 @@ const sourceCountFa = toPersianDigits(sources.length);
       {
         discrepancyNotes.length > 0 && (
           <div class="mt-4 rounded-xl border border-caution/20 bg-caution-soft px-4 py-3">
-            <p class="m-0 mb-1.5 text-xs font-bold text-caution">
-              اختلاف‌های ثبت‌شده میان صفحات رسمی آلپاری
+            <p class="m-0 mb-1.5 inline-flex items-center gap-1.5 text-xs font-bold text-caution">
+              <Icon name="alert-triangle" size={14} />
+              <span>اختلاف‌های ثبت‌شده میان صفحات رسمی آلپاری</span>
             </p>
             <ul class="m-0 list-disc space-y-1 ps-5 text-xs leading-6 text-ink">
               {discrepancyNotes.map((note) => (

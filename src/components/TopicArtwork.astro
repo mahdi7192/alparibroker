@@ -1,0 +1,47 @@
+---
+import { Picture } from 'astro:assets';
+import { TOPIC_VISUALS } from '../data/visuals';
+import type { TopicVisualId } from '../data/visuals';
+
+export interface Props {
+  visual: TopicVisualId;
+  alt?: string;
+  decorative?: boolean;
+  priority?: 'high' | 'default';
+  widths?: number[];
+  sizes?: string;
+  class?: string;
+  pictureClass?: string;
+}
+
+const {
+  visual,
+  alt,
+  decorative = false,
+  priority = 'default',
+  widths = [360, 640, 960],
+  sizes = '(max-width: 768px) 100vw, 480px',
+  class: imgClass = 'h-full w-full object-cover',
+  pictureClass = 'block h-full w-full',
+} = Astro.props;
+
+const meta = TOPIC_VISUALS[visual];
+const resolvedAlt = decorative ? '' : (alt ?? meta.alt);
+const loading = priority === 'high' ? 'eager' : 'lazy';
+const fetchpriority = priority === 'high' ? 'high' : undefined;
+---
+
+<Picture
+  src={meta.image}
+  alt={resolvedAlt}
+  formats={['avif', 'webp']}
+  fallbackFormat="webp"
+  widths={widths}
+  sizes={sizes}
+  loading={loading}
+  decoding="async"
+  fetchpriority={fetchpriority}
+  aria-hidden={decorative ? 'true' : undefined}
+  pictureAttributes={{ class: pictureClass }}
+  class={imgClass}
+/>

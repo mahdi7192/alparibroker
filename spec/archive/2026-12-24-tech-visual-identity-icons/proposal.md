@@ -1,0 +1,18 @@
+# پروپوزال تغییر فنی: Editorial visual identity, Nano Banana topic artwork & zero-JS SVG icon system (`tech-visual-identity-icons`)
+
+- **نوع تغییر:** `tech-feature`
+
+## ۱. مسئله و هدف تغییر
+در وضعیت فعلی، ساختار محتوایی، تایپوگرافی و چیدمان Direction A کیفیت بالایی دارد اما نبود کامل تصاویر اختصاصی و نبود سیستم آیکون یکپارچه باعث شده صفحات داخلی (`DecisionLandingLayout` و `ArticleLayout`) و کارت‌های فهرست صرفاً با متن تفکیک شوند و از نظر بصری شبیه هم به نظر برسند. همچنین فایل `public/og-default.png` که در `SITE.defaultOg.image` ارجاع شده بود وجود فیزیکی نداشت.
+
+**هدف و معیار موفقیت:**
+1. تعریف هویت بصری اختصاصی و یکپارچه (Architectural Glass & Slate — هماهنگ با پالت Direction A) و تولید ۹ اثر اختصاصی بدون متن با Nano Banana برای تفکیک واضح هر صفحه و خوشه موضوعی + ایجاد `public/og-default.png` واقعی (`1200×630`).
+2. ساخت پک آیکون یکپارچه و بدون جاوااسکریپت (`src/components/Icon.astro`) با استایل stroke فین‌تکی (`24×24`, `stroke-width="1.75"`, `currentColor`) و استفاده هدفمند در ناوبری، کارت‌های صفحه اصلی، صفحات تصمیم‌گیری، راهنماها، مقایسه‌ها، ابزار و منابع.
+3. حفظ کامل گاردریل‌های پروژه: `0 KB` جاوااسکریپت پیش‌فرض، `CLS = 0`، خروجی بهینه `AVIF/WebP` از طریق `astro:assets` (`<Picture>`), کنتراست WCAG 2.1 AA/AAA و پرهیز از شلوغی فوتر یا متن مقاله با تصاویر پس‌زمینه مزاحم.
+
+## ۲. فایل‌ها و مسیرهای درگیر
+- مستندات دیزاین: `DESIGN.md` (بخش ۵ — هویت بصری و آیکون)
+- دارایی‌های تصویری: `src/assets/visuals/*.jpg` (۹ فایل)، `public/og-default.png`
+- رجیستری و کامپوننت‌های جدید: `src/data/visuals.ts`, `src/components/Icon.astro`, `src/components/TopicArtwork.astro`
+- لایه‌ها و استایل: `src/styles/global.css`, `src/layouts/BaseLayout.astro`, `src/layouts/DecisionLandingLayout.astro`, `src/layouts/ArticleLayout.astro`, `src/components/SourcesBox.astro`
+- صفحه اصلی و هاب‌ها: `src/pages/index.astro`, `src/components/home/*`, `src/pages/guides/index.astro`, `src/pages/guides/[id].astro`, `src/pages/comparisons/index.astro`, `src/pages/comparisons/[id].astro`, `src/pages/tools/spread-commission-calculator.astro`

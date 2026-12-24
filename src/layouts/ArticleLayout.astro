@@ -1,5 +1,7 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import TopicArtwork from '../components/TopicArtwork.astro';
 import SourcesBox from '../components/SourcesBox.astro';
 import type { SourceBoxItem } from '../components/SourcesBox.astro';
 import type {
@@ -11,6 +13,8 @@ import type {
   SoftwareAppSchemaInput,
 } from '../components/JsonLd.astro';
 import { SITE } from '../data/site';
+import { TOPIC_VISUALS } from '../data/visuals';
+import type { TopicVisualId } from '../data/visuals';
 import { formatIsoDate, formatJalaliMonthYear, toPersianDigits } from '../lib/format';
 
 export interface ArticleHeading {
@@ -31,6 +35,7 @@ export interface Props {
   description: string;
   h1?: string;
   clusterLabel?: string;
+  visual?: TopicVisualId;
   lastVerified: Date | string;
   pubDate?: Date | string;
   updatedDate?: Date | string;
@@ -59,6 +64,7 @@ const {
   description,
   h1 = title,
   clusterLabel,
+  visual,
   lastVerified,
   pubDate,
   updatedDate,
@@ -87,6 +93,7 @@ const updatedDateIso = updatedDate ? formatIsoDate(updatedDate) : undefined;
 const updatedDateJalali = updatedDateIso ? formatJalaliMonthYear(updatedDateIso) : undefined;
 const tocHeadings = headings.filter((item) => item.depth === 2);
 const hasToc = tocHeadings.length > 0;
+const visualMeta = visual ? TOPIC_VISUALS[visual] : undefined;
 ---
 
 <BaseLayout
@@ -110,7 +117,7 @@ const hasToc = tocHeadings.length > 0;
   <slot name="head" slot="head" />
 
   <article class="w-full">
-    <header class="border-b border-hairline bg-surface-alt">
+    <header class:list={['band-light-hero', visualMeta?.heroThemeClass]}>
       <div class="mx-auto max-w-[75rem] px-5 py-8 sm:px-6 sm:py-11">
         {
           breadcrumbs.length > 0 && (
@@ -141,37 +148,60 @@ const hasToc = tocHeadings.length > 0;
           )
         }
 
-        <div class="max-w-[54rem] space-y-3.5">
-          <div class="flex flex-wrap items-center gap-2.5 text-xs">
-            {
-              clusterLabel && (
-                <span class="inline-flex items-center rounded-full bg-brand-soft px-3 py-1 font-bold text-brand">
-                  {clusterLabel}
-                </span>
-              )
-            }
-            <span class="inline-flex items-center gap-1.5 text-ink-muted">
-              <span>به‌روزرسانی</span>
-              <time datetime={lastVerifiedIso} class="font-bold text-ink">
-                {lastVerifiedJalali}
-              </time>
-            </span>
-            <span aria-hidden="true" class="text-hairline-strong">·</span>
-            <a
-              href="/editorial-policy"
-              class="font-medium text-ink-muted no-underline transition-colors hover:text-brand hover:underline underline-offset-4"
-            >
-              {SITE.editorialDeskName}
-            </a>
+        <div class:list={['grid grid-cols-1 gap-7 lg:grid-cols-12 lg:items-center lg:gap-10']}>
+          <div class:list={['space-y-3.5', visualMeta ? 'lg:col-span-8' : 'max-w-[54rem] lg:col-span-10']}>
+            <div class="flex flex-wrap items-center gap-2.5 text-xs">
+              {
+                clusterLabel && (
+                  <span
+                    class:list={[
+                      'inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-bold',
+                      visualMeta?.badgeClass ?? 'bg-brand-soft text-brand',
+                    ]}
+                  >
+                    {visualMeta && <Icon name={visualMeta.icon} size={14} />}
+                    <span>{clusterLabel}</span>
+                  </span>
+                )
+              }
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-surface px-3 py-1 text-ink-muted">
+                <Icon name="clock" size={13} class="text-brand" />
+                <span>به‌روزرسانی</span>
+                <time datetime={lastVerifiedIso} class="font-bold text-ink">
+                  {lastVerifiedJalali}
+                </time>
+              </span>
+              <a
+                href="/editorial-policy"
+                class="font-medium text-ink-muted no-underline transition-colors hover:text-brand hover:underline underline-offset-4"
+              >
+                {SITE.editorialDeskName}
+              </a>
+            </div>
+
+            <h1 class="m-0 text-[clamp(1.65rem,2.8vw,2.45rem)] font-extrabold leading-[1.32] text-ink">
+              {h1}
+            </h1>
+
+            <p class="m-0 max-w-[66ch] text-base leading-[1.85] text-ink-muted sm:text-[1.03125rem]">
+              {description}
+            </p>
           </div>
 
-          <h1 class="m-0 text-[clamp(1.65rem,2.8vw,2.45rem)] font-extrabold leading-[1.32] text-ink">
-            {h1}
-          </h1>
-
-          <p class="m-0 max-w-[66ch] text-base leading-[1.85] text-ink-muted sm:text-[1.03125rem]">
-            {description}
-          </p>
+          {
+            visualMeta && (
+              <div class="lg:col-span-4">
+                <div class="visual-frame aspect-[16/9] rounded-2xl border border-hairline bg-surface shadow-[0_8px_24px_-12px_rgba(15,23,42,0.12)]">
+                  <TopicArtwork
+                    visual={visualMeta.id}
+                    priority="high"
+                    widths={[360, 640]}
+                    sizes="(max-width: 1024px) 100vw, 380px"
+                  />
+                </div>
+              </div>
+            )
+          }
         </div>
       </div>
     </header>
@@ -288,20 +318,26 @@ const hasToc = tocHeadings.length > 0;
         </div>
 
         <aside aria-label="فهرست و جزئیات صفحه" class="hidden lg:col-span-4 lg:block">
-          <div class="sticky top-24 space-y-7 border-s border-hairline ps-7">
+          <div class="sticky top-24 space-y-6 rounded-2xl border border-hairline bg-surface p-5 shadow-[0_6px_22px_-16px_rgba(15,23,42,0.14)]">
             {
               hasToc && (
                 <div>
-                  <p class="m-0 mb-3 text-xs font-bold tracking-wide text-ink">در این صفحه</p>
-                  <nav aria-label="فهرست مطالب">
-                    <ul class="m-0 list-none space-y-2.5 p-0 text-sm">
-                      {tocHeadings.map((item) => (
+                  <p class="m-0 mb-3 inline-flex items-center gap-2 text-xs font-extrabold tracking-wide text-ink">
+                    <Icon name="list" size={15} class="text-brand" />
+                    <span>در این صفحه</span>
+                  </p>
+                  <nav aria-label="فهرست مطالب" class="toc-nav border-s-2 border-hairline">
+                    <ul class="m-0 list-none space-y-1 p-0">
+                      {tocHeadings.map((item, idx) => (
                         <li>
                           <a
                             href={`#${item.slug}`}
-                            class="block leading-6 text-ink-muted no-underline transition-colors hover:text-brand"
+                            data-toc-link={item.slug}
+                            aria-current={idx === 0 ? 'true' : undefined}
+                            class="toc-link"
                           >
-                            {item.text}
+                            <span class="toc-link-dot" aria-hidden="true"></span>
+                            <span>{item.text}</span>
                           </a>
                         </li>
                       ))}
@@ -311,7 +347,7 @@ const hasToc = tocHeadings.length > 0;
               )
             }
 
-            <div class:list={[hasToc ? 'border-t border-hairline pt-6' : '']}>
+            <div class:list={[hasToc ? 'border-t border-hairline pt-5' : '']}>
               <dl class="m-0 divide-y divide-hairline text-xs">
                 <div class="flex items-center justify-between gap-3 py-2.5 first:pt-0">
                   <dt class="text-ink-muted">آخرین بررسی</dt>
@@ -350,4 +386,66 @@ const hasToc = tocHeadings.length > 0;
       </div>
     </div>
   </article>
+
+  {
+    hasToc && (
+      <script is:inline>
+        (() => {
+          const links = Array.from(document.querySelectorAll('.toc-nav a[data-toc-link]'));
+          if (links.length === 0) return;
+
+          const setActive = (slug) => {
+            links.forEach((link) => {
+              const active = link.dataset.tocLink === slug;
+              link.classList.toggle('target-current', active);
+              link.setAttribute('aria-current', active ? 'true' : 'false');
+            });
+          };
+
+          links.forEach((link) => {
+            link.addEventListener('click', () => {
+              if (link.dataset.tocLink) setActive(link.dataset.tocLink);
+            });
+          });
+
+          const supportsNative =
+            typeof CSS !== 'undefined' &&
+            CSS.supports &&
+            CSS.supports('scroll-target-group: auto');
+
+          if (supportsNative) {
+            const syncAria = () => {
+              const current = document.querySelector('.toc-nav a:target-current');
+              if (current && current.dataset.tocLink) {
+                setActive(current.dataset.tocLink);
+              }
+            };
+            syncAria();
+            document.addEventListener('scrollend', syncAria, { passive: true });
+            return;
+          }
+
+          const targets = links
+            .map((link) => document.getElementById(link.dataset.tocLink || ''))
+            .filter(Boolean);
+
+          if (targets.length === 0 || !('IntersectionObserver' in window)) return;
+
+          const observer = new IntersectionObserver(
+            (entries) => {
+              const visible = entries
+                .filter((e) => e.isIntersecting)
+                .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+              if (visible.length > 0 && visible[0].target.id) {
+                setActive(visible[0].target.id);
+              }
+            },
+            { rootMargin: '-18% 0px -65% 0px', threshold: 0 },
+          );
+
+          targets.forEach((el) => observer.observe(el));
+        })();
+      </script>
+    )
+  }
 </BaseLayout>

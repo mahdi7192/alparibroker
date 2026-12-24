@@ -1,6 +1,8 @@
 ---
 import AffiliateLink from '../AffiliateLink.astro';
 import type { AffiliateSlug } from '../AffiliateLink.astro';
+import Icon from '../Icon.astro';
+import type { IconName } from '../Icon.astro';
 import alpariData from '../../data/alpari.json';
 
 const getAccount = (id: string) => {
@@ -28,6 +30,7 @@ interface HomeAccountCard {
   id: string;
   nameFa: string;
   platforms: string;
+  icon: IconName;
   badgeText: string;
   badgeTone: 'gold' | 'brand' | 'neutral';
   featured?: boolean;
@@ -48,6 +51,7 @@ const accountCards: HomeAccountCard[] = [
     id: 'micro',
     nameFa: 'میکرو MT4',
     platforms: microAccount.platforms.join(' / '),
+    icon: 'sprout',
     badgeText: 'شروع با سرمایه کم',
     badgeTone: 'neutral',
     minDepositUsd: Number(microAccount.minDepositUsd),
@@ -64,6 +68,7 @@ const accountCards: HomeAccountCard[] = [
     id: 'standard',
     nameFa: 'استاندارد MT4 / MT5',
     platforms: 'MT4 / MT5',
+    icon: 'layers',
     badgeText: 'محبوب‌ترین',
     badgeTone: 'gold',
     featured: true,
@@ -81,6 +86,7 @@ const accountCards: HomeAccountCard[] = [
     id: 'ecn',
     nameFa: 'حساب ECN MT4',
     platforms: ecnAccount.platforms.join(' / '),
+    icon: 'zap',
     badgeText: 'اسپرد کمتر بدون کمیسیون',
     badgeTone: 'brand',
     minDepositUsd: Number(ecnAccount.minDepositUsd),
@@ -97,6 +103,7 @@ const accountCards: HomeAccountCard[] = [
     id: 'pro-ecn',
     nameFa: 'حساب Pro ECN',
     platforms: proEcnAccount.platforms.join(' / '),
+    icon: 'crown',
     badgeText: 'اسپرد خام و حرفه‌ای',
     badgeTone: 'brand',
     minDepositUsd: Number(proEcnAccount.minDepositUsd),
@@ -117,7 +124,10 @@ const accountCards: HomeAccountCard[] = [
   <div class="mx-auto max-w-[75rem] px-5 sm:px-6">
     <div class="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
       <div class="max-w-[62ch] space-y-2">
-        <p class="m-0 text-xs font-bold text-brand">مقایسه فشرده حساب‌های فعال</p>
+        <p class="m-0 inline-flex items-center gap-1.5 text-xs font-bold text-brand">
+          <Icon name="layers" size={14} />
+          <span>مقایسه فشرده حساب‌های فعال</span>
+        </p>
         <h2 id="accounts-heading" class="m-0 text-[clamp(1.35rem,1.9vw+0.65rem,1.95rem)] font-bold leading-[1.35] text-ink">
           ۴ گروه حساب آلپاری در یک نگاه
         </h2>
@@ -130,15 +140,17 @@ const accountCards: HomeAccountCard[] = [
           href="/comparisons/standard-vs-ecn"
           class="inline-flex shrink-0 items-center gap-1.5 text-ink-muted no-underline transition-colors hover:text-brand"
         >
+          <Icon name="scale" size={15} />
           <span>تفاوت Standard و ECN</span>
-          <span aria-hidden="true">←</span>
+          <Icon name="arrow-left" size={14} />
         </a>
         <a
           href="/guides/alpari-accounts#account-finder"
           class="inline-flex shrink-0 items-center gap-1.5 text-brand no-underline transition-colors hover:text-cta"
         >
+          <Icon name="sliders" size={15} />
           <span>حساب‌یاب سریع</span>
-          <span aria-hidden="true">←</span>
+          <Icon name="arrow-left" size={14} />
         </a>
       </div>
     </div>
@@ -156,9 +168,21 @@ const accountCards: HomeAccountCard[] = [
           >
             <div class="space-y-4">
               <div class="flex items-start justify-between gap-2 md:min-h-[4rem]">
-                <div>
-                  <h3 class="m-0 text-base font-extrabold text-ink">{card.nameFa}</h3>
-                  <p class="ltr-isolate m-0 mt-0.5 text-xs font-medium text-ink-muted">{card.platforms}</p>
+                <div class="flex items-start gap-2.5">
+                  <span
+                    class:list={[
+                      'mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border',
+                      card.featured
+                        ? 'border-brand/20 bg-brand-soft text-brand'
+                        : 'border-hairline bg-surface-alt text-brand',
+                    ]}
+                  >
+                    <Icon name={card.icon} size={16} />
+                  </span>
+                  <div>
+                    <h3 class="m-0 text-base font-extrabold text-ink">{card.nameFa}</h3>
+                    <p class="ltr-isolate m-0 mt-0.5 text-xs font-medium text-ink-muted">{card.platforms}</p>
+                  </div>
                 </div>
                 <span
                   class:list={[
@@ -232,7 +256,8 @@ const accountCards: HomeAccountCard[] = [
                 variant="primary"
                 class="w-full py-2.5 text-xs"
               >
-                {card.ctaLabel}
+                <span>{card.ctaLabel}</span>
+                <Icon name="arrow-left" size={14} />
               </AffiliateLink>
             </div>
           </article>
@@ -241,16 +266,20 @@ const accountCards: HomeAccountCard[] = [
     </div>
 
     <div class="mt-6 flex flex-col gap-4 rounded-2xl border border-hairline bg-surface px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
-      <p class="m-0 text-xs leading-6 text-ink-muted sm:text-[0.8125rem]">
-        <strong class="text-ink">یادداشت حساب نانو:</strong>{' '}
-        حساب قدیمی <span class="ltr-isolate font-bold text-ink">Nano MT4</span> دیگر برای افتتاح جدید ارائه نمی‌شود؛ جایگزین فعال آن برای معاملات سنتی، حساب <span class="ltr-isolate font-bold text-ink">Micro MT4</span> است.
+      <p class="m-0 flex items-start gap-2.5 text-xs leading-6 text-ink-muted sm:text-[0.8125rem]">
+        <Icon name="info" size={17} class="mt-0.5 text-brand" />
+        <span>
+          <strong class="text-ink">یادداشت حساب نانو:</strong>{' '}
+          حساب قدیمی <span class="ltr-isolate font-bold text-ink">Nano MT4</span> دیگر برای افتتاح جدید ارائه نمی‌شود؛ جایگزین فعال آن برای معاملات سنتی، حساب <span class="ltr-isolate font-bold text-ink">Micro MT4</span> است.
+        </span>
       </p>
       <a
         href="/guides/alpari-accounts"
         class="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-brand px-5 py-2.5 text-xs font-bold text-ink-on-dark no-underline transition-colors hover:bg-brand-hover sm:text-sm"
       >
+        <Icon name="sliders" size={15} />
         <span>مشاهده جدول کامل و حساب‌یاب سریع</span>
-        <span aria-hidden="true">←</span>
+        <Icon name="arrow-left" size={14} />
       </a>
     </div>
   </div>

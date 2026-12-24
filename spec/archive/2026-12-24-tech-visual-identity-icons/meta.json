@@ -1,0 +1,48 @@
+{
+  "id": "tech-visual-identity-icons",
+  "track": "tech",
+  "changeType": "tech-feature",
+  "stage": "archived",
+  "priority": 1,
+  "projectStageAtCreation": "greenfield",
+  "route": null,
+  "title": "Editorial visual identity, Nano Banana topic artwork & zero-JS SVG icon system",
+  "dependsOnFacts": [],
+  "blockers": [],
+  "humanGate": "auto-after-verify",
+  "verification": {
+    "automatedPassed": true,
+    "independentVerifierPassed": true,
+    "verifierSummary": "Layer 1 (astro check, build, seo:audit, 0 KB extra JS) and Layer 2 (independent research verifier + live browser visual QA across 5 routes with 7 screenshots) all passed."
+  },
+  "createdAt": "2026-12-24",
+  "updatedAt": "2026-12-24",
+  "history": [
+    {
+      "stage": "proposed",
+      "date": "2026-12-24",
+      "note": "Created via spec:new (tech/tech-feature)"
+    },
+    {
+      "stage": "designed",
+      "date": "2026-12-24",
+      "note": "Advanced to designed"
+    },
+    {
+      "stage": "implementing",
+      "date": "2026-12-24",
+      "note": "Advanced to implementing"
+    },
+    {
+      "stage": "verifying",
+      "date": "2026-12-24",
+      "note": "Advanced to verifying"
+    },
+    {
+      "stage": "archived",
+      "date": "2026-12-24",
+      "note": "Archived and synced to spec/truth/"
+    }
+  ],
+  "archivedAt": "2026-12-24"
+}

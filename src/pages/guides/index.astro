@@ -1,10 +1,13 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import AffiliateLink from '../../components/AffiliateLink.astro';
+import ClosingCtaBand from '../../components/ClosingCtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import TopicArtwork from '../../components/TopicArtwork.astro';
 import alpariData from '../../data/alpari.json';
 import { CLUSTER_META, SITE, normalizeCanonicalUrl } from '../../data/site';
 import type { ClusterId } from '../../data/site';
+import { CLUSTER_ICONS, TOPIC_VISUALS, resolveRouteVisualId } from '../../data/visuals';
 import { formatIsoDate, formatJalaliMonthYear, toPersianDigits } from '../../lib/format';
 
 const title = 'راهنمای بروکر آلپاری: آموزش حساب‌ها، واریز و هزینه‌ها';
@@ -112,7 +115,7 @@ const UPCOMING_HIGHLIGHTS: Record<Exclude<ClusterId, 'comparisons'>, string[]> =
       <div class="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-10">
         <div class="space-y-4 lg:col-span-8">
           <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-hairline bg-surface px-3.5 py-1.5 text-xs text-ink-muted shadow-2xs">
-            <span aria-hidden="true" class="inline-block h-2 w-2 rounded-full bg-cta"></span>
+            <Icon name="book-open" size={14} class="text-brand" />
             <span>
               به‌روزرسانی{' '}
               <time datetime={lastVerifiedIso} class="font-bold text-ink">
@@ -159,7 +162,10 @@ const UPCOMING_HIGHLIGHTS: Record<Exclude<ClusterId, 'comparisons'>, string[]> =
     <div class="mx-auto max-w-[75rem] px-5 sm:px-6">
       <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div class="space-y-1.5">
-          <p class="m-0 text-xs font-bold text-brand">راهنماهای آماده مطالعه</p>
+          <p class="m-0 inline-flex items-center gap-1.5 text-xs font-bold text-brand">
+            <Icon name="book-open" size={14} />
+            <span>راهنماهای آماده مطالعه</span>
+          </p>
           <h2 id="published-guides-heading" class="m-0 text-[clamp(1.35rem,1.9vw+0.65rem,1.95rem)] font-bold leading-[1.35] text-ink">
             راهنماهای منتشرشده آلپاری
           </h2>
@@ -169,15 +175,17 @@ const UPCOMING_HIGHLIGHTS: Record<Exclude<ClusterId, 'comparisons'>, string[]> =
             href="/tools/spread-commission-calculator"
             class="inline-flex items-center gap-1.5 text-xs font-bold text-cta no-underline transition-colors hover:text-cta-hover sm:text-sm"
           >
+            <Icon name="calculator" size={15} />
             <span>ماشین‌حساب اسپرد و کمیسیون</span>
-            <span aria-hidden="true">←</span>
+            <Icon name="arrow-left" size={14} />
           </a>
           <a
             href="/guides/alpari-accounts#account-finder"
             class="inline-flex items-center gap-1.5 text-xs font-bold text-brand no-underline transition-colors hover:text-cta sm:text-sm"
           >
+            <Icon name="sliders" size={15} />
             <span>انتخاب سریع حساب با حساب‌یاب</span>
-            <span aria-hidden="true">←</span>
+            <Icon name="arrow-left" size={14} />
           </a>
         </div>
       </div>
@@ -188,68 +196,89 @@ const UPCOMING_HIGHLIGHTS: Record<Exclude<ClusterId, 'comparisons'>, string[]> =
             {publishedGuides.map((entry, index) => {
               const cluster = CLUSTER_META[entry.data.cluster];
               const isPrimaryFeatured = index === 0;
+              const visualId = resolveRouteVisualId(entry.id, entry.data.cluster);
+              const visualMeta = TOPIC_VISUALS[visualId];
               return (
                 <article
                   class:list={[
-                    'rounded-2xl border bg-surface p-6 transition-colors sm:p-7',
+                    'overflow-hidden rounded-2xl border bg-surface transition-colors',
                     isPrimaryFeatured
                       ? 'border-brand/35 shadow-sm'
                       : 'border-hairline hover:border-brand/40',
                   ]}
                 >
-                  <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
-                    <div class="space-y-3 lg:col-span-8">
-                      <div class="flex flex-wrap items-center gap-2">
-                        {isPrimaryFeatured && <span class="badge-gold">راهنمای کلیدی</span>}
-                        <span class="inline-flex rounded-full bg-brand-soft px-2.5 py-0.5 text-xs font-bold text-brand">
-                          {cluster?.shortLabel ?? entry.data.cluster}
-                        </span>
-                        <span class="text-xs text-ink-muted">
-                          به‌روزرسانی{' '}
-                          <time datetime={formatIsoDate(entry.data.lastVerified)} class="font-semibold text-ink">
-                            {formatJalaliMonthYear(entry.data.lastVerified)}
-                          </time>
-                        </span>
-                      </div>
+                  <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <a
+                      href={`/guides/${entry.id}`}
+                      tabindex="-1"
+                      aria-hidden="true"
+                      class="visual-frame block aspect-[16/9] border-b border-hairline lg:col-span-3 lg:aspect-auto lg:min-h-full lg:border-b-0 lg:border-e"
+                    >
+                      <TopicArtwork
+                        visual={visualId}
+                        priority={index === 0 ? 'high' : 'default'}
+                        widths={[320, 540]}
+                        sizes="(max-width: 1024px) 100vw, 280px"
+                      />
+                    </a>
 
-                      <h3 class="m-0 text-xl font-extrabold leading-snug text-ink sm:text-[1.35rem]">
-                        <a
-                          href={`/guides/${entry.id}`}
-                          class="text-ink no-underline transition-colors hover:text-brand"
-                        >
-                          {entry.data.title}
-                        </a>
-                      </h3>
-
-                      <p class="m-0 max-w-[66ch] text-sm leading-[1.85] text-ink-muted sm:text-[0.95rem]">
-                        {entry.data.description}
-                      </p>
-
-                      {entry.id === 'alpari-accounts' && (
-                        <div class="flex flex-wrap items-center gap-2 pt-1 text-xs">
-                          <span class="rounded-full bg-surface-alt px-3 py-1 font-semibold text-ink">
-                            شامل حساب‌یاب سریع
+                    <div class="flex flex-col justify-between gap-5 p-5 sm:p-6 lg:col-span-9 lg:flex-row lg:items-center">
+                      <div class="min-w-0 flex-1 space-y-3">
+                        <div class="flex flex-wrap items-center gap-2">
+                          {isPrimaryFeatured && <span class="badge-gold">راهنمای کلیدی</span>}
+                          <span class:list={['inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold', visualMeta.badgeClass]}>
+                            <Icon name={visualMeta.icon} size={13} />
+                            <span>{cluster?.shortLabel ?? entry.data.cluster}</span>
                           </span>
-                          <span class="rounded-full bg-surface-alt px-3 py-1 font-semibold text-ink">
-                            {toPersianDigits(activeAccounts.length)} حساب فعال
-                          </span>
-                          <span class="rounded-full bg-surface-alt px-3 py-1 font-semibold text-ink">
-                            مقایسه هزینه واقعی <span class="ltr-isolate">EURUSD</span>
+                          <span class="inline-flex items-center gap-1 text-xs text-ink-muted">
+                            <Icon name="clock" size={12} />
+                            <span>به‌روزرسانی</span>
+                            <time datetime={formatIsoDate(entry.data.lastVerified)} class="font-semibold text-ink">
+                              {formatJalaliMonthYear(entry.data.lastVerified)}
+                            </time>
                           </span>
                         </div>
-                      )}
-                    </div>
 
-                    <div class="flex flex-wrap items-center gap-3 lg:col-span-4 lg:justify-end">
-                      <a href={`/guides/${entry.id}`} class="btn-emerald">
-                        <span>مطالعه راهنما</span>
-                        <span aria-hidden="true">←</span>
-                      </a>
-                      {entry.id === 'alpari-accounts' && (
-                        <a href="/guides/alpari-accounts#account-finder" class="btn-outline">
-                          حساب‌یاب سریع
+                        <h3 class="m-0 text-xl font-extrabold leading-snug text-ink sm:text-[1.3rem]">
+                          <a
+                            href={`/guides/${entry.id}`}
+                            class="text-ink no-underline transition-colors hover:text-brand"
+                          >
+                            {entry.data.title}
+                          </a>
+                        </h3>
+
+                        <p class="m-0 max-w-[64ch] text-sm leading-[1.85] text-ink-muted sm:text-[0.95rem]">
+                          {entry.data.description}
+                        </p>
+
+                        {entry.id === 'alpari-accounts' && (
+                          <div class="flex flex-wrap items-center gap-2 pt-1 text-xs">
+                            <span class="rounded-full bg-surface-alt px-3 py-1 font-semibold text-ink">
+                              شامل حساب‌یاب سریع
+                            </span>
+                            <span class="rounded-full bg-surface-alt px-3 py-1 font-semibold text-ink">
+                              {toPersianDigits(activeAccounts.length)} حساب فعال
+                            </span>
+                            <span class="rounded-full bg-surface-alt px-3 py-1 font-semibold text-ink">
+                              مقایسه هزینه واقعی <span class="ltr-isolate">EURUSD</span>
+                            </span>
+                          </div>
+                        )}
+                      </div>
+
+                      <div class="flex shrink-0 flex-wrap items-center gap-2.5 lg:flex-col lg:items-stretch">
+                        <a href={`/guides/${entry.id}`} class="btn-emerald">
+                          <span>مطالعه راهنما</span>
+                          <Icon name="arrow-left" size={15} />
                         </a>
-                      )}
+                        {entry.id === 'alpari-accounts' && (
+                          <a href="/guides/alpari-accounts#account-finder" class="btn-outline">
+                            <Icon name="sliders" size={15} />
+                            <span>حساب‌یاب سریع</span>
+                          </a>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </article>
@@ -276,7 +305,10 @@ const UPCOMING_HIGHLIGHTS: Record<Exclude<ClusterId, 'comparisons'>, string[]> =
   <section aria-labelledby="topics-heading" class="border-b border-hairline bg-surface-alt py-14 sm:py-18">
     <div class="mx-auto max-w-[75rem] px-5 sm:px-6">
       <div class="mb-8 max-w-[64ch] space-y-2">
-        <p class="m-0 text-xs font-bold text-brand">نقشه موضوعات آموزشی</p>
+        <p class="m-0 inline-flex items-center gap-1.5 text-xs font-bold text-brand">
+          <Icon name="compass" size={14} />
+          <span>نقشه موضوعات آموزشی</span>
+        </p>
         <h2 id="topics-heading" class="m-0 text-[clamp(1.35rem,1.9vw+0.65rem,1.95rem)] font-bold leading-[1.35] text-ink">
           ۵ بخش اصلی آموزش‌ها و راهنماهای پیش‌رو
         </h2>
@@ -291,12 +323,18 @@ const UPCOMING_HIGHLIGHTS: Record<Exclude<ClusterId, 'comparisons'>, string[]> =
             const meta = CLUSTER_META[topicId];
             const topicGuides = publishedGuides.filter((item) => item.data.cluster === topicId);
             const upcomingList = UPCOMING_HIGHLIGHTS[topicId as Exclude<ClusterId, 'comparisons'>] ?? [];
+            const topicIcon = CLUSTER_ICONS[topicId] ?? 'book-open';
 
             return (
               <article class="flex flex-col justify-between rounded-2xl border border-hairline bg-surface p-5 sm:p-6">
                 <div class="space-y-3.5">
                   <div class="flex items-center justify-between gap-2">
-                    <h3 class="m-0 text-base font-extrabold text-ink">{meta.label}</h3>
+                    <div class="flex items-center gap-2.5">
+                      <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-brand/15 bg-brand-soft text-brand">
+                        <Icon name={topicIcon} size={16} />
+                      </span>
+                      <h3 class="m-0 text-base font-extrabold text-ink">{meta.label}</h3>
+                    </div>
                     <span
                       class:list={[
                         'inline-flex shrink-0 rounded-full px-2.5 py-0.5 text-[0.72rem] font-bold',
@@ -363,7 +401,7 @@ const UPCOMING_HIGHLIGHTS: Record<Exclude<ClusterId, 'comparisons'>, string[]> =
                             class="inline-flex items-center gap-1.5 font-bold text-brand no-underline transition-colors hover:text-cta"
                           >
                             <span>{entry.data.title}</span>
-                            <span aria-hidden="true">←</span>
+                            <Icon name="arrow-left" size={13} />
                           </a>
                         </li>
                       ))}
@@ -387,27 +425,12 @@ const UPCOMING_HIGHLIGHTS: Record<Exclude<ClusterId, 'comparisons'>, string[]> =
     </div>
   </section>
 
-  <section aria-labelledby="guides-cta-heading" class="band-dark-closing py-14 sm:py-16">
-    <div class="mx-auto flex max-w-[75rem] flex-col items-start justify-between gap-7 px-5 sm:px-6 md:flex-row md:items-center">
-      <div class="max-w-[58ch] space-y-2.5">
-        <h2 id="guides-cta-heading" class="m-0 text-[clamp(1.35rem,2vw+0.6rem,1.9rem)] font-extrabold leading-[1.35] text-ink-on-dark">
-          هنوز بین حساب‌های آلپاری مردد هستید؟
-        </h2>
-        <p class="m-0 text-sm leading-[1.85] text-muted-on-dark sm:text-[0.95rem]">
-          با حساب‌یاب سریع در صفحه مقایسه حساب‌ها، متناسب با سرمایه و سبک معامله خود بهترین گزینه را پیدا کنید و سپس اقدام به افتتاح حساب کنید.
-        </p>
-      </div>
-      <div class="flex shrink-0 flex-wrap items-center gap-3">
-        <AffiliateLink slug="signup" placement="guides-hub-footer" variant="dark-primary">
-          افتتاح حساب در آلپاری
-        </AffiliateLink>
-        <a
-          href="/guides/alpari-accounts"
-          class="inline-flex items-center justify-center rounded-full border border-hairline-dark px-5 py-3 text-sm font-bold text-ink-on-dark no-underline transition-colors hover:bg-dark-surface"
-        >
-          مقایسه حساب‌ها و حساب‌یاب
-        </a>
-      </div>
-    </div>
-  </section>
+  <ClosingCtaBand
+    headingId="guides-cta-heading"
+    heading="هنوز بین حساب‌های آلپاری مردد هستید؟"
+    description="با حساب‌یاب سریع در صفحه مقایسه حساب‌ها، متناسب با سرمایه و سبک معامله خود بهترین گزینه را پیدا کنید و سپس اقدام به افتتاح حساب کنید."
+    affiliatePlacement="guides-hub-footer"
+    secondaryHref="/guides/alpari-accounts"
+    secondaryLabel="مقایسه حساب‌ها و حساب‌یاب"
+  />
 </BaseLayout>

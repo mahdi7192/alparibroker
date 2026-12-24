@@ -1,6 +1,6 @@
-# DESIGN.md — Visual & UX Design System (v2.1)
+# DESIGN.md — Visual & UX Design System (v2.2)
 
-> **Status:** Approved & Finalized (Design System v2.1 — Owner Approved `2026-12-24`)
+> **Status:** Approved & Finalized (Design System v2.2 — Owner Approved `2026-12-24`)
 > **Direction:** Direction A — **Fintech Precision Editorial** *(Wise × Stripe Light × BrokerChooser × Modern Nobitex)* with a **Dark Flagship Homepage Hero (`#0F172A`)** exclusive to `/`
 > **Fonts:** Self-hosted Variable `Vazirmatn` (`Vazirmatn-Arabic-VF.woff2`, `45.2 KB`) + Variable Basic-Latin `Inter` (`Inter-Latin-VF.woff2`, `47.1 KB`) — **92.3 KB total in 2 files** (`<= 120 KB` cap)
 > **Hard Guardrails:** `0 KB` default client JS (`client:visible` / `client:idle` only for tools), `CLS = 0`, Lighthouse 98–100, WCAG 2.1 AA/AAA, 100% logical RTL CSS (`ms-*`/`me-*`/`ps-*`/`pe-*`/`border-s-*`/`text-start`).
@@ -71,4 +71,27 @@ Light-first editorial architecture across interior guides and comparison landing
 - **Approved BrandMark (`BrandMark.astro` & `public/favicon.svg` — Framed Prism Peaks):** Owner-preferred Deep Slate `#0F172A` rounded-square badge (matched to Direction A `--color-ink`/`--color-dark`) housing 3 stacked faceted tricolor zigzag peaks (green `#00C820`/`#00FF27`, violet `#5D00AD`/`#8A1CFF`, orange `#C83E00`/`#FF5900`) — sharp at `16px` favicon and `28–34px` header. Paired strictly with our independent Persian brand title «آلپاری بروکر» and mandatory `SITE.disclaimer` in every footer (never hotlink external broker images).
 - **Collapsed `SourcesBox.astro`:** Native `<details>` drawer (`منابع رسمی این صفحه (دی ۱۴۰۵ · N منبع)`) keeping every clickable primary `<a>` link in static SSR DOM (100% `seo-audit.mjs` citation parity) + subtle footer links to `/editorial-policy` and `/contact#report-error`. Full AI/methodology statement lives once on `/editorial-policy`.
 - **Single-Page Disclosure Rule:** Keep affiliate/financial transparency consolidated solely on `/affiliate-disclosure` (linked subtly as «شفافیت و قوانین» in the footer) — do NOT repeat 1-line affiliate disclosure banners on the homepage, articles, or hub pages.
-- **Footer (`BaseLayout.astro`):** 12-col aligned 4-column `#F4F6F8` footer (Brand intro | حساب‌ها و هزینه‌ها | شروع، واریز و اعتبار | درباره آلپاری بروکر with the 4 trust routes) plus ONE dignified `SITE.disclaimer`.
+- **Footer (`BaseLayout.astro`):** 12-col aligned 4-column `#F4F6F8` footer (Brand intro | حساب‌ها و هزینه‌ها | شروع، واریز و اعتبار | درباره آلپاری بروکر with the 4 trust routes) plus ONE dignified `SITE.disclaimer`. Never place decorative raster backgrounds behind footer links or disclaimer text.
+
+---
+
+## 5. Editorial Visual Identity & Zero-JS Icon System (v2.2)
+
+To differentiate topic pillars, interior decision landings, and guides visually without sacrificing `0 KB` client JS, `CLS = 0`, WCAG AAA contrast, or mobile/Iran-network load speed:
+
+### 5.1 Nano Banana Visual Art Direction («Architectural Glass & Slate»)
+- **Unified Material & Lighting DNA:** Minimalist institutional fintech 3D editorial sculptures crafted from **matte deep navy-slate (`#0B3B5B` / `#0F172A`)**, **frosted translucent glass**, and **refined deep emerald (`#047857`)** glass accents (plus brushed warm gold `#D97706` strictly for XAUUSD / precious-metal topics), photographed on clean cool ice-white (`#F0F6FA`) for interior visuals or deep midnight slate (`#0F172A`) for dark hero/closing bands.
+- **Hard Visual Exclusions:** Zero text, zero numbers, zero currency signs, zero broker logos, zero UI screenshots, zero human faces/hands, and zero neon chart clichés.
+- **Asset Delivery (`astro:assets` `<Picture>`):**
+  - Store all source artworks under `src/assets/visuals/*.jpg` and register them centrally in `src/data/visuals.ts` (`TopicVisualId`).
+  - Render via `src/components/TopicArtwork.astro` using Astro `<Picture formats={['avif', 'webp']} />` with explicit intrinsic dimensions, `decoding="async"`, `fetchpriority="high"` (with `loading="eager"`) **only** for above-the-fold hero visuals, and `loading="lazy"` (without `fetchpriority="low"`) for below-the-fold visuals.
+  - Maintain `public/og-default.png` (`1200×630`) aligned with the dark architectural identity for OpenGraph and JSON-LD `Article.image`.
+- **Strategic Placement Restraint (Where to Use vs. Where to Avoid):**
+  - **Use:** Subtle masked ambient glass artwork in Homepage `.band-dark-hero` & `.band-dark-closing` (positioned on the RTL end side so white typography stays `> 14:1`), topic-specific visual header strips integrated into `DecisionLandingLayout` hero-aside cards, framed masthead thumbnails in `ArticleLayout` tactical guides, and topic thumbnails in `HomeTopicDirectory`, `/guides`, and `/comparisons`.
+  - **Avoid:** Never place raster backgrounds behind the footer, behind prose paragraphs, behind data tables, or above the fold on `/tools/*` (tool-first Viewport #1 stays uncluttered).
+
+### 5.2 Unified Zero-JS SVG Icon System (`src/components/Icon.astro`)
+- **Style Spec:** Curated Lucide/Tabler-style institutional fintech stroke icons (`viewBox="0 0 24 24"`, `stroke-width="1.75"`, `stroke-linecap="round"`, `stroke-linejoin="round"`, `fill="none"`, `stroke="currentColor"`).
+- **Zero-Bloat Architecture:** Pure server-rendered `.astro` inline SVG component (`0 KB` client JS, zero external icon fonts, zero HTTP requests, `CLS = 0`). Decorative icons default to `aria-hidden="true"` and `focusable="false"`.
+- **Semantic Usage:** Consistent 16–20px icons across categorized header dropdowns, mobile navigation, homepage KPI cards & quick actions, Pros/Caveats verdict lists, account tier badges, topic clusters, tool cards, `SourcesBox`, and subtle directional arrows (`arrow-left` in RTL).
+

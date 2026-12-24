@@ -1,5 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import Icon from '../components/Icon.astro';
 import SourcesBox from '../components/SourcesBox.astro';
 import type { SourceBoxItem } from '../components/SourcesBox.astro';
 import type {
@@ -12,6 +13,8 @@ import type {
 } from '../components/JsonLd.astro';
 import type { ArticleHeading, RelatedArticleLink } from './ArticleLayout.astro';
 import { SITE } from '../data/site';
+import { TOPIC_VISUALS } from '../data/visuals';
+import type { TopicVisualId } from '../data/visuals';
 import { formatIsoDate, formatJalaliMonthYear } from '../lib/format';
 
 export interface JumpNavLink {
@@ -24,6 +27,7 @@ export interface Props {
   description: string;
   h1?: string;
   clusterLabel?: string;
+  visual?: TopicVisualId;
   lastVerified: Date | string;
   pubDate?: Date | string;
   updatedDate?: Date | string;
@@ -54,6 +58,7 @@ const {
   description,
   h1 = title,
   clusterLabel,
+  visual,
   lastVerified,
   pubDate,
   updatedDate,
@@ -81,6 +86,7 @@ const {
 
 const lastVerifiedIso = formatIsoDate(lastVerified);
 const lastVerifiedJalali = formatJalaliMonthYear(lastVerifiedIso);
+const visualMeta = visual ? TOPIC_VISUALS[visual] : undefined;
 
 const resolvedJumpLinks: JumpNavLink[] =
   jumpLinks ?? headings.filter((item) => item.depth === 2).map((item) => ({ slug: item.slug, text: item.text }));
@@ -110,7 +116,7 @@ const hasHeroActions = Astro.slots.has('hero-actions');
   <slot name="head" slot="head" />
 
   <article class="w-full">
-    <header class="band-light-hero">
+    <header class:list={['band-light-hero', visualMeta?.heroThemeClass]}>
       <div class="mx-auto max-w-[75rem] px-5 py-9 sm:px-6 sm:py-12">
         {
           breadcrumbs.length > 0 && (
@@ -141,17 +147,24 @@ const hasHeroActions = Astro.slots.has('hero-actions');
           )
         }
 
-        <div class:list={['grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10', hasHeroAside ? 'items-start' : 'items-end']}>
+        <div class:list={['grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10', hasHeroAside ? 'items-center' : 'items-end']}>
           <div class:list={['space-y-4', hasHeroAside ? 'lg:col-span-7' : 'lg:col-span-9']}>
             <div class="flex flex-wrap items-center gap-2.5 text-xs">
               {
                 clusterLabel && (
-                  <span class="inline-flex items-center rounded-full bg-brand-soft px-3 py-1 font-bold text-brand">
-                    {clusterLabel}
+                  <span
+                    class:list={[
+                      'inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-bold',
+                      visualMeta?.badgeClass ?? 'bg-brand-soft text-brand',
+                    ]}
+                  >
+                    {visualMeta && <Icon name={visualMeta.icon} size={14} />}
+                    <span>{clusterLabel}</span>
                   </span>
                 )
               }
               <span class="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-surface px-3 py-1 text-ink-muted">
+                <Icon name="clock" size={13} class="text-brand" />
                 <span>به‌روزرسانی</span>
                 <time datetime={lastVerifiedIso} class="font-bold text-ink">
                   {lastVerifiedJalali}
@@ -199,7 +212,7 @@ const hasHeroActions = Astro.slots.has('hero-actions');
           aria-label="پرش سریع به بخش‌های صفحه"
           class="border-b border-hairline bg-surface"
         >
-          <div class="mx-auto max-w-[75rem] overflow-x-auto px-5 py-3 sm:px-6">
+          <div class="no-scrollbar mx-auto max-w-[75rem] overflow-x-auto px-5 py-3 sm:px-6">
             <ul class="m-0 flex list-none items-center gap-2 whitespace-nowrap p-0 text-xs sm:text-[0.8125rem]">
               {resolvedJumpLinks.map((item) => (
                 <li>

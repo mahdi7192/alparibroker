@@ -135,6 +135,43 @@
   border-block-end: 1px solid var(--color-hairline);
 }
 
+/* Subtle per-topic light hero wash whispers (Direction A WCAG AAA compliant) */
+.band-light-hero.hero-theme-gold {
+  background:
+    radial-gradient(52% 76% at 14% 0%, rgba(217, 119, 6, 0.085), transparent 70%),
+    radial-gradient(42% 64% at 86% 12%, rgba(11, 59, 91, 0.055), transparent 68%),
+    linear-gradient(180deg, #FBF8F1 0%, #F8FAFC 70%, var(--color-canvas) 100%);
+}
+
+.band-light-hero.hero-theme-funding,
+.band-light-hero.hero-theme-onboarding {
+  background:
+    radial-gradient(56% 78% at 12% 0%, rgba(4, 120, 87, 0.075), transparent 70%),
+    radial-gradient(44% 64% at 88% 12%, rgba(11, 59, 91, 0.055), transparent 68%),
+    linear-gradient(180deg, #EFF8F5 0%, #F7FAFC 70%, var(--color-canvas) 100%);
+}
+
+.band-light-hero.hero-theme-regulation {
+  background:
+    radial-gradient(56% 78% at 14% 0%, rgba(146, 64, 14, 0.065), transparent 70%),
+    radial-gradient(46% 68% at 88% 10%, rgba(11, 59, 91, 0.07), transparent 68%),
+    linear-gradient(180deg, #F5F6F8 0%, #F8FAFC 70%, var(--color-canvas) 100%);
+}
+
+.band-light-hero.hero-theme-access {
+  background:
+    radial-gradient(56% 78% at 12% 0%, rgba(14, 116, 144, 0.08), transparent 70%),
+    radial-gradient(42% 64% at 88% 12%, rgba(11, 59, 91, 0.055), transparent 68%),
+    linear-gradient(180deg, #EEF6F9 0%, #F7FAFC 70%, var(--color-canvas) 100%);
+}
+
+.band-light-hero.hero-theme-comparison {
+  background:
+    radial-gradient(50% 74% at 12% 0%, rgba(4, 120, 87, 0.06), transparent 68%),
+    radial-gradient(50% 74% at 88% 0%, rgba(11, 59, 91, 0.07), transparent 68%),
+    linear-gradient(180deg, #F0F6FA 0%, #F7FAFC 70%, var(--color-canvas) 100%);
+}
+
 .band-dark-hero {
   background-color: var(--color-dark);
   background-image:
@@ -158,6 +195,90 @@
     radial-gradient(45% 65% at 85% 100%, rgba(4, 120, 87, 0.16), transparent 65%),
     var(--color-dark);
   color: var(--color-ink-on-dark);
+}
+
+/* Masked architectural glass backdrop for dark hero & closing bands (preserves >14:1 text contrast) */
+.dark-ambient-art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.42;
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.52) 42%, transparent 78%);
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.52) 42%, transparent 78%);
+}
+
+.dark-ambient-art-closing {
+  opacity: 0.34;
+}
+
+.visual-frame {
+  background-color: var(--color-hero-wash);
+  overflow: hidden;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Native CSS Scrollspy TOC (scroll-target-group + IntersectionObserver fallback) */
+.toc-nav {
+  scroll-target-group: auto;
+}
+
+.toc-link {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-inline-start: -2px;
+  border-inline-start: 2px solid transparent;
+  border-end-end-radius: 0.5rem;
+  border-start-end-radius: 0.5rem;
+  padding-block: 0.45rem;
+  padding-inline-start: 0.85rem;
+  padding-inline-end: 0.65rem;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--color-ink-muted);
+  text-decoration: none;
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+
+.toc-link:hover {
+  color: var(--color-brand);
+  background-color: var(--color-surface-alt);
+  border-inline-start-color: var(--color-hairline-strong);
+}
+
+.toc-link:is(:target-current, .target-current, [aria-current="true"]) {
+  color: var(--color-brand);
+  background-color: var(--color-brand-soft);
+  border-inline-start-color: var(--color-brand);
+  font-weight: 700;
+}
+
+.toc-link-dot {
+  margin-top: 0.5em;
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 9999px;
+  background-color: var(--color-hairline-strong);
+  flex-shrink: 0;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.toc-link:hover .toc-link-dot {
+  background-color: var(--color-brand);
+}
+
+.toc-link:is(:target-current, .target-current, [aria-current="true"]) .toc-link-dot {
+  background-color: var(--color-brand);
+  transform: scale(1.25);
 }
 
 /* Zero-JS Categorized Desktop Dropdown Navigation */
