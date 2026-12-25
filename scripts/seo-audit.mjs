@@ -80,7 +80,8 @@ function decodeHtmlEntities(value) {
     .replace(/&quot;/gi, '"')
     .replace(/&#39;|&apos;/gi, "'")
     .replace(/&lt;/gi, '<')
-    .replace(/&gt;/gi, '>');
+    .replace(/&gt;/gi, '>')
+    .replace(/&zwnj;/gi, '\u200c');
 }
 
 function getTagAttributes(tagText) {
@@ -224,6 +225,97 @@ function collectGraphNodes(ldObjects) {
     }
   }
   return nodes;
+}
+
+const MAX_BREADCRUMB_LABEL_LENGTH = 48;
+
+function extractVisibleBreadcrumbs(bodyHtmlVisible) {
+  const navRegex = /<nav\b([^>]*)>([\s\S]*?)<\/nav>/gi;
+  let navInner = null;
+  let navMatch;
+  while ((navMatch = navRegex.exec(bodyHtmlVisible)) !== null) {
+    const attrs = getTagAttributes(`<nav${navMatch[1]}>`);
+    if ((attrs['aria-label'] ?? '').trim() === 'مسیر صفحه') {
+      navInner = navMatch[2];
+      break;
+    }
+  }
+  if (navInner === null) return null;
+
+  const items = [];
+  const liRegex = /<li\b([^>]*)>([\s\S]*?)<\/li>/gi;
+  let liMatch;
+  while ((liMatch = liRegex.exec(navInner)) !== null) {
+    const liAttrs = getTagAttributes(`<li${liMatch[1]}>`);
+    if ((liAttrs['aria-hidden'] ?? '').toLowerCase() === 'true') {
+      continue;
+    }
+
+    const liInner = liMatch[2];
+    const cleanedInner = liInner
+      .replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/gi, ' ')
+      .replace(/<span\b[^>]*aria-hidden\s*=\s*(?:"true"|'true'|true)[^>]*>[\s\S]*?<\/span>/gi, ' ');
+
+    const anchorMatch = /<a\b([^>]*)>([\s\S]*?)<\/a>/i.exec(cleanedInner);
+    if (anchorMatch) {
+      const aAttrs = getTagAttributes(`<a${anchorMatch[1]}>`);
+      const name = stripTags(anchorMatch[2]);
+      const href = (aAttrs.href ?? '').trim();
+      items.push({ name, href });
+    } else {
+      const currentMatch = /<span\b[^>]*aria-current\s*=\s*(?:"page"|'page'|page)[^>]*>([\s\S]*?)<\/span>/i.exec(
+        cleanedInner,
+      );
+      const name = stripTags(currentMatch ? currentMatch[1] : cleanedInner);
+      if (name) {
+        items.push({ name, href: null });
+      }
+    }
+  }
+
+  return items;
+}
+
+function parseBreadcrumbHref(rawUrl, ownOrigin, requireAbsolute = false) {
+  const trimmed = String(rawUrl ?? '').trim();
+  if (!trimmed) {
+    return { error: 'empty URL' };
+  }
+  if (trimmed.startsWith('#')) {
+    return { error: `hash-only URL "${trimmed}" is not allowed` };
+  }
+  if (trimmed.includes('#')) {
+    return { error: `fragment URL "${trimmed}" is not allowed` };
+  }
+  if (trimmed.includes('?')) {
+    return { error: `query string URL "${trimmed}" is not allowed` };
+  }
+
+  if (/^https?:\/\//i.test(trimmed)) {
+    try {
+      const parsed = new URL(trimmed);
+      if (ownOrigin && parsed.origin !== ownOrigin) {
+        return { error: `origin mismatch "${trimmed}" (expected ${ownOrigin})` };
+      }
+      const hasTrailingSlash = parsed.pathname !== '/' && parsed.pathname.endsWith('/');
+      const route = parsed.pathname === '/' ? '/' : parsed.pathname.replace(/\/+$/, '');
+      return { route, hasTrailingSlash };
+    } catch {
+      return { error: `malformed URL "${trimmed}"` };
+    }
+  }
+
+  if (requireAbsolute) {
+    return { error: `expected absolute canonical URL, got "${trimmed}"` };
+  }
+
+  if (!trimmed.startsWith('/')) {
+    return { error: `expected root-relative or absolute URL, got "${trimmed}"` };
+  }
+
+  const hasTrailingSlash = trimmed !== '/' && trimmed.endsWith('/');
+  const route = trimmed === '/' ? '/' : trimmed.replace(/\/+$/, '');
+  return { route, hasTrailingSlash };
 }
 
 function normalizeUrlList(value) {
@@ -415,13 +507,17 @@ async function runAudit() {
         .includes('canonical'),
     );
     let ownHost = '';
+    let ownOrigin = '';
     if (!canonicalLink || !/^https?:\/\/\S+$/i.test(canonicalLink.href ?? '')) {
       errors.push(`${relPath}: missing or invalid <link rel="canonical">`);
     } else {
       try {
-        ownHost = new URL(canonicalLink.href).hostname;
+        const parsedCanonical = new URL(canonicalLink.href);
+        ownHost = parsedCanonical.hostname;
+        ownOrigin = parsedCanonical.origin;
       } catch {
         ownHost = '';
+        ownOrigin = '';
       }
     }
 
@@ -603,9 +699,13 @@ async function runAudit() {
       errors.push(`${relPath}: raw affiliate referral URL leaked outside /go/`);
     }
 
+    const visibleBreadcrumbs = routePath === '/' ? null : extractVisibleBreadcrumbs(bodyHtmlVisible);
+    const breadcrumbNodes = graphNodes.filter((n) => hasType(n, 'BreadcrumbList'));
+
     indexablePages.push({
       relPath,
       route: routePath,
+      ownOrigin,
       title: titleText,
       h1: h1Text,
       description: descText,
@@ -615,6 +715,8 @@ async function runAudit() {
       titleTokens: tokenizeForJaccard(titleText),
       h1Tokens: tokenizeForJaccard(h1Text),
       type: mapByRoute.get(routePath)?.type ?? 'unknown',
+      visibleBreadcrumbs,
+      breadcrumbNodes,
     });
   }
 
@@ -622,10 +724,143 @@ async function runAudit() {
     errors.push('No indexable HTML pages found in dist/');
   }
 
-  // 4. Verify all 4 Trust Pages exist as built indexable routes
+  // 4. Verify all Trust Pages exist as built indexable routes
   for (const trustRoute of REQUIRED_TRUST_ROUTES) {
     if (!builtIndexableRoutes.has(trustRoute)) {
       errors.push(`Trust page missing or non-indexable in dist/: "${trustRoute}"`);
+    }
+  }
+
+  // 4b. Breadcrumb Parity & Hygiene Gate (every non-home indexable page)
+  for (const page of indexablePages) {
+    if (page.route === '/') continue;
+
+    const visibleItems = page.visibleBreadcrumbs;
+    const ldNodes = page.breadcrumbNodes ?? [];
+
+    if (!visibleItems || visibleItems.length === 0) {
+      errors.push(`Breadcrumb (${page.relPath}): missing visible <nav aria-label="مسیر صفحه"> breadcrumb items`);
+    }
+
+    if (ldNodes.length === 0) {
+      errors.push(`Breadcrumb (${page.relPath}): missing JSON-LD BreadcrumbList node`);
+    } else if (ldNodes.length > 1) {
+      errors.push(`Breadcrumb (${page.relPath}): found ${ldNodes.length} BreadcrumbList nodes (expected 1)`);
+    }
+
+    if (!visibleItems || visibleItems.length === 0 || ldNodes.length === 0) {
+      continue;
+    }
+
+    const rawElements = Array.isArray(ldNodes[0]?.itemListElement) ? ldNodes[0].itemListElement : [];
+    if (rawElements.length === 0) {
+      errors.push(`Breadcrumb (${page.relPath}): JSON-LD BreadcrumbList has empty itemListElement`);
+      continue;
+    }
+
+    if (visibleItems.length < 2) {
+      errors.push(`Breadcrumb (${page.relPath}): expected at least 2 breadcrumb items (found ${visibleItems.length})`);
+    }
+
+    if (visibleItems.length !== rawElements.length) {
+      errors.push(
+        `Breadcrumb (${page.relPath}): visible item count (${visibleItems.length}) != JSON-LD BreadcrumbList count (${rawElements.length})`,
+      );
+    }
+
+    const pairCount = Math.min(visibleItems.length, rawElements.length);
+    for (let i = 0; i < pairCount; i += 1) {
+      const vis = visibleItems[i];
+      const ldEl = rawElements[i];
+      const isLast = i === rawElements.length - 1 && visibleItems.length === rawElements.length;
+      const expectedPos = i + 1;
+
+      if (ldEl?.position !== expectedPos) {
+        errors.push(
+          `Breadcrumb (${page.relPath}): JSON-LD ListItem[${i}] position is ${JSON.stringify(ldEl?.position)} (expected ${expectedPos})`,
+        );
+      }
+
+      const ldName = decodeHtmlEntities(String(ldEl?.name ?? '')).replace(/\s+/g, ' ').trim();
+      if (!ldName) {
+        errors.push(`Breadcrumb (${page.relPath}): JSON-LD ListItem[${i}] missing non-empty name`);
+      }
+      if (vis.name !== ldName) {
+        errors.push(
+          `Breadcrumb (${page.relPath}): item #${expectedPos} label mismatch — visible "${vis.name}" vs JSON-LD "${ldName}"`,
+        );
+      }
+
+      if (vis.name.length > MAX_BREADCRUMB_LABEL_LENGTH) {
+        errors.push(
+          `Breadcrumb (${page.relPath}): visible item #${expectedPos} label exceeds ${MAX_BREADCRUMB_LABEL_LENGTH} chars (${vis.name.length} chars: "${vis.name}")`,
+        );
+      }
+      if (ldName.length > MAX_BREADCRUMB_LABEL_LENGTH) {
+        errors.push(
+          `Breadcrumb (${page.relPath}): JSON-LD item #${expectedPos} label exceeds ${MAX_BREADCRUMB_LABEL_LENGTH} chars (${ldName.length} chars: "${ldName}")`,
+        );
+      }
+
+      const rawLdItem =
+        typeof ldEl?.item === 'string'
+          ? ldEl.item
+          : typeof ldEl?.item?.['@id'] === 'string'
+            ? ldEl.item['@id']
+            : typeof ldEl?.item?.url === 'string'
+              ? ldEl.item.url
+              : '';
+
+      if (!isLast) {
+        if (!vis.href) {
+          errors.push(`Breadcrumb (${page.relPath}): parent item #${expectedPos} ("${vis.name}") missing visible <a href>`);
+        }
+        const visParsed = vis.href ? parseBreadcrumbHref(vis.href, page.ownOrigin, false) : null;
+        const ldParsed = parseBreadcrumbHref(rawLdItem, page.ownOrigin, true);
+
+        if (visParsed?.error) {
+          errors.push(`Breadcrumb (${page.relPath}): parent #${expectedPos} invalid visible href (${visParsed.error})`);
+        } else if (visParsed?.hasTrailingSlash) {
+          errors.push(`Breadcrumb (${page.relPath}): parent #${expectedPos} visible href "${vis.href}" has forbidden trailing slash`);
+        }
+
+        if (ldParsed.error) {
+          errors.push(`Breadcrumb (${page.relPath}): parent #${expectedPos} invalid JSON-LD item (${ldParsed.error})`);
+        } else if (ldParsed.hasTrailingSlash) {
+          errors.push(`Breadcrumb (${page.relPath}): parent #${expectedPos} JSON-LD item "${rawLdItem}" has forbidden trailing slash`);
+        }
+
+        if (visParsed && !visParsed.error && !ldParsed.error && visParsed.route !== ldParsed.route) {
+          errors.push(
+            `Breadcrumb (${page.relPath}): parent #${expectedPos} URL mismatch — visible "${vis.href}" (${visParsed.route}) vs JSON-LD "${rawLdItem}" (${ldParsed.route})`,
+          );
+        }
+
+        const parentRoute = !ldParsed.error ? ldParsed.route : visParsed && !visParsed.error ? visParsed.route : null;
+        if (parentRoute) {
+          if (!builtIndexableRoutes.has(parentRoute)) {
+            errors.push(
+              `Breadcrumb (${page.relPath}): parent #${expectedPos} route "${parentRoute}" is not a built indexable route in dist/`,
+            );
+          }
+          if (page.route.startsWith('/tools/') && parentRoute === '/guides') {
+            errors.push(
+              `Breadcrumb (${page.relPath}): /tools/* page must not use "/guides" as a breadcrumb parent`,
+            );
+          }
+        }
+      } else if (rawLdItem) {
+        const ldParsed = parseBreadcrumbHref(rawLdItem, page.ownOrigin, true);
+        if (ldParsed.error) {
+          errors.push(`Breadcrumb (${page.relPath}): current item #${expectedPos} invalid JSON-LD item (${ldParsed.error})`);
+        } else if (ldParsed.hasTrailingSlash) {
+          errors.push(`Breadcrumb (${page.relPath}): current item #${expectedPos} JSON-LD item "${rawLdItem}" has forbidden trailing slash`);
+        } else if (ldParsed.route !== page.route) {
+          errors.push(
+            `Breadcrumb (${page.relPath}): current item #${expectedPos} JSON-LD item "${ldParsed.route}" does not match page route "${page.route}"`,
+          );
+        }
+      }
     }
   }
 
@@ -723,7 +958,7 @@ async function runAudit() {
   }
 
   console.log(
-    `✅ SEO Audit passed: ${indexablePages.length} indexable page(s), ${goCount} /go/ redirect route(s), ${mapByRoute.size} mapped route(s), Trust/YMYL checks, sitemap-index.xml, robots.txt, and llms.txt verified.`,
+    `✅ SEO Audit passed: ${indexablePages.length} indexable page(s), ${goCount} /go/ redirect route(s), ${mapByRoute.size} mapped route(s), Trust/YMYL checks, Breadcrumb parity, sitemap-index.xml, robots.txt, and llms.txt verified.`,
   );
 }
 

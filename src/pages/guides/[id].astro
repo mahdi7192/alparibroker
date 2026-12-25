@@ -50,15 +50,16 @@ const { entry, relatedLinks } = Astro.props;
 const { Content, headings } = await render(entry);
 
 const routePath = `/guides/${entry.id}`;
-const clusterLabel = CLUSTER_META[entry.data.cluster]?.label ?? entry.data.cluster;
+const clusterLabel = entry.data.badgeLabel ?? CLUSTER_META[entry.data.cluster]?.label ?? entry.data.cluster;
 const visualId = resolveRouteVisualId(entry.id, entry.data.cluster);
 const visualMeta = TOPIC_VISUALS[visualId];
 const isDecisionLanding = entry.data.archetype === 'decision-landing';
 
+const leafLabel = entry.data.breadcrumbLabel ?? entry.data.primaryKeyword ?? entry.data.title;
 const breadcrumbs = [
   { name: 'صفحه اصلی', item: '/' },
-  { name: 'راهنماها', item: '/guides' },
-  { name: entry.data.title, item: routePath },
+  ...(entry.data.breadcrumbParent ? [entry.data.breadcrumbParent] : []),
+  { name: leafLabel, item: routePath },
 ];
 
 const articleSchema = {

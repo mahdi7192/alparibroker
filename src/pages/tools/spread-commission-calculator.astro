@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Icon from '../../components/Icon.astro';
 import type { IconName } from '../../components/Icon.astro';
 import SpreadCommissionCalculator from '../../components/SpreadCommissionCalculator.astro';
@@ -39,8 +40,8 @@ const etfShare = getProEcnEtfPerShareUsd();
 
 const breadcrumbs = [
   { name: 'صفحه اصلی', item: '/' },
-  { name: 'راهنماها', item: '/guides' },
-  { name: 'ماشین‌حساب اسپرد و کمیسیون آلپاری', item: '/tools/spread-commission-calculator' },
+  { name: 'اسپرد و هزینه‌ها', item: '/guides/alpari-spreads-commissions' },
+  { name: 'ماشین‌حساب اسپرد و کمیسیون', item: '/tools/spread-commission-calculator' },
 ];
 
 const faqs: FaqSchemaItem[] = [
@@ -220,19 +221,7 @@ const nextStepLinks: Array<{ label: string; href: string; desc: string; badge: s
   <!-- Compact Tool-First Hero -->
   <header class="band-light-hero hero-theme-spreads">
     <div class="mx-auto max-w-[75rem] px-5 py-7 sm:px-6 sm:py-9">
-      <nav aria-label="مسیر صفحه" class="mb-3">
-        <ol class="m-0 flex flex-wrap items-center gap-1.5 list-none p-0 text-xs text-ink-muted">
-          <li>
-            <a href="/" class="text-ink-muted no-underline hover:text-brand">صفحه اصلی</a>
-          </li>
-          <li aria-hidden="true">/</li>
-          <li>
-            <a href="/guides" class="text-ink-muted no-underline hover:text-brand">راهنماها</a>
-          </li>
-          <li aria-hidden="true">/</li>
-          <li aria-current="page" class="font-bold text-ink">ماشین‌حساب اسپرد و کمیسیون</li>
-        </ol>
-      </nav>
+      <Breadcrumbs items={breadcrumbs} class="mb-3" />
 
       <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div class="max-w-[50rem] space-y-2">

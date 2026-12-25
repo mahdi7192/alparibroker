@@ -75,6 +75,14 @@ const contentSchema = z
     cluster: z.enum(CLUSTERS),
     intent: z.enum(INTENTS),
     archetype: z.enum(ARCHETYPES).default('tactical-guide'),
+    breadcrumbLabel: z.string().min(2).max(45).optional(),
+    breadcrumbParent: z
+      .object({
+        name: z.string().min(2).max(40),
+        item: z.string().startsWith('/'),
+      })
+      .optional(),
+    badgeLabel: z.string().min(2).max(40).optional(),
     primaryKeyword: z.string().min(4).max(65),
     secondaryKeywords: z.array(z.string().min(3).max(65)).min(1).max(5),
     cannibalizationBoundary: z.string().max(240).optional(),

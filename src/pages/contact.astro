@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import { SITE } from '../data/site';
 
@@ -25,17 +26,7 @@ const tocItems = [
   <article class="w-full">
     <header class="band-light-hero">
       <div class="mx-auto max-w-[75rem] px-5 py-8 sm:px-6 sm:py-12">
-        <nav aria-label="مسیر صفحه" class="mb-4">
-          <ol class="m-0 flex list-none flex-wrap items-center gap-2 p-0 text-xs text-ink-muted sm:text-[0.8125rem]">
-            <li>
-              <a href="/" class="text-ink-muted no-underline transition-colors hover:text-brand hover:underline">
-                صفحه اصلی
-              </a>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li aria-current="page" class="font-medium text-ink">تماس با ما</li>
-          </ol>
-        </nav>
+        <Breadcrumbs items={breadcrumbs} />
         <div class="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-10">
           <div class="space-y-3.5 lg:col-span-8">
             <h1 class="m-0 text-[clamp(1.65rem,2.8vw,2.45rem)] font-extrabold leading-[1.32] text-ink">

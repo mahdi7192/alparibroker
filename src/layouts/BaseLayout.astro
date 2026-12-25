@@ -67,7 +67,14 @@ const exactActiveGroupId = SITE.navGroups.find((group) =>
 const fallbackActiveGroupId = exactActiveGroupId
   ? undefined
   : SITE.navGroups.find((group) =>
-      group.items.some((item) => item.href !== '/' && currentPath.startsWith(`${item.href}/`)),
+      group.items.some(
+        (item) =>
+          !item.exactOnly &&
+          item.href !== '/' &&
+          item.href !== '/guides' &&
+          item.href !== '/comparisons' &&
+          currentPath.startsWith(`${item.href}/`),
+      ),
     )?.id;
 const activeGroupId = exactActiveGroupId ?? fallbackActiveGroupId;
 const isGroupActive = (group: (typeof SITE.navGroups)[number]): boolean => activeGroupId === group.id;

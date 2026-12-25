@@ -1,5 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Icon from '../components/Icon.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import SourcesBox from '../components/SourcesBox.astro';
@@ -138,34 +139,7 @@ const hasHeroActions = Astro.slots.has('hero-actions');
   <article class="w-full" data-has-jump-nav={hasJumpNav ? 'true' : undefined}>
     <header class:list={['band-light-hero', visualMeta?.heroThemeClass]}>
       <div class="mx-auto max-w-[75rem] px-5 py-9 sm:px-6 sm:py-12">
-        {
-          breadcrumbs.length > 0 && (
-            <nav aria-label="مسیر صفحه" class="mb-4">
-              <ol class="m-0 flex list-none flex-wrap items-center gap-2 p-0 text-xs text-ink-muted sm:text-[0.8125rem]">
-                {breadcrumbs.map((crumb, index) => {
-                  const isLast = index === breadcrumbs.length - 1;
-                  return (
-                    <li class="inline-flex items-center gap-2">
-                      {index > 0 && <span aria-hidden="true">/</span>}
-                      {isLast ? (
-                        <span aria-current="page" class="font-medium text-ink">
-                          {crumb.name}
-                        </span>
-                      ) : (
-                        <a
-                          href={crumb.item}
-                          class="text-ink-muted no-underline transition-colors hover:text-brand hover:underline"
-                        >
-                          {crumb.name}
-                        </a>
-                      )}
-                    </li>
-                  );
-                })}
-              </ol>
-            </nav>
-          )
-        }
+        <Breadcrumbs items={breadcrumbs} />
 
         <div class:list={['grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10', hasHeroAside ? 'items-center' : 'items-end']}>
           <div class:list={['min-w-0 space-y-4', hasHeroAside ? 'lg:col-span-7' : 'lg:col-span-9']}>

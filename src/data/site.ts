@@ -33,10 +33,10 @@ export const CLUSTER_META: Record<ClusterId, ClusterMetaItem> = {
   },
   'signup-deposit': {
     id: 'signup-deposit',
-    label: 'رگولاتوری، ثبت‌نام و واریز',
-    shortLabel: 'ثبت‌نام و مالی',
+    label: 'ثبت‌نام و واریز',
+    shortLabel: 'ثبت‌نام و واریز',
     description:
-      'بررسی رگولاتوری MISA، آموزش ثبت‌نام، احراز هویت ایرانیان و روش‌های واریز و برداشت کریپتو و TC Pay.',
+      'آموزش ثبت‌نام، احراز هویت ایرانیان و روش‌های واریز و برداشت کریپتو (تتر) و تاپ‌چنج (TC Pay).',
     hubHref: '/guides',
   },
   'access-platforms': {
@@ -80,6 +80,7 @@ export interface NavSubItem {
   label: string;
   href: string;
   description: string;
+  exactOnly?: boolean;
 }
 
 export interface NavGroup {
@@ -190,11 +191,13 @@ export const SITE = {
           label: 'مقایسه آلپاری با سایر بروکرها',
           href: '/comparisons',
           description: 'معیارهای مقایسه بی‌طرفانه آلپاری در برابر سایر بروکرهای فعال ایران',
+          exactOnly: true,
         },
         {
           label: 'فهرست همه راهنماها',
           href: '/guides',
           description: 'مرور یکپارچه تمام راهنماهای منتشرشده و موضوعات پیشِ رو',
+          exactOnly: true,
         },
       ],
     },
