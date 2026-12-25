@@ -2,14 +2,13 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../data/site';
 
-const title = 'تماس با تحریریه و گزارش خطای اطلاعاتی';
+const title = 'تماس با ما | آلپاری بروکر';
 const description =
-  'راه‌های ارتباط با تحریریه آلپاری بروکر برای گزارش خطای اسپرد، تغییر شرایط حساب‌ها یا لینک‌های خراب (غیرمرتبط با پشتیبانی آلپاری).';
+  'راه‌های ارتباط با تیم آلپاری بروکر برای گزارش مغایرت در اسپرد، تغییر شرایط حساب‌ها یا مشکلات فنی سایت (غیرمرتبط با پشتیبانی آلپاری).';
 const breadcrumbs = [
   { name: 'صفحه اصلی', item: '/' },
-  { name: 'تماس با ما و گزارش خطا', item: '/contact' },
+  { name: 'تماس با ما', item: '/contact' },
 ];
-const isContactConfigured = SITE.contact.status !== 'TODO_CONFIGURE';
 ---
 
 <BaseLayout
@@ -29,13 +28,13 @@ const isContactConfigured = SITE.contact.status !== 'TODO_CONFIGURE';
               </a>
             </li>
             <li aria-hidden="true">/</li>
-            <li aria-current="page" class="font-medium text-ink">تماس با ما و گزارش خطا</li>
+            <li aria-current="page" class="font-medium text-ink">تماس با ما</li>
           </ol>
         </nav>
         <div class="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-12">
           <div class="space-y-3.5 lg:col-span-8">
             <h1 class="m-0 text-[clamp(1.65rem,2.8vw,2.45rem)] font-extrabold leading-[1.32] text-ink">
-              تماس با تحریریه و گزارش خطای اطلاعاتی
+              تماس با ما
             </h1>
             <p class="m-0 max-w-[64ch] text-base leading-[1.85] text-ink-muted">
               این صفحه صرفاً برای ارتباط با <strong class="text-ink">{SITE.editorialDeskName}</strong> جهت
@@ -52,7 +51,7 @@ const isContactConfigured = SITE.contact.status !== 'TODO_CONFIGURE';
               <dd class="m-0 font-bold text-caution">ندارد (سایت مستقل)</dd>
             </div>
             <div class="flex items-center justify-between gap-4 py-2.5 last:pb-0">
-              <dt class="text-ink-muted">ایمیل تحریریه</dt>
+              <dt class="text-ink-muted">ایمیل تماس</dt>
               <dd class="ltr-isolate m-0 font-bold text-ink">{SITE.contact.email}</dd>
             </div>
           </dl>
@@ -91,49 +90,24 @@ const isContactConfigured = SITE.contact.status !== 'TODO_CONFIGURE';
             <ul class="m-0 divide-y divide-hairline border-y border-hairline list-none p-0 text-sm leading-[1.9] text-ink-muted sm:text-[0.95rem]">
               <li class="py-3.5">نشانی صفحه در این وب‌سایت (URL)</li>
               <li class="py-3.5">مورد دارای مغایرت (مانند عدد اسپرد، کمیسیون، وضعیت حساب یا لینک خراب)</li>
-              <li class="py-3.5">نشانی صفحه رسمی کارگزاری یا رجیستری عمومی که تغییر جدید در آن ثبت شده است</li>
+              <li class="py-3.5">نشانی صفحه رسمی کارگزاری یا منبع معتبری که تغییر جدید در آن ثبت شده است</li>
             </ul>
-            <p class="m-0 leading-[1.9] text-ink-muted">
-              فرآیند بررسی و ثبت تاریخ راستی‌آزمایی جدید مطابق با{' '}
-              <a href="/editorial-policy#corrections" class="font-bold text-brand underline underline-offset-4 hover:text-cta">
-                سیاست اصلاح خطاها در خط‌مشی تحریریه
-              </a>{' '}
-              انجام می‌شود.
-            </p>
           </section>
 
           <section aria-labelledby="editorial-channel-heading" class="border-t border-hairline pt-9 space-y-4">
             <p class="m-0 text-xs font-bold text-brand">۰۲ / کانال ارتباطی</p>
             <h2 id="editorial-channel-heading" class="m-0 text-[clamp(1.35rem,2vw+0.6rem,1.95rem)] font-bold leading-[1.35] text-ink">
-              نشانی ارتباطی تحریریه
+              نشانی ارتباطی
             </h2>
-            {
-              isContactConfigured ? (
-                <p class="m-0 leading-[1.9] text-ink-muted">
-                  ایمیل اختصاصی تحریریه:{' '}
-                  <a
-                    href={`mailto:${SITE.contact.email}`}
-                    class="ltr-isolate font-bold text-brand underline underline-offset-4 hover:text-cta"
-                  >
-                    {SITE.contact.email}
-                  </a>
-                </p>
-              ) : (
-                <dl class="m-0 divide-y divide-hairline border-y border-hairline text-sm">
-                  <div class="flex flex-wrap items-center justify-between gap-4 py-3.5">
-                    <dt class="font-bold text-ink">نشانی ایمیل تحریریه</dt>
-                    <dd class="ltr-isolate m-0 font-bold text-ink">{SITE.contact.email}</dd>
-                  </div>
-                  <div class="flex flex-wrap items-center justify-between gap-4 py-3.5">
-                    <dt class="font-bold text-ink">وضعیت صندوق ایمیل</dt>
-                    <dd class="m-0 flex items-center gap-2">
-                      <span class="badge-gold">در حال راه‌اندازی</span>
-                      <span class="text-xs text-ink-muted">فعال‌سازی پیش از انتشار عمومی</span>
-                    </dd>
-                  </div>
-                </dl>
-              )
-            }
+            <p class="m-0 leading-[1.9] text-ink-muted">
+              ایمیل ارتباطی:{' '}
+              <a
+                href={`mailto:${SITE.contact.email}`}
+                class="ltr-isolate font-bold text-brand underline underline-offset-4 hover:text-cta"
+              >
+                {SITE.contact.email}
+              </a>
+            </p>
           </section>
         </div>
 
@@ -144,18 +118,13 @@ const isContactConfigured = SITE.contact.status !== 'TODO_CONFIGURE';
               <nav aria-label="بخش‌های تماس">
                 <ul class="m-0 list-none space-y-2.5 p-0 text-sm">
                   <li><a href="#report-error-heading" class="block text-ink-muted no-underline hover:text-brand">نحوه گزارش خطا</a></li>
-                  <li><a href="#editorial-channel-heading" class="block text-ink-muted no-underline hover:text-brand">نشانی ارتباطی تحریریه</a></li>
+                  <li><a href="#editorial-channel-heading" class="block text-ink-muted no-underline hover:text-brand">نشانی ارتباطی</a></li>
                 </ul>
               </nav>
             </div>
             <div class="border-t border-hairline pt-6">
               <p class="m-0 mb-2 text-xs font-bold tracking-wide text-ink">لینک‌های مرتبط</p>
               <ul class="m-0 list-none space-y-2 p-0 text-xs">
-                <li>
-                  <a href="/editorial-policy#corrections" class="font-bold text-brand no-underline hover:underline">
-                    سیاست اصلاح خطاها ←
-                  </a>
-                </li>
                 <li>
                   <a href="/about" class="font-bold text-brand no-underline hover:underline">
                     درباره آلپاری بروکر ←

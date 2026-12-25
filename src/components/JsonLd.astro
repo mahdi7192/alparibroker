@@ -90,9 +90,6 @@ const graph: Array<Record<string, unknown>> = [
     name: SITE.name,
     url: origin,
     description: SITE.editorialDescription,
-    publishingPrinciples: `${origin}/editorial-policy`,
-    correctionsPolicy: `${origin}/editorial-policy#corrections`,
-    ethicsPolicy: `${origin}/affiliate-disclosure`,
     knowsAbout: [
       'Alpari Broker',
       'Forex Trading Costs',
@@ -161,7 +158,6 @@ if (article) {
     mainEntityOfPage: articleUrl,
     author: { '@id': orgId },
     publisher: { '@id': orgId },
-    publishingPrinciples: `${origin}/editorial-policy`,
     ...(articleSources.length > 0
       ? {
           citation: articleSources.map((source) => ({

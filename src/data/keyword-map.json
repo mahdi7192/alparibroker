@@ -674,46 +674,14 @@
       "status": "live"
     },
     {
-      "route": "/editorial-policy",
-      "type": "trust",
-      "cluster": "site-wide",
-      "intent": "informational",
-      "primaryKeyword": "خط‌مشی تحریریه و راستی‌آزمایی",
-      "secondaryKeywords": [
-        "روش بررسی داده‌های آلپاری",
-        "سیاست اصلاح خطا و هوش مصنوعی"
-      ],
-      "excludes": [
-        "بروکر آلپاری",
-        "اعتبار و رگوله آلپاری"
-      ],
-      "status": "live"
-    },
-    {
-      "route": "/affiliate-disclosure",
-      "type": "trust",
-      "cluster": "site-wide",
-      "intent": "informational",
-      "primaryKeyword": "شفافیت مالی و همکاری در فروش",
-      "secondaryKeywords": [
-        "افشای لینک‌های همکاری در فروش",
-        "هشدار ریسک معاملات فارکس"
-      ],
-      "excludes": [
-        "کش‌بک و ریبیت آلپاری",
-        "کد معرف آلپاری"
-      ],
-      "status": "live"
-    },
-    {
       "route": "/contact",
       "type": "trust",
       "cluster": "site-wide",
       "intent": "informational",
-      "primaryKeyword": "تماس با ما و گزارش خطا",
+      "primaryKeyword": "تماس با ما",
       "secondaryKeywords": [
         "گزارش خطای مشخصات آلپاری",
-        "ارتباط با تحریریه سایت"
+        "ارتباط با تیم سایت"
       ],
       "excludes": [
         "پشتیبانی فارسی آلپاری"

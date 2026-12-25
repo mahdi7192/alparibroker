@@ -6,9 +6,7 @@
   },
   "activeLinks": [
     { "from": "/", "to": "/about", "anchor": "درباره ما", "placement": "footer" },
-    { "from": "/", "to": "/editorial-policy", "anchor": "خط‌مشی تحریریه و راستی‌آزمایی", "placement": "footer" },
-    { "from": "/", "to": "/affiliate-disclosure", "anchor": "شفافیت مالی و همکاری در فروش", "placement": "footer" },
-    { "from": "/", "to": "/contact", "anchor": "تماس با ما و گزارش خطا", "placement": "footer" },
+    { "from": "/", "to": "/contact", "anchor": "تماس با ما", "placement": "footer" },
     { "from": "/", "to": "/guides/alpari-accounts", "anchor": "مقایسه حساب‌ها", "placement": "header-cta-and-hero" },
     { "from": "/", "to": "/guides", "anchor": "راهنماها", "placement": "header-nav" },
     { "from": "/", "to": "/comparisons", "anchor": "مقایسه‌ها", "placement": "header-nav" },

@@ -4,7 +4,7 @@ import path from 'node:path';
 const DIST_DIR = path.resolve(process.cwd(), 'dist');
 const KEYWORD_MAP_PATH = path.resolve(process.cwd(), 'src/data/keyword-map.json');
 
-const REQUIRED_TRUST_ROUTES = ['/about', '/editorial-policy', '/affiliate-disclosure', '/contact'];
+const REQUIRED_TRUST_ROUTES = ['/about', '/contact'];
 
 const AI_AUTHOR_REGEX = /\b(?:ai|gpt|chatgpt|claude|gemini|llm|openai|anthropic)\b|هوش[\s\u200c]+مصنوعی/iu;
 
@@ -523,12 +523,6 @@ async function runAudit() {
     if (!orgNode) {
       errors.push(`${relPath}: JSON-LD missing Organization node`);
     } else {
-      if (typeof orgNode.publishingPrinciples !== 'string' || !orgNode.publishingPrinciples.trim()) {
-        errors.push(`${relPath}: JSON-LD Organization missing publishingPrinciples`);
-      }
-      if (typeof orgNode.correctionsPolicy !== 'string' || !orgNode.correctionsPolicy.trim()) {
-        errors.push(`${relPath}: JSON-LD Organization missing correctionsPolicy`);
-      }
       const orgExternalUrls = [...normalizeUrlList(orgNode.url), ...normalizeUrlList(orgNode.sameAs)];
       for (const candidateUrl of orgExternalUrls) {
         if (isOfficialAlpariHost(candidateUrl, ownHost)) {

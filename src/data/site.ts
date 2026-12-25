@@ -234,14 +234,12 @@ export const SITE = {
       ],
     },
   ] satisfies FooterColumn[],
-  editorialDeskName: 'تحریریه آلپاری بروکر',
+  editorialDeskName: 'تیم آلپاری بروکر',
   editorialDescription:
     'مرجع مستقل فارسی برای معرفی دقیق‌تر حساب‌ها، هزینه‌های معاملاتی، روش‌های واریز و برداشت و شرایط بروکر آلپاری ویژه معامله‌گران ایرانی.',
   trustNav: [
     { label: 'درباره ما', href: '/about' },
-    { label: 'خط‌مشی تحریریه و راستی‌آزمایی', href: '/editorial-policy' },
-    { label: 'شفافیت و قوانین', href: '/affiliate-disclosure' },
-    { label: 'تماس با ما و گزارش خطا', href: '/contact' },
+    { label: 'تماس با ما', href: '/contact' },
   ] satisfies NavItem[],
   affiliateDisclosureShort:
     'برخی لینک‌های افتتاح حساب در این صفحه شامل کد همکاری در فروش هستند و هزینه اضافه‌ای برای شما ندارند.',
