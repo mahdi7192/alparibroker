@@ -4,6 +4,7 @@ import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import DecisionLandingLayout from '../../layouts/DecisionLandingLayout.astro';
+import type { JumpLabelRule } from '../../layouts/DecisionLandingLayout.astro';
 import AffiliateLink from '../../components/AffiliateLink.astro';
 import Icon from '../../components/Icon.astro';
 import TopicArtwork from '../../components/TopicArtwork.astro';
@@ -87,12 +88,23 @@ const layoutProps = {
   relatedLinks,
 };
 
+const jumpLabelRulesMap: Record<string, JumpLabelRule[]> = {
+  'standard-vs-ecn': [
+    { match: 'جدول مقایسه کامل', label: 'جدول مقایسه' },
+    { match: 'چقدر در هر معامله صرفه‌جویی', label: 'محاسبه صرفه‌جویی' },
+    { match: '۴ باور غلط', label: '۴ باور غلط' },
+    { match: 'مناسب چه کسی', label: 'مناسب چه کسی؟' },
+    { match: 'قوانین مشترک', label: 'قوانین مشترک' },
+  ],
+};
+
 const isStandardVsEcn = isDecisionLanding && entry.id === 'standard-vs-ecn';
+const activeJumpLabelRules = isDecisionLanding ? (jumpLabelRulesMap[entry.id] ?? []) : [];
 ---
 
 {
   isDecisionLanding ? (
-    <DecisionLandingLayout {...layoutProps}>
+    <DecisionLandingLayout {...layoutProps} jumpLabelRules={activeJumpLabelRules}>
       {isStandardVsEcn && (
         <div slot="hero-actions" class="flex flex-wrap items-center gap-3">
           <a href="#std-vs-ecn-table" class="btn-primary">

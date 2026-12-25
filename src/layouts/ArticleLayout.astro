@@ -1,6 +1,7 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import Icon from '../components/Icon.astro';
+import TableOfContents from '../components/TableOfContents.astro';
 import TopicArtwork from '../components/TopicArtwork.astro';
 import SourcesBox from '../components/SourcesBox.astro';
 import type { SourceBoxItem } from '../components/SourcesBox.astro';
@@ -225,20 +226,13 @@ const visualMeta = visual ? TOPIC_VISUALS[visual] : undefined;
             hasToc && (
               <details class="faq-item lg:hidden">
                 <summary class="text-sm text-ink">فهرست بخش‌های این صفحه</summary>
-                <nav aria-label="فهرست مطالب موبایل" class="pt-1">
-                  <ul class="m-0 list-none space-y-2 p-0 text-sm">
-                    {tocHeadings.map((item) => (
-                      <li>
-                        <a
-                          href={`#${item.slug}`}
-                          class="block leading-6 text-ink-muted no-underline transition-colors hover:text-brand"
-                        >
-                          {item.text}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
+                <TableOfContents
+                  items={tocHeadings.map((item) => ({ slug: item.slug, text: item.text }))}
+                  navLabel="فهرست مطالب موبایل"
+                  showHeading={false}
+                  includeScript={false}
+                  class="pt-2"
+                />
               </details>
             )
           }
@@ -319,29 +313,11 @@ const visualMeta = visual ? TOPIC_VISUALS[visual] : undefined;
           <div class="sticky top-24 space-y-6 rounded-2xl border border-hairline bg-surface p-5 shadow-[0_6px_22px_-16px_rgba(17,17,19,0.12)]">
             {
               hasToc && (
-                <div>
-                  <p class="m-0 mb-3 inline-flex items-center gap-2 text-xs font-extrabold tracking-wide text-ink">
-                    <Icon name="list" size={15} class="text-brand" />
-                    <span>در این صفحه</span>
-                  </p>
-                  <nav aria-label="فهرست مطالب" class="toc-nav border-s-2 border-hairline">
-                    <ul class="m-0 list-none space-y-1 p-0">
-                      {tocHeadings.map((item, idx) => (
-                        <li>
-                          <a
-                            href={`#${item.slug}`}
-                            data-toc-link={item.slug}
-                            aria-current={idx === 0 ? 'true' : undefined}
-                            class="toc-link"
-                          >
-                            <span class="toc-link-dot" aria-hidden="true"></span>
-                            <span>{item.text}</span>
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </nav>
-                </div>
+                <TableOfContents
+                  items={tocHeadings.map((item) => ({ slug: item.slug, text: item.text }))}
+                  heading="در این صفحه"
+                  navLabel="فهرست مطالب"
+                />
               )
             }
 
@@ -384,66 +360,4 @@ const visualMeta = visual ? TOPIC_VISUALS[visual] : undefined;
       </div>
     </div>
   </article>
-
-  {
-    hasToc && (
-      <script is:inline>
-        (() => {
-          const links = Array.from(document.querySelectorAll('.toc-nav a[data-toc-link]'));
-          if (links.length === 0) return;
-
-          const setActive = (slug) => {
-            links.forEach((link) => {
-              const active = link.dataset.tocLink === slug;
-              link.classList.toggle('target-current', active);
-              link.setAttribute('aria-current', active ? 'true' : 'false');
-            });
-          };
-
-          links.forEach((link) => {
-            link.addEventListener('click', () => {
-              if (link.dataset.tocLink) setActive(link.dataset.tocLink);
-            });
-          });
-
-          const supportsNative =
-            typeof CSS !== 'undefined' &&
-            CSS.supports &&
-            CSS.supports('scroll-target-group: auto');
-
-          if (supportsNative) {
-            const syncAria = () => {
-              const current = document.querySelector('.toc-nav a:target-current');
-              if (current && current.dataset.tocLink) {
-                setActive(current.dataset.tocLink);
-              }
-            };
-            syncAria();
-            document.addEventListener('scrollend', syncAria, { passive: true });
-            return;
-          }
-
-          const targets = links
-            .map((link) => document.getElementById(link.dataset.tocLink || ''))
-            .filter(Boolean);
-
-          if (targets.length === 0 || !('IntersectionObserver' in window)) return;
-
-          const observer = new IntersectionObserver(
-            (entries) => {
-              const visible = entries
-                .filter((e) => e.isIntersecting)
-                .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-              if (visible.length > 0 && visible[0].target.id) {
-                setActive(visible[0].target.id);
-              }
-            },
-            { rootMargin: '-18% 0px -65% 0px', threshold: 0 },
-          );
-
-          targets.forEach((el) => observer.observe(el));
-        })();
-      </script>
-    )
-  }
 </BaseLayout>

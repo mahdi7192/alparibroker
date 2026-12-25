@@ -181,23 +181,21 @@
   display: none;
 }
 
-/* Native CSS Scrollspy TOC (scroll-target-group + IntersectionObserver fallback) */
+/* Native CSS Scrollspy TOC (scroll-target-group fallback) + JS-managed single-active mode */
 .toc-nav {
   scroll-target-group: auto;
 }
 
 .toc-link {
   position: relative;
-  display: flex;
-  align-items: flex-start;
-  gap: 0.5rem;
+  display: block;
   margin-inline-start: -2px;
   border-inline-start: 2px solid transparent;
   border-end-end-radius: 0.5rem;
   border-start-end-radius: 0.5rem;
-  padding-block: 0.45rem;
+  padding-block: 0.48rem;
   padding-inline-start: 0.85rem;
-  padding-inline-end: 0.65rem;
+  padding-inline-end: 0.75rem;
   font-size: 0.84rem;
   line-height: 1.55;
   color: var(--color-ink-muted);
@@ -211,30 +209,45 @@
   border-inline-start-color: var(--color-hairline-strong);
 }
 
-.toc-link:is(:target-current, .target-current, [aria-current="true"]) {
+.toc-nav:not(.is-scrollspy-managed) .toc-link:is(:target-current, .target-current, [aria-current="true"]),
+.toc-nav.is-scrollspy-managed .toc-link[aria-current="true"] {
   color: var(--color-brand);
   background-color: var(--color-brand-soft);
   border-inline-start-color: var(--color-brand);
   font-weight: 700;
 }
 
-.toc-link-dot {
-  margin-top: 0.5em;
-  width: 0.35rem;
-  height: 0.35rem;
+/* Horizontal Jump Nav Pill Bar (Decision Landings) */
+.jump-nav {
+  scroll-target-group: auto;
+}
+
+.jump-link {
+  display: inline-flex;
+  align-items: center;
   border-radius: 9999px;
-  background-color: var(--color-hairline-strong);
-  flex-shrink: 0;
-  transition: background-color 150ms ease, transform 150ms ease;
+  border: 1px solid var(--color-hairline);
+  background-color: var(--color-surface-alt);
+  padding-block: 0.375rem;
+  padding-inline: 0.85rem;
+  font-weight: 500;
+  color: var(--color-ink-muted);
+  text-decoration: none;
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
 }
 
-.toc-link:hover .toc-link-dot {
-  background-color: var(--color-brand);
+.jump-link:hover {
+  border-color: var(--color-brand);
+  background-color: var(--color-brand-soft);
+  color: var(--color-brand);
 }
 
-.toc-link:is(:target-current, .target-current, [aria-current="true"]) .toc-link-dot {
-  background-color: var(--color-brand);
-  transform: scale(1.25);
+.jump-nav:not(.is-scrollspy-managed) .jump-link:is(:target-current, .target-current, [aria-current="true"]),
+.jump-nav.is-scrollspy-managed .jump-link[aria-current="true"] {
+  border-color: var(--color-brand);
+  background-color: var(--color-brand-soft);
+  color: var(--color-brand);
+  font-weight: 700;
 }
 
 /* Zero-JS Categorized Desktop Dropdown Navigation */
@@ -565,11 +578,23 @@
 }
 
 /*
- * Logical RTL Editorial Prose Overrides (UNLAYERED so they reliably beat
+ * Logical RTL Editorial Prose & Anchor Scroll Overrides (UNLAYERED so they reliably beat
  * @tailwindcss/typography rules emitted inside Tailwind v4 @layer utilities).
  */
+main :where(section[id], h2[id], h3[id], h4[id]) {
+  scroll-margin-top: 5.5rem;
+}
+
+[data-has-jump-nav] :where(section[id], h2[id], h3[id], h4[id]) {
+  scroll-margin-top: 8.75rem;
+}
+
 .prose :where(h2, h3, h4):not(:where(.not-prose, .not-prose *)) {
   scroll-margin-top: 5.5rem;
+}
+
+[data-has-jump-nav] .prose :where(h2, h3, h4):not(:where(.not-prose, .not-prose *)) {
+  scroll-margin-top: 8.75rem;
 }
 
 .prose :where(blockquote):not(:where(.not-prose, .not-prose *)) {

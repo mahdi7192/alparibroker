@@ -1,6 +1,7 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import Icon from '../components/Icon.astro';
+import TableOfContents from '../components/TableOfContents.astro';
 import SourcesBox from '../components/SourcesBox.astro';
 import type { SourceBoxItem } from '../components/SourcesBox.astro';
 import type {
@@ -20,6 +21,11 @@ import { formatIsoDate, formatJalaliMonthYear } from '../lib/format';
 export interface JumpNavLink {
   slug: string;
   text: string;
+}
+
+export interface JumpLabelRule {
+  match: string;
+  label: string;
 }
 
 export interface Props {
@@ -42,6 +48,7 @@ export interface Props {
   article?: ArticleSchemaInput;
   headings?: ArticleHeading[];
   jumpLinks?: JumpNavLink[];
+  jumpLabelRules?: JumpLabelRule[];
   showJumpNav?: boolean;
   proseWrapper?: boolean;
   sources?: SourceBoxItem[];
@@ -73,6 +80,7 @@ const {
   article,
   headings = [],
   jumpLinks,
+  jumpLabelRules = [],
   showJumpNav = true,
   proseWrapper = true,
   sources = [],
@@ -88,8 +96,20 @@ const lastVerifiedIso = formatIsoDate(lastVerified);
 const lastVerifiedJalali = formatJalaliMonthYear(lastVerifiedIso);
 const visualMeta = visual ? TOPIC_VISUALS[visual] : undefined;
 
+const shortenJumpText = (text: string): string => {
+  const matched = jumpLabelRules.find((rule) => text.includes(rule.match));
+  if (matched) return matched.label;
+  if (text.length <= 34) return text;
+  const cut = text.slice(0, 34);
+  const lastSpace = cut.lastIndexOf(' ');
+  return `${(lastSpace > 16 ? cut.slice(0, lastSpace) : cut).trimEnd()}…`;
+};
+
 const resolvedJumpLinks: JumpNavLink[] =
-  jumpLinks ?? headings.filter((item) => item.depth === 2).map((item) => ({ slug: item.slug, text: item.text }));
+  jumpLinks ??
+  headings
+    .filter((item) => item.depth === 2)
+    .map((item) => ({ slug: item.slug, text: shortenJumpText(item.text) }));
 const hasJumpNav = showJumpNav && resolvedJumpLinks.length >= 2;
 const hasHeroAside = Astro.slots.has('hero-aside');
 const hasHeroActions = Astro.slots.has('hero-actions');
@@ -115,7 +135,7 @@ const hasHeroActions = Astro.slots.has('hero-actions');
 >
   <slot name="head" slot="head" />
 
-  <article class="w-full">
+  <article class="w-full" data-has-jump-nav={hasJumpNav ? 'true' : undefined}>
     <header class:list={['band-light-hero', visualMeta?.heroThemeClass]}>
       <div class="mx-auto max-w-[75rem] px-5 py-9 sm:px-6 sm:py-12">
         {
@@ -205,25 +225,15 @@ const hasHeroActions = Astro.slots.has('hero-actions');
 
     {
       hasJumpNav && (
-        <nav
-          aria-label="پرش سریع به بخش‌های صفحه"
-          class="border-b border-hairline bg-surface"
-        >
+        <div class="sticky top-[4.0625rem] z-30 border-b border-hairline bg-surface/95 backdrop-blur-md lg:top-[3.8125rem]">
           <div class="no-scrollbar mx-auto max-w-[75rem] overflow-x-auto px-5 py-3 sm:px-6">
-            <ul class="m-0 flex list-none items-center gap-2 whitespace-nowrap p-0 text-xs sm:text-[0.8125rem]">
-              {resolvedJumpLinks.map((item) => (
-                <li>
-                  <a
-                    href={`#${item.slug}`}
-                    class="inline-flex rounded-full border border-hairline bg-surface-alt px-3.5 py-1.5 font-medium text-ink-muted no-underline transition-colors hover:border-brand hover:bg-brand-soft hover:text-brand"
-                  >
-                    {item.text}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <TableOfContents
+              items={resolvedJumpLinks}
+              navLabel="پرش سریع به بخش‌های صفحه"
+              variant="pills"
+            />
           </div>
-        </nav>
+        </div>
       )
     }
 

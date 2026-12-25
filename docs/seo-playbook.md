@@ -67,7 +67,7 @@ Every page belongs to one primary topical cluster. Avoid bloated "Related Posts"
 
 ### 7.1 Organizational Authorship Only (Zero Fake Personas / Zero AI Bylines)
 
-- **Authorship model:** Every article and comparison is authored by the independent organizational desk (`SITE.editorialDeskName`: `تحریریه راهنمای آلپاری`) via `Article.author: { '@id': orgId }` (`Organization`), clicking through to `/editorial-policy`.
+- **Authorship model:** Every article and comparison is authored by the independent organizational desk (`SITE.editorialDeskName`: `تیم آلپاری بروکر`) via `Article.author: { '@id': orgId }` (`Organization`), clicking through to `/editorial-policy`.
 - **Hard bans:**
   - **NEVER** fabricate human author personas, AI headshots, or fake financial credentials (`Person` schema is banned for fabricated authors; Google's Search Quality Rater Guidelines §4.5.3 classify fabricated creator profiles as deceptive -> Lowest YMYL rating).
   - **NEVER** assign an AI/LLM model name as the `Article.author` byline; disclose AI assistance transparently under "How", not "Who".
@@ -103,7 +103,7 @@ Every published indexable guide and comparison MUST cite at least one HTTPS prim
 - **No alarming warning banners or defensive repetition:** Never place disruptive AI warning boxes or repeated «بدون تست لایو» / «مستقل و غیررسمی» disclaimers above the fold or inside article bodies.
 - **3-layer placement:**
   1. Full methodology, `official-sources-only` (`liveAccountTesting: false`) scope, and AI-assisted drafting workflow live **once** on `/editorial-policy`.
-  2. Clean article/landing metadata (`تحریریه راهنمای آلپاری` + Jalali freshness `دی ۱۴۰۵` with ISO `<time datetime>`) + calm 1-line `<AffiliateDisclosure />` on pages containing `<AffiliateLink>`.
+  2. Clean article/landing metadata (`تیم آلپاری بروکر` + Jalali freshness `دی ۱۴۰۵` with ISO `<time datetime>`) + calm 1-line `<AffiliateDisclosure />` on pages containing `<AffiliateLink>`.
   3. Collapsed `<details>` bottom `<SourcesBox />` drawer (`منابع رسمی این صفحه (دی ۱۴۰۵ · N منبع)`) on `/guides/*` and `/comparisons/*` containing a clean numbered hairline list of clickable primary `<a>` links in static HTML DOM (100% `seo-audit.mjs` citation parity), optional trader-impacting discrepancy notes, and subtle footer links to `/editorial-policy` (`روش بررسی ما`) and `/contact#report-error` (`گزارش مغایرت`). Homepage `/` and hub pages omit `<SourcesBox />` while preserving direct official links inline where relevant.
 
 ### 7.5 Anti-Fake-Date Rule (Dec 2026 QRG Compliance)

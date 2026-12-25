@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import TableOfContents from '../components/TableOfContents.astro';
 import { SITE } from '../data/site';
 
 const title = 'درباره آلپاری بروکر';
@@ -8,6 +9,11 @@ const description =
 const breadcrumbs = [
   { name: 'صفحه اصلی', item: '/' },
   { name: 'درباره ما', item: '/about' },
+];
+const tocItems = [
+  { slug: 'mission-heading', text: 'چرا این راهنما ایجاد شده است؟' },
+  { slug: 'independence-heading', text: 'استقلال کامل و عدم وابستگی' },
+  { slug: 'methodology-summary-heading', text: 'رویکرد ما به داده و به‌روزرسانی' },
 ];
 ---
 
@@ -18,7 +24,7 @@ const breadcrumbs = [
   breadcrumbs={breadcrumbs}
 >
   <article class="w-full">
-    <header class="border-b border-hairline bg-surface-alt">
+    <header class="band-light-hero">
       <div class="mx-auto max-w-[75rem] px-5 py-8 sm:px-6 sm:py-12">
         <nav aria-label="مسیر صفحه" class="mb-4">
           <ol class="m-0 flex list-none flex-wrap items-center gap-2 p-0 text-xs text-ink-muted sm:text-[0.8125rem]">
@@ -31,7 +37,7 @@ const breadcrumbs = [
             <li aria-current="page" class="font-medium text-ink">درباره ما</li>
           </ol>
         </nav>
-        <div class="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-12">
+        <div class="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-10">
           <div class="space-y-3.5 lg:col-span-8">
             <h1 class="m-0 text-[clamp(1.65rem,2.8vw,2.45rem)] font-extrabold leading-[1.32] text-ink">
               درباره آلپاری بروکر
@@ -42,7 +48,7 @@ const breadcrumbs = [
               بروکر آلپاری پیش از افتتاح حساب ساخته شده است.
             </p>
           </div>
-          <dl class="m-0 divide-y divide-hairline border-t border-hairline pt-4 text-xs lg:col-span-4 lg:border-t-0 lg:border-s lg:ps-8 lg:pt-0 sm:text-[0.8125rem]">
+          <dl class="m-0 divide-y divide-hairline rounded-2xl border border-hairline bg-surface p-5 text-xs shadow-2xs lg:col-span-4 sm:text-[0.8125rem]">
             <div class="flex items-center justify-between gap-4 py-2.5 first:pt-0">
               <dt class="text-ink-muted">ساختار فعالیت</dt>
               <dd class="m-0 font-bold text-ink">مستقل و غیررسمی</dd>
@@ -120,20 +126,15 @@ const breadcrumbs = [
         </div>
 
         <aside aria-label="فهرست صفحه درباره ما" class="hidden lg:col-span-4 lg:block">
-          <div class="sticky top-24 space-y-7 border-s border-hairline ps-7">
-            <div>
-              <p class="m-0 mb-3 text-xs font-bold tracking-wide text-ink">در این صفحه</p>
-              <nav aria-label="بخش‌های صفحه">
-                <ul class="m-0 list-none space-y-2.5 p-0 text-sm">
-                  <li><a href="#mission-heading" class="block text-ink-muted no-underline hover:text-brand">چرا این راهنما ایجاد شده است؟</a></li>
-                  <li><a href="#independence-heading" class="block text-ink-muted no-underline hover:text-brand">استقلال کامل و عدم وابستگی</a></li>
-                  <li><a href="#methodology-summary-heading" class="block text-ink-muted no-underline hover:text-brand">رویکرد ما به داده و به‌روزرسانی</a></li>
-                </ul>
-              </nav>
-            </div>
-            <div class="border-t border-hairline pt-6">
-              <p class="m-0 mb-2 text-xs font-bold tracking-wide text-ink">مرز فعالیت</p>
-              <p class="m-0 text-xs leading-7 text-ink-muted">
+          <div class="sticky top-24 space-y-6 rounded-2xl border border-hairline bg-surface p-5 shadow-[0_6px_22px_-16px_rgba(17,17,19,0.12)]">
+            <TableOfContents
+              items={tocItems}
+              heading="در این صفحه"
+              navLabel="بخش‌های صفحه"
+            />
+            <div class="border-t border-hairline pt-5">
+              <p class="m-0 mb-2 text-xs font-extrabold tracking-wide text-ink">مرز فعالیت</p>
+              <p class="m-0 text-xs leading-6 text-ink-muted">
                 این وب‌سایت هیچ سرویس سیگنال، کپی‌ترید یا مدیریت سرمایه ارائه نمی‌دهد و صرفاً بر اطلاع‌رسانی
                 مستند پیش از افتتاح حساب تمرکز دارد.
               </p>

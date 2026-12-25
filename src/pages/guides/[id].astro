@@ -4,6 +4,7 @@ import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import DecisionLandingLayout from '../../layouts/DecisionLandingLayout.astro';
+import type { JumpLabelRule } from '../../layouts/DecisionLandingLayout.astro';
 import AffiliateLink from '../../components/AffiliateLink.astro';
 import type { AffiliateSlug } from '../../components/AffiliateLink.astro';
 import Icon from '../../components/Icon.astro';
@@ -122,12 +123,51 @@ const heroActionsMap: Record<string, HeroActionConfig> = {
   },
 };
 
+const jumpLabelRulesMap: Record<string, JumpLabelRule[]> = {
+  'alpari-accounts': [
+    { match: 'حساب‌یاب سریع', label: 'حساب‌یاب سریع' },
+    { match: 'مقایسه ۵ حساب فعال', label: 'مقایسه ۵ حساب' },
+    { match: 'هزینه واقعی ۱ لات EURUSD', label: 'هزینه واقعی EURUSD' },
+    { match: 'جدول فنی کامل', label: 'مشخصات قراردادها' },
+    { match: 'نکات کلیدی و محدودیت‌ها', label: 'نکات و محدودیت‌ها' },
+  ],
+  'alpari-spreads-commissions': [
+    { match: 'مقایسه هزینه واقعی ۱ لات EURUSD', label: 'هزینه EURUSD' },
+    { match: 'تفاوت عدد تیتر اسپرد', label: 'تیتر و جدول قراردادها' },
+    { match: 'جدول اسپرد ۱۱ نماد', label: 'اسپرد ۱۱ نماد' },
+    { match: 'زمان کسر کمیسیون', label: 'زمان کسر کمیسیون' },
+    { match: 'هزینه‌های پنهان', label: 'هزینه‌های پنهان' },
+  ],
+  'alpari-regulation-credibility': [
+    { match: 'مجوز MISA', label: 'مجوز MISA' },
+    { match: 'فایننشال کامیشن', label: 'بیمه فایننشال کامیشن' },
+    { match: 'بانک مرکزی کوموروس', label: 'اطلاعیه BCC' },
+    { match: 'خدمات می‌دهد', label: 'خدمات به ایرانیان' },
+    { match: 'مدیریت ریسک', label: 'مدیریت ریسک' },
+  ],
+  'alpari-gold-xauusd-spread': [
+    { match: 'مقایسه عددی اسپرد و کمیسیون طلا', label: 'اسپرد و کمیسیون طلا' },
+    { match: 'فرمول واقعی کمیسیون طلا', label: 'کمیسیون Pro ECN' },
+    { match: 'بهترین حساب آلپاری برای اسکالپ', label: 'بهترین حساب طلا' },
+    { match: 'قوانین لوریج پویا', label: 'لوریج و سواپ‌فری' },
+    { match: 'نکات اجرایی نماد طلا', label: 'نکات MT4 و MT5' },
+  ],
+  'alpari-deposit-withdrawal': [
+    { match: 'مقایسه روش‌های واریز', label: 'مقایسه روش‌ها' },
+    { match: 'حداقل واریز آلپاری', label: 'حداقل واریز' },
+    { match: 'برداشت کریپتو', label: 'قوانین برداشت کریپتو' },
+    { match: 'تاپ‌چنج', label: 'تاپ‌چنج (TC Pay)' },
+    { match: 'قانون حلقه بسته', label: 'حلقه بسته و کارمزدها' },
+  ],
+};
+
 const activeHeroActions = isDecisionLanding ? heroActionsMap[entry.id] : undefined;
+const activeJumpLabelRules = isDecisionLanding ? (jumpLabelRulesMap[entry.id] ?? []) : [];
 ---
 
 {
   isDecisionLanding ? (
-    <DecisionLandingLayout {...layoutProps}>
+    <DecisionLandingLayout {...layoutProps} jumpLabelRules={activeJumpLabelRules}>
       {activeHeroActions && (
         <div slot="hero-actions" class="flex flex-wrap items-center gap-3">
           <a href={activeHeroActions.primaryAnchor.href} class="btn-primary">

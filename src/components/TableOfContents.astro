@@ -1,0 +1,238 @@
+---
+import Icon from './Icon.astro';
+
+export interface TocItem {
+  slug: string;
+  text: string;
+}
+
+export interface Props {
+  items: TocItem[];
+  heading?: string;
+  navLabel?: string;
+  showHeading?: boolean;
+  variant?: 'vertical' | 'pills';
+  includeScript?: boolean;
+  class?: string;
+}
+
+const {
+  items,
+  heading = 'در این صفحه',
+  navLabel = 'فهرست مطالب',
+  showHeading = true,
+  variant = 'vertical',
+  includeScript = true,
+  class: className = '',
+} = Astro.props;
+
+const isPills = variant === 'pills';
+---
+
+{
+  items.length > 0 && (
+    isPills ? (
+      <nav
+        aria-label={navLabel}
+        data-scrollspy-nav
+        class:list={['jump-nav', className]}
+      >
+        <ul class="m-0 flex list-none items-center gap-2 whitespace-nowrap p-0 text-xs sm:text-[0.8125rem] lg:flex-wrap">
+          {items.map((item, idx) => (
+            <li>
+              <a
+                href={`#${item.slug}`}
+                data-toc-link={item.slug}
+                aria-current={idx === 0 ? 'true' : undefined}
+                class="jump-link"
+              >
+                {item.text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    ) : (
+      <div class={className}>
+        {showHeading && (
+          <p class="m-0 mb-3 inline-flex items-center gap-2 text-xs font-extrabold tracking-wide text-ink">
+            <Icon name="list" size={15} class="text-brand" />
+            <span>{heading}</span>
+          </p>
+        )}
+        <nav
+          aria-label={navLabel}
+          data-scrollspy-nav
+          class="toc-nav border-s-2 border-hairline"
+        >
+          <ul class="m-0 list-none space-y-1 p-0">
+            {items.map((item, idx) => (
+              <li>
+                <a
+                  href={`#${item.slug}`}
+                  data-toc-link={item.slug}
+                  aria-current={idx === 0 ? 'true' : undefined}
+                  class="toc-link"
+                >
+                  {item.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    )
+  )
+}
+
+{
+  includeScript && items.length > 0 && (
+    <script is:inline>
+  (() => {
+    if (window.__alpariScrollspyBooted) return;
+    window.__alpariScrollspyBooted = true;
+
+    const initNav = (nav) => {
+      if (nav.dataset.scrollspyReady === '1') return;
+      nav.dataset.scrollspyReady = '1';
+
+      const links = Array.from(nav.querySelectorAll('a[data-toc-link]'));
+      if (links.length === 0) return;
+
+      const isPills = nav.classList.contains('jump-nav');
+      const scrollHost = isPills ? nav.closest('.overflow-x-auto') : null;
+
+      const pairs = links
+        .map((link) => {
+          const slug = link.dataset.tocLink || '';
+          const el = slug ? document.getElementById(slug) : null;
+          return el ? { link, slug, el } : null;
+        })
+        .filter(Boolean);
+
+      if (pairs.length === 0) return;
+
+      nav.classList.add('is-scrollspy-managed');
+
+      let activeSlug = '';
+      let lockUntil = 0;
+
+      const setActive = (slug, ensureVisible = false) => {
+        if (!slug || slug === activeSlug) return;
+        activeSlug = slug;
+
+        links.forEach((link) => {
+          const active = link.dataset.tocLink === slug;
+          link.classList.toggle('target-current', active);
+          link.setAttribute('aria-current', active ? 'true' : 'false');
+
+          if (active && ensureVisible && scrollHost) {
+            const linkRect = link.getBoundingClientRect();
+            const hostRect = scrollHost.getBoundingClientRect();
+            if (linkRect.left < hostRect.left + 12 || linkRect.right > hostRect.right - 12) {
+              const delta = (linkRect.left + linkRect.right) / 2 - (hostRect.left + hostRect.right) / 2;
+              scrollHost.scrollBy({ left: delta, behavior: 'smooth' });
+            }
+          }
+        });
+      };
+
+      const resolveSlugFromHash = (rawHash) => {
+        const id = decodeURIComponent((rawHash || '').replace(/^#/, ''));
+        if (!id) return '';
+        const direct = pairs.find((pair) => pair.slug === id);
+        if (direct) return direct.slug;
+        const hashEl = document.getElementById(id);
+        if (!hashEl) return '';
+        const nested = pairs.find(
+          (pair) => hashEl.contains(pair.el) || pair.el.contains(hashEl),
+        );
+        return nested ? nested.slug : '';
+      };
+
+      const computeActiveFromScroll = () => {
+        const doc = document.documentElement;
+        const scrollTop = window.scrollY || doc.scrollTop || 0;
+        const viewportH = window.innerHeight || doc.clientHeight || 0;
+        const maxScroll = Math.max(0, doc.scrollHeight - viewportH);
+
+        if (maxScroll > 20 && scrollTop >= maxScroll - 8) {
+          return pairs[pairs.length - 1].slug;
+        }
+        if (scrollTop <= 16) {
+          return pairs[0].slug;
+        }
+
+        const headerOffset = isPills ? 156 : 112;
+        const activationLine = scrollTop + headerOffset + 24;
+        let chosen = pairs[0].slug;
+
+        for (const pair of pairs) {
+          const top = pair.el.getBoundingClientRect().top + scrollTop;
+          if (top <= activationLine) {
+            chosen = pair.slug;
+          } else {
+            break;
+          }
+        }
+        return chosen;
+      };
+
+      let ticking = false;
+      const syncFromScroll = () => {
+        if (Date.now() < lockUntil) return;
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          ticking = false;
+          if (Date.now() < lockUntil) return;
+          setActive(computeActiveFromScroll(), true);
+        });
+      };
+
+      links.forEach((link) => {
+        link.addEventListener('click', () => {
+          const slug = link.dataset.tocLink;
+          if (slug) {
+            lockUntil = Date.now() + 700;
+            setActive(slug, true);
+          }
+        });
+      });
+
+      const handleHash = () => {
+        const slug = resolveSlugFromHash(window.location.hash);
+        if (slug) {
+          lockUntil = Date.now() + 450;
+          setActive(slug, true);
+        } else {
+          setActive(computeActiveFromScroll(), false);
+        }
+      };
+
+      handleHash();
+      window.addEventListener('scroll', syncFromScroll, { passive: true });
+      window.addEventListener('resize', syncFromScroll, { passive: true });
+      window.addEventListener('hashchange', handleHash, { passive: true });
+      window.addEventListener('load', () => {
+        if (window.location.hash) {
+          handleHash();
+        } else {
+          setActive(computeActiveFromScroll(), false);
+        }
+      }, { once: true });
+    };
+
+    const boot = () => {
+      document.querySelectorAll('[data-scrollspy-nav]').forEach(initNav);
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', boot, { once: true });
+    } else {
+      boot();
+    }
+  })();
+</script>
+  )
+}

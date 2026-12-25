@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import TableOfContents from '../components/TableOfContents.astro';
 import { SITE } from '../data/site';
 
 const title = 'تماس با ما | آلپاری بروکر';
@@ -8,6 +9,10 @@ const description =
 const breadcrumbs = [
   { name: 'صفحه اصلی', item: '/' },
   { name: 'تماس با ما', item: '/contact' },
+];
+const tocItems = [
+  { slug: 'report-error-heading', text: 'نحوه گزارش خطا' },
+  { slug: 'editorial-channel-heading', text: 'نشانی ارتباطی' },
 ];
 ---
 
@@ -18,7 +23,7 @@ const breadcrumbs = [
   breadcrumbs={breadcrumbs}
 >
   <article class="w-full">
-    <header class="border-b border-hairline bg-surface-alt">
+    <header class="band-light-hero">
       <div class="mx-auto max-w-[75rem] px-5 py-8 sm:px-6 sm:py-12">
         <nav aria-label="مسیر صفحه" class="mb-4">
           <ol class="m-0 flex list-none flex-wrap items-center gap-2 p-0 text-xs text-ink-muted sm:text-[0.8125rem]">
@@ -31,7 +36,7 @@ const breadcrumbs = [
             <li aria-current="page" class="font-medium text-ink">تماس با ما</li>
           </ol>
         </nav>
-        <div class="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-12">
+        <div class="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-10">
           <div class="space-y-3.5 lg:col-span-8">
             <h1 class="m-0 text-[clamp(1.65rem,2.8vw,2.45rem)] font-extrabold leading-[1.32] text-ink">
               تماس با ما
@@ -41,7 +46,7 @@ const breadcrumbs = [
               گزارش مغایرت‌های اطلاعاتی، تغییرات جدید شرایط حساب‌ها یا مشکلات فنی این وب‌سایت است.
             </p>
           </div>
-          <dl class="m-0 divide-y divide-hairline border-t border-hairline pt-4 text-xs lg:col-span-4 lg:border-t-0 lg:border-s lg:ps-8 lg:pt-0 sm:text-[0.8125rem]">
+          <dl class="m-0 divide-y divide-hairline rounded-2xl border border-hairline bg-surface p-5 text-xs shadow-2xs lg:col-span-4 sm:text-[0.8125rem]">
             <div class="flex items-center justify-between gap-4 py-2.5 first:pt-0">
               <dt class="text-ink-muted">مخاطب پیام</dt>
               <dd class="m-0 font-bold text-ink">{SITE.editorialDeskName}</dd>
@@ -94,7 +99,7 @@ const breadcrumbs = [
             </ul>
           </section>
 
-          <section aria-labelledby="editorial-channel-heading" class="border-t border-hairline pt-9 space-y-4">
+          <section id="editorial-channel" aria-labelledby="editorial-channel-heading" class="border-t border-hairline pt-9 space-y-4">
             <p class="m-0 text-xs font-bold text-brand">۰۲ / کانال ارتباطی</p>
             <h2 id="editorial-channel-heading" class="m-0 text-[clamp(1.35rem,2vw+0.6rem,1.95rem)] font-bold leading-[1.35] text-ink">
               نشانی ارتباطی
@@ -112,21 +117,17 @@ const breadcrumbs = [
         </div>
 
         <aside aria-label="فهرست تماس با ما" class="hidden lg:col-span-4 lg:block">
-          <div class="sticky top-24 space-y-7 border-s border-hairline ps-7">
-            <div>
-              <p class="m-0 mb-3 text-xs font-bold tracking-wide text-ink">در این صفحه</p>
-              <nav aria-label="بخش‌های تماس">
-                <ul class="m-0 list-none space-y-2.5 p-0 text-sm">
-                  <li><a href="#report-error-heading" class="block text-ink-muted no-underline hover:text-brand">نحوه گزارش خطا</a></li>
-                  <li><a href="#editorial-channel-heading" class="block text-ink-muted no-underline hover:text-brand">نشانی ارتباطی</a></li>
-                </ul>
-              </nav>
-            </div>
-            <div class="border-t border-hairline pt-6">
-              <p class="m-0 mb-2 text-xs font-bold tracking-wide text-ink">لینک‌های مرتبط</p>
+          <div class="sticky top-24 space-y-6 rounded-2xl border border-hairline bg-surface p-5 shadow-[0_6px_22px_-16px_rgba(17,17,19,0.12)]">
+            <TableOfContents
+              items={tocItems}
+              heading="در این صفحه"
+              navLabel="بخش‌های تماس"
+            />
+            <div class="border-t border-hairline pt-5">
+              <p class="m-0 mb-2 text-xs font-extrabold tracking-wide text-ink">لینک‌های مرتبط</p>
               <ul class="m-0 list-none space-y-2 p-0 text-xs">
                 <li>
-                  <a href="/about" class="font-bold text-brand no-underline hover:underline">
+                  <a href="/about" class="font-bold text-brand no-underline transition-colors hover:text-cta">
                     درباره آلپاری بروکر ←
                   </a>
                 </li>
